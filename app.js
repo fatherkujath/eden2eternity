@@ -1,0 +1,693 @@
+/* From Eden to Eternity — app (React 18 + htm, GSAP + ScrollTrigger, Lenis).
+   Motion components (SplitText, ShinyText, ScrollReveal, Dock, Particles)
+   are adapted from React Bits (reactbits.dev, MIT + Commons Clause) to plain React + GSAP. */
+(function () {
+  const rootEl = document.getElementById('root');
+  if (!window.React || !window.ReactDOM || !window.htm) {
+    rootEl.querySelector('.loading') && (rootEl.querySelector('.loading').textContent = 'The study could not load its libraries. Check your connection and reload.');
+    return;
+  }
+  const { useState, useEffect, useRef, useMemo } = React;
+  const html = htm.bind(React.createElement);
+  const Q = (window.QUESTIONS || []).slice();
+  const M = window.MAPDATA;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = window.gsap, ST = window.ScrollTrigger;
+  if (G && ST) G.registerPlugin(ST);
+  const motion = !!G && !reduce;
+
+  const TOPICS = [
+    { id: 'first', name: 'Common questions', blurb: 'Questions many readers ask as they work through the Bible, answered from the Word itself.' },
+    { id: 'history', name: 'Bible history and context', blurb: 'Who wrote it, where it happened, and how the story fits the real world of the ancient Near East.' },
+    { id: 'gospels', name: 'The Gospels and Jesus’ life', blurb: 'Follow Jesus from Bethlehem to the empty tomb through the accounts of Matthew, Mark, Luke and John.' },
+    { id: 'doctrine', name: 'Doctrine and theology', blurb: 'What Scripture teaches about God, salvation and our life together in Christ.' },
+    { id: 'hard', name: 'Hard passages', blurb: 'Read difficult verses in context and see how other passages help us understand them.' },
+    { id: 'spirit', name: 'The Holy Spirit and His gifts', blurb: 'Who the Spirit is, what He gives, and how the church walks in His power with order and love.' },
+    { id: 'end', name: 'End times and prophecy', blurb: 'What Scripture says about Christ\u2019s return, the rapture, the millennium and Israel, and where faithful believers read it differently.' },
+    { id: 'reliable', name: 'Can we trust the Bible?', blurb: 'How we got the Bible, how it was preserved, and what history and archaeology have shown.' }
+  ];
+  const TNAME = Object.fromEntries(TOPICS.map(t => [t.id, t.name]));
+  const BOOKS = (window.BK || []).map(b => b[0]);
+  const bookIdx = b => { const i = BOOKS.indexOf(b); return i < 0 ? 999 : i; };
+  const plain = s => String(s || '').replace(/<[^>]+>/g, '');
+  const yr = y => { const r = Math.round(y); return r <= 0 ? `c. ${-r} BC` : r < 1000 ? `c. AD ${r}` : `${r}`; };
+  const PL = M ? Object.fromEntries(M.places.map(p => [p.id, p])) : {};
+  const qByPlace = {};
+  Q.forEach(q => (q.places || []).forEach(p => (qByPlace[p] = qByPlace[p] || []).push(q)));
+
+  /* --------- tiny event bus --------- */
+  const bus = new EventTarget();
+  const emit = (n, d) => bus.dispatchEvent(new CustomEvent(n, { detail: d }));
+  const on = (n, f) => { const h = e => f(e.detail); bus.addEventListener(n, h); return () => bus.removeEventListener(n, h); };
+
+  const scrollToEl = (el, offset = -20, dur) => {
+    if (!el) return;
+    if (window.lenisI) window.lenisI.scrollTo(el, { offset, duration: dur ?? 1.4 });
+    else window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+offset,behavior:reduce?'instant':'smooth'});
+  };
+
+  /* ================= React Bits adaptations ================= */
+  function ShinyText({ children }) { return html`<span className="shiny">${children}</span>`; }
+
+  function SplitText({ text, tag = 'h1', delay = 0.2, className = '' }) {
+    const ref = useRef(null);
+    useEffect(() => {
+      if (!motion || !ref.current) return;
+      const chars = ref.current.querySelectorAll('.c');
+      const tw = G.from(chars, { opacity: 0, yPercent: 80, rotateX: -80, transformOrigin: '50% 100%', duration: 1.1, ease: 'power3.out', stagger: 0.022, delay });
+      return () => tw.kill();
+    }, []);
+    const words = text.split(' ');
+    return React.createElement(tag, { ref, className, 'aria-label': text },
+      words.map((w, i) => html`<span className="w" aria-hidden="true" key=${i}>${[...w].map((c, j) => html`<span className="c" key=${j}>${c}</span>`)}</span>${i < words.length - 1 ? ' ' : ''}`));
+  }
+
+  function ScrollReveal({ text, className = '', tag = 'p' }) {
+    const ref = useRef(null);
+    useEffect(() => {
+      if (!motion || !ST || !ref.current) return;
+      const ws = ref.current.querySelectorAll('.reveal-w');
+      const tw = G.fromTo(ws, { opacity: 0.12, filter: 'blur(4px)', y: 6 }, { opacity: 1, filter: 'blur(0px)', y: 0, stagger: 0.04, ease: 'none',
+        scrollTrigger: { trigger: ref.current, start: 'top 88%', end: 'bottom 62%', scrub: true } });
+      return () => { tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); };
+    }, [text]);
+    return React.createElement(tag, { ref, className }, text.split(' ').map((w, i) => html`<${React.Fragment} key=${i}><span className="reveal-w">${w}</span>${' '}<//>`));
+  }
+
+  /* SpotlightCard + TiltedCard combined */
+  function Starfield({ progress }) {
+    const ref = useRef(null);
+    useEffect(() => {
+      const cv = ref.current, cx = cv.getContext('2d');
+      let w = 0, h = 0, dpr = 1, stars = [], raf = 0, vis = true, mx = 0, my = 0, t0 = performance.now();
+      const make = () => {
+        dpr = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight;
+        cv.width = w * dpr; cv.height = h * dpr;
+        const n = Math.round(Math.min(900, w * h / 1600));
+        stars = Array.from({ length: n }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 0.9 + 0.1, tw: Math.random() * 6.28, s: Math.random() < 0.06 ? 1.8 : Math.random() < 0.3 ? 1.1 : 0.7, g: Math.random() < 0.18 }));
+      };
+      const ro = new ResizeObserver(make); ro.observe(cv); make();
+      const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(frame); }); io.observe(cv);
+      const mm = e => { mx = (e.clientX / innerWidth - 0.5); my = (e.clientY / innerHeight - 0.5); };
+      addEventListener('pointermove', mm);
+      function frame(now) {
+        raf = 0; if (!vis) return;
+        const t = (now - t0) / 1000, p = progress.current || 0, warp = 1 + p * 2.4;
+        cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
+        const fx = w / 2, fy = h * 0.46;
+        for (const s of stars) {
+          if (!reduce) { s.z -= 0.00025 * warp * warp; if (s.z <= 0.05) { s.z = 1; s.x = Math.random() * 2 - 1; s.y = Math.random() * 2 - 1; } }
+          const k = 0.6 / s.z, x = fx + (s.x * w * 0.6 + mx * 30 * (1 - s.z)) * k, y = fy + (s.y * h * 0.6 + my * 30 * (1 - s.z)) * k;
+          if (x < -10 || x > w + 10 || y < -10 || y > h + 10) continue;
+          const a = (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.6 + s.tw))) * Math.min(1, (1 - s.z) * 1.6);
+          const r = s.s * (1.2 - s.z) * (1 + p * 0.8);
+          cx.fillStyle = s.g ? `rgba(243,216,146,${a})` : `rgba(235,232,255,${a})`;
+          if (p > 0.05 && !reduce) { cx.strokeStyle = cx.fillStyle; cx.lineWidth = r; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(fx + (x - fx) * (1 - 0.04 * p * warp), fy + (y - fy) * (1 - 0.04 * p * warp)); cx.stroke(); }
+          else { cx.beginPath(); cx.arc(x, y, r, 0, 6.283); cx.fill(); }
+        }
+        raf = requestAnimationFrame(frame);
+      }
+      raf = requestAnimationFrame(frame);
+      return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener('pointermove', mm); };
+    }, []);
+    return html`<canvas ref=${ref} aria-hidden="true"></canvas>`;
+  }
+
+  /* Section navigation */
+  const ICONS = {
+    gospel:'M10 2h4v6h6v4h-6v10h-4V12H4V8h6z',
+    home: 'M12 2l2.6 6.9L22 9.3l-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z',
+    map: 'M9 3L3 5.5v15L9 18l6 2.5 6-2.5v-15L15 5.5zM9 3v15M15 5.5v15',
+    time: 'M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10',
+    book: 'M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5zM4 21.5A2.5 2.5 0 016.5 19H20v3H6.5',
+    search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5'
+  };
+  function Dock({ active }) {
+    const [resume,setResume]=useState(null);
+    useEffect(()=>on('resume',setResume),[]);
+    const items = [['top','home','Home'],['questions','book','Questions'],['gospels','gospel','Gospels'],['map','map','Map'],['timeline','time','Timeline'],['search','search','Search']];
+    const go = (e, id) => {
+      e.preventDefault();
+      if (id === 'search') { const input=document.getElementById('q-search'); input.focus({preventScroll:true}); scrollToEl(input,-180,.5); return; }
+      if (id === 'top') { window.lenisI ? window.lenisI.scrollTo(0, { duration: 1.6 }) : scrollTo({ top: 0, behavior: reduce?'instant':'smooth' }); return; }
+      scrollToEl(document.getElementById(id), id === 'timeline' ? 0 : -10);
+    };
+    return html`<nav className="dock" aria-label="Sections">
+      ${resume && ['map','timeline'].includes(active) && html`<button className="resume" onClick=${()=>emit('openCard',resume)}>← Back to answer</button>`}
+      ${items.map(([id, ic, label]) => html`
+      <a key=${id} href=${'#' + (id === 'search' ? 'top' : id)} className=${active === id ? 'on' : ''} aria-label=${label} onClick=${e => go(e, id)}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d=${ICONS[ic]}/></svg>
+        <span className="tip">${label}</span></a>`)}</nav>`;
+  }
+
+  /* ================= Hero ================= */
+  function Hero() {
+    const prog = useRef(0), inner = useRef(null), sec = useRef(null);
+
+    useEffect(() => {
+      if (!motion || !ST) return;
+      const st = ST.create({ trigger: sec.current, start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => { prog.current = s.progress; } });
+      const tw = G.to(inner.current, { yPercent: -18, opacity: 0, scale: 0.94, ease: 'none', scrollTrigger: { trigger: sec.current, start: 'top top', end: 'bottom 20%', scrub: true } });
+      G.from(inner.current.querySelectorAll('.fadein'), { opacity: 0, y: 20, duration: 1, stagger: 0.12, delay: 1.3, ease: 'power2.out' });
+      return () => { st.kill(); tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); };
+    }, []);
+    return html`<header className="hero" id="top" ref=${sec}>
+      <${Starfield} progress=${prog}/>
+      <div className="hero-in" ref=${inner}>
+        <p className="eyebrow fadein"><${ShinyText}>From Eden to Eternity<//></p>
+        <${SplitText} text="In the beginning, God created the heavens and the earth."/>
+        <p className="hero-ref fadein">Genesis 1:1 · ESV</p>
+        <form className="ask fadein" onSubmit=${e=>{e.preventDefault();emit('search',e.currentTarget.elements.term.value.trim())}}>
+          <input type="search" name="term" id="q-search" aria-label="Search all questions" placeholder="What would you like to study?"/>
+          <button className="btn gold">Search</button>
+        </form>
+        <div className="shortcuts fadein">${[['questions',Q.length+' questions'],['gospels','Gospels'],['map','Bible map'],['timeline','Timeline'],['sermons','Sermons']].map(([id,label])=>html`<button key=${id} onClick=${()=>scrollToEl(document.getElementById(id),-10)}>${label} ↗</button>`)}</div>
+      </div>
+      <div className="scrollhint" aria-hidden="true"><i></i>Scroll</div>
+    </header>`;
+  }
+
+  /* ================= Map ================= */
+  const journeyGroups = {
+    Patriarchs:['abraham','jacob','joseph','exodus'],
+    'Kings & exile':['david','assyria','babylon','return'],
+    Jesus:['galilee','jerusalem','passion'],
+    Acts:['philip','peter','spread','paul1','paul2','paul3','rome']
+  };
+  function paperURL(r, g, b, spots) {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    const img = x.createImageData(256, 256);
+    for (let i = 0; i < img.data.length; i += 4) { const n = (Math.random() - 0.5) * 22; img.data[i] = r + n; img.data[i + 1] = g + n; img.data[i + 2] = b + n * 0.8; img.data[i + 3] = 255; }
+    x.putImageData(img, 0, 0);
+    for (let i = 0; i < spots; i++) { const gx = Math.random() * 256, gy = Math.random() * 256, rr = 20 + Math.random() * 60; for (const ox of [-256, 0, 256]) for (const oy of [-256, 0, 256]) { const gr = x.createRadialGradient(gx + ox, gy + oy, 0, gx + ox, gy + oy, rr); gr.addColorStop(0, 'rgba(120,80,30,.08)'); gr.addColorStop(1, 'rgba(120,80,30,0)'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); } }
+    try { return c.toDataURL('image/png'); } catch (e) { return ''; }
+  }
+  const P = (lon, lat) => [(lon - M.bbox[0]) * M.k * M.cx, (M.bbox[3] - lat) * M.k];
+
+  function MapSection({ init, onState }) {
+    const [style, setStyle] = useState(init.mapStyle || 'accurate');
+    const [group,setGroup]=useState('Jesus');
+    const [routes, setRoutes] = useState(init.routes || []);
+    const [sel, setSel] = useState(null);
+    const frame = useRef(null), svg = useRef(null), vb = useRef({ x: 0, y: 0, w: M.w, h: M.h });
+    const paper = useMemo(() => ({ land: paperURL(236, 222, 186, 26), sea: paperURL(196, 196, 170, 18) }), []);
+    useEffect(() => { onState({ mapStyle: style, routes }); }, [style, routes]);
+
+    const apply = () => {
+      const v = vb.current, s = svg.current; if (!s) return;
+      s.setAttribute('viewBox', `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`);
+      const k = M.w / v.w; s.style.setProperty('--k', Math.min(s.clientWidth/v.w,s.clientHeight/v.h).toFixed(4));
+      const z = k < 2.2 ? '1' : k < 4.5 ? '2' : k < 9 ? '3' : '4'; if (s.getAttribute('data-z') !== z) s.setAttribute('data-z', z);
+    };
+    const clamp = () => { const v = vb.current; v.w = Math.min(M.w, Math.max(M.w / 1300, v.w)); v.h = v.w * M.h / M.w; v.x = Math.min(M.w - v.w * 0.7, Math.max(-v.w * 0.3, v.x)); v.y = Math.min(M.h - v.h * 0.7, Math.max(-v.h * 0.3, v.y)); };
+    const toMap = (cx, cy) => { const s = svg.current, pt = s.createSVGPoint(); pt.x = cx; pt.y = cy; const m = s.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: 0, y: 0 }; };
+    const zoomAt = (f, cx, cy) => { const v = vb.current, p = toMap(cx, cy), nw = Math.min(M.w, Math.max(M.w / 1300, v.w / f)), sc = nw / v.w; v.x = p.x - (p.x - v.x) * sc; v.y = p.y - (p.y - v.y) * sc; v.w = nw; clamp(); apply(); };
+    const zoomCenter = f => { const r = frame.current.getBoundingClientRect(); zoomAt(f, r.left + r.width / 2, r.top + r.height / 2); };
+    const flyTo = (x0, y0, x1, y1, minimum=M.w/9) => {
+      const cxm = (x0 + x1) / 2, cym = (y0 + y1) / 2;
+      const w = Math.min(M.w, Math.max((x1 - x0) * 1.8, (y1 - y0) * 1.8 * M.w / M.h, minimum));
+      const tgt = { w, x: cxm - w / 2, y: cym - (w * M.h / M.w) / 2 };
+      if (!G || reduce) { Object.assign(vb.current, tgt); clamp(); apply(); return; }
+      G.to(vb.current, { overwrite:true, ...tgt, duration: 1.6, ease: 'power3.inOut', onUpdate: () => { vb.current.h = vb.current.w * M.h / M.w; apply(); } });
+    };
+    const reset = () => { const v = vb.current; G && !reduce ? G.to(v, { x: 0, y: 0, w: M.w, duration: 1.2, ease: 'power3.inOut', onUpdate: () => { v.h = v.w * M.h / M.w; apply(); } }) : (Object.assign(v, { x: 0, y: 0, w: M.w, h: M.h }), apply()); };
+
+    useEffect(() => {
+      // start on the heart of the Bible lands
+      const narrow = innerWidth < 700; const a = narrow ? P(31, 33.9) : P(21, 41.5), b = narrow ? P(40, 26.4) : P(51, 26); Object.assign(vb.current, { x: a[0], y: a[1], w: b[0] - a[0] }); vb.current.h = vb.current.w * M.h / M.w; clamp(); apply();
+      const el = frame.current, pts = new Map(); let moved = 0, pinch0 = 0, w0 = 0, last = null;
+      const down = e => { if (e.target.closest('.place-panel,.zoom')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; last = [e.clientX, e.clientY]; if (pts.size === 2) { const [p, q] = [...pts.values()]; pinch0 = Math.hypot(p[0] - q[0], p[1] - q[1]); w0 = vb.current.w; } };
+      const move = e => {
+        if (!pts.has(e.pointerId)) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pts.size === 2) { const [p, q] = [...pts.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); const f = (w0 / (w0 * pinch0 / d)); const v = vb.current; zoomAt(v.w / (w0 * pinch0 / d), (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); moved = 99; return; }
+        const dx = e.clientX - prev[0], dy = e.clientY - prev[1];
+        if (e.pointerType === 'touch' && moved < 5 && Math.abs(dy) > Math.abs(dx)) { pts.delete(e.pointerId); return; }
+        moved += Math.abs(dx) + Math.abs(dy);
+        if (moved > 4) { el.classList.add('drag'); try { el.setPointerCapture(e.pointerId); } catch (_) {} const s = svg.current.getScreenCTM().a; vb.current.x -= dx / s; vb.current.y -= dy / s; clamp(); apply(); }
+      };
+      const up = e => { pts.delete(e.pointerId); el.classList.remove('drag'); };
+      const click = e => { if (moved > 4) { e.stopPropagation(); e.preventDefault(); } };
+      const wheel = e => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomAt(Math.exp(-e.deltaY * 0.0045), e.clientX, e.clientY); } };
+      const dbl = e => { if (e.target.closest('.pin,.place-panel,.zoom')) return; zoomAt(2, e.clientX, e.clientY); };
+      el.addEventListener('pointerdown', down); el.addEventListener('pointermove', move); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+      el.addEventListener('click', click, true); el.addEventListener('wheel', wheel, { passive: false }); el.addEventListener('dblclick', dbl);
+      const off = on('mapFocus', ids => {
+        const ps = ids.map(i => PL[i]).filter(Boolean); if (!ps.length) return;
+        scrollToEl(document.getElementById('map'), -10, 1.2);
+        setSel(ps[0].id);
+        const xs = ps.map(p => p.x), ys = ps.map(p => p.y);
+        setTimeout(() => flyTo(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)), 700);
+      });
+      const observer=new ResizeObserver(apply); observer.observe(el);
+      return () => { observer.disconnect(); off(); el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.removeEventListener('click', click, true); el.removeEventListener('wheel', wheel); el.removeEventListener('dblclick', dbl); };
+    }, []);
+
+    // draw newly enabled routes
+    const prevRoutes = useRef(routes);
+    useEffect(() => {
+      const added = routes.filter(r => !prevRoutes.current.includes(r)); prevRoutes.current = routes;
+      if (added.length) {
+        const path=svg.current.querySelector('[data-route="'+added.at(-1)+'"]');
+        if(path){
+          const {x,y,width,height}=path.getBBox();
+          setSel(null);
+          flyTo(x,y,x+width,y+height,3);
+        }
+      }
+      if (!motion) return;
+      added.forEach(id => { const p = svg.current.querySelector(`[data-route="${id}"]`); if (!p) return; const L = p.getTotalLength(); G.fromTo(p, { strokeDasharray: L, strokeDashoffset: L }, { strokeDashoffset: 0, duration: 2.4, ease: 'power2.inOut', onComplete: () => { p.style.strokeDasharray = ''; } }); });
+    }, [routes]);
+
+    const illus = style === 'illus';
+    const lv = (() => { const a = P(33.55, 34.05), b = P(37.25, 28.15); return { x: a[0], y: a[1], w: b[0] - a[0], h: b[1] - a[1] }; })();
+    const grat = useMemo(() => { let d = ''; for (let lon = 10; lon <= 52; lon += 5) { const a = P(lon, 44), b = P(lon, 24); d += `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`; } for (let lat = 25; lat <= 44; lat += 5) { const a = P(10, lat), b = P(52, lat); d += `M${a[0]} ${a[1]}L${b[0]} ${b[1]}`; } return d; }, []);
+    const rose = P(18.5, 33.0), cart = P(11.6, 26.4);
+    const toggleRoute = id => setRoutes(r => r.includes(id) ? r.filter(x => x !== id) : [...r, id]);
+    const sp = sel && PL[sel];
+
+    return html`<section className="band" id="map" aria-label="Map of the Bible lands">
+      <div className="wrap">
+        <div className="sec-head"><h2><span className="kicker">The lands of the Bible</span>From Rome to Persia, Eden to Patmos</h2>
+          <${ScrollReveal} text="Select a red pin to read questions about that place. Switch between the modern and illustrated maps, or follow a journey through the lands of Scripture."/></div>
+        <div className="mapbar">
+          <div className="seg" role="group" aria-label="Map style">
+            <button aria-pressed=${!illus} onClick=${() => setStyle('accurate')}>Accurate</button>
+            <button aria-pressed=${illus} onClick=${() => setStyle('illus')}>Illustrated</button>
+          </div>
+          <div className="journeys">
+            <div className="tabs">${Object.keys(journeyGroups).map(g=>html`<button key=${g} aria-pressed=${g===group} onClick=${()=>setGroup(g)}>${g}</button>`)}</div>
+            <div className="chips" aria-label="Journeys">${journeyGroups[group].map(id=>{
+              const r=M.routes.find(r=>r.id===id);
+              return html`<button key=${id} className="chip" style=${{'--c':r.c}} aria-pressed=${routes.includes(id)} onClick=${()=>toggleRoute(id)}><i></i>${r.n}</button>`;
+            })}</div>
+            <small>Approximate routes connect selected stops. Separate lines show distinct legs. Joseph’s destination represents Egypt’s delta. Philip met the traveler somewhere on the Gaza road.</small>
+            ${routes.length>0&&html`<div className="route-key">${routes.map(id=>M.routes.find(r=>r.id===id)).filter(Boolean).map(r=>html`<button key=${r.id} onClick=${()=>toggleRoute(r.id)} style=${{color:r.c}}>${r.n} · ${r.ref} ×</button>`)}<button onClick=${()=>{setRoutes([]);reset()}}>Clear all</button></div>`}
+          </div>
+        </div>
+        <div className=${'mapframe' + (illus ? ' illus' : '')} ref=${frame}>
+          <svg ref=${svg} viewBox=${`0 0 ${M.w} ${M.h}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label=${illus ? 'Illustrated antique map of the Bible lands' : 'Map of the Bible lands with modern borders'} data-z="1">
+            <defs>
+              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="5" height="5" fill="#2a241a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5e4d32" strokeWidth="1.4"/></pattern>
+              <pattern id="paper" width="256" height="256" patternUnits="userSpaceOnUse"><image href=${paper.land} width="256" height="256"/></pattern>
+              <pattern id="paperSea" width="256" height="256" patternUnits="userSpaceOnUse"><image href=${paper.sea} width="256" height="256"/></pattern>
+              <clipPath id="lvclip"><rect x=${lv.x} y=${lv.y} width=${lv.w} height=${lv.h}/></clipPath>
+              <clipPath id="landclip"><path d=${M.land}/></clipPath>
+              <symbol id="mtn" viewBox="-8 -6 16 10" overflow="visible"><path className="glyph-f" d="M-7 3 L-2 -5 L1 -1 L3 -3 L7 3 Z"/><path className="glyph" d="M-7 3 L-2 -5 L1 -1 L3 -3 L7 3 M-2 -5 L-1 3"/></symbol>
+            </defs>
+            <rect className="m-sea" x=${-M.w} y=${-M.h} width=${M.w * 3} height=${M.h * 3}/>
+            ${!illus && html`<path className="m-grat" d=${grat}/>`}
+            ${illus && html`<g opacity=".35">${[...Array(40)].map((_, i) => html`<path key=${i} d=${`M${-200} ${i * 32 + 10} q 40 -6 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0 t 80 0`} fill="none" stroke="#8a8a72" strokeWidth=".7" vectorEffect="non-scaling-stroke"/>`)}</g>`}
+            <path className="m-land" d=${M.land}/>
+            <g clipPath="url(#lvclip)"><rect className="m-sea" x=${lv.x} y=${lv.y} width=${lv.w} height=${lv.h}/><path className="m-land" d=${M.landHi}/></g>
+            ${!illus && html`<g>${M.ranges.map((r, i) => html`<path key=${i} className="m-range2" d=${r.d}/>`)}</g>
+              <g opacity=".55">${M.ranges.map((r, i) => html`<path key=${i} className="m-range" d=${r.d}/>`)}</g>`}
+            ${illus && html`<g clipPath="url(#landclip)">${M.tribes.map((t, i) => html`<path key=${i} className="m-tribe" d=${t.d} fill=${['#c98f5a', '#9fae6a', '#c4a35a', '#8fa3b8', '#b77f8f', '#a8946b', '#7ea08a', '#c7a07a', '#b0866a', '#9a9fc0', '#c2b070', '#8c9e70', '#b89a80'][i % 13]} fillOpacity=".42"/>`)}</g>
+              <g>${M.glyphs.map((g, i) => html`<g key=${i} transform=${`translate(${g[0]} ${g[1]})`}><use href="#mtn" className="gl" x=${g[2] ? -9 : -6} y=${g[2] ? -6 : -4} width=${g[2] ? 18 : 12} height=${g[2] ? 11 : 7.5}/></g>`)}</g>`}
+            <path className="m-lake" d=${M.lakes}/>
+            <g clipPath="url(#lvclip)"><path className="m-lake" d=${M.lakesHi}/></g>
+            <path className="m-river" d=${M.rivers}/>
+            ${!illus && html`<path className="m-border" d=${M.borders}/>`}
+            ${M.routes.filter(r => routes.includes(r.id)).map(r => html`<path key=${r.id} data-route=${r.id} className="m-route" d=${r.d} stroke=${r.c}/>`)}
+            ${M.seas.map((s, i) => html`<text key=${i} className="lbl-sea" x=${s.l[0]} y=${s.l[1]} textAnchor="middle">${s.n}</text>`)}
+            ${M.lakeLabels.filter((l, i, a) => a.findIndex(b => b.n === l.n) === i).map((l, i) => html`<text key=${i} className="lbl-river z2" x=${l.x} y=${l.y} textAnchor="middle">${l.n}</text>`)}
+            ${M.riverLabels.map((r, i) => html`<text key=${i} className="lbl-river" x=${r.x} y=${r.y} transform=${`rotate(${r.a} ${r.x} ${r.y})`} textAnchor="middle" dy="-4">${r.n}</text>`)}
+            ${M.regions.filter(r => r.e === 'a').map((r, i) => html`<text key=${'a' + i} className="lbl-reg" x=${r.x} y=${r.y} textAnchor="middle">${r.n.toUpperCase()}</text>`)}
+            ${!illus && M.regions.filter(r => r.e === 'm').map((r, i) => html`<text key=${'m' + i} className="lbl-mod z2" x=${r.x} y=${r.y + 14} textAnchor="middle">${r.n}</text>`)}
+            ${!illus && M.ranges.filter(r => r.l).map((r, i) => html`<text key=${'r' + i} className="lbl-range z2" x=${r.l[0]} y=${r.l[1]} textAnchor="middle">${r.n}</text>`)}
+            ${M.hills.map((r, i) => html`<text key=${'hl' + i} className="lbl-range z3" x=${r.l[0]} y=${r.l[1]} textAnchor="middle">${r.n}</text>`)}
+            ${illus && M.tribes.map((t, i) => html`<text key=${'t' + i} className="lbl-tribe z2" x=${t.l[0]} y=${t.l[1]} textAnchor="middle">${t.n.toUpperCase()}</text>`)}
+            ${!illus && M.peaks.map((p, i) => html`<g key=${'p' + i} className="z3" transform=${`translate(${p.x} ${p.y})`}><g style=${{ transform: 'scale(calc(1 / var(--k,1)))' }}><path className="pk" d="M-5 4L0 -5L5 4Z"/><text className="lbl" x="7" y="3" style=${{ fontSize: '10px', strokeWidth: '3px' }}>${p.n} · ${p.e.toLocaleString()} m</text></g></g>`)}
+            ${illus && html`<g transform=${`translate(${rose[0]} ${rose[1]})`} opacity=".85"><g fill="none" stroke="#3d2a17" strokeWidth="1.2"><circle r="46"/><circle r="40" strokeDasharray="2 3"/></g><path d="M0 -62L7 -7L0 0L-7 -7Z" fill="#7a2f1d"/><path d="M0 62L7 7L0 0L-7 7Z" fill="#3d2a17"/><path d="M62 0L7 7L0 0L7 -7Z" fill="#3d2a17"/><path d="M-62 0L-7 7L0 0L-7 -7Z" fill="#3d2a17"/><path d="M30 -30L4 -4L0 0L-4 4L-30 30L4 4Z" fill="#a08356" opacity=".8"/><path d="M-30 -30L-4 4L0 0L4 -4L30 30L-4 -4Z" fill="#a08356" opacity=".8"/><text y="-70" textAnchor="middle" style=${{ font: '700 16px Cinzel,serif', fill: '#3d2a17' }}>N</text></g>
+              <g transform=${`translate(${cart[0]} ${cart[1]})`}><path d="M0 0 h300 q14 0 14 14 v74 q0 14 -14 14 h-300 q-14 0 -14 -14 v-74 q0 -14 14 -14z" fill="#efe2c0" stroke="#3d2a17" strokeWidth="1.6"/><path d="M6 8 h288 v86 h-288z" fill="none" stroke="#7a2f1d" strokeWidth=".8"/><text x="150" y="40" textAnchor="middle" style=${{ font: '700 22px Cinzel,serif', fill: '#3d2a17' }}>TERRA SANCTA</text><text x="150" y="64" textAnchor="middle" style=${{ font: 'italic 600 15px Cormorant Garamond,serif', fill: '#5a3d1d' }}>The Lands of the Bible</text><text x="150" y="84" textAnchor="middle" style=${{ font: 'italic 500 12px Cormorant Garamond,serif', fill: '#7a2f1d' }}>with the twelve tribes and the journeys of the faithful</text></g>`}
+            <g>${M.places.map(p => { const hq = !!qByPlace[p.id]; return html`<g key=${p.id} className=${'pin' + (hq ? ' hasq' : '') + (sel === p.id ? ' sel' : '') + (['golgotha','gethsemane'].includes(p.id) ? ' z4' : p.r === 1 || hq ? '' : p.r === 3 ? ' z4' : ' z2')} transform=${`translate(${p.x} ${p.y})`} tabIndex="0" role="button" aria-label=${p.n} onClick=${() => setSel(p.id)} onKeyDown=${e => e.key === 'Enter' && setSel(p.id)}>
+              <g style=${{ transform: 'scale(calc(1 / var(--k,1)))' }}>${hq && html`<circle className="halo" r="6"/>`}<circle className="dot" r=${p.r === 1 || hq ? 4.6 : 3.4}/><text className=${'lbl' + (p.r === 1 ? ' r1' : '')} x="7" y="4" style=${{ fontSize: p.r === 1 || hq ? '13.5px' : '12px', strokeWidth: '3px', fontWeight: p.r === 1 || hq ? 600 : 500 }}>${p.n}</text></g></g>`; })}</g>
+          </svg>
+          <div className="zoom"><button aria-label="Zoom in" onClick=${() => zoomCenter(1.6)}>+</button><button aria-label="Zoom out" onClick=${() => zoomCenter(1 / 1.6)}>−</button><button aria-label="Show the whole map" onClick=${reset} style=${{ fontSize: '14px' }}>⤢</button></div>
+          ${sp && html`<aside className="place-panel" data-lenis-prevent="true" aria-live="polite"><button className="x" aria-label="Close" onClick=${() => setSel(null)}>×</button>
+            <span className="kicker" style=${{ marginBottom: '0' }}>${sp.t[0].toUpperCase() + sp.t.slice(1)}</span><h3>${sp.n}</h3>
+            <p>${Math.abs(sp.lat).toFixed(2)}° ${sp.lat >= 0 ? 'N' : 'S'}, ${sp.lon.toFixed(2)}° E</p>
+            ${(qByPlace[sp.id] || []).length ? html`<p>Questions tied to this place:</p>${qByPlace[sp.id].map(q => html`<button key=${q.id} className="qlink" onClick=${() => emit('openCard', q.id)}>${q.q}</button>`)}` : html`<p>No study question is tied to this place yet.</p>`}
+            <a className="go" target="_blank" rel="noopener" href=${'https://www.biblegateway.com/quicksearch/?quicksearch=' + encodeURIComponent(sp.n.split(' (')[0]) + '&version=ESV'}>Find "${sp.n.split(' (')[0]}" in the NKJV</a></aside>`}
+          <div className="maphint">Drag to move · pinch, Ctrl + scroll or + / − to zoom</div>
+        </div>
+        <p className="mapcredit">Coastlines, rivers, lakes and borders: Natural Earth (public domain). Biblical place locations: OpenBible.info Bible Geocoding Data (CC BY). Routes, tribal territories and highlands are drawn approximately.</p>
+      </div>
+    </section>`;
+  }
+
+  /* The era navigator is ordinal. Entries within each era are chronological. */
+  const eras = window.ERAS;
+  const categories = { ...window.CATS, books: ['Bible books', '#a4c9a0'] };
+  const passage = ref => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=ESV';
+  const entries = [
+    ...window.EV.map(([year,,cat,title,note,ref,gospel]) => ({year,cat,title,note,ref,gospel})),
+    ...Q.map(q => ({year:q.year, cat:'q', title:q.q, note:plain(q.short), q})),
+    ...window.BK.map(([title,,start,end,year,author]) => ({
+      year, cat:'books', title, ref:title+' 1', book:title,
+      note:'Written '+yr(year)+'. Covers '+yr(start)+(end-start>=1?' – '+yr(end):'')+'. Traditional author: '+author+'.'
+    }))
+  ].sort((a,b) => Math.round(a.year)-Math.round(b.year));
+  function eraOf(item) {
+    // Keep the resurrection and Gospel accounts with the life of Christ.
+    if (item.year === 30 && (['Matthew','Mark','Luke','John'].includes(item.q?.book) || item.gospel != null)) return 11;
+    return Math.max(0,eras.findLastIndex(([start]) => item.year >= start));
+  }
+  function GospelStudy() {
+    const {harmony,people,places,guides}=window.GOSPELS;
+    const groups=['Harmony','People','Places','Guides'];
+    const [tab,setTab]=useState(0),[index,setIndex]=useState(0);
+    const rows=[harmony,people,places,guides][tab];
+    const row=rows[index];
+    const title=r=>tab===0?r.title:tab===2?PL[r[0]].n:r[0];
+    const pin=tab===0?row.pin:tab===2?row[0]:null;
+    const select=(t,i=0)=>{setTab(t);setIndex(i)};
+    const links=refs=>refs.map(ref=>html`<a className="go" key=${ref} href=${passage(ref)} target="_blank" rel="noopener">${ref} ↗</a>`);
+    useEffect(()=>on('gospel',i=>{select(0,i);scrollToEl(document.getElementById('gospels'),-5,.5)}),[]);
+    return html`<section className="band" id="gospels"><div className="wrap">
+      <div className="sec-head"><h2><span className="kicker">Gospel study</span>The life of Jesus</h2>
+      <p>Compare the four witnesses to Jesus’ life, death and resurrection. This harmony offers one approximate reading order. The writers sometimes group events by theme.</p></div>
+      <div className="tabs">${groups.map((g,t)=>html`<button key=${g} aria-pressed=${tab===t} onClick=${()=>select(t)}>${g}</button>`)}</div>
+      <div className="g-study"><div className="g-index">
+        <label className="kicker" htmlFor="g-choice">${groups[tab]} · ${index+1} of ${rows.length}</label>
+        <select id="g-choice" className="book" value=${index} onChange=${e=>setIndex(+e.target.value)}>${rows.map((r,i)=>html`<option value=${i} key=${i}>${i+1}. ${title(r)}</option>`)}</select>
+        <div className="g-step"><button className="go" disabled=${!index} onClick=${()=>setIndex(index-1)}>← Previous</button><button className="go" disabled=${index===rows.length-1} onClick=${()=>setIndex(index+1)}>Next →</button></div>
+      </div><article aria-live="polite"><span className="kicker">${tab===0?yr(row.year):tab===1&&index<12?'The Twelve':groups[tab]}</span>
+        <h3>${title(row)}</h3><p>${tab===0?row.note:row[1]}</p>
+        ${tab===3?row[2].map(([name,ref,prompt])=>html`<div className="guide-row" key=${name}><b>${name}</b> ${links([ref])}<p>${prompt}</p></div>`):links(tab===0?row.refs:row.slice(2))}
+        ${pin && html`<div>${tab===0&&places.some(p=>p[0]===pin)&&html`<button className="go" onClick=${()=>select(2,places.findIndex(p=>p[0]===pin))}>Study ${PL[pin].n}</button>`}
+        <button className="go" onClick=${()=>emit('mapFocus',[pin])}>Locate on map ↗</button></div>`}
+        ${tab===2&&harmony.map((r,i)=>r.pin===pin?html`<button className="qlink" key=${i} onClick=${()=>select(0,i)}>${r.title} →</button>`:null)}
+      </article></div>
+    </div></section>`;
+  }
+
+  function TimelineSection() {
+    const [era,setEra] = useState(0), [cat,setCat] = useState('all'), [chosen,choose] = useState(null);
+    const root = useRef(), list = useRef(), reveal = useRef(false);
+    const [start,end,name,color] = eras[era];
+    const period = entries.filter(item => eraOf(item) === era);
+    const rows = period.filter(item => cat === 'all' || cat === item.cat);
+    const item = rows.includes(chosen) ? chosen : rows[0];
+    function jump(i, target=null) { setEra(i); setCat('all'); choose(target); }
+    useEffect(() => on('tlFocus', id => {
+      const target = entries.find(e => e.q?.id === id);
+      if (target) { reveal.current=true; jump(eraOf(target),target); scrollToEl(root.current,-16,.65); }
+    }),[]);
+    useEffect(() => {
+      const el = list.current, row = el.querySelector('[aria-pressed=true]');
+      if (row && reveal.current) el.scrollTop = row.offsetTop - (el.clientHeight-row.offsetHeight)/2;
+      else if (!chosen) el.scrollTop=0;
+      reveal.current=false;
+      root.current.querySelector('.event-detail').scrollTop=0;
+    },[item,cat,era]);
+    const related = item ? Q.filter(q => item.book ? q.book === item.book : !item.q && q.year === item.year).slice(0,item.book?85:3) : [];
+    return html`<section id="timeline" className="band">
+      <div className="wrap"><div className="sec-head"><h2><span className="kicker">Biblical timeline</span>From creation to today</h2>
+      <p>Choose an era to explore its events and questions. Books appear by their traditional writing dates. Dates are approximate.</p></div>
+      <div className="chronicle" ref=${root} style=${{'--era':color}}>
+        <div className="era-nav">
+          <button aria-label="Previous era" disabled=${!era} onClick=${()=>jump(era-1)}>←</button>
+          <div><small>ERA ${era+1} / ${eras.length} · ${yr(start)} – ${yr(end)}</small>
+          <select aria-label="Choose era" value=${era} onChange=${e=>jump(+e.target.value)}>${eras.map((v,i)=>html`<option key=${i} value=${i}>${v[2]}</option>`)}</select></div>
+          <button aria-label="Next era" disabled=${era===eras.length-1} onClick=${()=>jump(era+1)}>→</button>
+        </div>
+        <div className="era-track">${eras.map((v,i)=>html`<button key=${i} title=${v[2]} aria-label=${v[2]} aria-pressed=${i===era} onClick=${()=>jump(i)}></button>`)}</div>
+        <div className="chron-grid">
+          <div className="ledger"><select className="book" aria-label="Timeline category" value=${cat} onChange=${e=>{setCat(e.target.value);choose(null)}}>
+            <option value="all">All entries (${period.length})</option>${Object.entries(categories).map(([id,[label]])=>{
+              const count=period.filter(e=>e.cat===id).length;
+              return html`<option key=${id} value=${id} disabled=${!count}>${label} (${count})</option>`;
+            })}</select>
+            <div className="events" role="group" ref=${list} data-lenis-prevent="true" aria-label=${name}>
+              ${rows.map((row,i)=>html`<button key=${i} aria-pressed=${row===item} style=${{'--dot':categories[row.cat][1]}} onClick=${()=>choose(row)}>
+                <time>${yr(row.year).replace('c. ','')}</time><span>${row.title}</span></button>`)}
+            </div>
+          </div>
+          <article className="event-detail" aria-live="polite" data-lenis-prevent="true">
+          ${item && html`<div className="kicker">${categories[item.cat][0]}${item.q?' · '+item.q.book:''}</div>
+          <time>${yr(item.year)}</time><h3>${item.title}</h3><p>${item.note}</p>
+          ${item.ref && html`<a className="go" href=${passage(item.ref)} target="_blank" rel="noopener">Read ${item.ref} ↗</a>`}
+          ${item.gospel!=null && html`<button className="go" onClick=${()=>emit('gospel',item.gospel)}>Compare Gospel accounts →</button>`}
+          ${item.q && html`<button className="go" onClick=${()=>emit('openCard',item.q.id)}>Read the answer →</button>`}
+          ${related.length>0 && html`<h4>Study questions</h4>${related.map(q=>html`<button className="qlink" key=${q.id} onClick=${()=>emit('openCard',q.id)}>${q.q}</button>`)}`}`}
+          </article>
+        </div>
+      </div></div>
+    </section>`;
+  }
+
+  const featured = ['two-creation-accounts','why-jesus-died','job-suffering','jordan-stones','new-birth','inspired-inerrant'];
+  const byId = new Map(Q.map(q=>[q.id,q]));
+  const symbols = {
+    first:'M3 4h18v13H9l-5 4V4M9 9a3 3 0 116 0c0 2-3 2-3 4M12 15v.1',
+    history:'M2 8l10-6 10 6H2M5 11v7m5-7v7m4-7v7m5-7v7M2 21h20',
+    gospels:'M10 2h4v6h6v4h-6v10h-4V12H4V8h6z',
+    doctrine:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+    hard:ICONS.search, spirit:'M12 22C-2 18 12 9 10 2q7 4 5 11l4-5q6 12-7 14z',
+    end:ICONS.time, reliable:'M12 2l9 4q0 12-9 16Q3 18 3 6zM8 12l3 3 5-6'
+  };
+  function readList(key) {
+    try { return JSON.parse(localStorage.getItem('los.'+key)||'[]').filter(id=>byId.has(id)); }
+    catch { return []; }
+  }
+  function Verse({v}) {
+    const context = window.KJV_CONTEXT?.[v.r];
+    const [start,end=start] = v.r.split(':')[1].split('–').map(Number);
+    return html`<blockquote>“${v.t}”
+      <details><summary>${v.r} · Read in context</summary>
+      ${context && html`<small>King James Version (KJV)</small>
+        ${context.map(([n,s])=>html`<p key=${n} className=${n>=start&&n<=end?'quoted':''}><sup>${n}</sup> ${s}</p>`)}`}
+      <a target="_blank" rel="noopener" href=${passage(v.r.split(':')[0])}>Full chapter in ESV ↗</a></details>
+    </blockquote>`;
+  }
+  const illustrations=window.STUDY_ART || {};
+  const licenses={
+    'CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/',
+    'CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/',
+    'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/'
+  };
+  function StudyFigure({art}) {
+    const viewer=useRef(), [zoom,setZoom]=useState(false);
+    const {image,alt,credit,url,caption,license,label}=art;
+    const info=html`<figcaption><span>${label}</span> ${caption}
+      <small>${url?html`<a href=${url} target="_blank" rel="noopener">${credit} ↗</a>`:credit}
+      ${license && ' · '}${licenses[license]?html`<a target="_blank" rel="noopener" href=${licenses[license]}>${license}</a>`:license}
+      ${url?.includes('commons.wikimedia')?' · Resized for display':''}</small></figcaption>`;
+    return html`<figure className="study-art">
+      <button className="enlarge" aria-label=${'Enlarge image: '+alt} onClick=${()=>viewer.current.showModal()}>
+        <img loading="lazy" decoding="async" src=${image} alt=${alt}/><span>Enlarge ↗</span>
+      </button>${info}
+      <dialog className="art-view" aria-label=${alt} ref=${viewer} data-lenis-prevent="true"
+        onCancel=${e=>e.stopPropagation()} onClose=${()=>setZoom(false)} onClick=${e=>{if(e.target===viewer.current)viewer.current.close()}}>
+        <div className="readbar"><button onClick=${()=>setZoom(!zoom)}>${zoom?'Fit image':'Zoom in +'}</button>
+        <button onClick=${()=>viewer.current.close()}>Close ×</button></div>
+        <div className="art-scroll" key=${String(zoom)}><img loading="lazy" className=${zoom?'magnified':''} src=${image} alt=${alt}/></div>
+        ${info}
+      </dialog>
+    </figure>`;
+  }
+
+  const sermons = window.SERMONS || [];
+  const speakers = [...new Set(sermons.map(s=>s.preacher))].sort();
+  function Sermon({s,links=false}) {
+    const [playing,play]=useState(false);
+    const claude=!!window.claude || /(^|\.)claude\.(ai|site)$|claudeusercontent|claude-artifacts/.test(location.hostname);
+    const [blocked,block]=useState(claude);
+    useEffect(()=>{
+      const onBlock=e=>{
+        if(e.effectiveDirective==='frame-src'&&e.blockedURI.includes('youtube-nocookie.com'))block(true);
+      };
+      document.addEventListener('securitypolicyviolation',onBlock);
+      return ()=>document.removeEventListener('securitypolicyviolation',onBlock);
+    },[]);
+    return html`<article className="sermon">
+      <span className="kicker">${s.preacher} · ${s.kind||'Sermon'}</span>
+      <h4>${s.title}</h4>
+      <a href=${passage(s.passage)} target="_blank" rel="noopener">${s.studyReference?'Study passage · ':''}${s.passage}</a>
+      <div>${!blocked&&html`<button className="go" onClick=${()=>play(!playing)}>${playing?'Close player':'▶ Play here'}</button>`}
+      <a className="go" target="_blank" rel="noopener" href=${'https://www.youtube.com/watch?v='+s.videoId}>Open on YouTube</a></div>
+      ${playing&&!blocked&&html`<iframe title=${s.title} src=${'https://www.youtube-nocookie.com/embed/'+s.videoId+'?autoplay=1'} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" onError=${()=>block(true)}></iframe>`}
+      ${links&&s.questions.map(id=>html`<button className="qlink" key=${id} onClick=${()=>{play(false);emit('openCard',id)}}>${byId.get(id).q}</button>`)}
+    </article>`;
+  }
+  function SermonLibrary() {
+    const [speaker,setSpeaker]=useState(speakers[0]);
+    return html`<section id="sermons" className="band"><div className="wrap">
+      <div className="sec-head"><h2><span className="kicker">Listen and study</span>Sermons</h2>
+      <p>Explore ${sermons.length} messages from ${speakers.length} teachers. Test what you hear against Scripture (Acts 17:11). A study passage is a suggested reading for the topic.</p></div>
+      <label className="kicker" htmlFor="speaker">Choose a teacher</label>
+      <select className="book" id="speaker" value=${speaker} onChange=${e=>setSpeaker(e.target.value)}>${speakers.map(n=>html`<option key=${n}>${n}</option>`)}</select>
+      <div className="sermon-grid">${sermons.filter(s=>s.preacher===speaker).map(s=>html`<${Sermon} key=${s.videoId} s=${s} links=${true}/>`)}</div>
+    </div></section>`;
+  }
+
+  function Reader({q,close,saved,toggle,back}) {
+    const panel=useRef(), [copyLabel,setCopy]=useState('Copy link');
+    useEffect(()=>{
+      const el=panel.current;
+      el.showModal();
+      return ()=>el.close();
+    },[]);
+    useEffect(()=>{panel.current.scrollTop=0;setCopy('Copy link');panel.current.querySelector('.dismiss').focus({preventScroll:true});},[q]);
+    const copy=async()=>{
+      const url=location.href.split('#')[0]+'#'+q.id;
+      try {await navigator.clipboard.writeText(url);setCopy('Link copied');}
+      catch { window.prompt('Copy this link',url); }
+    };
+    function explore(event,detail){ emit('resume',q.id); close(); requestAnimationFrame(()=>emit(event,detail)); }
+    const messages=sermons.filter(s=>s.questions.includes(q.id));
+    const score=x=> (x.book===q.book?5:0)+(x.topic===q.topic?3:0)+x.tags.filter(t=>q.tags.includes(t)).length*4+x.places.filter(p=>q.places.includes(p)).length;
+    const related=Q.filter(x=>x!==q).sort((a,b)=>score(b)-score(a)).slice(0,3);
+    return html`<dialog className="reader" ref=${panel} data-lenis-prevent="true" aria-labelledby="reader-heading"
+      onCancel=${e=>{e.preventDefault();close()}} onClick=${e=>{if(e.target===panel.current)close()}}>
+      <div className="readbar">${back?html`<button onClick=${back}>← Previous answer</button>`:html`<span>${q.book} · ${yr(q.year)}</span>`}
+        <button className="dismiss" onClick=${close}>Close ×</button></div>
+      <div className="reading" key=${q.id}>
+      <span className="kicker">${TNAME[q.topic]} · ${q.book}</span>
+      <h2 id="reader-heading">${q.q}</h2>
+      <p className="short" dangerouslySetInnerHTML=${{__html:q.short}}></p>
+      <div className="actions">
+        <button className="go" aria-pressed=${saved} onClick=${toggle}>${saved?'✓ Saved':'Save question'}</button>
+        <button className="go" onClick=${copy}>${copyLabel}</button>
+        ${q.places.length>0 && html`<button className="go" onClick=${()=>explore('mapFocus',q.places)}>Show on map</button>`}
+        <button className="go" onClick=${()=>explore('tlFocus',q.id)}>Show on timeline</button>
+      </div>
+      <div className="answer">
+        <div className="body">
+          ${illustrations[q.id]?.map((art,i)=>html`<${StudyFigure} key=${i} art=${art}/>`)}
+          ${q.visual ? html`<figure className="vis"><div dangerouslySetInnerHTML=${{ __html: q.visual }}></div><figcaption>${q.cap}</figcaption></figure>` : null}
+          <div dangerouslySetInnerHTML=${{ __html: q.body }}></div>
+          ${q.differ ? html`<div className="differ"><h5>Where believers differ</h5><div className="views">${q.differ.views.map((v, i) => html`<div className="view" key=${i}><b>${v[0]}</b><span>${v[1]}</span></div>`)}</div>
+            <div className="unity"><h6>Unity in Christ</h6><p>${q.differ.unity}</p></div></div>` : null}
+          <div className="why"><h5>Why it matters</h5><p>${q.why}</p></div>
+        </div>
+        <div>
+          <h5>Scripture (ESV)</h5>${q.verses.map((v, i) => html`<${Verse} key=${i} v=${v}/>`)}
+          <h5>Timeline</h5><ol className="tl">${q.timeline.map((t, i) => html`<li key=${i}><time>${t[0]}</time><span>${t[1]}</span></li>`)}</ol>
+          <h5>Sources</h5><ul className="src">${q.sources.map((s, i) => html`<li key=${i}><a href=${s[2]} target="_blank" rel="noopener">${s[0]}<small>${s[1]}</small></a></li>`)}</ul>
+        </div>
+
+      </div>
+      ${messages.length>0 && html`<h3>Sermons and teaching</h3><div className="sermon-grid">${messages.map(s=>html`<${Sermon} key=${s.videoId} s=${s}/>`)}</div>`}
+      <h3>Related questions</h3>
+      ${related.map(x=>html`<button key=${x.id} className="qlink" onClick=${()=>emit('openCard',x.id)}>${x.q}</button>`)}
+      </div></dialog>`;
+  }
+
+  function Questions({init,onState}) {
+    const [topic,setTopic]=useState(init.topic||'all'), [book,setBook]=useState(init.book||''), [text,setText]=useState(init.search||'');
+    const [mode,setMode]=useState(init.mode||'featured'), [stack,setStack]=useState(init.open||[]);
+    const [saved,setSaved]=useState(()=>readList('saved')), [recent,setRecent]=useState(()=>readList('recent'));
+    const [volatile,setVolatile]=useState(false);
+    const current=byId.get(stack.at(-1));
+    const results=useRef();
+    function browse(mode,topic='all',term='') {
+      setTopic(topic); setText(term); setBook(''); setMode(mode);
+      requestAnimationFrame(()=>scrollToEl(results.current,-15,.55));
+    }
+    useEffect(()=>{
+      const open=id=>{if(byId.has(id))setStack(s=>[...s,id])};
+      const hash=()=>open(location.hash.slice(1));
+      hash(); addEventListener('hashchange',hash);
+      const off=on('openCard',open), search=on('search',term=>browse('all','all',term));
+      return ()=>{off();search();removeEventListener('hashchange',hash)};
+    },[]);
+    useEffect(()=>{if(current)setRecent(s=>[current.id,...s.filter(id=>id!==current.id)].slice(0,30));},[current]);
+    useEffect(()=>{
+      try {localStorage.setItem('los.saved',JSON.stringify(saved)); localStorage.setItem('los.recent',JSON.stringify(recent));}
+      catch {setVolatile(true)}
+    },[saved,recent]);
+    const close=()=>{
+      document.querySelector("dialog.reader")?.close();
+      setStack([]);
+      if(byId.has(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
+    };
+    const toggle=id=>setSaved(s=>s.includes(id)?s.filter(x=>x!==id):[id,...s]);
+    const t=text.toLowerCase().trim();
+    const choices={featured, saved, recent};
+    const pool=choices[mode]?choices[mode].map(id=>byId.get(id)):Q;
+    const hit=pool.filter(q=> (topic==='all'||topic===q.topic)&&(!book||book===q.book)&&
+      (!t||[q.q,plain(q.short),plain(q.body),q.book,TNAME[q.topic],...q.tags,...q.verses.flatMap(v=>[v.r,v.t]),q.differ?.views.flat().join(' '),...q.places.map(p=>PL[p]?.n)].join(' ').toLowerCase().includes(t)));
+    useEffect(()=>{
+      onState({topic,book,search:text,open:stack,mode});
+      const h=e=>e.detail.setRows('#qlist',hit.map(q=>({Question:q.q,Book:q.book,Topic:TNAME[q.topic],Answer:plain(q.short),Scripture:q.verses.map(v=>v.r).join('; ')})));
+      addEventListener('claude:export',h);return ()=>removeEventListener('claude:export',h);
+    },[topic,book,text,mode,saved,recent,stack]);
+    return html`<section className="band" id="questions">
+      <div className="wrap">
+        <div className="sec-head"><h2><span className="kicker">Study library</span>Explore by topic</h2>
+        <p>Every answer starts with Scripture as the inspired, inerrant Word of God. Where believers differ, explore the views side by side and what unites us in Christ.</p></div>
+        <div className="topics">${TOPICS.map(tp=>html`<button key=${tp.id} aria-pressed=${topic===tp.id} onClick=${()=>browse('all',tp.id)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round"><path d=${symbols[tp.id]}/></svg>
+          <span>${tp.name}</span><small>${Q.filter(q=>q.topic===tp.id).length} questions →</small></button>`)}</div>
+        <div ref=${results} className="library">
+          <div className="tabs">${[['featured','Featured'],['all','All '+Q.length],['saved','Saved · '+saved.length],['recent','Recent']].map(([key,label])=>html`<button key=${key} aria-pressed=${mode===key} onClick=${()=>browse(key)}>${label}</button>`)}</div>
+          ${volatile && html`<p>Storage unavailable. Saved and recent questions last for this visit only.</p>`}
+          <div className="tools">
+            <input className="search" type="search" placeholder="Search questions, verses, places…" aria-label="Search library" value=${text} onChange=${e=>{setText(e.target.value);if(mode==='featured')setMode('all')}}/>
+            <select className="book" aria-label="Topic" value=${topic} onChange=${e=>{setTopic(e.target.value);if(mode==='featured')setMode('all')}}><option value="all">All topics</option>${TOPICS.map(tp=>html`<option key=${tp.id} value=${tp.id}>${tp.name}</option>`)}</select>
+            <select className="book" aria-label="Book" value=${book} onChange=${e=>{setBook(e.target.value);if(mode==='featured')setMode('all')}}><option value="">All books</option>${BOOKS.filter(b=>Q.some(q=>q.book===b)).map(b=>html`<option key=${b}>${b}</option>`)}</select>
+          </div>
+          <div className="summary" aria-live="polite">${topic==='all'?'':TNAME[topic]+' · '}${hit.length} ${hit.length===1?'question':'questions'}
+          ${(text||book||topic!=='all') && html`<button onClick=${()=>browse(mode)}>Clear filters ×</button>`}</div>
+          <div id="qlist" className="cards">${hit.map(q=>html`<article key=${q.id} className="card">
+            <div className="meta"><span className="bk-tag">${q.book}</span> · ${TNAME[q.topic]}</div>
+            <div className="question-title">
+            <h4><button onClick=${()=>emit('openCard',q.id)}>${q.q}</button></h4>
+            ${illustrations[q.id] && html`<button className="art-thumb" tabIndex="-1" aria-label=${'View illustrated answer: '+q.q} onClick=${()=>emit('openCard',q.id)}><img src=${illustrations[q.id][0].thumb || illustrations[q.id][0].image} loading="lazy" decoding="async" alt=""/></button>`}
+            </div>
+            <p className="short" dangerouslySetInnerHTML=${{__html:q.short}}></p>
+            ${sermons.some(s=>s.questions.includes(q.id))&&html`<small className="has-sermon">▶ Includes teaching</small>`}
+            <div className="actions"><button className="go primary" onClick=${()=>emit('openCard',q.id)}>Read answer →</button>
+              <button className="go" aria-pressed=${saved.includes(q.id)} onClick=${()=>toggle(q.id)}>${saved.includes(q.id)?'✓ Saved':'Save'}</button></div>
+          </article>`)}</div>
+          ${!hit.length && html`<p>${!pool.length?(mode==='recent'?'Questions you read will appear here.':'Use Save on a question to find it here.'):'No matches. Try a different word or clear the filters.'}</p>`}
+          ${mode!=='all' && html`<button className="btn more" onClick=${()=>browse('all')}>Browse all ${Q.length} questions →</button>`}
+        </div>
+      </div>
+      ${current && html`<${Reader} q=${current} close=${close} saved=${saved.includes(current.id)} toggle=${()=>toggle(current.id)} back=${stack.length>1?()=>setStack(s=>s.slice(0,-1)):null}/>`}
+    </section>`;
+  }
+
+  function Footer() {
+    return html`<footer><div className="wrap">
+      <h3>About this study</h3>
+      <p>Unless otherwise noted, Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
+      <p>Some quotations within answers are from the New King James Version®, © 1982 by Thomas Nelson. Used by permission. All rights reserved. Passages under “Read in context” are from the King James Version (public domain).</p>
+      <p>Timeline dates are approximate. Creation (4004 BC) and the Flood (2348 BC) follow Archbishop Ussher; from Abraham on, dates follow the early-date chronology (Exodus c. 1446 BC, from 1 Kings 6:1). Books' writing dates and authors are the traditional ones.</p>
+      <p>Map data: Natural Earth (public domain); biblical place coordinates from OpenBible.info's Bible Geocoding Data (CC BY 4.0). Motion components adapted from React Bits (reactbits.dev). Built with React, GSAP and Lenis.</p>
+      <p style=${{ fontFamily: 'var(--serif)', fontSize: '19px', color: '#d8ccb4' }}>“Eager to maintain the unity of the Spirit in the bond of peace.” <span style=${{ fontFamily: 'var(--sans)', fontSize: '13px', color: 'var(--gold)' }}>Ephesians 4:3</span></p>
+    </div></footer>`;
+  }
+
+  /* ================= App ================= */
+  function App({ init }) {
+    const state = useRef({ ...init });
+    const [active, setActive] = useState('top');
+    const onState = p => { Object.assign(state.current, p); };
+    useEffect(() => {
+      window.claude?.hot?.snapshot?.(() => state.current);
+      if (motion && window.Lenis) {
+        try { const l = new Lenis({ lerp: 0.1 }); window.lenisI = l; l.on('scroll', () => ST && ST.update()); G.ticker.add(t => l.raf(t * 1000)); G.ticker.lagSmoothing(0); } catch (e) {}
+      }
+      const ids = ['top','questions','gospels','map','timeline','sermons'];
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
+      ids.forEach(i => { const el = document.getElementById(i); el && io.observe(el); });
+      if (ST) { setTimeout(() => ST.refresh(), 300); document.fonts && document.fonts.ready.then(() => ST.refresh()); }
+      return () => io.disconnect();
+    }, []);
+    return html`<${React.Fragment}>
+      <${Hero}/>
+      <${Questions} init=${init} onState=${onState}/>
+      <${GospelStudy}/>
+      ${M ? html`<${MapSection} init=${init} onState=${onState}/>` : null}
+      <${TimelineSection}/>
+      <${SermonLibrary}/>
+      <${Footer}/>
+      <${Dock} active=${active}/>
+    <//>`;
+  }
+
+  const start = d => { ReactDOM.createRoot(rootEl).render(html`<${App} init=${d || {}}/>`); };
+  if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+})();

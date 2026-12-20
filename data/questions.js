@@ -1,0 +1,2141 @@
+/* From Eden to Eternity: question cards (part 1: Bible history and first-time readers).
+   Fields: id, topic, book, year (negative = BC), q, short (HTML), tags, places (map ids),
+   body (HTML), differ {views:[[title,text]], unity} (optional), verses [{t,r}] (NKJV, short),
+   timeline [[date,text]], why, sources [[title,site,url]], visual + cap (optional). */
+window.QA1 = [
+{
+  id:"who-wrote-joshua", topic:"history", book:"Joshua", year:-1400,
+  q:"Who wrote the book of Joshua?",
+  short:`The book doesn't name its author, but the Jewish tradition preserved in the Talmud holds that <mark>Joshua himself wrote it</mark>, and that <mark>Eleazar and Phinehas</mark> added the account of his death and the closing verses.`,
+  tags:["authorship","Talmud","Eleazar","Phinehas","Rahab","eyewitness"],
+  places:["shittim","jericho","shechem","timnath-serah"],
+  body:`<p>The Babylonian Talmud (Bava Batra 14b–15a) lists who wrote each book of the Hebrew Bible. It says Joshua wrote his own book, plus the last eight verses of Deuteronomy, which record Moses' death. Eleazar the priest, Aaron's son, then recorded Joshua's death, and Phinehas, Eleazar's son, recorded Eleazar's death in the final verse.</p>
+  <p>The book itself bears the marks of an eyewitness:</p>
+  <div class="views">
+    <div class="view"><b>Joshua wrote at Shechem</b><span>At the covenant renewal he "wrote these words in the Book of the Law of God" (24:26).</span></div>
+    <div class="view"><b>"We" crossed over</b><span>Joshua 5:1 describes the Jordan drying up "until we had crossed over", in the words of someone who was there.</span></div>
+    <div class="view"><b>Rahab was still alive</b><span>Joshua 6:25 says Rahab "dwells in Israel to this day", so the line was written in her lifetime.</span></div>
+  </div>
+  <p><b>An objection answered.</b> Some point to the account of Joshua's death (24:29–33) as proof that he couldn't have written the book. But no one writes his own obituary. That faithful priests completed the record under the Spirit's leading is exactly what the tradition says. Deuteronomy ends the same way, with Moses' death written by Joshua. Both books are equally God's Word, "for prophecy never came by the will of man, but holy men of God spoke as they were moved by the Holy Spirit" (2 Peter 1:21).</p>`,
+  verses:[{t:"Joshua wrote these words in the Book of the Law of God.",r:"Joshua 24:26"},{t:"After these things Joshua the son of Nun, the servant of the LORD, died, being 110 years old.",r:"Joshua 24:29"}],
+  timeline:[["c. 1406 BC","Israel crosses the Jordan from Shittim to Gilgal (Joshua 3–4)"],["c. 1406–1390 BC","Campaigns in Canaan; the land is divided among the tribes"],["c. 1385 BC","Joshua renews the covenant at Shechem and writes it down"],["Soon after","Joshua dies at 110 and is buried at Timnath Serah; Eleazar's death follows"],["c. AD 500","The Talmud records the Jewish tradition of Joshua's authorship"]],
+  why:"Joshua picks up exactly where Deuteronomy ends. One leader dies, the next takes up the pen, and God's promises keep moving forward: \"Not a word failed of any good thing which the LORD had spoken\" (Joshua 21:45).",
+  sources:[["Bava Batra 14b","Sefaria (the Talmud passage itself)","https://www.sefaria.org/Bava_Batra.14b"],["Book of Joshua: authorship and date","BiblicalTraining.org","https://www.biblicaltraining.org/library/book-joshua"],["Joshua 24 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Joshua%2024&version=NKJV"]]
+},
+{
+  id:"eden-geography", topic:"history", book:"Genesis", year:-4004,
+  q:"Where was the Garden of Eden in relation to today's map? (Genesis 2:10)",
+  short:`Genesis names four rivers, and two of them still carry their names today: the <mark>Tigris and the Euphrates</mark>, in what is now <mark>Iraq, eastern Turkey and western Iran</mark>. The exact spot can't be pinned down, and many Bible teachers believe the Flood reshaped that first world.`,
+  tags:["Eden","Tigris","Euphrates","Pishon","Gihon","Havilah","Cush","Mesopotamia","Iraq"],
+  places:["qurna","babylon","ur","ararat"],
+  visual:"<svg viewBox=\"0 0 480 450\" role=\"img\" aria-label=\"Map of the Middle East today with the Tigris, Euphrates and the rivers proposed as the Pishon and Gihon\">\n<rect width=\"480\" height=\"450\" fill=\"#2a251d\"/>\n<path d=\"M0 0 H195 V14 C150 20 80 18 0 22 Z\" fill=\"#14305a\"/>\n<path d=\"M0 60 C40 70 90 62 112 70 C108 110 104 140 96 176 C70 172 30 176 0 182 Z\" fill=\"#14305a\"/>\n<path d=\"M60 182 C80 230 150 330 222 440 L232 450 L214 450 C150 360 90 270 52 186 Z\" fill=\"#14305a\"/>\n<path d=\"M322 0 H380 C390 30 384 60 356 76 C338 74 326 66 322 52 C318 36 320 20 322 0 Z\" fill=\"#14305a\"/>\n<path d=\"M300 182 C320 190 350 214 392 222 C410 224 424 226 430 236 C418 250 398 248 376 240 C340 230 312 218 296 196 Z\" fill=\"#14305a\"/>\n<path d=\"M430 236 C440 250 470 262 480 266 V300 C460 290 440 270 424 246 Z\" fill=\"#14305a\"/>\n<text class=\"w\" x=\"18\" y=\"120\">Mediterranean</text><text class=\"w\" x=\"120\" y=\"300\" transform=\"rotate(58 120 300)\">Red Sea</text>\n<text class=\"w\" x=\"334\" y=\"34\">Caspian</text><text class=\"w\" x=\"330\" y=\"246\" transform=\"rotate(20 330 246)\">Persian Gulf</text>\n<text class=\"c\" x=\"70\" y=\"46\">TURKEY</text><text class=\"c\" x=\"140\" y=\"128\">SYRIA</text><text class=\"c\" x=\"196\" y=\"150\">IRAQ</text>\n<text class=\"c\" x=\"372\" y=\"130\">IRAN</text><text class=\"c\" x=\"200\" y=\"330\">SAUDI ARABIA</text><text class=\"c\" x=\"10\" y=\"250\">EGYPT</text>\n<text class=\"c\" x=\"270\" y=\"206\">KUWAIT</text>\n<ellipse cx=\"205\" cy=\"42\" rx=\"58\" ry=\"30\" fill=\"#e5525f22\" stroke=\"#e5525f\" stroke-dasharray=\"4 3\"/>\n<ellipse cx=\"296\" cy=\"186\" rx=\"46\" ry=\"30\" fill=\"#7aa2f722\" stroke=\"#7aa2f7\" stroke-dasharray=\"4 3\"/>\n<path d=\"M172 52 C200 66 220 76 226 85 C236 104 240 118 246 130 C254 136 262 140 267 142 C278 152 284 160 291 165\" fill=\"none\" stroke=\"#5fa8ff\" stroke-width=\"2.5\"/>\n<path d=\"M200 31 C182 36 168 42 162 48 C152 58 148 66 150 75 C156 84 160 88 165 91 C172 95 176 98 181 100 C194 106 202 110 210 114 C222 120 230 126 237 130 C252 144 264 156 274 165 C280 166 286 166 291 165\" fill=\"none\" stroke=\"#5fa8ff\" stroke-width=\"2.5\"/>\n<path d=\"M291 165 C298 170 303 175 307 182\" fill=\"none\" stroke=\"#5fa8ff\" stroke-width=\"2.5\"/>\n<path d=\"M332 140 C322 150 314 156 310 162 C307 170 306 174 305 178\" fill=\"none\" stroke=\"#7aa2f7\" stroke-width=\"2\"/>\n<path d=\"M174 262 C196 252 214 246 225 240 C240 230 250 222 256 217 C270 204 282 194 292 187\" fill=\"none\" stroke=\"#7aa2f7\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<path d=\"M202 28 C222 28 238 32 248 34 C258 38 264 43 270 45 C286 42 298 38 320 40\" fill=\"none\" stroke=\"#e5525f\" stroke-width=\"2\"/>\n<path d=\"M285 90 C294 84 300 80 307 75 C314 72 318 70 324 68\" fill=\"none\" stroke=\"#e5525f\" stroke-width=\"2\"/>\n<path d=\"M45 182 C56 220 62 250 67 270 C72 310 76 340 72 365 C70 380 68 390 67 398 C88 412 110 428 136 450\" fill=\"none\" stroke=\"#f0a35e\" stroke-width=\"2\"/>\n<g><polygon points=\"245,28 251,38 239,38\" fill=\"#fff\"/><text x=\"254\" y=\"26\">Mt Ararat</text></g>\n<text x=\"104\" y=\"98\" style=\"fill:#9fd0ff\">Euphrates</text>\n<text x=\"250\" y=\"122\" style=\"fill:#9fd0ff\">Tigris (Hiddekel)</text>\n<text x=\"313\" y=\"150\" style=\"fill:#aac4ff\">Karun = Gihon?</text>\n<text x=\"176\" y=\"276\" style=\"fill:#aac4ff\">Wadi al-Batin = Pishon? (dry bed)</text>\n<text x=\"252\" y=\"58\" style=\"fill:#ff9aa4\">Aras = Gihon?</text>\n<text x=\"252\" y=\"98\" style=\"fill:#ff9aa4\">Qezel Ozan = Pishon?</text>\n<text x=\"80\" y=\"384\" style=\"fill:#f6c08c\">Nile = Gihon?</text>\n<text class=\"v\" x=\"128\" y=\"12\" style=\"fill:#ff9aa4\">Highlands view</text>\n<text class=\"v\" x=\"316\" y=\"200\" style=\"fill:#aac4ff\">Gulf-head view</text>\n<circle cx=\"291\" cy=\"165\" r=\"3.5\" fill=\"#fff\"/><text x=\"214\" y=\"186\">Qurna: rivers join</text>\n</svg>",
+  cap:"Today's Middle East, showing the two named rivers (blue) and the main candidates for the other two. A simplified sketch; positions are approximate.",
+  body:`<p>Genesis 2:10–14 says one river flowed out of Eden to water the garden, then divided into four "riverheads": the <b>Pishon</b>, around Havilah (with its gold, bdellium and onyx); the <b>Gihon</b>, around Cush; the <b>Hiddekel</b> (Tigris), east of Assyria; and the <b>Euphrates</b>. Verse 8 adds that the garden was planted "eastward in Eden", so Eden was a wider region and the garden one part of it.</p>
+  <p>Today the Tigris and Euphrates rise separately in eastern Turkey and run <i>together</i>, meeting near Qurna in southern Iraq. They don't divide from one source, and no one has identified the Pishon or Gihon for certain. "Gihon" is also the name of Jerusalem's spring (2 Chronicles 32:30), and "Havilah" appears later as a region of Arabia (Genesis 25:18).</p>`,
+  differ:{views:[
+    ["Erased by the Flood","The global Flood reshaped the earth, and today's rivers flow over layers laid down by it. Noah's family likely named the new rivers after the ones they had known, so the garden's site can't be found today."],
+    ["The Armenian highlands","Both great rivers begin near Mount Ararat in eastern Turkey and northwest Iran. Some identify the Gihon with the Aras and the Pishon with the Qezel Ozan."],
+    ["The head of the Persian Gulf","Some place Eden in southern Iraq or Kuwait, with the Pishon as the dry Wadi al-Batin and the Gihon as Iran's Karun River. Critics note that this has the rivers flowing into Eden rather than out of it."],
+    ["The Gihon as the Nile","From Augustine to the Reformation, most teachers read Cush as Ethiopia and so took the Gihon to be the Nile."]],
+    unity:"Every one of these views takes Eden as a real place in real history. Believers can hold the map loosely while holding the Word firmly. The garden we lost is promised back in Christ, with the river of life and the tree of life (Revelation 22:1–2)."},
+  verses:[{t:"The LORD God planted a garden in Eden.",r:"Genesis 2:8"},{t:"A river flowed out of Eden to water the garden, and there it divided and became four rivers.",r:"Genesis 2:10"}],
+  timeline:[["c. 4004 BC","God plants the garden in Eden"],["c. 2348 BC","The Flood reshapes the earth's surface"],["c. 2242 BC","Noah's descendants settle the plain of Shinar, between the Tigris and Euphrates"],["AD 400s","Augustine and others identify the Gihon with the Nile"],["AD 1554","Calvin notes that Genesis 2 doesn't fit the present rivers"]],
+  why:"Eden isn't a fable. It's humanity's first home, and Scripture ends with its blessings restored: a river \"proceeding from the throne of God and of the Lamb\" (Revelation 22:1).",
+  sources:[["Where Was the Garden of Eden?","Ligonier Ministries","https://learn.ligonier.org/articles/where-was-the-garden-of-eden"],["Where Was the Garden of Eden Located?","Answers in Genesis","https://answersingenesis.org/genesis/garden-of-eden/where-was-the-garden-of-eden-located/"],["Response to a young-earth critique","Reasons to Believe (an old-earth view)","https://reasons.org/christianity/bible/my-response-to-a-young-earth-critique-of-navigating-genesis"],["Genesis 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%202&version=NKJV"]]
+},
+{
+  id:"cains-wife", topic:"first", book:"Genesis", year:-3874,
+  q:"Where did Cain get his wife?",
+  short:`She was almost certainly <mark>a sister or a niece</mark>. Genesis names only three sons of Adam and Eve, but Adam also had <mark>"sons and daughters"</mark> (5:4). Marrying a close relative wasn't forbidden until the Law of Moses, many centuries later.`,
+  tags:["Cain","Adam","Eve","Seth","Nod","family"],places:[],
+  body:`<p>Genesis 4:17 mentions Cain's wife without introducing her. Scripture gives the answer in pieces:</p>
+  <div class="views">
+    <div class="view"><b>Adam and Eve had many children</b><span>Genesis traces only the sons who carry the story. Seth was born when Adam was 130 (5:3), and Adam lived 800 more years "and had sons and daughters" (5:4).</span></div>
+    <div class="view"><b>Everyone came from one family</b><span>Eve is "the mother of all living" (3:20), and God "has made from one blood every nation of men" (Acts 17:26). So Cain's wife was family.</span></div>
+    <div class="view"><b>Cain feared other people</b><span>"Anyone who finds me will kill me" (4:14) shows that relatives were already spreading out.</span></div>
+    <div class="view"><b>The Law came later</b><span>God forbade marrying a sister at Sinai (Leviticus 18:9), around 1445 BC. Abraham married his half-sister Sarah (Genesis 20:12) without rebuke. Near creation, human genes carried far fewer harmful mutations, so the reason behind that later law didn't yet apply.</span></div>
+  </div>
+  <p>Ancient Jewish tradition agrees: the Book of Jubilees (not Scripture) names her Awan, Cain's sister.</p>`,
+  verses:[{t:"The man called his wife's name Eve, because she was the mother of all living.",r:"Genesis 3:20"},{t:"The days of Adam after he fathered Seth were 800 years; and he had other sons and daughters.",r:"Genesis 5:4"}],
+  timeline:[["c. 4004 BC","Adam and Eve created"],["Before 3874 BC","Cain kills Abel and settles in Nod with his wife"],["c. 3874 BC","Seth born, when Adam is 130"],["c. 1445 BC","The Law at Sinai forbids marrying a sister"]],
+  why:"Every person on earth comes from the same first family. That shared origin is the root of human dignity and equality (Acts 17:26), and the reason the gospel is for every nation.",
+  sources:[["Who Was Cain's Wife?","Ligonier Ministries","https://learn.ligonier.org/articles/cains-wife"],["Where Did Cain Get His Wife?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/faq/don_stewart/don_stewart_717.cfm"],["Genesis 4–5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%204-5&version=NKJV"]]
+},
+{
+  id:"long-lifespans", topic:"first", book:"Genesis", year:-3074,
+  q:"Did people in Genesis really live more than 900 years?",
+  short:`Genesis records ages as real history: <mark>Adam 930, Methuselah 969, Noah 950</mark>. After the Flood the ages fall steadily, to Moses at 120. Scripture shows death tightening its grip on a fallen world, just as God warned.`,
+  tags:["Methuselah","Adam","Noah","genealogy","Flood","death"],places:[],
+  body:`<p>Genesis 5 lists ten generations from Adam to Noah, and nearly every man lives more than 900 years. After the Flood the numbers drop: Shem 600, Abraham 175, Isaac 180, Jacob 147, Joseph 110, Moses 120. Psalm 90, a prayer of Moses, puts a normal life at 70 to 80.</p>
+  <div class="views">
+    <div class="view"><b>A different world before the Flood</b><span>Creation was still close to "very good" (Genesis 1:31). The human body carried far fewer inherited defects, and the earth itself was transformed by the Flood.</span></div>
+    <div class="view"><b>God set a limit</b><span>"His days shall be one hundred and twenty years" (Genesis 6:3). After the Flood, lifespans fell toward that mark.</span></div>
+    <div class="view"><b>Death spreads after the fall</b><span>Genesis 5 repeats the refrain "and he died." "Through one man sin entered the world, and death through sin" (Romans 5:12).</span></div>
+  </div>
+  <p><b>An objection answered.</b> Some suggest the ages are symbolic. But Genesis gives them as precise numbers inside a genealogy that Luke traces all the way to Jesus (Luke 3:36–38), and they read as history. Enoch stands out: he "walked with God; and he was not, for God took him" (5:24), an early sign that death won't have the last word.</p>`,
+  verses:[{t:"Thus all the days of Methuselah were 969 years, and he died.",r:"Genesis 5:27"},{t:"The years of our life are seventy, or even by reason of strength eighty.",r:"Psalm 90:10"}],
+  timeline:[["c. 3074 BC","Adam dies at 930"],["c. 3017 BC","Enoch is taken by God"],["c. 2348 BC","Methuselah dies in the year of the Flood"],["c. 1991 BC","Lifespans near 175 by Abraham's time"],["c. 1406 BC","Moses dies at 120 (Deuteronomy 34:7)"]],
+  why:"The shrinking ages are a slow picture of what sin costs. God's answer is resurrection: \"as in Adam all die, even so in Christ all shall be made alive\" (1 Corinthians 15:22).",
+  sources:[["Why Did the First Humans Live for So Long?","Desiring God","https://desiringgod.org/interviews/why-did-the-first-humans-live-for-so-long"],["Did Adam Live Over 900 Years?","Answers in Genesis","https://answersingenesis.org/articles/nab2/adam-and-noah-live"],["Genesis 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%205&version=NKJV"]]
+},
+{
+  id:"nephilim", topic:"first", book:"Genesis", year:-2468,
+  q:"Who were the \"sons of God\" and the Nephilim in Genesis 6?",
+  short:`It's one of the hardest passages in Scripture, and faithful believers read it in more than one way. Every reading agrees on the point: <mark>wickedness was spreading fast</mark>, and God was patient for <mark>120 years</mark> before the Flood.`,
+  tags:["Nephilim","giants","angels","Seth","Flood","Anak"],places:[],
+  body:`<p>In four short verses, "the sons of God" take wives from "the daughters of men," God sets a limit of 120 years, and the Nephilim appear, "mighty men who were of old, men of renown." Then the Flood comes. The Nephilim show up again in Numbers 13:33, where Israel's spies see the sons of Anak and feel "like grasshoppers."</p>`,
+  differ:{views:[
+    ["Fallen angels (the oldest view)","Elsewhere \"sons of God\" means angels (Job 1:6; 2:1), and many read Jude 6–7 and 1 Peter 3:19–20 as pointing back to this event. The question this view must answer: Jesus says angels don't marry (Matthew 22:30)."],
+    ["The line of Seth","Augustine and many Reformers held that Seth's godly line (Genesis 5) married into Cain's ungodly line (Genesis 4), the two families just traced. The question here: \"daughters of men\" seems to mean all women."],
+    ["Royal tyrants","Ancient kings called themselves sons of a god, and Scripture calls rulers \"gods\" (Psalm 82:6). On this view, violent rulers took whatever women they wanted, as Cain's descendant Lamech did (4:19–24)."]],
+    unity:"Godly scholars have held each of these views, and none of them touches the gospel. What the passage makes plain is God's holiness, His patience, and His grace: \"Noah found grace in the eyes of the LORD\" (6:8). Let's hold our view with humility and keep \"the unity of the Spirit in the bond of peace\" (Ephesians 4:3)."},
+  verses:[{t:"The sons of God saw that the daughters of man were attractive. And they took as their wives any they chose.",r:"Genesis 6:2"},{t:"Noah found favor in the eyes of the LORD.",r:"Genesis 6:8"}],
+  timeline:[["c. 2468 BC","God sets a 120-year limit before judgment (Genesis 6:3)"],["c. 2348 BC","The Flood"],["c. 1445 BC","The spies see the Nephilim, the sons of Anak (Numbers 13:33)"],["AD 400s","Augustine argues for the line of Seth"]],
+  why:"Genesis 6 shows how fast life unravels when God's boundaries are ignored, and how God still makes a way of rescue.",
+  sources:[["Who Were the Nephilim and the Sons of God?","Crossway","https://www.crossway.org/articles/who-were-the-nephilim-and-the-sons-of-god-and-daughters-of-man-genesis-6/"],["Who Are the Sons of God, Daughters of Man, and Nephilim?","Southern Seminary (Equip)","https://equip.sbts.edu/article/who-are-the-sons-of-god-daughters-of-man-and-nephilim/"],["Who Were the Nephilim?","Ligonier","https://learn.ligonier.org/podcasts/ask-ligonier/who-were-the-nephilim"],["Genesis 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%206&version=NKJV"]]
+},
+{
+  id:"global-flood", topic:"first", book:"Genesis", year:-2348,
+  q:"Was Noah's Flood really global?",
+  short:`Genesis describes a <mark>worldwide Flood</mark> that covered "all the high hills under the whole heaven" and destroyed all air-breathing life outside the ark. Jesus and the apostles spoke of it as real history.`,
+  tags:["Noah","ark","Flood","Ararat","judgment","2 Peter 3"],places:["ararat"],
+  body:`<p>Genesis 6–9 keeps stressing how far the Flood reached:</p>
+  <div class="views">
+    <div class="view"><b>Universal words</b><span>"All flesh," "every living thing," and "all the high hills under the whole heaven were covered" (7:19), with the waters 15 cubits above the mountains (7:20).</span></div>
+    <div class="view"><b>A year-long event</b><span>The Flood is dated to the day across more than a year of Noah's life (7:11; 8:14). Local floods don't last a year.</span></div>
+    <div class="view"><b>The ark makes no sense otherwise</b><span>If the flood were local, Noah could have moved, and the birds could have flown away. The ark carried every kind of land animal to keep them alive "on the face of all the earth" (7:3).</span></div>
+    <div class="view"><b>God's promise</b><span>God promised never again to flood the earth (9:11). There have been many local floods since, so the promise only holds if the Flood was global.</span></div>
+  </div>
+  <p>Jesus compared His coming to "the days of Noah," when "the flood came and took them all away" (Matthew 24:37–39). Peter set the Flood beside creation and the final judgment as events on a worldwide scale (2 Peter 3:5–7). Flood stories in cultures around the world echo the same event.</p>`,
+  verses:[{t:"The waters prevailed so mightily on the earth that all the high mountains under the whole heaven were covered.",r:"Genesis 7:19"},{t:"As were the days of Noah, so will be the coming of the Son of Man.",r:"Matthew 24:37"}],
+  timeline:[["c. 2468 BC","God warns of judgment and gives 120 years"],["c. 2348 BC","The Flood begins in Noah's 600th year"],["c. 2347 BC","The ark rests on the mountains of Ararat; Noah leaves the ark"],["c. AD 30","Jesus compares His return to the days of Noah"],["c. AD 66","Peter writes of the world that \"perished, being flooded\" (2 Peter 3:6)"]],
+  why:"The Flood is a warning and a promise. God judges sin, and God provides an ark. Today that ark is Christ, and \"in Him\" we are safe (1 Peter 3:20–21).",
+  sources:[["Was Noah's Flood Local or Global?","Ken Ham, Answers in Genesis","https://answersingenesis.org/blogs/ken-ham/2024/04/12/was-noahs-flood-local-or-global/"],["Was Noah's flood global or local?","GotQuestions","https://www.gotquestions.org/global-flood.html"],["Noah's Flood: a historical, global catastrophe","Answers in Genesis","https://answersingenesis.org/noahs-flood/"],["Genesis 6–9 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%206-9&version=NKJV"]]
+},
+{
+  id:"two-creation-accounts", topic:"first", book:"Genesis", year:-4004.5,
+  q:"Why does Genesis seem to have two creation accounts?",
+  short:`Genesis 1 and 2 <mark>work together</mark>. Chapter 1 is the wide shot of all six days. Chapter 2 zooms in on <mark>day six</mark>: how God formed Adam, planted the garden and made Eve.`,
+  tags:["creation","Genesis 1","Genesis 2","Adam","Eve","contradiction"],places:[],
+  body:`<p>New readers notice that Genesis 2 seems to tell creation again, in a different order. A closer look shows two views of one event:</p>
+  <div class="views">
+    <div class="view"><b>Wide shot, then close-up</b><span>Genesis 1:1–2:3 moves day by day through all of creation. Genesis 2:4–25 slows down on day six to show the creation of man and woman and their home.</span></div>
+    <div class="view"><b>"Plants not yet grown"</b><span>Genesis 2:5 refers to cultivated plants of the field, which needed "a man to till the ground." It doesn't contradict the plants made on day three.</span></div>
+    <div class="view"><b>The animals</b><span>Genesis 2:19 can be read "the LORD God <i>had</i> formed every beast," as several translations put it. It recalls animals made earlier and brings them to Adam to name.</span></div>
+    <div class="view"><b>Two names for God</b><span>Chapter 1 uses Elohim, the mighty Creator. Chapter 2 adds YHWH (the LORD), the covenant name, because now God is relating personally to the man He made.</span></div>
+  </div>
+  <p>Jesus quoted both chapters together as one teaching: "He who made them at the beginning 'made them male and female'" (Genesis 1:27) and "'the two shall become one flesh'" (Genesis 2:24), in Matthew 19:4–5.</p>`,
+  verses:[{t:"In the beginning, God created the heavens and the earth.",r:"Genesis 1:1"},{t:"The LORD God formed the man of dust from the ground and breathed into his nostrils the breath of life.",r:"Genesis 2:7"}],
+  timeline:[["c. 4004 BC, days 1–5","God creates light, sky, land and seas, plants, lights in the sky, and sea creatures and birds"],["Day 6","Land animals; then Adam formed and placed in the garden; Eve made (Genesis 2)"],["Day 7","God rests and blesses the seventh day"],["c. AD 30","Jesus quotes Genesis 1 and 2 together (Matthew 19:4–5)"]],
+  why:"The God of all the galaxies is also the God who stoops to breathe life into one man and walks with him in a garden. He is both great and near.",
+  sources:[["Are There Two Creation Accounts?","Ligonier Ministries","https://learn.ligonier.org/articles/creation-accounts"],["Why are there two different creation accounts?","GotQuestions","https://www.gotquestions.org/two-creation-accounts.html"],["Do Genesis 1 and 2 contain contradictory accounts?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/faq/don_stewart/don_stewart_694.cfm"]]
+},
+{
+  id:"pharaohs-heart", topic:"first", book:"Exodus", year:-1446,
+  q:"If God hardened Pharaoh's heart, was it fair to punish him?",
+  short:`Exodus says <mark>both</mark>: Pharaoh hardened his own heart, and God hardened it. Pharaoh had already defied God and was crushing Israel. From the <mark>sixth plague</mark> on, God confirmed the choice Pharaoh kept making.`,
+  tags:["Pharaoh","plagues","Moses","sovereignty","free will","Romans 9"],places:["rameses","pithom","memphis"],
+  body:`<p>Before any plague, Pharaoh had already said, "Who is the LORD, that I should obey His voice?" (5:2). He was enslaving Israel and had ordered Hebrew baby boys killed (1:22). Then follow the wording plague by plague:</p>
+  <div class="views">
+    <div class="view"><b>Plagues 1–5: Pharaoh's own choice</b><span>His heart "grew hard" (7:22; 8:19; 9:7), or "he hardened his heart" (8:15, 32).</span></div>
+    <div class="view"><b>Plague 6 onward: God's judgment</b><span>"The LORD hardened the heart of Pharaoh" (9:12; 10:20, 27; 11:10). Even then, Pharaoh "sinned yet more" and hardened himself again (9:34).</span></div>
+  </div>
+  <p>This is judicial hardening: God gives a person over to the path they insist on (Romans 1:24). God's purpose was never hidden: "the Egyptians shall know that I am the LORD" (7:5). He was also judging the gods of Egypt (12:12). Pharaoh was guilty, not a helpless victim.</p>`,
+  differ:{views:[
+    ["God's sovereignty emphasized","Many, following Paul in Romans 9:17–18, stress that God freely raised up Pharaoh to display His power, and that He has mercy on whom He wills."],
+    ["Human responsibility emphasized","Others stress that Pharaoh hardened himself first and repeatedly, and that God's hardening was His just response to that settled rebellion."]],
+    unity:"Scripture holds both truths together: God is sovereign, and people are accountable. Believers who weigh them differently still worship the same just and merciful God, and they can receive one another \"but not to disputes over doubtful things\" (Romans 14:1)."},
+  verses:[{t:"When Pharaoh saw that there was a respite, he hardened his heart and would not listen to them.",r:"Exodus 8:15"},{t:"The LORD hardened the heart of Pharaoh, and he did not listen to them.",r:"Exodus 9:12"}],
+  timeline:[["c. 1526 BC","Pharaoh orders Hebrew baby boys killed; Moses is born"],["c. 1446 BC","Pharaoh refuses: \"Who is the LORD?\""],["c. 1446 BC","The ten plagues, the Passover and the Exodus"],["c. AD 57","Paul cites Pharaoh in Romans 9:17–18"]],
+  why:"A heart grows hard one refusal at a time. \"Today, if you will hear His voice, do not harden your hearts\" (Hebrews 3:15).",
+  sources:[["If God Hardened Pharaoh's Heart, Did God Cause the Evil?","BibleProject","https://bibleproject.com/articles/pharaohs-heart-grew-harder/"],["Why Did God Harden Pharaoh's Heart?","Crosswalk","https://www.crosswalk.com/faith/bible-study/why-did-god-harden-pharaohs-heart.html"],["Exodus 7–11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%207-11&version=NKJV"]]
+},
+{
+  id:"animal-sacrifices", topic:"first", book:"Leviticus", year:-1444,
+  q:"Why did God require animal sacrifices?",
+  short:`Sacrifices taught that <mark>sin brings death</mark> and that God accepts a <mark>substitute</mark>. Every lamb pointed ahead to Jesus, "the Lamb of God who takes away the sin of the world" (John 1:29), whose one sacrifice ended the need for any other.`,
+  tags:["sacrifice","blood","atonement","Leviticus","Passover","Hebrews"],places:["mount-sinai","jerusalem"],
+  body:`<p>To modern readers the altar can seem harsh. But it shows what sin really costs and what God's mercy really gives:</p>
+  <div class="views">
+    <div class="view"><b>Sin is deadly serious</b><span>"The wages of sin is death" (Romans 6:23). Blood was the visible sign of a life given: "the life of the flesh is in the blood… it is the blood that makes atonement for the soul" (Leviticus 17:11).</span></div>
+    <div class="view"><b>A substitute takes the place</b><span>From the animal skins God made in Eden (Genesis 3:21) to the ram in Isaac's place (Genesis 22:13) and the Passover lamb (Exodus 12), God provided a life in place of the sinner's.</span></div>
+    <div class="view"><b>A shadow of something better</b><span>"It is not possible that the blood of bulls and goats could take away sins" (Hebrews 10:4). The offerings were repeated year after year, pointing to a final sacrifice still to come.</span></div>
+    <div class="view"><b>Fulfilled in Christ</b><span>Jesus "offered one sacrifice for sins forever" (Hebrews 10:12). That's why Christians don't offer animals today.</span></div>
+  </div>`,
+  verses:[{t:"The life of the flesh is in the blood … for it is the blood that makes atonement by the life.",r:"Leviticus 17:11"},{t:"Without the shedding of blood there is no forgiveness of sins.",r:"Hebrews 9:22"}],
+  timeline:[["c. 4004 BC","God clothes Adam and Eve with skins"],["c. 2066–2050 BC","God provides a ram in Isaac's place on Mount Moriah"],["c. 1446 BC","The Passover lamb in Egypt"],["c. 1445 BC","The sacrificial system is given at Sinai"],["AD 30","Christ's once-for-all sacrifice"],["AD 70","The temple is destroyed and the sacrifices end"]],
+  why:"Every altar in the Old Testament is a signpost to the cross. The more seriously we take the cost of sin, the more precious the blood of Christ becomes.",
+  sources:[["Why did God require animal sacrifices?","GotQuestions","https://www.gotquestions.org/animal-sacrifices.html"],["The Blood of the Lamb","Ligonier Ministries","https://learn.ligonier.org/articles/blood-lamb"],["Is the Shedding of Blood Necessary for Forgiveness?","Christian Research Institute","https://www.equip.org/articles/is-the-shedding-of-blood-necessary-for-forgiveness/"],["Hebrews 9–10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Hebrews%209-10&version=NKJV"]]
+},
+{
+  id:"law-today", topic:"first", book:"Leviticus", year:-1445,
+  q:"Why don't Christians keep all the Old Testament laws, like food laws?",
+  short:`The Law was God's covenant with <mark>Israel at Sinai</mark>. Jesus came to <mark>fulfill</mark> it and began a new covenant. The sacrifices and purity laws pointed to Him. The moral heart of the Law, love for God and neighbor, still stands and is written on our hearts.`,
+  tags:["Law","Leviticus","covenant","food laws","Jerusalem Council","new covenant"],places:["mount-sinai","jerusalem"],
+  body:`<p>Leviticus can feel strange: shellfish, mixed fabrics, skin diseases. A helpful framework sorts the Law into three kinds:</p>
+  <div class="views">
+    <div class="view"><b>Moral law: still in force</b><span>Commands that reflect God's own character, like the Ten Commandments and "love your neighbor as yourself" (Leviticus 19:18). Jesus and the apostles repeat them.</span></div>
+    <div class="view"><b>Ceremonial law: fulfilled in Christ</b><span>Sacrifices, priesthood, food and purity laws. Jesus declared all foods clean (Mark 7:19), Peter's vision confirmed it (Acts 10), and Christ's sacrifice completed the system (Hebrews 10).</span></div>
+    <div class="view"><b>Civil law: for Israel's nation</b><span>Courts and penalties for ancient Israel as a nation under God. The justice behind them still teaches us, but the church is not a nation-state.</span></div>
+  </div>
+  <p>The apostles settled the question at the Jerusalem Council (Acts 15): Gentile believers didn't need circumcision or the whole Law of Moses. Instead, believers walk by the Spirit, who writes God's law on their hearts (Jeremiah 31:33; Galatians 5:16).</p>`,
+  verses:[{t:"Do not think that I have come to abolish the Law or the Prophets; I have not come to abolish them but to fulfill them.",r:"Matthew 5:17"},{t:"In speaking of a new covenant, he makes the first one obsolete.",r:"Hebrews 8:13"}],
+  timeline:[["c. 1445 BC","The Law is given at Sinai"],["c. 600 BC","Jeremiah promises a new covenant"],["AD 30","Jesus' death and resurrection; the temple veil is torn"],["c. AD 37","Peter's vision of clean and unclean animals (Acts 10)"],["AD 49","The Jerusalem Council"],["1646","The Westminster Confession sets out the three kinds of law"]],
+  why:"Read Leviticus through Hebrews: every priest, feast and offering points to Jesus. We don't throw away the Old Testament. We read it with Christ at the center.",
+  sources:[["Learning to Love Leviticus","Christianity Today (Christopher Wright)","https://christianitytoday.com/ct/2013/july-august/learning-to-love-leviticus.html"],["Does the Mosaic Law Still Apply to Christians?","The Gospel Coalition Canada","https://ca.thegospelcoalition.org/columns/detrinitate/does-the-mosaic-law-still-apply-to-christians/"],["What Do Christians Obey from the Old Testament?","9Marks","https://www.9marks.org/article/what-do-christians-obey-from-the-old-testament-and-why/"]]
+},
+{
+  id:"canaanites", topic:"first", book:"Joshua", year:-1406,
+  q:"Why did God command Israel to destroy the Canaanites?",
+  short:`Scripture presents it as <mark>God's judgment</mark> on nations whose sin, including burning children as offerings, had ripened over four centuries of patience. It was limited to one land and one time, never a pattern for today, and <mark>anyone who turned to God, like Rahab, was spared</mark>.`,
+  tags:["Canaanites","herem","Jericho","Rahab","judgment","mercy"],places:["jericho","ai","gibeon"],
+  body:`<p>The Hebrew word is <i>herem</i>: something "devoted" to God, which in war meant devoted to destruction (Joshua 6:17). Scripture gives the reasons plainly:</p>
+  <div class="views">
+    <div class="view"><b>Judgment after long patience</b><span>God told Abraham He would wait about 400 years, "for the iniquity of the Amorites is not yet complete" (Genesis 15:16). Leviticus 18 and Deuteronomy 12:31 name the sins, including child sacrifice. God warned that Israel would be judged the same way if it did the same (Leviticus 18:28), and it was, in the exile.</span></div>
+    <div class="view"><b>Limited and unrepeatable</b><span>The command applied to particular peoples, in one land and one period, by God's direct word. It's no license for any later war, and the New Testament gives the church no such command.</span></div>
+    <div class="view"><b>Mercy for all who turned</b><span>Rahab and her family were saved (Joshua 2; 6:25), and so were the Gibeonites (Joshua 9). Rahab became part of Jesus' family line (Matthew 1:5).</span></div>
+    <div class="view"><b>Driving out, not just destroying</b><span>The repeated aim was to "drive out" the nations and end their idolatry (Exodus 23:28–30). Judges 1 shows many Canaanites still living there.</span></div>
+  </div>
+  <p><b>An objection answered.</b> "How can a loving God do this?" The same God who judged Canaan waited centuries for it to repent, rescued every Canaanite who turned to Him, and later sent His own Son to bear judgment for sinners from every nation. His justice and His love aren't opposites. They meet at the cross (Romans 3:26).</p>`,
+  verses:[{t:"The iniquity of the Amorites is not yet complete.",r:"Genesis 15:16"},{t:"Because of the wickedness of these nations the LORD your God is driving them out from before you.",r:"Deuteronomy 9:5"}],
+  timeline:[["c. 2081 BC","God tells Abraham the Amorites' sin is not yet full"],["c. 1445 BC","Leviticus 18 warns that the land will \"vomit out\" its people"],["c. 1406 BC","Jericho falls; Rahab and her family are spared"],["c. 1400 BC","The Gibeonites make peace and live"],["586 BC","Judah is exiled for the same sins"]],
+  why:"Joshua shows that God is patient, that He is just, and that He saves anyone who turns to Him, even a Canaanite woman in Jericho.",
+  sources:[["Destruction and Dispossession of the Canaanites in Joshua","Themelios (David M. Howard Jr.)","https://www.thegospelcoalition.org/themelios/article/destruction-and-dispossession-of-the-canaanites-in-the-book-of-joshua/"],["How Are We to Think About a God Who Commands Genocide?","Talbot Magazine, Biola","https://www.biola.edu/blogs/talbot-magazine/2017/yhwh-and-genocide"],["Why did God command the destruction of the Canaanites?","GotQuestions","https://gotquestions.org/Canaanites-extermination.html"],["Joshua 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Joshua%206&version=NKJV"]]
+},
+{
+  id:"job-suffering", topic:"first", book:"Job", year:-2000,
+  q:"Why does God allow good people to suffer, as He did with Job?",
+  short:`Job never learns why he suffered, but he learns <mark>who God is</mark>. The book teaches that <mark>suffering isn't always punishment</mark>, and it calls us to trust God's wisdom when we can't see His reasons.`,
+  tags:["Job","suffering","Satan","faith","trust","wisdom"],places:[],
+  body:`<p>Job is "blameless and upright" (1:1). In one day he loses his children and his wealth, and then his health.</p>
+  <div class="views">
+    <div class="view"><b>The reader sees what Job can't</b><span>Chapters 1–2 show a scene in heaven: Satan claims Job serves God only for what he gets. Job never hears this conversation, but his faithfulness proves Satan wrong.</span></div>
+    <div class="view"><b>The friends get it wrong</b><span>For 30 chapters they insist that suffering proves sin. God says they have "not spoken of Me what is right" (42:7).</span></div>
+    <div class="view"><b>God answers with Himself</b><span>Out of the whirlwind (chapters 38–41), God shows Job the wonders of creation. Job's reply: "now my eye sees You" (42:5).</span></div>
+    <div class="view"><b>The full answer comes in Christ</b><span>God doesn't stay distant from suffering. He enters it at the cross, and He promises a day with no more tears (Revelation 21:4). James holds up "the perseverance of Job" and "the end intended by the Lord" (James 5:11).</span></div>
+  </div>`,
+  verses:[{t:"The LORD gave, and the LORD has taken away; blessed be the name of the LORD.",r:"Job 1:21"},{t:"I had heard of you by the hearing of the ear, but now my eye sees you.",r:"Job 42:5"}],
+  timeline:[["c. 2000 BC","Job's life in the land of Uz, in the era of the patriarchs"],["c. 1440 BC","Moses writes Job, according to ancient Jewish tradition"],["AD 30","Christ, the innocent sufferer, dies and rises"],["c. AD 46","James 5:11 points to Job's perseverance"]],
+  why:"Job gives us honest words for pain. He laments, questions and wrestles, and he still speaks to God, never away from Him.",
+  sources:[["Book of Job overview","BibleProject","https://bibleproject.com/guides/book-of-job/"],["Five Truths for Sufferers from the Book of Job","Themelios","https://www.thegospelcoalition.org/themelios/article/five-truths-for-sufferers-from-the-book-of-job/"],["Why Did God Let Job Suffer? (Christopher Ash)","Crossway","https://www.crossway.org/articles/podcast-why-did-god-let-job-suffer-christopher-ash/"]]
+},
+{
+  id:"gospels-differ", topic:"first", book:"Matthew", year:30.6,
+  q:"Why do the four Gospels tell some stories differently?",
+  short:`They are <mark>four witnesses writing for four audiences</mark>. They agree completely on the core: Jesus' ministry, His trial under Pilate, the cross, the empty tomb and the risen Lord. Differences in detail are <mark>what honest eyewitness testimony looks like</mark>.`,
+  tags:["Gospels","Matthew","Mark","Luke","John","harmony","eyewitness"],places:["bethlehem","nazareth","capernaum","jerusalem"],
+  body:`<p>New readers notice that Matthew mentions two men freed from demons at Gadara while Mark and Luke mention one, that the lists of women at the tomb vary, and that the sign on the cross is worded four ways. Here's why:</p>
+  <div class="views">
+    <div class="view"><b>Mentioning one isn't saying "only one"</b><span>If there were two men, a writer who focuses on the one who spoke isn't wrong.</span></div>
+    <div class="view"><b>Translation and summary</b><span>Jesus mostly spoke Aramaic, and the Gospels are written in Greek. The writers give the true sense of His words; they weren't making recordings.</span></div>
+    <div class="view"><b>Different purposes</b><span>Matthew writes for Jewish readers, Mark for Romans, Luke for Theophilus "in orderly sequence," and John so readers "may believe" (20:31). Each one selects and arranges events to make his point.</span></div>
+    <div class="view"><b>Independent witnesses</b><span>Identical accounts would suggest copying or collusion. Agreement on everything that matters, with variety in small details, is what real eyewitness testimony looks like.</span></div>
+  </div>
+  <p>Christians have harmonized the four since Tatian's <i>Diatessaron</i> (c. AD 170) and Augustine's <i>Harmony of the Gospels</i> (c. AD 400). Read side by side, the Gospels fill in each other's details.</p>`,
+  verses:[{t:"It seemed good to me also … to write an orderly account for you.",r:"Luke 1:3"},{t:"These are written so that you may believe that Jesus is the Christ, the Son of God.",r:"John 20:31"}],
+  timeline:[["AD 30","Jesus' death and resurrection"],["c. AD 55–60","Matthew and Mark written"],["c. AD 60","Luke investigates and writes"],["c. AD 90","John writes his Gospel"],["c. AD 170","Tatian's Diatessaron combines the four"],["c. AD 400","Augustine's Harmony of the Gospels"]],
+  why:"Four portraits show more of Jesus than one could. Each one fills in what the others leave out.",
+  sources:[["Harmony of the Gospels","The Gospel Coalition","https://www.thegospelcoalition.org/essay/harmony-of-the-gospels/"],["How Should We Think About Apparent Contradictions in the Gospels?","Crossway","https://crossway.org/articles/how-should-we-think-about-apparent-contradictions-in-the-gospels/"],["4 Reasons the Gospels \"Disagree\"","Zondervan Academic","https://zondervanacademic.com/blog/bible-contradictions-explained"]]
+},
+{
+  id:"trinity", topic:"first", book:"Matthew", year:27,
+  q:"What is the Trinity?",
+  short:`The Bible teaches that there is <mark>one God</mark>, who exists eternally as <mark>three persons</mark>: the Father, the Son and the Holy Spirit. Each is fully God, and they are not three gods. The word "Trinity" isn't in the Bible, but the truth it names runs all through it.`,
+  tags:["Trinity","Father","Son","Holy Spirit","God","baptism of Jesus"],places:["jordan-river"],
+  body:`<p>The Trinity is a mystery, but it isn't a contradiction. It rests on three plain teachings of Scripture held together:</p>
+  <div class="views">
+    <div class="view"><b>There is one God</b><span>"Hear, O Israel: The LORD our God, the LORD is one!" (Deuteronomy 6:4; see also Isaiah 45:5; 1 Corinthians 8:4).</span></div>
+    <div class="view"><b>The Father, the Son and the Spirit are each God</b><span>The Father is God (1 Corinthians 8:6). The Son: "the Word was God" (John 1:1); Thomas called Him "my Lord and my God" (John 20:28). The Spirit: lying to the Spirit is lying "to God" (Acts 5:3–4).</span></div>
+    <div class="view"><b>The three are distinct persons</b><span>At Jesus' baptism the Son is in the water, the Spirit descends like a dove, and the Father speaks from heaven (Matthew 3:16–17). Jesus sends His disciples to baptize "in the name (singular) of the Father and of the Son and of the Holy Spirit" (Matthew 28:19).</span></div>
+  </div>
+  <p>Hints appear in the Old Testament ("Let <i>Us</i> make man," Genesis 1:26), and the full picture comes in the New. The church put this teaching into words at Nicaea (325) and Constantinople (381) to guard it against errors. No analogy captures it perfectly, and that's what we should expect of the infinite God.</p>`,
+  verses:[{t:"Hear, O Israel: The LORD our God, the LORD is one.",r:"Deuteronomy 6:4"},{t:"The grace of the Lord Jesus Christ and the love of God and the fellowship of the Holy Spirit be with you all.",r:"2 Corinthians 13:14"}],
+  timeline:[["c. 4004 BC","\"Let Us make man in Our image\" (Genesis 1:26)"],["c. AD 27","Jesus' baptism: the Father speaks, the Spirit descends"],["c. AD 30","The Great Commission: baptize in the one name of the Father, Son and Spirit"],["AD 325","The Council of Nicaea affirms the Son is fully God"],["AD 381","The Council of Constantinople affirms the deity of the Spirit"]],
+  why:"God is love because He has always been a relationship: the Father loving the Son in the Spirit. Salvation brings us into that love (John 17:23–26).",
+  sources:[["The Trinity","Ligonier Ministries","https://learn.ligonier.org/guides/the-trinity"],["What does the Bible teach about the Trinity?","GotQuestions","https://gotquestions.org/Trinity-Bible.html"],["What Is the Trinity?","Bible Gateway","https://www.biblegateway.com/learn/topics-themes/explainers/what-is-trinity/"]]
+},
+{
+  id:"why-jesus-died", topic:"first", book:"Matthew", year:30,
+  q:"Why did Jesus have to die?",
+  short:`Because <mark>sin separates us from a holy God</mark> and earns death, and we couldn't pay that debt ourselves. Jesus, the sinless Son of God, <mark>died in our place</mark>, bearing the penalty we deserved, so that we could be forgiven and made right with God.`,
+  tags:["cross","atonement","substitution","gospel","sin","resurrection"],places:["jerusalem","golgotha","gethsemane"],
+  body:`<p>The cross was not an accident or a tragedy outside God's plan. Jesus said He came "to give His life a ransom for many" (Mark 10:45). Scripture explains why:</p>
+  <div class="views">
+    <div class="view"><b>Our problem: sin</b><span>"All have sinned and fall short of the glory of God" (Romans 3:23), and "the wages of sin is death" (6:23). A just God can't simply overlook evil.</span></div>
+    <div class="view"><b>God's answer: a substitute</b><span>"He was wounded for our transgressions… the LORD has laid on Him the iniquity of us all" (Isaiah 53:5–6). "He made Him who knew no sin to be sin for us, that we might become the righteousness of God in Him" (2 Corinthians 5:21).</span></div>
+    <div class="view"><b>Justice and mercy meet</b><span>At the cross God is "just and the justifier of the one who has faith in Jesus" (Romans 3:26). Sin is punished, and sinners are pardoned.</span></div>
+    <div class="view"><b>Victory over death</b><span>Jesus rose on the third day, defeating sin, death and Satan (1 Corinthians 15:3–4, 54–57; Colossians 2:15).</span></div>
+  </div>`,
+  verses:[{t:"For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.",r:"John 3:16"},{t:"He was pierced for our transgressions; he was crushed for our iniquities.",r:"Isaiah 53:5"}],
+  timeline:[["c. 4004 BC","The first promise of a Redeemer who crushes the serpent (Genesis 3:15)"],["c. 1446 BC","The Passover lamb's blood saves Israel"],["c. 700 BC","Isaiah foretells the suffering Servant (Isaiah 53)"],["AD 30","Jesus is crucified under Pontius Pilate"],["AD 30, the third day","Jesus rises from the dead"]],
+  why:"The cross shows both how serious our sin is and how great God's love is. \"While we were still sinners, Christ died for us\" (Romans 5:8).",
+  sources:[["The Death of Christ","The Gospel Coalition","https://thegospelcoalition.org/essay/the-death-of-christ"],["Penal Substitutionary Atonement","Ligonier (Simply Put)","https://learn.ligonier.org/podcasts/simply-put/penal-substitutionary-atonement"],["Isaiah 53 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Isaiah%2053&version=NKJV"]]
+},
+{
+  id:"only-way", topic:"first", book:"John", year:30.1,
+  q:"Is Jesus really the only way to God?",
+  short:`Yes. Jesus said, <mark>"No one comes to the Father except through Me"</mark> (John 14:6), and the apostles preached that there is <mark>"no other name under heaven"</mark> by which we must be saved (Acts 4:12). It isn't arrogance; it's the claim of the One who rose from the dead.`,
+  tags:["salvation","exclusivity","John 14:6","Acts 4:12","gospel","mediator"],places:["jerusalem"],
+  body:`<p>The claim comes from Jesus Himself, not from the church:</p>
+  <div class="views">
+    <div class="view"><b>Jesus' own words</b><span>"I am the way, the truth, and the life. No one comes to the Father except through Me" (John 14:6).</span></div>
+    <div class="view"><b>The apostles' preaching</b><span>"Nor is there salvation in any other, for there is no other name under heaven given among men by which we must be saved" (Acts 4:12). "There is one God and one Mediator between God and men, the Man Christ Jesus" (1 Timothy 2:5).</span></div>
+    <div class="view"><b>Why only one way?</b><span>Every other path depends on human effort, and no amount of effort can erase sin. Only Jesus lived a sinless life, died for sinners and rose again. If there were another way to be saved, the cross wouldn't have been necessary (Galatians 2:21).</span></div>
+    <div class="view"><b>A wide-open door</b><span>The way is narrow, but it's open to everyone: "whoever calls on the name of the LORD shall be saved" (Romans 10:13), from every tribe and nation (Revelation 7:9).</span></div>
+  </div>
+  <p>As R.C. Sproul observed, if Jesus were lying when He said He is the only way, He couldn't be a way at all.</p>`,
+  verses:[{t:"I am the way, and the truth, and the life. No one comes to the Father except through me.",r:"John 14:6"},{t:"There is no other name under heaven given among men by which we must be saved.",r:"Acts 4:12"}],
+  timeline:[["c. AD 30","Jesus says \"I am the way\" in the upper room (John 14)"],["c. AD 30","Peter declares \"no other name\" before the Sanhedrin (Acts 4)"],["c. AD 63","Paul writes of the \"one Mediator\" (1 Timothy 2:5)"]],
+  why:"Because there is only one way, the gospel is urgent. And because the way is open to all, it's good news worth sharing with everyone.",
+  sources:[["No Other Name (sermon)","R.C. Sproul, Ligonier","https://learn.ligonier.org/sermons/no-other-name"],["Is Jesus the Only Way to Be Saved?","Desiring God","https://www.desiringgod.org/interviews/is-jesus-the-only-way-to-be-saved"],["One Way of Salvation","Ligonier","https://learn.ligonier.org/devotionals/one-way-of-salvation"]]
+},
+{
+  id:"saved-before-jesus", topic:"first", book:"Genesis", year:-2081,
+  q:"How were people saved before Jesus came?",
+  short:`The same way we are: <mark>by grace, through faith</mark> in God's promise. Abraham "believed in the LORD, and He accounted it to him for righteousness" (Genesis 15:6). Old Testament believers looked <mark>forward</mark> to the Redeemer; we look <mark>back</mark> to Him.`,
+  tags:["salvation","faith","Abraham","Hebrews 11","grace","Old Testament"],places:["ur","haran","hebron"],
+  body:`<p>Some assume people in the Old Testament were saved by keeping the Law. Paul says otherwise:</p>
+  <div class="views">
+    <div class="view"><b>Abraham was saved by faith</b><span>He was declared righteous in Genesis 15, more than 400 years before the Law was given (Romans 4:1–3; Galatians 3:17).</span></div>
+    <div class="view"><b>David was saved by grace</b><span>"Blessed is the man to whom the LORD shall not impute sin" (Psalm 32:2; Romans 4:6–8).</span></div>
+    <div class="view"><b>Sacrifices pointed ahead</b><span>The offerings never took away sin themselves (Hebrews 10:4). They expressed faith in God's coming provision. Christ's death covered "sins that were previously committed" (Romans 3:25).</span></div>
+    <div class="view"><b>The hall of faith</b><span>Hebrews 11 commends Abel, Enoch, Noah, Abraham, Moses and Rahab: "by faith." They "died in faith, not having received the promises, but having seen them afar off" (11:13).</span></div>
+  </div>
+  <p>Jesus said, "Abraham rejoiced to see My day, and he saw it and was glad" (John 8:56).</p>`,
+  verses:[{t:"He believed the LORD, and he counted it to him as righteousness.",r:"Genesis 15:6"},{t:"Without faith it is impossible to please him.",r:"Hebrews 11:6"}],
+  timeline:[["c. 2091 BC","Abram leaves Haran in faith"],["c. 2081 BC","God counts Abram's faith as righteousness (Genesis 15:6)"],["c. 1445 BC","The Law is given, 430 years after the promise (Galatians 3:17)"],["AD 30","Christ's death covers sins past and future"],["c. AD 57","Paul explains Abraham's faith in Romans 4"]],
+  why:"God has only ever had one way of salvation, and it has always been grace. The whole Bible is one story pointing to one Savior.",
+  sources:[["How were people saved in the Old Testament?","GotQuestions","https://gotquestions.org/Old-Testament-salvation.html"],["How were people saved in the Old Testament?","Ligonier","https://www.ligonier.org/learn/qas/how-were-people-saved-in-the-old-testament"],["How Were People Saved Before Jesus Came?","Answers in Genesis","https://answersingenesis.org/gospel/salvation/how-were-people-saved-before-jesus-came-in-the-flesh/"]]
+},
+{
+  id:"who-wrote-hebrews", topic:"first", book:"Hebrews", year:67,
+  q:"Who wrote the book of Hebrews?",
+  short:`No one knows for sure. Many in the early church credited <mark>Paul</mark>; others suggested <mark>Barnabas, Apollos or Luke</mark>. As the church father Origen put it, "who wrote the epistle, God only knows." Its authority never depended on knowing the human writer.`,
+  tags:["Hebrews","authorship","Paul","Apollos","Barnabas","canon"],places:["rome","jerusalem"],
+  body:`<p>Hebrews is the only New Testament letter that doesn't name its writer. The clues: he knew Timothy (13:23), wrote polished Greek, knew the Old Testament priesthood thoroughly, and heard the gospel from those who heard Jesus (2:3).</p>`,
+  differ:{views:[
+    ["Paul","Long held in the East and, after Augustine, in the West. For 1,500 years most Christians believed Paul wrote it. Clement of Alexandria suggested Paul wrote it in Hebrew and Luke translated it."],
+    ["Barnabas","Suggested by Tertullian. Barnabas was a Levite (Acts 4:36), which fits the book's focus on the priesthood, and Hebrews calls itself a \"word of exhortation\" (13:22) from the \"Son of Encouragement.\""],
+    ["Apollos","Martin Luther's suggestion. Apollos was \"an eloquent man and mighty in the Scriptures\" from Alexandria (Acts 18:24)."],
+    ["Luke or Clement","Mentioned by Origen as possibilities."]],
+    unity:"Believers have disagreed about the writer for 1,800 years and agreed on the book. The church received Hebrews as Scripture because it carries the apostolic message about Christ, our great High Priest. However the question of authorship is answered, the Author behind it is the Holy Spirit (Hebrews 3:7)."},
+  verses:[{t:"Long ago, at many times and in many ways, God spoke to our fathers by the prophets, but in these last days he has spoken to us by his Son.",r:"Hebrews 1:1–2"},{t:"Jesus Christ is the same yesterday and today and forever.",r:"Hebrews 13:8"}],
+  timeline:[["c. AD 60s","Hebrews written, before the temple's fall in AD 70"],["c. AD 95","Clement of Rome quotes Hebrews"],["c. AD 200","Tertullian names Barnabas; Clement of Alexandria names Paul"],["c. AD 240","Origen: \"God only knows\""],["1520s","Luther proposes Apollos"]],
+  why:"Hebrews shows that Jesus is better than the angels, Moses, the priests and the sacrifices. That message matters far more than the name of the writer.",
+  sources:[["Who Wrote Hebrews?","Desiring God","https://www.desiringgod.org/articles/who-wrote-hebrews"],["Who Wrote the Book of Hebrews?","Bible Gateway Blog","https://www.biblegateway.com/blog/?p=67617"],["Who Wrote Hebrews?","Thomas Schreiner, Logos","https://www.logos.com/grow/who-wrote-hebrews/"]]
+}
+];
+
+/* From Eden to Eternity: question cards (part 2: the Holy Spirit, end times, reliability of Scripture). Same fields as qa.js. */
+window.QA2 = [
+{
+  id:"who-is-holy-spirit", topic:"spirit", book:"John", year:30.05,
+  q:"Who is the Holy Spirit?",
+  short:`The Holy Spirit is <mark>God</mark>, the third person of the Trinity, not an impersonal force. He <mark>speaks, teaches, guides and can be grieved</mark>. Jesus called Him "another Helper" who would live in every believer.`,
+  tags:["Holy Spirit","Trinity","Helper","Comforter","personhood","deity"],places:["jerusalem"],
+  body:`<div class="views">
+    <div class="view"><b>He is a person</b><span>He teaches (John 14:26), guides (16:13), speaks (Acts 13:2), intercedes (Romans 8:26), distributes gifts "as He wills" (1 Corinthians 12:11), and can be grieved (Ephesians 4:30). A force can't do those things.</span></div>
+    <div class="view"><b>He is God</b><span>Peter told Ananias that lying to the Holy Spirit was lying "to God" (Acts 5:3–4). The Spirit is eternal (Hebrews 9:14), all-knowing (1 Corinthians 2:10), and everywhere present (Psalm 139:7).</span></div>
+    <div class="view"><b>His work</b><span>He convicts the world of sin (John 16:8), gives new birth (John 3:5–6), lives in believers (1 Corinthians 6:19), produces fruit (Galatians 5:22–23), empowers witness (Acts 1:8), and always points to Jesus (John 15:26).</span></div>
+  </div>
+  <p>Jesus said it was better for His disciples that He go away, so the Helper could come (John 16:7). On the day of Pentecost the Spirit was poured out, and the church was born.</p>`,
+  verses:[{t:"I will ask the Father, and he will give you another Helper, to be with you forever.",r:"John 14:16"},{t:"Do not grieve the Holy Spirit of God, by whom you were sealed for the day of redemption.",r:"Ephesians 4:30"}],
+  timeline:[["c. 4004 BC","The Spirit hovers over the waters at creation (Genesis 1:2)"],["c. AD 27","The Spirit descends on Jesus at His baptism"],["AD 30","Jesus promises the Helper in the upper room (John 14–16)"],["AD 30","Pentecost: the Spirit is poured out (Acts 2)"],["AD 381","The Nicene Creed confesses \"the Lord and Giver of life\""]],
+  why:"The Christian life isn't lived in our own strength. The same Spirit who raised Jesus from the dead lives in every believer (Romans 8:11).",
+  sources:[["Who Is the Holy Spirit?","Ligonier Ministries","https://learn.ligonier.org/articles/who-is-the-holy-spirit"],["Who Is the Holy Spirit?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/the-identity-of-the-holy-spirit/04-who-is-the-holy-spirit.cfm"],["John 14–16 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2014-16&version=NKJV"]]
+},
+{
+  id:"baptism-holy-spirit", topic:"spirit", book:"Acts", year:30.15,
+  q:"What is the baptism in the Holy Spirit?",
+  short:`Jesus promised His followers would be <mark>"baptized with the Holy Spirit"</mark> and receive <mark>power to be His witnesses</mark> (Acts 1:5, 8). Pentecostal and charismatic churches teach that this is an empowering experience <mark>distinct from salvation</mark>. They differ on whether speaking in tongues is its necessary first sign.`,
+  tags:["baptism in the Spirit","Pentecost","tongues","power","Acts","Foursquare","Calvary Chapel"],places:["jerusalem","samaria","caesarea","ephesus"],
+  body:`<p>In Acts, believers repeatedly receive an empowering of the Spirit: at Pentecost (Acts 2), in Samaria (8:14–17), at Cornelius' house in Caesarea (10:44–46), and in Ephesus (19:1–7). In Samaria and Ephesus, it came after people had believed. Its purpose is power for witness and service (Acts 1:8).</p>`,
+  differ:{views:[
+    ["Tongues as the initial evidence","Foursquare's Declaration of Faith, like the Assemblies of God, teaches that the baptism with the Holy Spirit is received after salvation, and that speaking in tongues is its initial sign, following the pattern of Acts 2, 10 and 19."],
+    ["Empowerment without a required sign","Calvary Chapel also teaches an empowering experience distinct from conversion, but doesn't require tongues as its evidence. Chuck Smith pointed to love, the fruit of the Spirit, as the surer mark."],
+    ["Received at conversion","Many other evangelicals hold that every believer is baptized by the Spirit into Christ's body at conversion (1 Corinthians 12:13), and they speak of later experiences as being \"filled\" with the Spirit (Ephesians 5:18)."]],
+    unity:"All three agree on what matters most: every believer needs the Spirit's power, and we should earnestly seek to be filled. Chuck Smith put it this way: we can agree to disagree and still keep a spirit of unity and love. \"There is one body and one Spirit… one Lord, one faith, one baptism\" (Ephesians 4:4–5)."},
+  verses:[{t:"You will receive power when the Holy Spirit has come upon you, and you will be my witnesses.",r:"Acts 1:8"},{t:"They were all filled with the Holy Spirit and began to speak in other tongues as the Spirit gave them utterance.",r:"Acts 2:4"}],
+  timeline:[["c. AD 27","John the Baptist: \"He will baptize you with the Holy Spirit\""],["AD 30","Pentecost in Jerusalem (Acts 2)"],["c. AD 35","Samaritan believers receive the Spirit (Acts 8)"],["c. AD 40","Cornelius' household in Caesarea (Acts 10)"],["c. AD 53","Disciples in Ephesus (Acts 19)"],["1906","The Azusa Street revival"],["1923","The Foursquare Church is founded"],["1965","Calvary Chapel Costa Mesa begins"]],
+  why:"Jesus didn't send His church out powerless. Whatever we call it, every believer is invited to ask: \"how much more will your heavenly Father give the Holy Spirit to those who ask Him!\" (Luke 11:13).",
+  sources:[["Declaration of Faith","The Foursquare Church","https://resources.foursquare.org/wp-content/uploads/sites/2/2024/08/Statement-of-Faith-ENG.pdf"],["Calvary Chapel Distinctives, Part 1","Calvary Chapel Magazine","https://www.calvarychapelmagazine.org/calvary-chapel-distinctives-part-1-r"],["Striking the Balance","Chuck Smith, Calvary Chapel Magazine","https://calvarychapelmagazine.org/articles/striking-the-balance-part-1"],["Acts 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%202&version=NKJV"]]
+},
+{
+  id:"tongues-today", topic:"spirit", book:"1 Corinthians", year:55,
+  q:"Is speaking in tongues for today?",
+  short:`Scripture gives no date when the gifts would end, and Paul says plainly, <mark>"do not forbid to speak with tongues"</mark> (1 Corinthians 14:39). He also gives careful rules: in church, tongues need <mark>interpretation</mark>, and everything must be done "decently and in order."`,
+  tags:["tongues","spiritual gifts","1 Corinthians 14","interpretation","prayer language","continuation"],places:["corinth","jerusalem"],
+  body:`<p>Tongues appear in Acts as known languages (Acts 2) and in 1 Corinthians 12–14 as a gift used in prayer and worship. Paul's teaching:</p>
+  <div class="views">
+    <div class="view"><b>A real gift of the Spirit</b><span>Listed among the Spirit's gifts (1 Corinthians 12:10). "I wish you all spoke with tongues" (14:5); "I thank my God I speak with tongues more than you all" (14:18).</span></div>
+    <div class="view"><b>Speaking to God</b><span>"He who speaks in a tongue does not speak to men but to God" (14:2), and it builds up the person praying (14:4).</span></div>
+    <div class="view"><b>Order in the church</b><span>In public, two or three at most, one at a time, and only with interpretation (14:27–28), because the goal is to build up the church (14:12).</span></div>
+    <div class="view"><b>Love is greater</b><span>Without love, tongues are just "sounding brass" (13:1).</span></div>
+  </div>`,
+  differ:{views:[
+    ["Continuationist (Foursquare, Calvary Chapel and others)","The gifts continue until Christ returns, when \"that which is perfect\" comes (13:10). Paul's rules regulate the gift; they don't end it."],
+    ["Cessationist","Some godly believers hold that the sign gifts ceased with the apostles once Scripture was complete, and that much of what's called tongues today differs from the New Testament gift."]],
+    unity:"Paul wrote these chapters to a divided church, and he put 1 Corinthians 13 (\"the greatest of these is love\") right in the middle of them. The gifts were given to build up the body, never to divide it. Believers on both sides can honor Christ by \"endeavoring to keep the unity of the Spirit in the bond of peace\" (Ephesians 4:3)."},
+  verses:[{t:"So, my brothers, earnestly desire to prophesy, and do not forbid speaking in tongues. But all things should be done decently and in order.",r:"1 Corinthians 14:39–40"},{t:"If I speak in the tongues of men and of angels, but have not love, I am a noisy gong or a clanging cymbal.",r:"1 Corinthians 13:1"}],
+  timeline:[["AD 30","Pentecost: the apostles speak in languages they never learned"],["c. AD 55","Paul writes 1 Corinthians 12–14"],["1906","The Azusa Street revival"],["1960s–70s","The charismatic renewal and the Jesus Movement"]],
+  why:"Seek the gifts, and seek love more. The test of any gift is whether it builds up the church and glorifies Jesus.",
+  sources:[["Arguments that the gift of tongues has not ceased","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/speaking-in-tongues/04-what-are-the-arguments-that-the-gift-of-tongues-has-not-ceased-but-is-still-to-be-used.cfm"],["Charisma, not charismania","CalvaryChapel.com","https://calvarychapel.com/?p=36644"],["Using Tongues and Prophecy in Worship","Ligonier","https://learn.ligonier.org/devotionals/using-tongues-and-prophecy-in-worship"],["1 Corinthians 14 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2014&version=NKJV"]]
+},
+{
+  id:"prophecy-today", topic:"spirit", book:"1 Thessalonians", year:51,
+  q:"What is prophecy today, and how do we test it?",
+  short:`New Testament prophecy is the Spirit prompting a believer to speak for <mark>"edification and exhortation and comfort"</mark> (1 Corinthians 14:3). Scripture commands both: <mark>"Do not despise prophecies. Test all things; hold fast what is good"</mark> (1 Thessalonians 5:20–21).`,
+  tags:["prophecy","discernment","testing","spiritual gifts","Scripture","order"],places:["thessalonica","corinth"],
+  body:`<p>Prophecy today never adds to Scripture, which is complete (Jude 3; Revelation 22:18). Every prophetic word must be weighed (1 Corinthians 14:29). Scripture gives the tests:</p>
+  <div class="views">
+    <div class="view"><b>Does it agree with Scripture?</b><span>Any word that contradicts the written Word is false, even if it comes from "an angel from heaven" (Galatians 1:8).</span></div>
+    <div class="view"><b>Does it exalt Jesus?</b><span>"The testimony of Jesus is the spirit of prophecy" (Revelation 19:10). The Spirit confesses that Jesus Christ has come in the flesh (1 John 4:1–3).</span></div>
+    <div class="view"><b>Does it build up?</b><span>True prophecy strengthens, encourages and comforts (1 Corinthians 14:3). It doesn't manipulate, frighten or divide.</span></div>
+    <div class="view"><b>Does it come true, with good fruit?</b><span>"By their fruits you will know them" (Matthew 7:16). A prediction that fails wasn't from the Lord (Deuteronomy 18:22).</span></div>
+    <div class="view"><b>Is it weighed by others?</b><span>"Let two or three prophets speak, and let the others judge" (1 Corinthians 14:29), with humility and accountability to church leadership.</span></div>
+  </div>`,
+  verses:[{t:"Do not quench the Spirit. Do not despise prophecies, but test everything; hold fast what is good.",r:"1 Thessalonians 5:19–21"},{t:"The one who prophesies speaks to people for their upbuilding and encouragement and consolation.",r:"1 Corinthians 14:3"}],
+  timeline:[["c. 1406 BC","Moses gives the test of a true prophet (Deuteronomy 18)"],["AD 30","Peter: \"your sons and your daughters shall prophesy\" (Acts 2:17)"],["c. AD 51","Paul: \"test all things\" (1 Thessalonians 5)"],["c. AD 55","Paul's rules for prophecy in church (1 Corinthians 14)"],["c. AD 90","John: \"test the spirits\" (1 John 4:1)"]],
+  why:"Two errors are possible: despising what God is saying, and believing everything anyone says. The Bible's way is open hearts with Bibles open.",
+  sources:[["How can modern prophetic utterances be tested?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/the-various-gifts-of-the-holy-spirit/13-if-there-are-modern-day-prophetic-utterances-then-how-can-they-be-tested.cfm"],["10 Things You Should Know about Judging Prophetic Words","Sam Storms","https://www.samstorms.org/enjoying-god-blog/post/10-things-you-should-know-about-judging-prophetic-words"],["Prophecies and Discernment","Ligonier","https://learn.ligonier.org/devotionals/prophecies-and-discernment"]]
+},
+{
+  id:"spiritual-gifts", topic:"spirit", book:"1 Corinthians", year:55.1,
+  q:"What are the spiritual gifts for?",
+  short:`The Spirit gives every believer gifts <mark>"for the profit of all"</mark> (1 Corinthians 12:7): to <mark>build up the church</mark>, serve others and glorify God. No gift makes anyone more spiritual, and no gift works without love.`,
+  tags:["spiritual gifts","body of Christ","service","love","edification","1 Corinthians 12"],places:["corinth","rome","ephesus"],
+  body:`<p>The New Testament lists gifts in four places: 1 Corinthians 12, Romans 12, Ephesians 4 and 1 Peter 4. They range from the miraculous (healings, miracles, prophecy, tongues) to the everyday (serving, teaching, giving, leading, mercy).</p>
+  <div class="views">
+    <div class="view"><b>Every believer has a gift</b><span>"To each one is given the manifestation of the Spirit" (1 Corinthians 12:7), "distributing to each one individually as He wills" (12:11).</span></div>
+    <div class="view"><b>One body, many parts</b><span>The eye can't say to the hand, "I have no need of you" (12:21). Every member matters, especially the ones who seem weaker (12:22).</span></div>
+    <div class="view"><b>To build up the church</b><span>"Seek that you may excel for the edification of the church" (14:12). The gifts equip "the saints for the work of ministry… till we all come to the unity of the faith" (Ephesians 4:12–13).</span></div>
+    <div class="view"><b>Governed by love</b><span>Paul places the love chapter (1 Corinthians 13) between the chapters on gifts. Gifts without love profit nothing (13:2–3).</span></div>
+  </div>`,
+  verses:[{t:"To each is given the manifestation of the Spirit for the common good.",r:"1 Corinthians 12:7"},{t:"As each has received a gift, use it to serve one another, as good stewards of God's varied grace.",r:"1 Peter 4:10"}],
+  timeline:[["AD 30","The Spirit is poured out at Pentecost"],["c. AD 55","1 Corinthians 12–14"],["c. AD 57","Romans 12"],["c. AD 61","Ephesians 4"],["c. AD 64","1 Peter 4"]],
+  why:"Your gift isn't for you. It's God's grace passing through you to someone else. Ask: who could be built up by what God has given me?",
+  sources:[["What is the purpose of spiritual gifts?","GotQuestions","https://www.gotquestions.org/purpose-of-spiritual-gifts.html"],["What is the purpose of spiritual gifts?","Don Stewart, Blue Letter Bible","https://blueletterbible.org/Comm/stewart_don/faq/introduction-to-the-gifts-of-the-holy-spirit/11-what-is-the-purpose-of-spiritual-gifts.cfm"],["1 Corinthians 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2012&version=NKJV"]]
+},
+{
+  id:"healing-today", topic:"spirit", book:"James", year:46,
+  q:"Does God still heal today?",
+  short:`Yes. God is <mark>"the LORD who heals you"</mark> (Exodus 15:26), Jesus "is the same yesterday, today, and forever" (Hebrews 13:8), and James tells the sick to <mark>call the elders to pray and anoint with oil</mark>. God heals in His wisdom and timing, and every believer's final healing is the resurrection.`,
+  tags:["healing","James 5","prayer","anointing","faith","Foursquare"],places:["jerusalem","lystra"],
+  body:`<p>"Jesus Christ the Healer" is one of the four parts of the Foursquare Gospel, and Christians across the church pray for the sick with expectation.</p>
+  <div class="views">
+    <div class="view"><b>God's character</b><span>"I am the LORD who heals you" (Exodus 15:26). "Bless the LORD, O my soul… who heals all your diseases" (Psalm 103:2–3).</span></div>
+    <div class="view"><b>Jesus' ministry</b><span>He healed "every sickness and every disease among the people" (Matthew 4:23), and He sent His disciples to do the same (Luke 9:1–2).</span></div>
+    <div class="view"><b>The church's practice</b><span>"Is anyone among you sick? Let him call for the elders… and the prayer of faith will save the sick" (James 5:14–15). The Spirit gives "gifts of healings" (1 Corinthians 12:9).</span></div>
+    <div class="view"><b>Trusting God when healing doesn't come</b><span>Paul left Trophimus sick (2 Timothy 4:20) and told Timothy to take some wine for his stomach (1 Timothy 5:23), and Paul's own "thorn" remained (2 Corinthians 12:7–9). God also heals through doctors and medicine; Luke was "the beloved physician" (Colossians 4:14).</span></div>
+  </div>`,
+  verses:[{t:"Is anyone among you sick? Let him call for the elders of the church, and let them pray over him, anointing him with oil in the name of the Lord.",r:"James 5:14"},{t:"Jesus Christ is the same yesterday and today and forever.",r:"Hebrews 13:8"}],
+  timeline:[["c. 1446 BC","\"I am the LORD who heals you\" at Marah (Exodus 15:26)"],["c. AD 27–30","Jesus heals throughout Galilee and Judea"],["c. AD 30","A lame man is healed at the temple gate (Acts 3)"],["c. AD 46","James writes about praying for the sick"],["1923","Foursquare proclaims Jesus as Savior, Baptizer, Healer and Coming King"]],
+  why:"Pray boldly for healing, and trust God fully with the answer. His grace is sufficient either way (2 Corinthians 12:9).",
+  sources:[["Should a person who is sick seek supernatural healing?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/divine-reading/17-should-a-person-who-is-sick-seek-to-supernatural-healing.cfm"],["Declaration of Faith: Divine Healing","The Foursquare Church","https://resources.foursquare.org/wp-content/uploads/sites/2/2024/08/Statement-of-Faith-ENG.pdf"],["James 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=James%205&version=NKJV"]]
+},
+{
+  id:"rapture", topic:"end", book:"1 Thessalonians", year:51.2,
+  q:"What is the rapture?",
+  short:`It's the moment Jesus comes for His church: the <mark>dead in Christ rise first</mark>, and believers who are alive are <mark>"caught up"</mark> to meet Him in the air. "Rapture" comes from the Latin translation of the Greek word <i>harpazo</i>, "to snatch away."`,
+  tags:["rapture","second coming","resurrection","1 Thessalonians 4","harpazo","blessed hope"],places:["thessalonica","corinth"],
+  body:`<p>The Thessalonian believers grieved that some of their number had died before Jesus returned. Paul comforted them with this:</p>
+  <div class="views">
+    <div class="view"><b>The Lord Himself descends</b><span>"With a shout, with the voice of an archangel, and with the trumpet of God" (1 Thessalonians 4:16).</span></div>
+    <div class="view"><b>The dead rise first</b><span>Believers who have died are raised with new, imperishable bodies (1 Corinthians 15:52).</span></div>
+    <div class="view"><b>The living are caught up</b><span>"Caught up together with them in the clouds to meet the Lord in the air" (4:17), changed "in a moment, in the twinkling of an eye" (1 Corinthians 15:51–52).</span></div>
+    <div class="view"><b>Forever with the Lord</b><span>"And thus we shall always be with the Lord. Therefore comfort one another with these words" (4:17–18).</span></div>
+  </div>
+  <p>Jesus also promised, "I will come again and receive you to Myself; that where I am, there you may be also" (John 14:3).</p>`,
+  verses:[{t:"We who are alive, who are left, will be caught up together with them in the clouds to meet the Lord in the air.",r:"1 Thessalonians 4:17"},{t:"I will come again and will take you to myself.",r:"John 14:3"}],
+  timeline:[["AD 30","Jesus promises to come again (John 14:3)"],["AD 30","The angels at the ascension: \"this same Jesus… will so come\" (Acts 1:11)"],["c. AD 51","Paul writes 1 Thessalonians 4"],["c. AD 55","Paul: \"we shall all be changed\" (1 Corinthians 15)"],["Future","The Lord descends; the dead in Christ rise"]],
+  why:"The rapture is meant to bring comfort and readiness, not fear: \"looking for the blessed hope\" (Titus 2:13).",
+  sources:[["What does it mean that we will meet the Lord in the air?","GotQuestions","https://www.gotquestions.org/meet-the-Lord-in-the-air.html"],["What Is the Rapture?","Ligonier","https://learn.ligonier.org/articles/what-is-the-rapture"],["1 Thessalonians 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Thessalonians%204&version=NKJV"]]
+},
+{
+  id:"rapture-timing", topic:"end", book:"Revelation", year:95,
+  q:"Why do some churches teach a pre-tribulation rapture and others don't?",
+  short:`Believers agree that <mark>Jesus is coming again</mark>. They differ on <mark>when the church is caught up</mark> in relation to the coming seven-year tribulation: before it, in the middle, or at the end. Calvary Chapel and many Pentecostal churches teach that it comes before.`,
+  tags:["rapture","tribulation","pre-tribulation","post-tribulation","Daniel's 70th week","imminence"],places:["thessalonica","patmos"],
+  body:`<p>Many link the tribulation to Daniel's 70th week (Daniel 9:27), a seven-year period of judgment before Christ returns to reign.</p>`,
+  differ:{views:[
+    ["Pre-tribulation","The church is taken before the tribulation begins. Reasons given: \"God did not appoint us to wrath\" (1 Thessalonians 5:9); Jesus promised to keep believers \"from the hour of trial\" (Revelation 3:10); the church isn't mentioned on earth in Revelation 4–18; and Christ's return can happen at any moment. This is the view of Calvary Chapel and many Pentecostal churches."],
+    ["Mid-tribulation and pre-wrath","The church goes through part of the tribulation and is taken before God's wrath is poured out in its second half."],
+    ["Post-tribulation","The rapture and the visible second coming are one event at the end of the tribulation (Matthew 24:29–31). Believers are kept through the trial rather than taken out of it."]],
+    unity:"These positions concern timing, not the gospel. Every view agrees that Jesus will return bodily, that the dead will be raised, and that we must be ready. Respected teachers have held each one. Let's \"encourage one another with these words\" (1 Thessalonians 4:18) rather than divide over them, and live as people who expect Him any day."},
+  verses:[{t:"God has not destined us for wrath, but to obtain salvation through our Lord Jesus Christ.",r:"1 Thessalonians 5:9"},{t:"I will keep you from the hour of trial that is coming on the whole world.",r:"Revelation 3:10"}],
+  timeline:[["c. 538 BC","Daniel receives the prophecy of the 70 weeks"],["c. AD 30","Jesus' Olivet Discourse on the end of the age (Matthew 24)"],["c. AD 51","Paul writes 1 Thessalonians 4–5"],["c. AD 95","John's Revelation on Patmos"],["1800s–1900s","Pre-tribulation teaching spreads through Bible conferences"]],
+  why:"Whatever the timing, Jesus' command is the same: \"Watch therefore, for you do not know what hour your Lord is coming\" (Matthew 24:42).",
+  sources:[["Definitions and observations concerning the Second Coming","Desiring God","https://www.desiringgod.org/articles/definitions-and-observations-concerning-the-second-coming-of-christ"],["Four Views on the Rapture","John Ankerberg Show","https://jashow.org/articles/wp-content/uploads/2024/01/Four-Views-on-the-Rapture.pdf"],["Is a Pretribulation Rapture Biblical?","Crosswalk","https://www.crosswalk.com/faith/bible-study/is-a-pretribulation-rapture-biblical.html"]]
+},
+{
+  id:"seventy-weeks", topic:"end", book:"Daniel", year:-538,
+  q:"What are Daniel's \"seventy weeks\"?",
+  short:`In Daniel 9, the angel Gabriel announced <mark>70 "sevens" (490 years)</mark> for Israel and Jerusalem. From the decree to rebuild Jerusalem until <mark>"Messiah the Prince"</mark> would be 69 sevens (483 years). Then the Messiah would be "cut off," centuries before Jesus was born.`,
+  tags:["Daniel 9","seventy weeks","Messiah","Artaxerxes","prophecy","tribulation"],places:["babylon","jerusalem","susa"],
+  body:`<p>Daniel was praying in Babylon about the end of the 70-year exile (9:2). Gabriel answered with a far longer timeline:</p>
+  <div class="views">
+    <div class="view"><b>Six goals</b><span>"To finish the transgression, to make an end of sins, to make reconciliation for iniquity, to bring in everlasting righteousness, to seal up vision and prophecy, and to anoint the Most Holy" (9:24).</span></div>
+    <div class="view"><b>The countdown starts</b><span>"From the going forth of the command to restore and build Jerusalem" (9:25). Most connect this to Artaxerxes' decree, either to Ezra (457 BC) or to Nehemiah (445/444 BC).</span></div>
+    <div class="view"><b>69 sevens to the Messiah</b><span>Counted from 457 BC, 483 years lands on about AD 27, when Jesus was baptized and began His ministry. Counted from 445 BC with 360-day prophetic years, the reckoning lands on His triumphal entry in AD 32–33 (Sir Robert Anderson's calculation).</span></div>
+    <div class="view"><b>"Messiah shall be cut off"</b><span>Then the city and the sanctuary would be destroyed (9:26). Jesus was crucified, and Jerusalem and the temple fell in AD 70.</span></div>
+  </div>`,
+  differ:{views:[
+    ["A future 70th week","Dispensational premillennialists, including Calvary Chapel and many Pentecostals, see a gap after the 69th week. The 70th week is the future seven-year tribulation, when \"he\" (the Antichrist) makes and breaks a covenant (9:27)."],
+    ["The 70th week fulfilled in Christ","Others read \"he\" in 9:27 as the Messiah confirming the new covenant, with the 70th week fulfilled in Jesus' ministry, death and the years right after."]],
+    unity:"Both readings agree on the astonishing heart of the prophecy: God fixed the time of the Messiah's coming and death centuries in advance, and Jesus fulfilled it. That's a reason to marvel at God's Word together, not to argue over it."},
+  verses:[{t:"Seventy weeks are decreed about your people and your holy city.",r:"Daniel 9:24"},{t:"After the sixty-two weeks, an anointed one shall be cut off and shall have nothing.",r:"Daniel 9:26"}],
+  timeline:[["c. 538 BC","Gabriel gives Daniel the prophecy"],["457 BC","Artaxerxes' decree to Ezra"],["445/444 BC","Artaxerxes' decree to Nehemiah to rebuild the walls"],["c. AD 27","Jesus is baptized and begins His ministry"],["AD 30–33","The Messiah is \"cut off\""],["AD 70","Jerusalem and the temple are destroyed"]],
+  why:"Daniel 9 is one of the strongest evidences that the Bible is God's Word. Only God can write history before it happens.",
+  sources:[["What are the seventy weeks of Daniel?","GotQuestions","https://gotquestions.org/seventy-weeks.html"],["What Are the Seventy Weeks of Daniel?","Crossway","https://www.crossway.org/articles/what-are-the-seventy-weeks-of-daniel-daniel-9"],["Daniel 9: The Seventy Weeks","David Guzik, Enduring Word","https://enduringword.com/?p=3263"],["Seventy Weeks","BiblicalTraining.org","https://www.biblicaltraining.org/library/seventy-weeks"]]
+},
+{
+  id:"millennium", topic:"end", book:"Revelation", year:95.3,
+  q:"What is the millennium?",
+  short:`Revelation 20 describes a <mark>thousand-year reign of Christ</mark> while Satan is bound. Premillennialists, including Calvary Chapel and Foursquare, believe Jesus returns <mark>before</mark> it to rule on earth. Other believers understand the thousand years differently.`,
+  tags:["millennium","Revelation 20","premillennial","amillennial","postmillennial","kingdom"],places:["patmos","jerusalem"],
+  body:`<p>"Millennium" is Latin for "a thousand years," a phrase that appears six times in Revelation 20:1–7. Satan is bound, the martyrs reign with Christ, and after the thousand years comes the final judgment and the new heaven and new earth.</p>`,
+  differ:{views:[
+    ["Premillennial","Christ returns before the millennium and reigns on earth for a literal thousand years, fulfilling the promises to Israel (Isaiah 11; Zechariah 14). This was the view of many early church fathers (Papias, Justin Martyr, Irenaeus) and of Calvary Chapel and Foursquare."],
+    ["Amillennial","The thousand years symbolize the present age, in which Christ reigns from heaven and Satan is restrained by the gospel's spread. Christ's single return brings the final judgment and new creation."],
+    ["Postmillennial","Through the spread of the gospel, the world will enter a long golden age of righteousness, after which Christ returns."]],
+    unity:"All three agree that Jesus reigns now, that He will return bodily, and that He will judge the living and the dead and make all things new. As one teacher noted, believers sadly let this one chapter divide them. Hold your view with humility: \"we know in part\" (1 Corinthians 13:9)."},
+  verses:[{t:"They came to life and reigned with Christ for a thousand years.",r:"Revelation 20:4"},{t:"I saw a new heaven and a new earth.",r:"Revelation 21:1"}],
+  timeline:[["c. AD 95","John records the vision of Revelation 20 on Patmos"],["c. AD 150","Justin Martyr teaches an earthly millennial reign"],["c. AD 180","Irenaeus expects a future kingdom on earth"],["c. AD 420","Augustine popularizes the amillennial view"],["Future","Christ reigns; then the new heaven and new earth"]],
+  why:"However you read Revelation 20, history is heading somewhere: to the visible reign of King Jesus.",
+  sources:[["Views of the Millennium","The Gospel Coalition","https://www.thegospelcoalition.org/essay/views-of-the-millennium/"],["The Millennial Maze","Ligonier","https://learn.ligonier.org/articles/millennial-maze"],["The Millennium, Part I","Ligonier","https://learn.ligonier.org/devotionals/millennium-part-i"],["Revelation 20 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Revelation%2020&version=NKJV"]]
+},
+{
+  id:"antichrist", topic:"end", book:"2 Thessalonians", year:51.5,
+  q:"Who is the Antichrist?",
+  short:`Scripture warns of a final <mark>"man of sin"</mark> who will oppose God, claim to be God and deceive the world before Christ returns. John adds that <mark>"many antichrists"</mark> are already at work. Christ will destroy him "with the brightness of His coming."`,
+  tags:["Antichrist","man of sin","beast","2 Thessalonians 2","Revelation 13","deception"],places:["thessalonica","patmos"],
+  body:`<p>The word "antichrist" appears only in John's letters, but the figure is described in several places:</p>
+  <div class="views">
+    <div class="view"><b>The man of sin</b><span>He "opposes and exalts himself above all that is called God," sits in God's temple claiming to be God, and comes "with all power, signs, and lying wonders" (2 Thessalonians 2:3–4, 9).</span></div>
+    <div class="view"><b>The beast</b><span>He rises with authority from the dragon, blasphemes God, makes war on the saints, and demands worship, with the number 666 (Revelation 13).</span></div>
+    <div class="view"><b>Daniel's little horn</b><span>Daniel 7–8 and 9:27 describe a king who speaks against the Most High and breaks a covenant.</span></div>
+    <div class="view"><b>A spirit already at work</b><span>"Even now many antichrists have come" (1 John 2:18): anyone who denies that Jesus is the Christ come in the flesh (1 John 4:3; 2 John 7).</span></div>
+  </div>
+  <p>Many readers, especially premillennialists, expect a future individual. Through history, others identified him with Rome, emperors, or false religious powers. Scripture's focus isn't guessing names but staying faithful: the man of sin's end is certain (2 Thessalonians 2:8).</p>`,
+  verses:[{t:"Let no one deceive you in any way. For that day will not come, unless the rebellion comes first, and the man of lawlessness is revealed, the son of destruction.",r:"2 Thessalonians 2:3"},{t:"Children, it is the last hour, and as you have heard that antichrist is coming, so now many antichrists have come.",r:"1 John 2:18"}],
+  timeline:[["c. 550 BC","Daniel's vision of the little horn (Daniel 7)"],["167 BC","Antiochus IV desecrates the temple, a preview of the abomination"],["c. AD 51","Paul writes about the man of sin"],["c. AD 90","John warns of many antichrists"],["c. AD 95","Revelation 13: the beast"]],
+  why:"The best protection against deception is knowing the real Christ well and loving the truth (2 Thessalonians 2:10).",
+  sources:[["Who Is the Antichrist?","Ligonier","https://learn.ligonier.org/devotionals/who-is-the-antichrist"],["Who is the antichrist?","Bible Hub","https://biblehub.com/q/who_is_the_antichrist.htm"],["Antichrist","Encyclopedia of the Bible, Bible Gateway","https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Antichrist"]]
+},
+{
+  id:"israel-prophecy", topic:"end", book:"Romans", year:1948,
+  q:"What is Israel's place in Bible prophecy?",
+  short:`God made <mark>unconditional promises</mark> to Abraham's descendants about land, nation and Messiah, and Paul insists "the gifts and the calling of God are irrevocable" (Romans 11:29). Many see Israel's <mark>rebirth in 1948</mark> as God beginning to regather His people, with a future turning to their Messiah still ahead.`,
+  tags:["Israel","Romans 11","Ezekiel 37","1948","regathering","covenant"],places:["jerusalem"],
+  body:`<div class="views">
+    <div class="view"><b>Promises that stand</b><span>God promised Abraham the land "forever" (Genesis 13:15), David an everlasting throne (2 Samuel 7:16), and Israel a new covenant (Jeremiah 31:31–37), saying Israel would cease as a nation only if the sun and moon stopped shining.</span></div>
+    <div class="view"><b>Scattered and regathered</b><span>Moses foresaw both the scattering and the return (Deuteronomy 30:3–5). Ezekiel saw dry bones come together first and receive breath afterward (Ezekiel 37), a return to the land in unbelief, then spiritual life.</span></div>
+    <div class="view"><b>A future salvation</b><span>"Blindness in part has happened to Israel until the fullness of the Gentiles has come in. And so all Israel will be saved" (Romans 11:25–26). "They will look on Me whom they pierced" (Zechariah 12:10).</span></div>
+    <div class="view"><b>Gentiles grafted in</b><span>Gentile believers are wild branches grafted into Israel's olive tree, and must not boast against the natural branches (Romans 11:17–21).</span></div>
+  </div>`,
+  differ:{views:[
+    ["A distinct future for national Israel","Premillennial churches, including Calvary Chapel and Foursquare, hold that the prophecies of land and kingdom will be literally fulfilled for ethnic Israel, and that modern Israel is part of God's unfolding plan."],
+    ["Promises fulfilled in Christ and the church","Others read many of these promises as fulfilled in Christ and shared by all believers, Jew and Gentile, while still expecting a future turning of many Jewish people to Jesus (Romans 11)."]],
+    unity:"Every faithful reading agrees that God keeps His word, that salvation for Jew and Gentile is only in Jesus the Messiah, and that we should \"pray for the peace of Jerusalem\" (Psalm 122:6) and share the gospel \"to the Jew first and also to the Greek\" (Romans 1:16)."},
+  verses:[{t:"The gifts and the calling of God are irrevocable.",r:"Romans 11:29"},{t:"I will take you from the nations and gather you from all the countries and bring you into your own land.",r:"Ezekiel 36:24"}],
+  timeline:[["c. 2091 BC","God promises the land to Abram"],["c. 1406 BC","Moses foretells scattering and regathering (Deuteronomy 30)"],["c. 586 BC","Ezekiel's vision of the dry bones"],["AD 70","Jerusalem falls and the Jewish people are scattered"],["c. AD 57","Paul writes Romans 11"],["1948","The State of Israel is founded"],["1967","Jerusalem comes under Israeli control"]],
+  why:"Israel's story shows God's faithfulness. If He keeps His promises to Abraham's family, He will keep every promise He has made to you.",
+  sources:[["What is the significance of Israel becoming a nation in 1948?","GotQuestions","https://www.gotquestions.org/Israel-nation-1948.html"],["Is Romans 11:26 about Israel's future?","Bible Hub","https://biblehub.com/q/Is_Romans_11_26_about_Israel_s_future.htm"],["Romans 11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%2011&version=NKJV"]]
+},
+{
+  id:"canon", topic:"reliable", book:"2 Timothy", year:367,
+  q:"How did we get the books of the Bible? Who chose them?",
+  short:`The church didn't create the canon; it <mark>recognized</mark> the books God had inspired. The Old Testament canon was received from Israel, the canon Jesus affirmed. The 27 New Testament books were recognized by their <mark>apostolic origin, faithful teaching and wide use</mark>, and listed exactly in AD 367.`,
+  tags:["canon","New Testament","Old Testament","Athanasius","apostolic","inspiration"],places:["alexandria","rome"],
+  body:`<div class="views">
+    <div class="view"><b>The Old Testament</b><span>Jesus spoke of "the Law of Moses and the Prophets and the Psalms" (Luke 24:44) and of the martyrs "from the blood of Abel to the blood of Zechariah" (Luke 11:51), first to last in the Hebrew order. He received Israel's Scriptures as the Word of God.</span></div>
+    <div class="view"><b>Apostolic origin</b><span>Was the book written by an apostle or a close associate (Mark with Peter, Luke with Paul)? Peter already counted Paul's letters as "Scriptures" (2 Peter 3:16).</span></div>
+    <div class="view"><b>Faithful teaching</b><span>Does it agree with the apostolic gospel? Books that denied Christ's true humanity or deity were rejected.</span></div>
+    <div class="view"><b>Recognized by the churches</b><span>Was it read and received widely across the churches from early on? Most of the New Testament was accepted by the mid-100s. Heretics like Marcion (c. 144), who cut down the Bible, pushed the church to state clearly what it already used.</span></div>
+  </div>
+  <p>Athanasius of Alexandria's Easter letter of 367 lists exactly our 27 books. The councils of Hippo (393) and Carthage (397) confirmed them. They were affirming God's choice, not making their own.</p>`,
+  verses:[{t:"All Scripture is breathed out by God.",r:"2 Timothy 3:16"},{t:"As he does in all his letters … which the ignorant and unstable twist to their own destruction, as they do the other Scriptures.",r:"2 Peter 3:16"}],
+  timeline:[["c. 430 BC","Malachi, the last Old Testament prophet"],["c. AD 30","Jesus affirms the Law, the Prophets and the Psalms"],["c. AD 66","Peter calls Paul's letters Scripture"],["c. AD 144","Marcion's shortened canon prompts a response"],["AD 367","Athanasius lists the 27 New Testament books"],["AD 397","The Council of Carthage confirms the canon"]],
+  why:"You can open your Bible with confidence. The books in it were recognized by the earliest Christians as God's voice, and they have proven it in every generation since.",
+  sources:[["Establishing the New Testament Canon","Lifeway","https://www.lifeway.com/en/articles/bible-study-establishing-new-testament-canon"],["367: Athanasius Defines the New Testament","Christianity Today","https://www.christianitytoday.com/?p=83721"],["The New Testament: How Do We Know for Sure?","Christianity Today","https://christianitytoday.com/1988/02/new-testament-how-do-we-know-for-sure"]]
+},
+{
+  id:"manuscripts", topic:"reliable", book:"2 Peter", year:125,
+  q:"Can we trust that the Bible we have is what was originally written?",
+  short:`Yes. The New Testament is the <mark>best-attested book of the ancient world</mark>: more than <mark>5,800 Greek manuscripts</mark>, over 20,000 in other languages, and thousands of quotations by early Christians. The Dead Sea Scrolls showed the Old Testament was copied with remarkable care for 1,000 years.`,
+  tags:["manuscripts","textual criticism","Dead Sea Scrolls","Isaiah Scroll","reliability","preservation"],places:["qumran","alexandria","jerusalem"],
+  body:`<div class="views">
+    <div class="view"><b>A mountain of copies</b><span>Over 5,800 Greek manuscripts of the New Testament survive, from small fragments to complete Bibles. The next best-attested ancient work, Homer's <i>Iliad</i>, has fewer than 2,000. Some histories of Rome survive in just a handful of copies.</span></div>
+    <div class="view"><b>Close to the originals</b><span>A fragment of John (P52) dates to around AD 125. Whole books survive from around AD 200, and complete Bibles such as Codex Sinaiticus from the 300s.</span></div>
+    <div class="view"><b>Copying differences explained</b><span>Most differences are spelling, word order or skipped words. Comparing thousands of copies lets scholars identify the original wording with great confidence, and no teaching of the Christian faith depends on a disputed reading.</span></div>
+    <div class="view"><b>The Dead Sea Scrolls</b><span>Found in caves at Qumran in 1947, they include a complete Isaiah scroll about 1,000 years older than the earliest Hebrew copy known before it, and it is essentially the same text.</span></div>
+  </div>`,
+  verses:[{t:"The grass withers, the flower fades, but the word of our God will stand forever.",r:"Isaiah 40:8"},{t:"Heaven and earth will pass away, but my words will not pass away.",r:"Matthew 24:35"}],
+  timeline:[["c. 150–100 BC","The Great Isaiah Scroll is copied"],["c. AD 125","P52, a fragment of John's Gospel"],["c. AD 200","Papyri of Paul's letters and the Gospels"],["c. AD 350","Codex Sinaiticus and Codex Vaticanus"],["1947","The Dead Sea Scrolls are discovered at Qumran"]],
+  why:"God didn't just inspire His Word. He preserved it, so that what you read today is what He spoke.",
+  sources:[["How Do We Know That the New Testament Is Reliable?","Christianity.com","https://www.christianity.com/bible/apologetics/how-do-we-know-that-the-new-testament-is-reliable.html"],["The Reliability of the New Testament Text","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/the-case-for-christianity/04-the-reliability-of-the-new-testament-text.cfm"],["New Testament reliability","Logos","https://www.logos.com/grow/witw-new-testament-reliability/"]]
+},
+{
+  id:"archaeology", topic:"reliable", book:"2 Kings", year:-840,
+  q:"Has archaeology confirmed the Bible?",
+  short:`Again and again. Discoveries have confirmed <mark>people, places and events</mark> the Bible describes: the <mark>"House of David"</mark> on the Tel Dan Stele, <mark>Pontius Pilate</mark>'s name in Caesarea, Hezekiah's tunnel, and the Pool of Siloam, among many others.`,
+  tags:["archaeology","Tel Dan","Pilate Stone","Siloam","Hezekiah","Cyrus Cylinder"],places:["dan","caesarea","jerusalem","nineveh","babylon"],
+  body:`<p>Archaeology can't prove faith, but it keeps confirming that the Bible describes real history:</p>
+  <div class="views">
+    <div class="view"><b>Tel Dan Stele (found 1993)</b><span>A 9th-century BC inscription naming the "House of David," the first evidence outside the Bible that David's dynasty existed.</span></div>
+    <div class="view"><b>Hezekiah's Tunnel and the Siloam inscription</b><span>The water tunnel described in 2 Kings 20:20, carved through rock under Jerusalem, with an inscription from the workers.</span></div>
+    <div class="view"><b>The Pool of Siloam (found 2004)</b><span>The pool where Jesus sent the blind man to wash (John 9:7).</span></div>
+    <div class="view"><b>The Pilate Stone (found 1961)</b><span>An inscription in Caesarea naming "Pontius Pilate, Prefect of Judea," the governor at Jesus' trial.</span></div>
+    <div class="view"><b>Many more</b><span>The Merneptah Stele (the first mention of "Israel"), the Mesha Stele, Sennacherib's Prism, the Cyrus Cylinder, the Pool of Bethesda (John 5), and the ossuary of the high priest Caiaphas.</span></div>
+  </div>
+  <p>Many times critics said a person or place never existed, until the spade proved the Bible right.</p>`,
+  verses:[{t:"The rest of the deeds of Hezekiah … and how he made the pool and the conduit and brought water into the city…",r:"2 Kings 20:20"},{t:"Go, wash in the pool of Siloam.",r:"John 9:7"}],
+  timeline:[["c. 1208 BC","The Merneptah Stele names Israel"],["c. 840 BC","The Tel Dan Stele: \"House of David\""],["c. 701 BC","Hezekiah's Tunnel; Sennacherib's Prism"],["539 BC","The Cyrus Cylinder"],["c. AD 26–36","The Pilate Stone"],["1961 / 1993 / 2004","Pilate Stone, Tel Dan Stele and Pool of Siloam discovered"]],
+  why:"Christianity is rooted in real places and real events. \"We did not follow cunningly devised fables\" (2 Peter 1:16).",
+  sources:[["10 Crucial Archaeological Discoveries Related to the Bible","Crossway","https://crossway.org/articles/10-crucial-archaeological-discoveries-related-to-the-bible"],["How Archaeology Confirms the Bible","Bible Hub","https://www.biblehub.com/articles/How_Archaeology_Confirms_the_Bible.htm"],["Artifacts with Bible connections","History.com","https://www.history.com/articles/artifacts-bible-connections"]]
+},
+{
+  id:"inspired-inerrant", topic:"reliable", book:"2 Timothy", year:67.2,
+  q:"What do \"inspired\" and \"inerrant\" mean?",
+  short:`<mark>Inspired</mark> means "God-breathed": God is the ultimate author of Scripture, working through human writers. <mark>Inerrant</mark> means that because God cannot lie, Scripture is <mark>true and without error</mark> in everything it affirms.`,
+  tags:["inspiration","inerrancy","2 Timothy 3:16","Chicago Statement","authority","God-breathed"],places:[],
+  body:`<div class="views">
+    <div class="view"><b>God-breathed</b><span>"All Scripture is given by inspiration of God" (2 Timothy 3:16). The Greek word <i>theopneustos</i> means "breathed out by God."</span></div>
+    <div class="view"><b>Through human writers</b><span>"Holy men of God spoke as they were moved by the Holy Spirit" (2 Peter 1:21). God used their personalities, languages and styles, yet the words are His.</span></div>
+    <div class="view"><b>True in all it affirms</b><span>"Your word is truth" (John 17:17). God "cannot lie" (Titus 1:2), so His Word is trustworthy in history and science as well as faith. The Chicago Statement on Biblical Inerrancy (1978), signed by hundreds of evangelical leaders, set this out carefully.</span></div>
+    <div class="view"><b>Read rightly</b><span>Inerrancy applies to the original writings, read according to their genre and intent. Poetry is poetry, round numbers are round numbers, and the writers describe things as they appear, as we still say "sunrise."</span></div>
+  </div>
+  <p>Jesus Himself treated Scripture this way: "the Scripture cannot be broken" (John 10:35), and not one jot or tittle will pass from the law (Matthew 5:18).</p>`,
+  verses:[{t:"All Scripture is breathed out by God and profitable for teaching, for reproof, for correction, and for training in righteousness.",r:"2 Timothy 3:16"},{t:"Sanctify them in the truth; your word is truth.",r:"John 17:17"}],
+  timeline:[["c. 1446–1406 BC","Moses writes at God's command"],["c. AD 30","Jesus: \"the Scripture cannot be broken\""],["c. AD 66","Peter: men \"moved by the Holy Spirit\""],["c. AD 67","Paul: \"All Scripture is God-breathed\""],["1978","The Chicago Statement on Biblical Inerrancy"]],
+  why:"If the Bible is God's own Word, it's the one voice in your life that will never mislead you. That's why it has the final word.",
+  sources:[["The Chicago Statement on Biblical Inerrancy","Ligonier","https://learn.ligonier.org/articles/chicago-statement"],["Doctrine of Scripture: Defining Our Terms","Ligonier","https://www.ligonier.org/blog/doctrine-scripture-defining-our-terms/"],["What is the Chicago Statement on Biblical Inerrancy?","GotQuestions","https://www.gotquestions.org/Chicago-Statement-Biblical-Inerrancy.html"]]
+},
+{
+  id:"apocrypha", topic:"reliable", book:"Malachi", year:-200,
+  q:"Why isn't the Apocrypha in Protestant Bibles?",
+  short:`The Apocrypha is a group of Jewish books written between the Testaments. Protestants <mark>value them as history</mark> but don't count them as Scripture, because <mark>Israel never received them</mark> as part of its Bible and <mark>Jesus and the apostles never quoted them</mark> as Scripture.`,
+  tags:["Apocrypha","deuterocanonical","Maccabees","canon","Septuagint","Jerome"],places:["alexandria","jerusalem"],
+  body:`<p>Books like Tobit, Judith, Wisdom, Sirach and 1–2 Maccabees appear in Catholic and Orthodox Bibles. Reasons Protestants have given for not including them:</p>
+  <div class="views">
+    <div class="view"><b>Not in the Hebrew Bible</b><span>To the Jews were "committed the oracles of God" (Romans 3:2), and Israel's Scriptures never included these books.</span></div>
+    <div class="view"><b>Never quoted as Scripture</b><span>The New Testament quotes the Old Testament hundreds of times, but never quotes the Apocrypha as Scripture.</span></div>
+    <div class="view"><b>They don't claim prophetic authority</b><span>1 Maccabees itself mentions a time "when prophets ceased to appear" (9:27). Some books also contain historical errors or teachings that conflict with Scripture.</span></div>
+    <div class="view"><b>Early hesitation</b><span>Jerome (c. 400), who translated the Latin Bible, said they could be read for edification but not for establishing doctrine.</span></div>
+  </div>
+  <p>Luther's Bible and the original 1611 King James Version printed the Apocrypha in a separate section between the Testaments, as books "useful and good to read" but not equal to Scripture. Later printings dropped them.</p>`,
+  verses:[{t:"What advantage has the Jew? … Much in every way. To begin with, the Jews were entrusted with the oracles of God.",r:"Romans 3:1–2"},{t:"Behold, I will send you Elijah the prophet before the great and awesome day of the LORD comes.",r:"Malachi 4:5"}],
+  timeline:[["c. 430 BC","Malachi closes the Old Testament prophets"],["c. 250–50 BC","Most apocryphal books are written"],["c. AD 400","Jerome distinguishes them from Scripture"],["1534","Luther's Bible places them in a separate section"],["1611","The King James Version includes them between the Testaments"],["1820s","Bible societies begin printing without them"]],
+  why:"Reading the Apocrypha can help you understand the world between Malachi and Matthew. But only Scripture carries the authority of \"Thus says the LORD.\"",
+  sources:[["Why do Protestants reject the Apocrypha?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/faq/don_stewart/don_stewart_395.cfm"],["Apocrypha","Ligonier (Simply Put)","https://learn.ligonier.org/podcasts/simply-put/apocrypha"],["Why We Reject the Apocrypha","Faith Pulpit","https://faith.edu/faith-pulpit/?p=632"]]
+},
+{
+  id:"joseph-egypt",
+  topic:"history",
+  book:"Genesis",
+  year:-1859,
+  q:"How did his brothers’ betrayal of Joseph help save his family?",
+  short:"<mark>God used their evil deed to preserve many lives.</mark>",
+  tags:["Joseph","brothers","famine"],
+  places:["shechem"],
+  body:"<p>Joseph’s brothers sold him after he went looking for them near Shechem (Genesis 37:12–28). Years later the men who had stripped him of his robe came to him in Egypt for grain.</p><p>God had enabled Joseph to interpret Pharaoh’s dreams and store food before the famine (Genesis 41). After Jacob died, Joseph refused revenge and promised to feed even his brothers’ children (50:15–21).</p>",
+  verses:[{"t":"God meant it for good.","r":"Genesis 50:20"}],
+  timeline:[["c. 1859 BC","Jacob dies in Egypt"],["Then","Joseph reassures his frightened brothers"]],
+  why:"Joseph could name the wrong plainly and still entrust judgment to God.",
+  sources:[["Genesis 50 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2050&version=NKJV"],["Genesis 50 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-50/"]]
+},
+{
+  id:"passover-night",
+  topic:"history",
+  book:"Exodus",
+  year:-1446,
+  q:"What happened on the first Passover night?",
+  short:"<mark>The Lord spared the households marked by the blood of the lamb.</mark>",
+  tags:["Passover","lamb","Exodus"],
+  places:["rameses"],
+  body:"<p>Before the final plague, Israelite families put blood on the doorposts and lintel and ate dressed for travel (Exodus 12:1–13). God gave them His promise before they heard a single cry in Egypt.</p><p>At midnight the firstborn died throughout Egypt. Pharaoh summoned Moses and Aaron and ordered Israel to leave. Each generation was to explain the meal to its children (12:24–37).</p>",
+  verses:[{"t":"When I see the blood, I will pass over you.","r":"Exodus 12:13"}],
+  timeline:[["c. 1446 BC","Families eat the Passover"],["Then","Israel sets out from Rameses"]],
+  why:"Paul calls Christ our Passover in 1 Corinthians 5:7. Remembering the rescue helps us understand that name.",
+  sources:[["Exodus 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%2012&version=NKJV"],["Exodus 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/exodus-12/"]]
+},
+{
+  id:"jordan-stones",
+  topic:"history",
+  book:"Joshua",
+  year:-1406,
+  q:"Why did Israel carry twelve stones out of the Jordan?",
+  short:"<mark>One stone for each tribe gave children a reason to ask how Israel crossed.</mark>",
+  tags:["stones","Jordan","children"],
+  places:["jordan-river","gilgal"],
+  body:"<p>Twelve men lifted stones from the place where the priests stood with the ark. Once the priests stepped out, the river flooded its banks again (Joshua 4:1–18).</p><p>Joshua set the stones up at Gilgal. Parents were to tell how God dried up the Jordan just as He had dried up the Red Sea (4:19–24).</p>",
+  verses:[{"t":"What do those stones mean to you?","r":"Joshua 4:6"}],
+  timeline:[["c. 1406 BC","Israel crosses on dry ground"],["Then","Joshua sets up the stones at Gilgal"]],
+  why:"A child’s question was part of God’s plan for passing on the story.",
+  sources:[["Joshua 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Joshua%204&version=NKJV"],["Joshua 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/joshua-4/"]]
+},
+{
+  id:"judges-cycle",
+  topic:"history",
+  book:"Judges",
+  year:-1350,
+  q:"Why did Israel keep needing new judges?",
+  short:"<mark>After each judge died, Israel went back to serving other gods.</mark>",
+  tags:["judges","Israel","idolatry"],
+  places:["shiloh"],
+  body:"<p>A generation grew up that did not know the Lord or His works for Israel. When they served the Baals, the Lord gave them over to enemies (Judges 2:10–15).</p><p>The Lord heard their groaning and raised up leaders to rescue them. Yet relief lasted only as long as the judge lived. Even the people who gathered at Shiloh later faced civil war (Judges 2:16–19, 21:12–19).</p>",
+  verses:[{"t":"The LORD raised up judges.","r":"Judges 2:16"}],
+  timeline:[["c. 1350 BC","The early generations turn to idols"],["Then","God raises up deliverers repeatedly"]],
+  why:"Relief from trouble can leave the heart unchanged. Israel needed a lasting deliverer.",
+  sources:[["Judges 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Judges%202&version=NKJV"],["Judges 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/judges-2/"]]
+},
+{
+  id:"ruth-david",
+  topic:"history",
+  book:"Ruth",
+  year:-1100,
+  q:"How did Ruth become part of King David’s family?",
+  short:"<mark>Ruth and Boaz had a son named Obed, David’s grandfather.</mark>",
+  tags:["Ruth","Naomi","Boaz","David"],
+  places:["bethlehem"],
+  body:"<p>Ruth came from Moab with her widowed mother-in-law Naomi. In Bethlehem she gathered leftover grain in a field belonging to Boaz, a relative of Naomi’s husband (Ruth 1–2).</p><p>Boaz settled the family’s redemption publicly at the gate. The women who had heard Naomi describe her emptiness now saw her cradle Obed, the father of Jesse (4:9–22).</p>",
+  verses:[{"t":"He was the father of Jesse, the father of David.","r":"Ruth 4:17"}],
+  timeline:[["c. 1100 BC","Boaz marries Ruth"],["Then","The Lord gives them Obed"]],
+  why:"Matthew 1:5–6 names Ruth in the family line of Jesus. Her loyalty to Naomi mattered across generations.",
+  sources:[["Ruth 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ruth%204&version=NKJV"],["Ruth 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ruth-4/"]]
+},
+{
+  id:"samuel-call",
+  topic:"history",
+  book:"1 Samuel",
+  year:-1093,
+  q:"How did Samuel learn who was calling him at Shiloh?",
+  short:"<mark>Eli realized the Lord was calling and taught Samuel how to answer.</mark>",
+  tags:["Samuel","Eli","prophet"],
+  places:["shiloh"],
+  body:"<p>Samuel heard his name at night and ran to Eli three times. Though he served at the sanctuary, he had never yet received the Lord’s word this way (1 Samuel 3:1–9).</p><p>His first message announced judgment on Eli’s own house. Samuel was afraid, yet he told Eli everything. In time all Israel recognized him as the Lord’s prophet (3:11–21).</p>",
+  verses:[{"t":"Speak, for your servant hears.","r":"1 Samuel 3:10"}],
+  timeline:[["c. 1093 BC","Samuel hears his name"],["Then","He tells Eli the whole message"]],
+  why:"Listening to God included faithfully repeating even the words Samuel wished he could leave out.",
+  sources:[["1 Samuel 3 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Samuel%203&version=NKJV"],["1 Samuel 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-samuel-3/"]]
+},
+{
+  id:"israel-king",
+  topic:"history",
+  book:"1 Samuel",
+  year:-1050,
+  q:"Why did Israel ask Samuel for a king?",
+  short:"<mark>The elders wanted a ruler like those of the surrounding nations to lead their battles.</mark>",
+  tags:["Samuel","Saul","monarchy"],
+  places:["ramah"],
+  body:"<p>Samuel’s sons took bribes and twisted justice. The elders brought a real grievance to Ramah, but God saw a deeper rejection of His own reign (1 Samuel 8:1–9).</p><p>Samuel warned that a king would take sons, daughters, fields and flocks. The people insisted anyway. God granted their request and later identified Saul (8:10–22, 9:15–17).</p>",
+  verses:[{"t":"They have not rejected you, but they have rejected me from being king over them.","r":"1 Samuel 8:7"}],
+  timeline:[["c. 1050 BC","The elders assemble at Ramah"],["Then","The people insist on a king"]],
+  why:"Deuteronomy 17:14–20 already made provision for kings. The danger lay in placing Israel’s trust in a human ruler.",
+  sources:[["1 Samuel 8 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Samuel%208&version=NKJV"],["1 Samuel 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-samuel-8/"]]
+},
+{
+  id:"david-capital",
+  topic:"history",
+  book:"2 Samuel",
+  year:-1003,
+  q:"How did Jerusalem become the City of David?",
+  short:"<mark>David captured the stronghold of Zion from the Jebusites and made it his home.</mark>",
+  tags:["David","Zion","Jebusites"],
+  places:["hebron","jerusalem"],
+  body:"<p>David first ruled Judah from Hebron. The other tribes came there and acknowledged that he had led Israel even while Saul was king (2 Samuel 5:1–5).</p><p>After they anointed him, David took the fortress whose defenders thought it impregnable. He built around it and later brought the ark into the city (5:6–10, 6:12–17).</p>",
+  verses:[{"t":"David took the stronghold of Zion.","r":"2 Samuel 5:7"}],
+  timeline:[["c. 1003 BC","All Israel recognizes David"],["Then","David takes Jerusalem"]],
+  why:"The city came to hold both the king’s throne and the ark of God’s covenant.",
+  sources:[["2 Samuel 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Samuel%205&version=NKJV"],["2 Samuel 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-samuel-5/"]]
+},
+{
+  id:"solomon-prayer",
+  topic:"history",
+  book:"1 Kings",
+  year:-959,
+  q:"If heaven cannot contain God, why did Solomon build a temple?",
+  short:"<mark>The Lord put His name there and promised to hear His people from heaven.</mark>",
+  tags:["Solomon","temple","prayer"],
+  places:["jerusalem"],
+  body:"<p>At the dedication, a cloud filled the house so completely that the priests could no longer minister (1 Kings 8:10–13). Solomon then asked how any building could contain its Maker.</p><p>Listen for the repeated appeal to hear from heaven. Solomon prayed even for a foreigner who would come because of God’s great name (8:27–30, 41–43, 9:3).</p>",
+  verses:[{"t":"Will God indeed dwell on the earth?","r":"1 Kings 8:27"}],
+  timeline:[["c. 959 BC","The ark enters the temple"],["Then","Solomon prays before Israel"]],
+  why:"Solomon’s prayer makes room for people far beyond Israel to know and fear the Lord.",
+  sources:[["1 Kings 8 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Kings%208&version=NKJV"],["1 Kings 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-kings-8/"]]
+},
+{
+  id:"divided-kingdom",
+  topic:"history",
+  book:"1 Kings",
+  year:-931,
+  q:"Why did Israel split into two kingdoms?",
+  short:"<mark>Rehoboam’s harsh reply brought about the division God had announced because of Solomon’s idolatry.</mark>",
+  tags:["Rehoboam","Jeroboam","Solomon"],
+  places:["shechem","bethel","dan"],
+  body:"<p>At Shechem the people offered to serve Solomon’s son if he eased their workload. Rehoboam ignored the elders and threatened heavier burdens (1 Kings 12:1–15).</p><p>The northern tribes chose Jeroboam. Judah remained under David’s house, with Benjamin joining Judah’s forces. Jeroboam set up calves at Bethel and Dan to keep his people from Jerusalem (12:16–33).</p>",
+  verses:[{"t":"What portion do we have in David?","r":"1 Kings 12:16"}],
+  timeline:[["c. 931 BC","Rehoboam rejects the petition"],["Then","Jeroboam becomes king in the north"]],
+  why:"From here on, watch whether a prophet addresses northern Israel or southern Judah. They have different kings.",
+  sources:[["1 Kings 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Kings%2012&version=NKJV"],["1 Kings 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-kings-12/"]]
+},
+{
+  id:"samaria-exile",
+  topic:"history",
+  book:"2 Kings",
+  year:-722,
+  q:"Why did Samaria fall to Assyria?",
+  short:"<mark>Israel persisted in idolatry despite repeated warnings from God’s prophets.</mark>",
+  tags:["Assyria","Hoshea","exile"],
+  places:["samaria"],
+  body:"<p>Hoshea stopped paying tribute and sought help from Egypt. Assyria besieged Samaria for three years and deported Israelites from their land (2 Kings 17:1–6).</p><p>The narrator spends far longer explaining Israel’s breach of covenant. The people worshiped the gods of the nations after the Lord had freed them from Egypt (17:7–23).</p>",
+  verses:[{"t":"This occurred because the people of Israel had sinned against the LORD their God.","r":"2 Kings 17:7"}],
+  timeline:[["c. 722 BC","Samaria falls"],["Then","Assyria resettles the region"]],
+  why:"Judah survived the siege in the north, yet verse 19 warns that Judah was following the same path.",
+  sources:[["2 Kings 17 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%2017&version=NKJV"],["2 Kings 17 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-17/"]]
+},
+{
+  id:"judah-exile",
+  topic:"history",
+  book:"2 Kings",
+  year:-586,
+  q:"What happened to Jerusalem when Babylon conquered Judah?",
+  short:"<mark>Babylon burned the temple, broke down the walls and carried more of Judah into exile.</mark>",
+  tags:["Nebuchadnezzar","Judah","exile"],
+  places:["jerusalem","babylon"],
+  body:"<p>An earlier deportation had already taken King Jehoiachin to Babylon. After Zedekiah rebelled, famine overtook Jerusalem and its defenders fled through a gate at night (2 Kings 24:10–25:7).</p><p>The invaders stripped the temple of bronze and left some of the poorest people to tend vineyards and fields (25:8–17). The book closes with Jehoiachin alive and given a seat at the royal table (25:27–30).</p>",
+  verses:[{"t":"He burned the house of the LORD and the king's house and all the houses of Jerusalem.","r":"2 Kings 25:9"}],
+  timeline:[["c. 586 BC","The city falls"],["Then","Survivors are led to Babylon"]],
+  why:"Even in exile the family of David survived. Matthew 1:11–16 traces that line to Jesus.",
+  sources:[["2 Kings 25 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%2025&version=NKJV"],["2 Kings 25 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-25/"]]
+},
+{
+  id:"cyrus-return",
+  topic:"history",
+  book:"Ezra",
+  year:-538,
+  q:"How did the Jewish exiles get permission to return home?",
+  short:"<mark>The Lord moved Cyrus of Persia to authorize the rebuilding of His house in Jerusalem.</mark>",
+  tags:["Cyrus","Persia","temple"],
+  places:["babylon","jerusalem"],
+  body:"<p>Jeremiah had promised that God would visit His people in Babylon (Jeremiah 29:10). Ezra opens with a royal proclamation that puts their return within reach.</p><p>God stirred family leaders to go. Neighbors supplied goods, and Cyrus released the temple vessels Nebuchadnezzar had taken (Ezra 1:5–11). Those vessels would make the journey back too.</p>",
+  verses:[{"t":"The LORD stirred up the spirit of Cyrus king of Persia.","r":"Ezra 1:1"}],
+  timeline:[["c. 538 BC","Cyrus issues a proclamation"],["Then","Families prepare for the journey"]],
+  why:"A Persian king, willing neighbors and returning worshipers all served the promise God had made.",
+  sources:[["Ezra 1 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ezra%201&version=NKJV"],["Ezra 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ezra-1/"]]
+},
+{
+  id:"bethlehem-birth",
+  topic:"gospels",
+  book:"Luke",
+  year:-5,
+  q:"Why was Jesus born in Bethlehem if His family lived in Nazareth?",
+  short:"<mark>A census took Joseph to David’s town, where Mary gave birth to the promised Savior.</mark>",
+  tags:["Mary","Joseph","census"],
+  places:["nazareth","bethlehem"],
+  body:"<p>Luke follows Joseph from Galilee to Judea because he belonged to David’s family (Luke 2:1–7). The angel then used the very name City of David to tell shepherds where to find the child.</p><p>When Herod asked where the Christ would be born, the answer came from Micah 5:2. Bethlehem was the town from which God promised a ruler (Matthew 2:3–6).</p>",
+  verses:[{"t":"A Savior, who is Christ the Lord.","r":"Luke 2:11"}],
+  timeline:[["c. 5 BC","Joseph and Mary travel south"],["Then","Shepherds find the child"]],
+  why:"The shepherds heard royal news and found a baby lying in a feeding trough.",
+  sources:[["Luke 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%202&version=NKJV"],["Luke 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-2/"]]
+},
+{
+  id:"simeon",
+  topic:"gospels",
+  book:"Luke",
+  year:-5,
+  q:"What did Simeon recognize in the infant Jesus?",
+  short:"<mark>In this child Simeon saw God’s salvation for Israel and the Gentiles.</mark>",
+  tags:["Simeon","Anna","temple"],
+  places:["jerusalem"],
+  body:"<p>The Spirit had promised Simeon he would see the Messiah before he died. He entered the temple as Jesus’ parents brought Him in and took the child into his arms (Luke 2:22–32).</p><p>His blessing included a painful word for Mary. Her Son would face opposition and expose people’s hearts. Anna also spoke of Him to those awaiting redemption (2:33–38).</p>",
+  verses:[{"t":"My eyes have seen your salvation.","r":"Luke 2:30"}],
+  timeline:[["c. 5 BC","Mary and Joseph present Jesus"],["Then","Simeon blesses God and Anna gives thanks"]],
+  why:"Simeon could face death in peace because of the child he held.",
+  sources:[["Luke 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%202&version=NKJV"],["Luke 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-2/"]]
+},
+{
+  id:"boy-temple",
+  topic:"gospels",
+  book:"Luke",
+  year:8,
+  q:"Why did twelve-year-old Jesus stay behind in the temple?",
+  short:"<mark>Jesus understood that He must be in His Father’s house.</mark>",
+  tags:["Passover","teachers","childhood"],
+  places:["jerusalem","nazareth"],
+  body:"<p>After Passover His parents searched anxiously. They found Him among the teachers, listening and asking questions. His understanding astonished the people there (Luke 2:41–48).</p><p>Mary spoke of Joseph as His father. Jesus answered by speaking of His heavenly Father. Luke then tells us He returned to Nazareth and submitted to His parents (2:49–52).</p>",
+  verses:[{"t":"Did you not know that I must be in my Father's house?","r":"Luke 2:49"}],
+  timeline:[["c. AD 8","His parents search Jerusalem"],["Then","Jesus goes home with them"]],
+  why:"Luke lets us see both the Son’s unique relationship with God and His everyday obedience at home.",
+  sources:[["Luke 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%202&version=NKJV"],["Luke 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-2/"]]
+},
+{
+  id:"jesus-baptism",
+  topic:"gospels",
+  book:"Matthew",
+  year:27,
+  q:"Why was Jesus baptized if He had no sin?",
+  short:"<mark>Jesus said His baptism would fulfill all righteousness.</mark>",
+  tags:["John","baptism","righteousness"],
+  places:["jordan-river"],
+  body:"<p>John had been baptizing people who confessed sins. When Jesus approached, John wanted their roles reversed. Jesus asked him to proceed in obedience to God’s purpose (Matthew 3:5–6, 13–15).</p><p>The Spirit descended like a dove and the Father declared His delight in His Son (3:16–17). Hebrews 4:15 confirms that Jesus Himself was without sin.</p>",
+  verses:[{"t":"Thus it is fitting for us to fulfill all righteousness.","r":"Matthew 3:15"}],
+  timeline:[["c. AD 27","John baptizes Jesus"],["Then","The Father speaks from heaven"]],
+  why:"The Father’s declaration prepares us for the tempter’s challenge to the Son in the next chapter.",
+  sources:[["Matthew 3 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%203&version=NKJV"],["Matthew 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-3/"]]
+},
+{
+  id:"wilderness-test",
+  topic:"gospels",
+  book:"Matthew",
+  year:27,
+  q:"How did Jesus answer Satan in the wilderness?",
+  short:"<mark>Jesus answered each temptation with Scripture and obeyed His Father under pressure.</mark>",
+  tags:["temptation","Satan","Deuteronomy"],
+  places:[],
+  body:"<p>Hungry after forty days, Jesus answered the demand for bread with Deuteronomy 8:3, a lesson Israel had learned through manna. Trusting the Father mattered even when food was scarce.</p><p>Satan quoted a psalm to urge a dangerous leap. Jesus answered with the command against testing God. He also refused to gain kingdoms by worshiping the devil (Matthew 4:5–11).</p>",
+  verses:[{"t":"It is written.","r":"Matthew 4:4"}],
+  timeline:[["c. AD 27","Jesus fasts forty days"],["Then","The devil leaves and angels minister to Jesus"]],
+  why:"Even a true verse can be misused. Jesus shows how one passage guards our reading of another.",
+  sources:[["Matthew 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%204&version=NKJV"],["Matthew 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-4/"]]
+},
+{
+  id:"cana-sign",
+  topic:"gospels",
+  book:"John",
+  year:27,
+  q:"What did turning water into wine at Cana reveal about Jesus?",
+  short:"<mark>John calls it a sign that revealed Jesus’ glory and strengthened His disciples’ faith.</mark>",
+  tags:["wine","wedding","signs"],
+  places:["cana"],
+  body:"<p>When the wine ran out, Mary told the servants to follow Jesus’ instructions. They filled six stone jars used for purification, then drew out a sample for the master of the feast (John 2:1–8).</p><p>The master praised the quality without knowing its source. The servants knew where it came from, and the disciples saw the glory of the One who supplied it (2:9–11).</p>",
+  verses:[{"t":"His disciples believed in him.","r":"John 2:11"}],
+  timeline:[["c. AD 27","Servants fill the jars"],["Then","The master tastes the wine"]],
+  why:"John 20:30–31 explains why John selected signs like this one. He wants readers to believe in Jesus and have life.",
+  sources:[["John 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%202&version=NKJV"],["John 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-2/"]]
+},
+{
+  id:"sychar-well",
+  topic:"gospels",
+  book:"John",
+  year:27,
+  q:"Why did Jesus ask a Samaritan woman for a drink?",
+  short:"<mark>Jesus was weary, and His request opened a conversation about the life only He can give.</mark>",
+  tags:["Samaritan","living water","worship"],
+  places:["sychar","mount-gerizim"],
+  body:"<p>The woman was surprised that a Jewish man would ask to share her water. Soon the traveler who needed a drink was offering her water springing up into everlasting life (John 4:6–15).</p><p>Jesus knew her history and answered her question about worship. He identified Himself as Messiah. Many townspeople first believed through her testimony and then heard Him themselves (4:16–42).</p>",
+  verses:[{"t":"I who speak to you am he.","r":"John 4:26"}],
+  timeline:[["c. AD 27","Jesus rests by the well"],["Then","The Samaritans invite Him to stay"]],
+  why:"Someone who began by asking why Jesus would speak to her ended up inviting a town to meet Him.",
+  sources:[["John 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%204&version=NKJV"],["John 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-4/"]]
+},
+{
+  id:"roof-healing",
+  topic:"gospels",
+  book:"Mark",
+  year:28,
+  q:"Why did Jesus forgive the paralyzed man before healing him?",
+  short:"<mark>The visible healing showed that the Son of Man had authority to forgive sins.</mark>",
+  tags:["paralytic","forgiveness","roof"],
+  places:["capernaum"],
+  body:"<p>Four men opened a roof to lower their friend into a crowded house. Jesus saw their faith and spoke forgiveness. The scribes silently charged Him with blasphemy because only God can forgive sins (Mark 2:1–7).</p><p>Anyone could pronounce forgiveness without the crowd seeing the result. Jesus gave a command everyone could test. The man rose, picked up his bed and walked out before them (2:8–12).</p>",
+  verses:[{"t":"Son, your sins are forgiven.","r":"Mark 2:5"}],
+  timeline:[["c. AD 28","Friends lower the man"],["Then","He carries his own bed home"]],
+  why:"The crowd could see strong legs. Jesus wanted them to grasp His authority over guilt as well.",
+  sources:[["Mark 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%202&version=NKJV"],["Mark 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-2/"]]
+},
+{
+  id:"storm",
+  topic:"gospels",
+  book:"Mark",
+  year:28,
+  q:"Why were the disciples still afraid after Jesus calmed the storm?",
+  short:"<mark>Once the wind stopped, they had to reckon with the identity of the One it obeyed.</mark>",
+  tags:["storm","faith","disciples"],
+  places:["sea-of-galilee"],
+  body:"<p>Waves were filling the boat while Jesus slept on a cushion. The disciples woke Him with a question about whether He cared if they died (Mark 4:35–38).</p><p>At His word the sea grew calm. Their new question concerned His identity (4:39–41). Read Psalm 107:23–30 beside it and notice who stills the waves for desperate sailors.</p>",
+  verses:[{"t":"Peace! Be still!","r":"Mark 4:39"}],
+  timeline:[["c. AD 28","A storm fills the boat"],["Then","Jesus commands the sea and questions their fear"]],
+  why:"Mark lets the disciples’ question linger. What does this rescue tell us about Jesus?",
+  sources:[["Mark 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%204&version=NKJV"],["Mark 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-4/"]]
+},
+{
+  id:"nain-widow",
+  topic:"gospels",
+  book:"Luke",
+  year:28,
+  q:"Why did Jesus stop a funeral procession at Nain?",
+  short:"<mark>He saw a widow burying her only son and had compassion on her.</mark>",
+  tags:["widow","compassion","resurrection"],
+  places:["nain"],
+  body:"<p>Two crowds met at the gate. One followed Jesus into town and the other accompanied the grieving mother out. Luke records no request before Jesus approached her (Luke 7:11–13).</p><p>Jesus touched the open coffin, spoke to the young man and gave him back to his mother alive. The witnesses praised God for visiting His people (7:14–17).</p>",
+  verses:[{"t":"Do not weep.","r":"Luke 7:13"}],
+  timeline:[["c. AD 28","Jesus meets the widow"],["Then","Her son sits up and speaks"]],
+  why:"The command to stop weeping came from the One who could give her son back. We can sit with mourners without demanding they stop grieving.",
+  sources:[["Luke 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%207&version=NKJV"],["Luke 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-7/"]]
+},
+{
+  id:"lazarus-tears",
+  topic:"gospels",
+  book:"John",
+  year:30,
+  q:"Why did Jesus weep if He knew He would raise Lazarus?",
+  short:"<mark>Jesus knew the outcome and still entered into the sorrow of those He loved.</mark>",
+  tags:["Lazarus","Martha","Mary","grief"],
+  places:["bethany"],
+  body:"<p>Before reaching Bethany, Jesus told His disciples He would wake Lazarus. He told Martha that He Himself is the resurrection and the life (John 11:11–15, 23–27).</p><p>When Mary fell at His feet and others wept around her, Jesus was deeply troubled. He wept, went to the tomb and called Lazarus out by name (11:32–44).</p>",
+  verses:[{"t":"Jesus wept.","r":"John 11:35"}],
+  timeline:[["c. AD 30","Jesus joins the mourners"],["Then","Lazarus comes out alive"]],
+  why:"Tears at a graveside are compatible with strong faith in the resurrection.",
+  sources:[["John 11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2011&version=NKJV"],["John 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-11/"]]
+},
+{
+  id:"footwashing",
+  topic:"gospels",
+  book:"John",
+  year:30,
+  q:"Why did Jesus wash His disciples’ feet?",
+  short:"<mark>Their Lord knelt to serve them and told them to follow His example.</mark>",
+  tags:["Peter","servanthood","feet"],
+  places:["jerusalem"],
+  body:"<p>John begins with what Jesus knew about His authority and His return to God. Then Jesus took a towel. Peter objected until Jesus explained that Peter needed to receive His washing (John 13:1–10).</p><p>After returning to the table Jesus affirmed their titles for Him, Teacher and Lord. If their Master washed feet, no servant could claim to be above such work (13:12–17).</p>",
+  differ:{"views":[["A continuing practice","Some churches regularly wash feet together in obedience to John 13:14."],["A pattern of service","Others understand verse 15 to call for equivalent acts of humble care in each setting."]],"unity":"We all receive cleansing from Jesus and owe each other humble service. Let us keep our unity in Christ (John 17:21, Ephesians 4:3, Romans 14)."},
+  verses:[{"t":"You also ought to wash one another's feet.","r":"John 13:14"}],
+  timeline:[["c. AD 30","Jesus takes up a towel"],["Then","He explains His example"]],
+  why:"Whose inconvenient need have I quietly decided is someone else’s job?",
+  sources:[["John 13 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2013&version=NKJV"],["John 13 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-13/"]]
+},
+{
+  id:"emmaus-road",
+  topic:"gospels",
+  book:"Luke",
+  year:30,
+  q:"What did Jesus teach the two travelers on the road to Emmaus?",
+  short:"<mark>The Messiah’s suffering and glory belonged together in God’s plan all along.</mark>",
+  tags:["Cleopas","resurrection","prophecy"],
+  places:["jerusalem","emmaus"],
+  body:"<p>Cleopas and his companion knew about the crucifixion and the report of an empty tomb. Yet they spoke of their hope for Israel’s redemption in the past tense (Luke 24:13–24).</p><p>Beginning with Moses and the Prophets, Jesus showed how Scripture spoke about Him. They recognized Him as He broke bread and hurried back to Jerusalem that night (24:25–35).</p>",
+  verses:[{"t":"He interpreted to them in all the Scriptures the things concerning himself.","r":"Luke 24:27"}],
+  timeline:[["c. AD 30","Jesus explains the Scriptures"],["Then","The travelers return to the disciples"]],
+  why:"The cross that seemed to end their hope was part of the very redemption they longed for.",
+  sources:[["Luke 24 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2024&version=NKJV"],["Luke 24 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-24/"]]
+},
+{
+  id:"justification",
+  topic:"doctrine",
+  book:"Romans",
+  year:57,
+  q:"What does it mean to be justified by faith?",
+  short:"<mark>God declares those who trust Jesus righteous on the basis of Christ’s work.</mark>",
+  tags:["justification","faith","peace"],
+  places:["rome"],
+  body:"<p>Paul puts Abraham beside a worker collecting wages. A worker receives what is owed. Abraham believed God, who counted his faith for righteousness (Romans 4:1–8).</p><p>Jesus was delivered up for our offenses and raised for our justification. Paul names one immediate result for believers, peace with God through our Lord (4:23–5:2).</p>",
+  verses:[{"t":"We have peace with God through our Lord Jesus Christ.","r":"Romans 5:1"}],
+  timeline:[["c. AD 57","Paul writes to believers in Rome"],["Then","He explains why they can rejoice even in trials"]],
+  why:"When conscience brings up a real sin, confess it and look to Christ’s finished work for your standing with God.",
+  sources:[["Romans 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%205&version=NKJV"],["Romans 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/romans-5/"]]
+},
+{
+  id:"adoption",
+  topic:"doctrine",
+  book:"Romans",
+  year:57,
+  q:"What does it mean that God adopts us?",
+  short:"<mark>God gives believers the standing of beloved children and makes them heirs with Christ.</mark>",
+  tags:["adoption","heirs","prayer"],
+  places:["rome"],
+  body:"<p>Paul contrasts the fear of a slave with the freedom of children calling on their Father. The Spirit bears witness that we belong to God (Romans 8:14–17).</p><p>Why then do adopted children still groan? Paul says we await the redemption of our bodies. The family relationship is real now, and its full inheritance still lies ahead (8:18–25).</p>",
+  verses:[{"t":"Abba! Father!","r":"Romans 8:15"}],
+  timeline:[["c. AD 57","Paul describes life in the Spirit"],["Then","He looks ahead to bodily redemption"]],
+  why:"A suffering Christian can still approach God with the confidence of a child who belongs at home.",
+  sources:[["Romans 8 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%208&version=NKJV"],["Romans 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/romans-8/"]]
+},
+{
+  id:"sanctification",
+  topic:"doctrine",
+  book:"1 Thessalonians",
+  year:51,
+  q:"What is sanctification?",
+  short:"<mark>God sets His people apart for Himself and teaches them to live in holiness.</mark>",
+  tags:["sanctification","holiness","growth"],
+  places:["thessalonica"],
+  body:"<p>Paul tells believers already pleasing God to keep growing. He gets specific about sexual purity, self-control and refusing to take advantage of another person (1 Thessalonians 4:1–8).</p><p>He also urges growth in brotherly love and faithful work (4:9–12). At the close he prays that God Himself will sanctify them completely and points to His faithfulness (5:23–24).</p>",
+  verses:[{"t":"This is the will of God, your sanctification.","r":"1 Thessalonians 4:3"}],
+  timeline:[["c. AD 51","Paul urges the church to grow"],["Then","He prays for God to complete His work"]],
+  why:"The way we treat another person’s body, time and trust belongs to our worship of God.",
+  sources:[["1 Thessalonians 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Thessalonians%204&version=NKJV"],["1 Thessalonians 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-thessalonians-4/"]]
+},
+{
+  id:"incarnation",
+  topic:"doctrine",
+  book:"John",
+  year:-5,
+  q:"How can Jesus be both God and man?",
+  short:"<mark>The eternal Son took a real human nature while remaining fully God.</mark>",
+  tags:["Word","incarnation","humanity"],
+  places:["bethlehem"],
+  body:"<p>John says the Word was with God, was God and made all created things (John 1:1–3). When the Word became flesh, the Creator entered the world He made.</p><p>Jesus experienced hunger and fatigue (Matthew 4:2, John 4:6). Hebrews 2:14–18 explains why sharing our flesh and blood mattered. He could die for us and help us when tempted.</p>",
+  verses:[{"t":"The Word became flesh and dwelt among us.","r":"John 1:14"}],
+  timeline:[["c. 5 BC","Jesus is born in Bethlehem"],["Then","His disciples witness His glory"]],
+  why:"The One we approach for mercy knows human weakness from experience and has never sinned (Hebrews 4:15–16).",
+  sources:[["John 1 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%201&version=NKJV"],["John 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-1/"]]
+},
+{
+  id:"grace-works",
+  topic:"doctrine",
+  book:"Ephesians",
+  year:61,
+  q:"If salvation is a gift, why do good works matter?",
+  short:"<mark>God saves us by grace through faith and creates us in Christ to do good.</mark>",
+  tags:["grace","faith","good works"],
+  places:["ephesus"],
+  body:"<p>Paul begins with people dead in sin. God makes them alive with Christ because He is rich in mercy (Ephesians 2:1–7). No one can claim credit for that rescue.</p><p>Read verses 8–10 together. Works cannot purchase salvation, yet God has already prepared good works for His people. Later Paul gives an example, working honestly so we can share with someone in need (4:28).</p>",
+  verses:[{"t":"We are his workmanship.","r":"Ephesians 2:10"}],
+  timeline:[["c. AD 61","Paul reminds the Ephesians of grace"],["Then","He describes a changed walk"]],
+  why:"We can help a neighbor freely when we have nothing left to prove to God.",
+  sources:[["Ephesians 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ephesians%202&version=NKJV"],["Ephesians 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ephesians-2/"]]
+},
+{
+  id:"repentance",
+  topic:"doctrine",
+  book:"2 Corinthians",
+  year:56,
+  q:"How is repentance different from feeling guilty?",
+  short:"<mark>Godly sorrow leads us to turn from sin toward God.</mark>",
+  tags:["repentance","sorrow","sin"],
+  places:["corinth"],
+  body:"<p>Paul regretted causing pain with a letter until he heard what came of it. His joy came from the Corinthians’ repentance (2 Corinthians 7:8–10).</p><p>Verse 11 names what changed. They took the matter seriously and wanted to put it right. Zacchaeus likewise put a price on making restitution when he welcomed Jesus (Luke 19:1–10).</p>",
+  verses:[{"t":"For godly grief produces a repentance that leads to salvation without regret.","r":"2 Corinthians 7:10"}],
+  timeline:[["c. AD 56","Titus reports the church’s response"],["Then","Paul rejoices over their changed conduct"]],
+  why:"After an apology, ask what harm can be repaired and what obedience looks like today.",
+  sources:[["2 Corinthians 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Corinthians%207&version=NKJV"],["2 Corinthians 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-corinthians-7/"]]
+},
+{
+  id:"new-birth",
+  topic:"doctrine",
+  book:"John",
+  year:27,
+  q:"What did Jesus mean by being born again?",
+  short:"<mark>Entering God’s kingdom requires new life from the Holy Spirit.</mark>",
+  tags:["Nicodemus","new birth","regeneration"],
+  places:["jerusalem"],
+  body:"<p>Nicodemus came with religious learning and respect for Jesus’ signs. Jesus told this teacher of Israel he needed a birth no human parent could give (John 3:1–8).</p><p>Jesus compared the Spirit’s work to wind. We hear its sound even when we cannot trace its path. He then directed Nicodemus to believe in the Son lifted up for sinners (3:9–18).</p>",
+  differ:{"views":[["Cleansing and renewal","Many hear in water and Spirit an echo of God’s promise to cleanse and renew His people in Ezekiel 36:25–27."],["Baptism","Others understand the water as a reference to baptism joined to the work of the Spirit."]],"unity":"We depend on the Spirit for life and look to the same Savior. Let us keep our unity in Christ (John 17:21, Ephesians 4:3, Romans 14)."},
+  verses:[{"t":"Unless one is born again he cannot see the kingdom of God.","r":"John 3:3"}],
+  timeline:[["c. AD 27","Nicodemus visits at night"],["Then","Jesus points him to the Son"]],
+  why:"A long religious résumé cannot give life. Jesus invites even a teacher to come to Him in faith.",
+  sources:[["John 3 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%203&version=NKJV"],["John 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-3/"]]
+},
+{
+  id:"intercession",
+  topic:"doctrine",
+  book:"Hebrews",
+  year:67,
+  q:"What is Jesus doing for us now as High Priest?",
+  short:"<mark>The risen Jesus lives forever to intercede for those who come to God through Him.</mark>",
+  tags:["priest","intercession","prayer"],
+  places:[],
+  body:"<p>Death interrupted every earthly priest’s ministry. Jesus holds His priesthood permanently because He lives forever (Hebrews 7:23–25).</p><p>His intercession requires no fresh sacrifice. He offered Himself once for all and now appears in God’s presence for us (7:26–28, 9:24–28).</p>",
+  verses:[{"t":"He always lives to make intercession for them.","r":"Hebrews 7:25"}],
+  timeline:[["c. AD 67","Hebrews explains Christ’s lasting priesthood"],["Then","The writer invites believers to draw near in Hebrews 10:19–22"]],
+  why:"When you struggle to find words for prayer, remember who already represents you before the Father.",
+  sources:[["Hebrews 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Hebrews%207&version=NKJV"],["Hebrews 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/hebrews-7/"]]
+},
+{
+  id:"church-body",
+  topic:"doctrine",
+  book:"1 Corinthians",
+  year:55,
+  q:"Why does Paul call the church the body of Christ?",
+  short:"<mark>Christ unites different people so that each belongs and each needs the others.</mark>",
+  tags:["church","body","belonging"],
+  places:["corinth"],
+  body:"<p>Paul gives a voice to a foot that feels inferior to a hand. Its complaint cannot remove it from the body. Then he addresses the eye that thinks it can dispense with the hand (1 Corinthians 12:14–21).</p><p>God gives special honor to members others may overlook. The test comes when one member suffers or receives honor. The whole body is meant to share the occasion (12:22–27).</p>",
+  verses:[{"t":"You are the body of Christ and individually members of it.","r":"1 Corinthians 12:27"}],
+  timeline:[["c. AD 55","Paul addresses divisions at Corinth"],["Then","He shows the church the way of love in chapter 13"]],
+  why:"Think of someone whose quiet work you would miss. Paul gives us reason to honor that person now.",
+  sources:[["1 Corinthians 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2012&version=NKJV"],["1 Corinthians 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-corinthians-12/"]]
+},
+{
+  id:"lords-supper",
+  topic:"doctrine",
+  book:"1 Corinthians",
+  year:55,
+  q:"What do Christians proclaim at the Lord’s Supper?",
+  short:"<mark>By sharing the bread and cup we proclaim the Lord’s death until He comes.</mark>",
+  tags:["communion","bread","cup"],
+  places:["corinth"],
+  body:"<p>Some Corinthians were eating well while others went hungry. Paul took them back to the night Jesus was betrayed, when He gave thanks and spoke of His body given for them (1 Corinthians 11:17–25).</p><p>The meal looks back to the cross and forward to Christ’s return. Paul calls each participant to examine himself and the gathered church to wait for one another (11:26–34).</p>",
+  differ:{"views":[["Remembrance","Some emphasize the bread and cup as signs through which the church remembers Christ in faith."],["Christ’s presence","Some emphasize spiritual participation in Christ (1 Corinthians 10:16). Others affirm His bodily presence with the bread and wine."]],"unity":"We gather in gratitude to the one Lord who gave Himself for us. Let us keep our unity in Christ (John 17:21, Ephesians 4:3, Romans 14)."},
+  verses:[{"t":"You proclaim the Lord's death until he comes.","r":"1 Corinthians 11:26"}],
+  timeline:[["c. AD 55","Paul recalls Jesus’ words at supper"],["Then","He corrects the way Corinth gathers"]],
+  why:"Remembering a Savior who gave Himself rules out humiliating a poorer believer at His table.",
+  sources:[["1 Corinthians 11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2011&version=NKJV"],["1 Corinthians 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-corinthians-11/"]]
+},
+{
+  id:"resurrection-body",
+  topic:"doctrine",
+  book:"1 Corinthians",
+  year:55,
+  q:"Will our resurrection bodies be physical?",
+  short:"<mark>Yes. God will raise His people bodily, free from decay and death.</mark>",
+  tags:["resurrection","body","eternity"],
+  places:["corinth"],
+  body:"<p>Paul answers a question about the body by asking readers to picture a seed. What grows looks different from what was planted, yet God gives each seed its own body (1 Corinthians 15:35–44).</p><p>A spiritual body is fitted for life by the Spirit. The risen Jesus invited His disciples to touch Him and ate fish in front of them (Luke 24:36–43). Paul calls Him the firstfruits of those who have died (1 Corinthians 15:20).</p>",
+  verses:[{"t":"What is sown is perishable; what is raised is imperishable.","r":"1 Corinthians 15:42"}],
+  timeline:[["c. AD 55","Paul answers objections in Corinth"],["Then","He describes the change at the last trumpet"]],
+  why:"Paul ends with a reason to keep serving. Because Christ rose, our labor in Him has a future.",
+  sources:[["1 Corinthians 15 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2015&version=NKJV"],["1 Corinthians 15 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-corinthians-15/"]]
+},
+{
+  id:"forgiveness",
+  topic:"doctrine",
+  book:"Ephesians",
+  year:61,
+  q:"What does it mean to forgive as God forgave us?",
+  short:"<mark>God’s mercy in Christ gives us the reason and pattern for releasing a personal debt.</mark>",
+  tags:["forgiveness","anger","kindness"],
+  places:["ephesus"],
+  body:"<p>Paul tells people who know anger to put away bitterness, slander and malice. In their place he calls for kindness and tenderhearted forgiveness (Ephesians 4:26–32).</p><p>Forgiveness leaves vengeance with God (Romans 12:19). Jesus also instructs disciples to confront sin and involve others when needed (Matthew 18:15–17). Telling the truth and seeking protection are consistent with mercy.</p>",
+  verses:[{"t":"Forgiving one another.","r":"Ephesians 4:32"}],
+  timeline:[["c. AD 61","Paul addresses anger and harmful speech"],["Then","He calls the church to walk in love in Ephesians 5:1–2"]],
+  why:"You can surrender revenge without pretending trust has already been restored.",
+  sources:[["Ephesians 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ephesians%204&version=NKJV"],["Ephesians 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ephesians-4/"]]
+},
+{
+  id:"abraham-isaac",
+  topic:"hard",
+  book:"Genesis",
+  year:-2050,
+  q:"Why did God ask Abraham to offer Isaac?",
+  short:"<mark>Genesis calls it a test of faith, and God Himself stopped Abraham and supplied a ram.</mark>",
+  tags:["Abraham","Isaac","Moriah"],
+  places:[],
+  body:"<p>The tension is especially sharp because God had promised descendants through Isaac (Genesis 21:12). Hebrews 11:17–19 says Abraham reasoned that God could even raise the dead.</p><p>The angel ordered Abraham to lay no hand on Isaac. Abraham saw the ram and offered it in his son’s place (Genesis 22:9–14). God explicitly forbids child sacrifice in Deuteronomy 12:31.</p>",
+  verses:[{"t":"God will provide for himself the lamb for a burnt offering.","r":"Genesis 22:8"}],
+  timeline:[["c. 2050 BC","Abraham and Isaac climb the mountain"],["Then","God spares Isaac and provides a ram"]],
+  why:"No one may use this unique test to justify harming a child.",
+  sources:[["Genesis 22 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2022&version=NKJV"],["Genesis 22 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-22/"]]
+},
+{
+  id:"uzzah-ark",
+  topic:"hard",
+  book:"2 Samuel",
+  year:-1003,
+  q:"Why did Uzzah die when he tried to steady the ark?",
+  short:"<mark>Touching the holy ark violated an explicit warning, and David later acknowledged a wider failure.</mark>",
+  tags:["Uzzah","ark","holiness"],
+  places:["jerusalem"],
+  body:"<p>The oxen stumbled as the ark rode on a new cart. Uzzah reached out and died beside it. David himself reacted with anger and fear (2 Samuel 6:1–10).</p><p>Numbers 4:15 warned against touching holy things. David later gathered the Levites and admitted that they had failed to seek God in the prescribed way. This time they carried the ark on their shoulders (1 Chronicles 15:11–15).</p>",
+  verses:[{"t":"God struck him down there because of his error.","r":"2 Samuel 6:7"}],
+  timeline:[["c. 1003 BC","The procession stops"],["Then","Three months later David brings the ark to Jerusalem"]],
+  why:"David learned to ask what God had commanded before trying again.",
+  sources:[["2 Samuel 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Samuel%206&version=NKJV"],["2 Samuel 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-samuel-6/"]]
+},
+{
+  id:"elisha-bears",
+  topic:"hard",
+  book:"2 Kings",
+  year:-850,
+  q:"Why did bears attack the youths who mocked Elisha?",
+  short:"<mark>The passage presents a public rejection of the Lord’s prophet followed by a severe judgment.</mark>",
+  tags:["Elisha","bears","Bethel"],
+  places:["bethel","jericho"],
+  body:"<p>Elisha had just taken up Elijah’s mantle, crossed the Jordan and brought healing to Jericho’s water by God’s word (2 Kings 2:13–22). On the road to Bethel a group came out to ridicule him.</p><p>Elisha pronounced a curse in the Lord’s name. Two bears mauled forty-two of them. The account gives neither their exact ages nor a death toll (2:23–25). It gives Christians no license to retaliate (Romans 12:14).</p>",
+  verses:[{"t":"Go up, you baldhead!","r":"2 Kings 2:23"}],
+  timeline:[["c. 850 BC","Elisha leaves Jericho"],["Then","The group mocks him near Bethel"]],
+  why:"Keep the severity of the story in view without adding details to make the victims seem more deserving.",
+  sources:[["2 Kings 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%202&version=NKJV"],["2 Kings 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-2/"]]
+},
+{
+  id:"psalm-babylon",
+  topic:"hard",
+  book:"Psalms",
+  year:-580,
+  q:"How can Psalm 137 speak of dashing babies against rocks?",
+  short:"<mark>The psalm gives voice to the anguish of exiles crying out for Babylon to face its own violence.</mark>",
+  tags:["lament","revenge","exile"],
+  places:["babylon","jerusalem"],
+  body:"<p>Captors demand a cheerful song from people mourning ruined Jerusalem. The singers remember Edom urging the destruction on and ask for Babylon to be repaid in kind (Psalm 137:1–9).</p><p>The final image is horrifying. Scripture records this appeal to justice without commanding us to carry it out. Paul tells believers to leave vengeance to God and feed a hungry enemy (Romans 12:19–21).</p>",
+  differ:{"views":[["A cry of anguish","Some stress how the psalm brings the raw grief of devastated families before God."],["A prophetic judgment","Others emphasize the announced downfall of Babylon and the reversal of its cruelty (Isaiah 13:16–19)."]],"unity":"We entrust judgment to God and follow Jesus in loving our enemies. Let us keep our unity in Christ (John 17:21, Ephesians 4:3, Romans 14)."},
+  verses:[{"t":"By the waters of Babylon.","r":"Psalm 137:1"}],
+  timeline:[["c. 580 BC","Exiles mourn Zion"],["Then","Their captors demand a song"]],
+  why:"We can bring the ugliest wounds to God in prayer and still obey Jesus’ call to love our enemies.",
+  sources:[["Psalm 137 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Psalms%20137&version=NKJV"],["Psalm 137 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/psalm-137/"]]
+},
+{
+  id:"proverbs-fool",
+  topic:"hard",
+  book:"Proverbs",
+  year:-700,
+  q:"Should I answer a fool or stay silent in Proverbs 26:4–5?",
+  short:"<mark>The two sayings warn against two different dangers in a foolish argument.</mark>",
+  tags:["wisdom","fool","speech"],
+  places:[],
+  body:"<p>Verse 4 warns that answering on a fool’s terms can make you just like him. If someone resorts to insults, returning the insult teaches everyone that mockery wins.</p><p>Verse 5 warns that silence can leave someone wise in his own eyes. A calm question that exposes a false assumption may be the most loving reply. The reasons attached to each command guide the choice.</p>",
+  verses:[{"t":"Lest you be like him yourself.","r":"Proverbs 26:4"}],
+  timeline:[["c. 700 BC","Hezekiah’s men copy Solomon’s proverbs (25:1)"],["Then","The collection pairs two warnings about answering fools"]],
+  why:"Before replying, ask whether your words will expose an error or simply repeat it.",
+  sources:[["Proverbs 26 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Proverbs%2026&version=NKJV"],["Proverbs 26 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/proverbs-26/"]]
+},
+{
+  id:"jeremiah-plans",
+  topic:"hard",
+  book:"Jeremiah",
+  year:-594,
+  q:"Does Jeremiah 29:11 promise me a prosperous life right now?",
+  short:"<mark>God promised a future to a displaced people who still faced a long exile.</mark>",
+  tags:["plans","prosperity","exiles"],
+  places:["babylon","jerusalem"],
+  body:"<p>Jeremiah sent a letter from Jerusalem telling the exiles to plant gardens, raise families and pray for Babylon. Prophets promising an easy way out were deceiving them (Jeremiah 29:1–9).</p><p>The promise of return follows a reference to seventy years (29:10–14). Many would spend their lives in Babylon. God’s faithfulness to His people could be trusted even while they waited.</p>",
+  verses:[{"t":"To give you a future and a hope.","r":"Jeremiah 29:11"}],
+  timeline:[["c. 594 BC","Jeremiah writes to Babylon"],["Then","The exiles are told to settle down and pray"]],
+  why:"This verse gives us reason to trust the One who keeps His promises. It supplies no deadline for a new job or an end to hardship.",
+  sources:[["Jeremiah 29 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Jeremiah%2029&version=NKJV"],["Jeremiah 29 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/jeremiah-29/"]]
+},
+{
+  id:"judge-not",
+  topic:"hard",
+  book:"Matthew",
+  year:28,
+  q:"Does “Judge not” mean I can never correct someone?",
+  short:"<mark>Jesus requires us to confront our own sin before trying to help a brother.</mark>",
+  tags:["judgment","hypocrisy","speck"],
+  places:[],
+  body:"<p>Picture someone with a plank jutting from his eye offering to remove a speck from yours. Jesus exposes the absurdity of demanding a standard we excuse ourselves from meeting (Matthew 7:1–4).</p><p>Verse 5 ends with the speck being removed. Later Jesus tells us to recognize false prophets by their fruit (7:15–20). His warning leaves room for careful discernment and humble help.</p>",
+  verses:[{"t":"First take the log out of your own eye.","r":"Matthew 7:5"}],
+  timeline:[["c. AD 28","Jesus warns against hypocrisy"],["Then","He teaches how to recognize false prophets"]],
+  why:"Before correcting someone, confess where you need the very mercy you are about to offer.",
+  sources:[["Matthew 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%207&version=NKJV"],["Matthew 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-7/"]]
+},
+{
+  id:"hate-family",
+  topic:"hard",
+  book:"Luke",
+  year:29,
+  q:"Why does Jesus say a disciple must hate his family?",
+  short:"<mark>Jesus demands first allegiance, even above family loyalties and our own lives.</mark>",
+  tags:["discipleship","family","hate"],
+  places:[],
+  body:"<p>Matthew 10:37 expresses the comparison directly. Anyone who loves father or mother more than Jesus is unworthy of Him. Jesus also rebuked people who used religion to avoid supporting parents (Mark 7:9–13).</p><p>In Luke 14:25–33 Jesus asks a crowd to count the cost like a builder planning a tower. Following Him may cost family approval. It never excuses cruelty toward relatives.</p>",
+  verses:[{"t":"He cannot be my disciple.","r":"Luke 14:26"}],
+  timeline:[["c. AD 29","Jesus turns to the crowds"],["Then","He gives two examples of counting the cost"]],
+  why:"We can honor parents and still refuse a demand to abandon Christ.",
+  sources:[["Luke 14 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2014&version=NKJV"],["Luke 14 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-14/"]]
+},
+{
+  id:"rich-ruler",
+  topic:"hard",
+  book:"Mark",
+  year:29,
+  q:"Must every Christian sell everything like the rich young ruler?",
+  short:"<mark>Jesus really required this man to sell his possessions, and He requires every disciple to put Him first.</mark>",
+  tags:["wealth","rich ruler","discipleship"],
+  places:[],
+  body:"<p>Mark says Jesus looked at the man and loved him before giving this command. The man’s sorrow revealed what he could not bear to release (Mark 10:17–22).</p><p>Jesus then warned all the disciples how hard it is for the rich to enter the kingdom. Paul tells wealthy believers to place their hope in God and share generously (1 Timothy 6:17–19).</p>",
+  verses:[{"t":"Sell all that you have and give to the poor.","r":"Mark 10:21"}],
+  timeline:[["c. AD 29","The man walks away sorrowful"],["Then","Jesus teaches about wealth and salvation"]],
+  why:"The harder question may be what I would refuse to give up if Jesus asked.",
+  sources:[["Mark 10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%2010&version=NKJV"],["Mark 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-10/"]]
+},
+{
+  id:"sword-peace",
+  topic:"hard",
+  book:"Matthew",
+  year:28,
+  q:"Why did the Prince of Peace say He came to bring a sword?",
+  short:"<mark>Jesus warned that loyalty to Him would divide even households.</mark>",
+  tags:["peace","sword","mission"],
+  places:[],
+  body:"<p>Read the next sentences. Jesus describes family members turning against one another and asks disciples to love Him above their closest relations (Matthew 10:35–39). Luke’s parallel uses the word division (Luke 12:51–53).</p><p>Earlier in the same chapter Jesus tells His messengers to offer peace and flee persecution (Matthew 10:12–14, 23). The sword describes conflict they will face, without authorizing violence.</p>",
+  verses:[{"t":"I have not come to bring peace, but a sword.","r":"Matthew 10:34"}],
+  timeline:[["c. AD 28","Jesus sends out the Twelve"],["Then","He warns of opposition at home"]],
+  why:"A peaceful witness may still meet hostility. We need neither provoke it nor abandon Jesus to avoid it.",
+  sources:[["Matthew 10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%2010&version=NKJV"],["Matthew 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-10/"]]
+},
+{
+  id:"faith-mountains",
+  topic:"hard",
+  book:"Mark",
+  year:30,
+  q:"Does Mark 11:24 guarantee anything I ask for in faith?",
+  short:"<mark>Jesus calls us to trust God boldly in prayer while submitting to His will.</mark>",
+  tags:["prayer","faith","mountains"],
+  places:["jerusalem","bethany"],
+  body:"<p>The disciples marveled at a withered fig tree. Jesus directed their attention to God and taught them to pray with confidence. He immediately addressed their duty to forgive (Mark 11:20–25).</p><p>In Gethsemane Jesus affirmed His Father’s power, asked for the cup to pass and submitted to His Father’s will (Mark 14:36). First John 5:14 likewise connects confidence with asking according to God’s will.</p>",
+  verses:[{"t":"Believe that you have received it, and it will be yours.","r":"Mark 11:24"}],
+  timeline:[["c. AD 30","Peter notices the withered tree"],["Then","Jesus teaches about prayer and forgiveness"]],
+  why:"An unanswered request alone gives us no warrant to accuse a grieving believer of weak faith.",
+  sources:[["Mark 11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%2011&version=NKJV"],["Mark 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-11/"]]
+},
+{
+  id:"thorn-flesh",
+  topic:"hard",
+  book:"2 Corinthians",
+  year:56,
+  q:"What was Paul’s thorn in the flesh, and why did it remain?",
+  short:"<mark>Paul leaves the thorn unnamed but tells us it guarded him from pride and displayed Christ’s power.</mark>",
+  tags:["Paul","thorn","weakness"],
+  places:["corinth"],
+  body:"<p>After describing extraordinary revelations, Paul calls the thorn a messenger of Satan. He pleaded three times for its removal (2 Corinthians 12:1–8).</p><p>The Lord answered with sufficient grace. Paul could speak gladly of weakness because Christ’s power rested on him, even as he continued to face insults, hardships and persecution (12:9–10).</p>",
+  differ:{"views":[["Physical affliction","Some connect the thorn with the bodily illness Paul mentions in Galatians 4:13–15."],["Opposition","Others point to persecution and the hostile messengers described in 2 Corinthians 11:13–15."]],"unity":"Whatever the thorn was, we depend together on the grace of Jesus. Let us keep our unity in Christ (John 17:21, Ephesians 4:3, Romans 14)."},
+  verses:[{"t":"My grace is sufficient for you.","r":"2 Corinthians 12:9"}],
+  timeline:[["c. AD 56","Paul recounts his repeated prayers"],["Then","He tells Corinth how Christ answered"]],
+  why:"Paul prayed for relief without shame. Continued weakness did not mean Christ had abandoned him.",
+  sources:[["2 Corinthians 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Corinthians%2012&version=NKJV"],["2 Corinthians 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-corinthians-12/"]]
+},
+{
+  id:"genealogy-women",
+  topic:"gospels",
+  book:"Matthew",
+  year:-5,
+  q:"Why does Matthew name women in Jesus’ genealogy?",
+  short:"<mark>Their stories show how God kept His promise to Abraham and David through unexpected families.</mark>",
+  tags:["Tamar","Rahab","Ruth","genealogy"],
+  places:["bethlehem"],
+  body:"<p>Matthew names Tamar, Rahab and Ruth, then identifies Solomon’s mother through Uriah (Matthew 1:3–6). That wording recalls David’s wrongdoing even in a royal family line (2 Samuel 11).</p><p>Ruth came from Moab and joined herself to Israel’s God (Ruth 1:16). At the end of the list Matthew changes his pattern and identifies Mary as the mother of Jesus (Matthew 1:16–18).</p>",
+  verses:[{"t":"Boaz the father of Obed by Ruth.","r":"Matthew 1:5"}],
+  timeline:[["c. 5 BC","Matthew traces David’s line"],["Then","The genealogy reaches Mary and Jesus"]],
+  why:"Family shame and foreign ancestry posed no obstacle to God’s faithfulness.",
+  sources:[["Matthew 1 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%201&version=NKJV"],["Matthew 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-1/"]]
+},
+{
+  id:"magi",
+  topic:"gospels",
+  book:"Matthew",
+  year:-4,
+  q:"Were three wise men at the manger on the night Jesus was born?",
+  short:"<mark>Matthew names three kinds of gifts but gives neither the number of visitors nor the exact night.</mark>",
+  tags:["wise men","star","gifts"],
+  places:["jerusalem","bethlehem"],
+  body:"<p>Luke describes shepherds finding a baby in a manger (Luke 2:8–16). Matthew’s travelers from the east arrive in Jerusalem after Jesus’ birth and later enter a house in Bethlehem (Matthew 2:1–11).</p><p>Herod learned when the star appeared and used a two-year age range in his order (2:7, 16). His murderous precaution does not establish the child’s precise age when the travelers arrived.</p>",
+  verses:[{"t":"They offered him gifts, gold and frankincense and myrrh.","r":"Matthew 2:11"}],
+  timeline:[["c. 4 BC","The visitors ask about a king"],["Then","They worship Jesus and take another road home"]],
+  why:"The detail Matthew stresses is the contrast between outsiders who worship and a king who plots.",
+  sources:[["Matthew 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%202&version=NKJV"],["Matthew 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-2/"]]
+},
+{
+  id:"egypt-flight",
+  topic:"gospels",
+  book:"Matthew",
+  year:-4,
+  q:"How does Jesus’ flight to Egypt fulfill Hosea 11:1?",
+  short:"<mark>Matthew shows the Son retracing the path of Israel, the people God called His son.</mark>",
+  tags:["Hosea","Egypt","Joseph"],
+  places:["bethlehem","nazareth"],
+  body:"<p>Hosea looks back to the exodus and grieves that Israel turned to idols (Hosea 11:1–4). Matthew knows this history and applies its pattern to Jesus, whom Joseph took to Egypt to escape Herod.</p><p>After Herod died, God called the family back (Matthew 2:13–23). In the wilderness Jesus later obeyed the very commands Israel had struggled to keep (Matthew 4:1–11).</p>",
+  verses:[{"t":"Out of Egypt I called my son.","r":"Matthew 2:15"}],
+  timeline:[["c. 4 BC","Joseph takes the child to Egypt"],["Then","The family returns and settles in Nazareth"]],
+  why:"Reading Hosea alongside Matthew lets us see how the faithful Son carries Israel’s story forward.",
+  sources:[["Matthew 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%202&version=NKJV"],["Matthew 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-2/"]]
+},
+{
+  id:"john-lamb",
+  topic:"gospels",
+  book:"John",
+  year:27,
+  q:"Why did John call Jesus the Lamb of God?",
+  short:"<mark>John identified Jesus as God’s provision for removing the world’s sin.</mark>",
+  tags:["John the Baptist","lamb","sin"],
+  places:["jordan-river"],
+  body:"<p>John was baptizing when he pointed away from himself to the One coming after him (John 1:19–34). Isaiah had described a servant led like a lamb who would bear the sins of many (Isaiah 53:7–12).</p><p>Other passages deepen the picture. Paul calls Christ our Passover (1 Corinthians 5:7), and Revelation 5:9 celebrates the Lamb who purchased people from every nation by His blood.</p>",
+  verses:[{"t":"The Lamb of God.","r":"John 1:29"}],
+  timeline:[["c. AD 27","John identifies Jesus"],["Then","Two disciples begin following Him"]],
+  why:"John’s title tells us what we need Jesus to do about our guilt.",
+  sources:[["John 1 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%201&version=NKJV"],["John 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-1/"]]
+},
+{
+  id:"andrew",
+  topic:"gospels",
+  book:"John",
+  year:27,
+  q:"How did Simon Peter first meet Jesus?",
+  short:"<mark>Andrew went to find his brother and brought him to Jesus.</mark>",
+  tags:["Andrew","Peter","witness"],
+  places:[],
+  body:"<p>Two disciples heard John the Baptist identify Jesus as the Lamb. They followed Jesus and spent the rest of the day with Him. One was Andrew (John 1:35–40).</p><p>Andrew shared his discovery with Simon. Jesus looked at Simon and gave him the name Cephas (1:41–42). Mark 1:16–18 describes the further call to leave their nets and follow Him.</p>",
+  verses:[{"t":"We have found the Messiah.","r":"John 1:41"}],
+  timeline:[["c. AD 27","Andrew spends time with Jesus"],["Then","He introduces Simon to Him"]],
+  why:"A quiet invitation from a brother stands near the beginning of Peter’s public ministry.",
+  sources:[["John 1 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%201&version=NKJV"],["John 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-1/"]]
+},
+{
+  id:"nazareth-rejection",
+  topic:"gospels",
+  book:"Luke",
+  year:28,
+  q:"Why did the people of Nazareth turn against Jesus?",
+  short:"<mark>Jesus challenged their expectation of special treatment by recalling God’s mercy to outsiders.</mark>",
+  tags:["Isaiah","Elijah","Elisha"],
+  places:["nazareth","sidon"],
+  body:"<p>The synagogue initially marveled at His gracious words. Jesus anticipated a demand that He repeat the works reported from Capernaum (Luke 4:16–24).</p><p>He recalled a widow near Sidon who received Elijah and Naaman the Syrian whom God cleansed through Elisha (1 Kings 17, 2 Kings 5). Anger replaced admiration, and the crowd drove Jesus out (Luke 4:25–30).</p>",
+  verses:[{"t":"All in the synagogue were filled with wrath.","r":"Luke 4:28"}],
+  timeline:[["c. AD 28","Jesus reads Isaiah"],["Then","His neighbors drive Him out"]],
+  why:"How do we respond when God gives a blessing we wanted to someone we consider an outsider?",
+  sources:[["Luke 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%204&version=NKJV"],["Luke 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-4/"]]
+},
+{
+  id:"fish-catch",
+  topic:"gospels",
+  book:"Luke",
+  year:28,
+  q:"Why did Peter ask Jesus to leave after the great catch of fish?",
+  short:"<mark>The catch made Peter conscious of his own sin in the presence of the Lord.</mark>",
+  tags:["Peter","boats","disciples"],
+  places:["sea-of-galilee"],
+  body:"<p>Simon had worked through the night without success. At Jesus’ word he let the nets down again. The catch was so heavy that partners came to help and both boats began to sink (Luke 5:1–7).</p><p>Peter fell at Jesus’ knees. Jesus answered his fear with a new calling, and the fishermen left the boats behind to follow Him (5:8–11).</p>",
+  verses:[{"t":"I am a sinful man, O Lord.","r":"Luke 5:8"}],
+  timeline:[["c. AD 28","The nets begin to break"],["Then","Jesus calls Simon to gather people"]],
+  why:"Jesus already knew the truth Peter confessed and still called him into service.",
+  sources:[["Luke 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%205&version=NKJV"],["Luke 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-5/"]]
+},
+{
+  id:"matthew-table",
+  topic:"gospels",
+  book:"Mark",
+  year:28,
+  q:"Why did Jesus eat with tax collectors and sinners?",
+  short:"<mark>Jesus came to call sinners to repentance, just as a physician goes to the sick.</mark>",
+  tags:["Levi","tax collectors","meals"],
+  places:["capernaum"],
+  body:"<p>Jesus called Levi from his tax booth. A meal followed with many other tax collectors and sinners among the guests. Religious critics asked the disciples why their Teacher kept such company (Mark 2:13–16).</p><p>Jesus answered with the image of a doctor. Luke 5:31–32 makes the aim clear. The welcome extended at the table was an invitation to turn to God.</p>",
+  verses:[{"t":"Those who are well have no need of a physician.","r":"Mark 2:17"}],
+  timeline:[["c. AD 28","Levi leaves his booth"],["Then","Jesus answers criticism at the meal"]],
+  why:"We can extend hospitality to someone who has yet to put their life in order.",
+  sources:[["Mark 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%202&version=NKJV"],["Mark 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-2/"]]
+},
+{
+  id:"twelve-number",
+  topic:"gospels",
+  book:"Luke",
+  year:28,
+  q:"Why did Jesus choose twelve apostles?",
+  short:"<mark>The number recalls Israel’s twelve tribes, and Jesus gave these men a distinctive mission.</mark>",
+  tags:["apostles","prayer","tribes"],
+  places:[],
+  body:"<p>After a night in prayer Jesus chose twelve from a larger group of disciples (Luke 6:12–16). Mark 3:14–15 describes their first responsibilities, being with Jesus and going out to preach with His authority.</p><p>Jesus later linked their future service explicitly to the twelve tribes (Luke 22:28–30). After Judas died, the disciples sought a witness of the resurrection to take his place (Acts 1:21–26).</p>",
+  verses:[{"t":"He called his disciples and chose from them twelve.","r":"Luke 6:13"}],
+  timeline:[["c. AD 28","Jesus spends the night in prayer"],["Then","He names the apostles"]],
+  why:"Their witness began with time spent in the company of Jesus.",
+  sources:[["Luke 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%206&version=NKJV"],["Luke 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-6/"]]
+},
+{
+  id:"poor-spirit",
+  topic:"gospels",
+  book:"Matthew",
+  year:28,
+  q:"Who are the poor in spirit?",
+  short:"<mark>They are people who recognize their need before God and have no spiritual wealth to boast of.</mark>",
+  tags:["Beatitudes","humility","kingdom"],
+  places:[],
+  body:"<p>Jesus opens the Sermon on the Mount by promising the kingdom to the poor in spirit. Isaiah 66:2 likewise describes God looking with favor on a humble person who trembles at His word.</p><p>The tax collector in Luke 18:9–14 illustrates that posture. He asks for mercy while the other man recites his accomplishments. Jesus says the one asking for mercy went home justified.</p>",
+  verses:[{"t":"Blessed are the poor in spirit.","r":"Matthew 5:3"}],
+  timeline:[["c. AD 28","Jesus sits down to teach"],["Then","He describes those who mourn and the meek"]],
+  why:"A person who comes to God empty-handed is ready to receive a gift.",
+  sources:[["Matthew 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%205&version=NKJV"],["Matthew 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-5/"]]
+},
+{
+  id:"salt-light",
+  topic:"gospels",
+  book:"Matthew",
+  year:28,
+  q:"How can we let our light shine without showing off?",
+  short:"<mark>Jesus asks whose praise we want when people see our good works.</mark>",
+  tags:["salt","light","witness"],
+  places:[],
+  body:"<p>In Matthew 5:13–16 a lamp belongs on a stand because people need its light. The intended result is that witnesses praise the Father.</p><p>In Matthew 6:1–4 Jesus warns about giving to win admiration. Generosity can be visible when it helps others, and secret giving can train our hearts to live without applause.</p>",
+  verses:[{"t":"Let your light shine before others.","r":"Matthew 5:16"}],
+  timeline:[["c. AD 28","Jesus compares disciples to light"],["Then","He warns about performing for praise"]],
+  why:"Would I still give if the recipient never learned my name?",
+  sources:[["Matthew 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%205&version=NKJV"],["Matthew 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-5/"]]
+},
+{
+  id:"lords-prayer",
+  topic:"gospels",
+  book:"Matthew",
+  year:28,
+  q:"Why did Jesus teach us to ask for daily bread?",
+  short:"<mark>He taught His disciples to bring ordinary needs to their Father one day at a time.</mark>",
+  tags:["prayer","Father","daily bread"],
+  places:[],
+  body:"<p>The prayer begins with God’s name, kingdom and will. Then Jesus gives us words for food, forgiveness and protection (Matthew 6:9–13). Bodily needs belong in prayer.</p><p>Later Jesus points to birds fed by the Father and warns against borrowing tomorrow’s worries (6:25–34). Notice the plural in the prayer. We ask for bread for others as well as ourselves.</p>",
+  verses:[{"t":"Give us this day our daily bread.","r":"Matthew 6:11"}],
+  timeline:[["c. AD 28","Jesus teaches His disciples to pray"],["Then","He addresses anxiety about necessities"]],
+  why:"Praying for our bread may prompt me to share what is in my cupboard.",
+  sources:[["Matthew 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%206&version=NKJV"],["Matthew 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-6/"]]
+},
+{
+  id:"enemy-love",
+  topic:"gospels",
+  book:"Matthew",
+  year:28,
+  q:"How did Jesus tell us to love our enemies?",
+  short:"<mark>He gave concrete commands to do good and pray for people who mistreat us.</mark>",
+  tags:["love","enemies","persecution"],
+  places:[],
+  body:"<p>Jesus points to sunshine and rain given to the righteous and unrighteous alike (Matthew 5:43–48). The Father’s generosity supplies a pattern for His children.</p><p>Romans 12:17–21 applies the command to hunger, thirst and revenge. We can meet a real need while leaving judgment to God. Paul also recognizes limits to the peace one person can secure (verse 18).</p>",
+  verses:[{"t":"Love your enemies and pray for those who persecute you.","r":"Matthew 5:44"}],
+  timeline:[["c. AD 28","Jesus addresses retaliation"],["Then","He calls His hearers to pray for persecutors"]],
+  why:"A first act of love can be praying for an enemy’s repentance while maintaining a safe boundary.",
+  sources:[["Matthew 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%205&version=NKJV"],["Matthew 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-5/"]]
+},
+{
+  id:"centurion",
+  topic:"gospels",
+  book:"Luke",
+  year:28,
+  q:"What amazed Jesus about the centurion’s faith?",
+  short:"<mark>The officer trusted that Jesus could heal by a word from a distance.</mark>",
+  tags:["centurion","faith","authority"],
+  places:["capernaum"],
+  body:"<p>Local elders considered the centurion worthy because he had helped build their synagogue. The officer himself sent friends to say he felt unworthy to receive Jesus under his roof (Luke 7:1–7).</p><p>He knew from military life that a command could take effect beyond the commander’s immediate presence. He trusted Jesus to speak with that kind of authority over sickness (7:8–10).</p>",
+  verses:[{"t":"Not even in Israel have I found such faith.","r":"Luke 7:9"}],
+  timeline:[["c. AD 28","The elders plead for the servant"],["Then","Messengers return to find him well"]],
+  why:"Faith rests on the authority of Christ even when we have no merit to offer.",
+  sources:[["Luke 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%207&version=NKJV"],["Luke 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-7/"]]
+},
+{
+  id:"sower",
+  topic:"gospels",
+  book:"Mark",
+  year:28,
+  q:"What do the four soils in the parable of the sower represent?",
+  short:"<mark>They picture four responses to the same word of God.</mark>",
+  tags:["soil","seed","parable"],
+  places:["sea-of-galilee"],
+  body:"<p>On the path the word is taken away. Rocky ground receives it joyfully but gives it no root when trouble comes (Mark 4:13–17). Quick enthusiasm alone cannot tell us whether seed will bear fruit.</p><p>Thorns are cares, deceptive riches and competing desires. Good soil describes people who hear, welcome the word and bear fruit in differing amounts (4:18–20).</p>",
+  verses:[{"t":"The sower sows the word.","r":"Mark 4:14"}],
+  timeline:[["c. AD 28","Jesus teaches from a boat"],["Then","He explains the soils to His followers"]],
+  why:"Which ordinary concern is crowding out a word of Scripture I already know?",
+  sources:[["Mark 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%204&version=NKJV"],["Mark 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-4/"]]
+},
+{
+  id:"jairus-delay",
+  topic:"gospels",
+  book:"Mark",
+  year:28,
+  q:"Why did Jesus stop for a woman while Jairus’s daughter was dying?",
+  short:"<mark>Jesus brought the woman’s healing into the open and called Jairus to trust Him even after news of death.</mark>",
+  tags:["Jairus","daughter","healing"],
+  places:[],
+  body:"<p>The woman had suffered for twelve years. She touched Jesus’ garment, felt the change and tried to remain unnoticed. Jesus listened to her whole story and addressed her as daughter (Mark 5:25–34).</p><p>While He spoke, messengers announced the girl’s death. Jesus went on to take the twelve-year-old by the hand and raise her (5:35–43). Neither daughter was beyond His care.</p>",
+  verses:[{"t":"Do not fear, only believe.","r":"Mark 5:36"}],
+  timeline:[["c. AD 28","Jesus speaks peace to the woman"],["Then","He raises Jairus’s daughter"]],
+  why:"The story gives us reason to trust Christ with delays we cannot explain without promising the same outcome in every illness.",
+  sources:[["Mark 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%205&version=NKJV"],["Mark 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-5/"]]
+},
+{
+  id:"loaves",
+  topic:"gospels",
+  book:"John",
+  year:29,
+  q:"Why did Jesus have the disciples gather the leftovers after feeding five thousand?",
+  short:"<mark>Jesus explicitly told them to gather the fragments so nothing would be lost.</mark>",
+  tags:["loaves","fish","bread"],
+  places:["bethsaida"],
+  body:"<p>Andrew had found a boy with five barley loaves and two fish. After Jesus gave thanks and distributed the food, the people ate as much as they wanted (John 6:5–11).</p><p>The fragments filled twelve baskets. Later Jesus asked His disciples to remember the basket counts when they worried about bread (Mark 8:14–21). They had handled the evidence of His provision.</p>",
+  verses:[{"t":"That nothing may be lost.","r":"John 6:12"}],
+  timeline:[["c. AD 29","The crowd eats its fill"],["Then","The disciples gather twelve baskets"]],
+  why:"Abundant provision and careful stewardship belong together in this meal.",
+  sources:[["John 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%206&version=NKJV"],["John 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-6/"]]
+},
+{
+  id:"peter-water",
+  topic:"gospels",
+  book:"Matthew",
+  year:29,
+  q:"What happened when Peter began to sink?",
+  short:"<mark>Peter cried out to Jesus, who immediately took his hand.</mark>",
+  tags:["Peter","water","fear"],
+  places:["sea-of-galilee"],
+  body:"<p>Peter stepped out only after Jesus invited him. He walked toward Jesus, noticed the strength of the wind and became afraid (Matthew 14:25–30).</p><p>Jesus caught him before asking about his doubt. When they entered the boat the wind stopped and the disciples worshiped Jesus as God’s Son (14:31–33).</p>",
+  verses:[{"t":"Lord, save me.","r":"Matthew 14:30"}],
+  timeline:[["c. AD 29","Peter steps onto the water"],["Then","Jesus takes his hand"]],
+  why:"Even a frightened disciple can pray a three-word prayer to the right Person.",
+  sources:[["Matthew 14 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%2014&version=NKJV"],["Matthew 14 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-14/"]]
+},
+{
+  id:"bread-life",
+  topic:"gospels",
+  book:"John",
+  year:29,
+  q:"What did Jesus mean by calling Himself the bread of life?",
+  short:"<mark>Jesus offers Himself as the source of lasting life to those who come and believe.</mark>",
+  tags:["bread","manna","faith"],
+  places:["capernaum"],
+  body:"<p>The crowd wanted another meal and recalled manna in the wilderness. Jesus directed them to the Father who gives true bread from heaven (John 6:26–34).</p><p>In verse 35 coming to Him answers hunger and believing answers thirst. Later He speaks of giving His flesh for the life of the world (6:51), pointing toward His death.</p>",
+  differ:{"views":[["Receiving by faith","Many read eating and drinking in verses 53–58 as vivid language for believing in the crucified Son."],["The Lord’s Supper","Others also hear an anticipation of believers receiving Christ in Communion."]],"unity":"We share one hope in Jesus, who gave His life for the world. Let us keep our unity in Christ (John 17:21, Ephesians 4:3, Romans 14)."},
+  verses:[{"t":"I am the bread of life.","r":"John 6:35"}],
+  timeline:[["c. AD 29","The crowd seeks Jesus after the feeding"],["Then","Jesus teaches in Capernaum"]],
+  why:"What am I asking Jesus to give me that has become more important to me than Jesus Himself?",
+  sources:[["John 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%206&version=NKJV"],["John 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-6/"]]
+},
+{
+  id:"petermessiah",
+  topic:"gospels",
+  book:"Matthew",
+  year:29,
+  q:"How could Peter confess Jesus as Christ and then rebuke Him?",
+  short:"<mark>Peter recognized the Messiah but resisted the suffering Jesus said His mission required.</mark>",
+  tags:["Peter","Messiah","cross"],
+  places:["caesarea-philippi"],
+  body:"<p>Near Caesarea Philippi, Peter identified Jesus as the Christ and Son of the living God. Jesus credited the Father with revealing this to him (Matthew 16:13–17).</p><p>When Jesus described His death and resurrection, Peter tried to stop Him. Jesus exposed the human thinking behind the objection and called His followers to take up their crosses (16:21–26).</p>",
+  verses:[{"t":"You are the Christ.","r":"Matthew 16:16"}],
+  timeline:[["c. AD 29","Peter confesses Jesus’ identity"],["Then","He objects to the prediction of suffering"]],
+  why:"A correct title for Jesus must be joined to a willingness to follow the path He chooses.",
+  sources:[["Matthew 16 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%2016&version=NKJV"],["Matthew 16 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-16/"]]
+},
+{
+  id:"transfiguration",
+  topic:"gospels",
+  book:"Luke",
+  year:29,
+  q:"What did Moses and Elijah discuss with Jesus at the transfiguration?",
+  short:"<mark>They spoke of the departure Jesus would accomplish at Jerusalem.</mark>",
+  tags:["Moses","Elijah","glory"],
+  places:[],
+  body:"<p>Shortly after predicting His suffering, Jesus took Peter, John and James up a mountain to pray. His appearance changed, and Moses and Elijah appeared in glory (Luke 9:22–31).</p><p>The conversation about His departure connects glory with the coming cross. When Peter proposed three shelters, the Father singled out His Son as the One they must hear (9:32–36).</p>",
+  verses:[{"t":"This is my Son, my Chosen One; listen to him!","r":"Luke 9:35"}],
+  timeline:[["c. AD 29","Jesus prays on the mountain"],["Then","The disciples hear the Father"]],
+  why:"The sight of glory confirms the words about suffering that the disciples found hard to accept.",
+  sources:[["Luke 9 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%209&version=NKJV"],["Luke 9 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-9/"]]
+},
+{
+  id:"good-samaritan",
+  topic:"gospels",
+  book:"Luke",
+  year:29,
+  q:"How did the good Samaritan change the lawyer’s question?",
+  short:"<mark>Jesus turned a request to define a neighbor into a call to become one.</mark>",
+  tags:["neighbor","mercy","parable"],
+  places:["jerusalem","jericho"],
+  body:"<p>The lawyer asked whom he had to love. Jesus described a man stripped and left half dead on the road from Jerusalem to Jericho. A priest and a Levite passed by (Luke 10:25–32).</p><p>The Samaritan approached, treated the wounds, arranged transport and paid for lodging. Jesus asked which traveler acted as a neighbor. The lawyer could identify him by the mercy he showed (10:33–37).</p>",
+  verses:[{"t":"You go, and do likewise.","r":"Luke 10:37"}],
+  timeline:[["c. AD 29","A lawyer asks about eternal life"],["Then","Jesus sends him to practice mercy"]],
+  why:"Neighbor love begins by moving toward a need, even across a boundary of distrust.",
+  sources:[["Luke 10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2010&version=NKJV"],["Luke 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-10/"]]
+},
+{
+  id:"martha-mary",
+  topic:"gospels",
+  book:"Luke",
+  year:29,
+  q:"Was Martha wrong to serve while Mary listened?",
+  short:"<mark>Jesus corrected Martha’s anxious distraction and defended Mary’s choice to listen.</mark>",
+  tags:["Martha","Mary","service"],
+  places:[],
+  body:"<p>Martha welcomed Jesus into her home. As the work multiplied she asked Jesus to order her sister away from His feet to help (Luke 10:38–40).</p><p>Jesus gently named Martha’s many worries. He refused to take away Mary’s opportunity to hear His word. John 12:2 later describes Martha serving at another meal without a hint of rebuke.</p>",
+  verses:[{"t":"Mary has chosen the good portion.","r":"Luke 10:42"}],
+  timeline:[["c. AD 29","Martha welcomes Jesus"],["Then","Jesus defends Mary’s place as a learner"]],
+  why:"When serving makes us resent someone else’s attention to Jesus, it is time to listen again.",
+  sources:[["Luke 10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2010&version=NKJV"],["Luke 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-10/"]]
+},
+{
+  id:"elder-son",
+  topic:"gospels",
+  book:"Luke",
+  year:29,
+  q:"Why does the prodigal son’s story end with the older brother outside?",
+  short:"<mark>Jesus leaves His critics facing the same invitation to rejoice over a repentant sinner.</mark>",
+  tags:["prodigal","elder brother","grace"],
+  places:[],
+  body:"<p>Religious leaders had complained that Jesus ate with sinners (Luke 15:1–2). After the lost sheep and coin are found, each celebration prepares us for the feast when the younger son returns.</p><p>The older brother resents his father’s generosity and refuses to enter. His father goes out and pleads with him. Jesus ends before telling us whether he joins the feast (15:25–32).</p>",
+  verses:[{"t":"He was angry and refused to go in.","r":"Luke 15:28"}],
+  timeline:[["c. AD 29","The father welcomes the younger son"],["Then","He goes out to plead with the older son"]],
+  why:"Can I celebrate God’s mercy toward someone whose sins have cost me something?",
+  sources:[["Luke 15 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2015&version=NKJV"],["Luke 15 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-15/"]]
+},
+{
+  id:"thomas",
+  topic:"gospels",
+  book:"John",
+  year:30,
+  q:"How did Jesus respond to Thomas’s doubts about the resurrection?",
+  short:"<mark>Jesus invited Thomas to examine His wounds and called him to believe.</mark>",
+  tags:["Thomas","doubt","resurrection"],
+  places:["jerusalem"],
+  body:"<p>Thomas missed Jesus’ first visit to the gathered disciples and refused to rely on their report. Eight days later Jesus came through closed doors and addressed his specific objections (John 20:19–27).</p><p>John records Thomas’s confession without saying whether he touched the wounds. Jesus blessed future believers who would trust the testimony now preserved in this Gospel (20:28–31).</p>",
+  verses:[{"t":"My Lord and my God!","r":"John 20:28"}],
+  timeline:[["c. AD 30","Thomas hears the disciples’ report"],["Then","He encounters the risen Christ"]],
+  why:"John wrote so readers who were never in that room could believe and receive life.",
+  sources:[["John 20 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2020&version=NKJV"],["John 20 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-20/"]]
+},
+{
+  id:"abram-call",
+  topic:"history",
+  book:"Genesis",
+  year:-2091,
+  q:"Why did God call Abram away from home?",
+  short:"<mark>God promised to make a nation from Abram and bless all families of the earth through him.</mark>",
+  tags:["Abraham","promise","nations"],
+  places:["haran","shechem"],
+  body:"<p>Abram left Haran with Sarai and Lot before he possessed the land or had the promised child (Genesis 11:30–12:5). At Shechem God spoke of giving the land to his descendants.</p><p>Abram responded by building an altar (12:6–9). Paul later explains the promise of blessing to the nations in light of the gospel of Christ (Galatians 3:8–14).</p>",
+  verses:[{"t":"I will bless you and make your name great.","r":"Genesis 12:2"}],
+  timeline:[["c. 2091 BC","Abram leaves Haran"],["Then","God renews His promise at Shechem"]],
+  why:"From the beginning God’s choice of one family looked toward blessing people far beyond it.",
+  sources:[["Genesis 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2012&version=NKJV"],["Genesis 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-12/"]]
+},
+{
+  id:"jacob-name",
+  topic:"history",
+  book:"Genesis",
+  year:-1900,
+  q:"Why was Jacob given the name Israel?",
+  short:"<mark>The new name marked his struggle with God and men on the night before meeting Esau.</mark>",
+  tags:["Jacob","Israel","Esau"],
+  places:["peniel"],
+  body:"<p>Jacob feared his brother’s approach, prayed for rescue and sent gifts ahead (Genesis 32:6–21). Left alone, he wrestled until daybreak and refused to let go without a blessing.</p><p>The One who touched Jacob’s hip gave him a new name. Jacob called the place Peniel and walked away limping (32:22–32). Hosea 12:3–5 recalls his tears and plea for favor.</p>",
+  verses:[{"t":"Your name shall no longer be called Jacob.","r":"Genesis 32:28"}],
+  timeline:[["c. 1900 BC","Jacob wrestles through the night"],["Then","He meets Esau with a limp"]],
+  why:"The man who struggled for a blessing left with a permanent reminder of dependence.",
+  sources:[["Genesis 32 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2032&version=NKJV"],["Genesis 32 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-32/"]]
+},
+{
+  id:"burning-bush",
+  topic:"history",
+  book:"Exodus",
+  year:-1446,
+  q:"How did God answer Moses’ question “Who am I?”",
+  short:"<mark>God promised His own presence with Moses.</mark>",
+  tags:["Moses","Horeb","calling"],
+  places:["mount-sinai"],
+  body:"<p>At Horeb the Lord called Moses by name from a bush that burned without being consumed. He had seen Israel’s oppression and was sending Moses to Pharaoh (Exodus 3:1–10).</p><p>Moses questioned his fitness. God answered by promising to be with him and to bring the people back to worship on that mountain. He then revealed His name and covenant faithfulness (3:11–17).</p>",
+  verses:[{"t":"I will be with you.","r":"Exodus 3:12"}],
+  timeline:[["c. 1446 BC","Moses turns aside at Horeb"],["Then","God commissions him to return to Egypt"]],
+  why:"Moses could face Pharaoh because the God of Abraham had heard His people.",
+  sources:[["Exodus 3 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%203&version=NKJV"],["Exodus 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/exodus-3/"]]
+},
+{
+  id:"manna",
+  topic:"history",
+  book:"Exodus",
+  year:-1446,
+  q:"Why couldn’t Israel stockpile manna?",
+  short:"<mark>God used daily portions to teach Israel trust and obedience.</mark>",
+  tags:["manna","Sabbath","wilderness"],
+  places:["elim","mount-sinai"],
+  body:"<p>In the wilderness between Elim and Sinai, the people feared starvation. God supplied bread each morning. Food saved overnight against His instruction bred worms (Exodus 16:1–21).</p><p>On the sixth day He commanded a double portion. That food kept through the Sabbath (16:22–30). The difference lay in whether the people listened to the One providing it.</p>",
+  verses:[{"t":"I am about to rain bread from heaven for you.","r":"Exodus 16:4"}],
+  timeline:[["c. 1446 BC","God provides daily bread"],["Then","Israel gathers twice as much before the Sabbath"]],
+  why:"The same God who taught daily dependence also made provision for rest.",
+  sources:[["Exodus 16 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%2016&version=NKJV"],["Exodus 16 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/exodus-16/"]]
+},
+{
+  id:"bronze-serpent",
+  topic:"history",
+  book:"Numbers",
+  year:-1407,
+  q:"Why did Moses put a bronze serpent on a pole?",
+  short:"<mark>God gave the bitten Israelites a specific promise of life when they looked at it.</mark>",
+  tags:["Moses","serpent","healing"],
+  places:[],
+  body:"<p>After Israel spoke against God and Moses, venomous serpents came among them. The people confessed and asked Moses to pray. God told him to raise a bronze serpent (Numbers 21:4–9).</p><p>Hezekiah later destroyed it because people burned incense to it (2 Kings 18:4). Jesus used the original rescue to explain how the Son of Man would be lifted up so believers might live (John 3:14–15).</p>",
+  verses:[{"t":"He would look at the bronze serpent and live.","r":"Numbers 21:9"}],
+  timeline:[["c. 1407 BC","Moses intercedes for Israel"],["Then","Those who look receive life"]],
+  why:"A sign meant to direct faith to God can become an idol if we give the object His honor.",
+  sources:[["Numbers 21 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Numbers%2021&version=NKJV"],["Numbers 21 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/numbers-21/"]]
+},
+{
+  id:"gideon",
+  topic:"history",
+  book:"Judges",
+  year:-1170,
+  q:"Why did God reduce Gideon’s army to three hundred?",
+  short:"<mark>God made it impossible for Israel to credit its own strength for victory.</mark>",
+  tags:["Gideon","Midian","faith"],
+  places:[],
+  body:"<p>Gideon began with thousands. The fearful went home, and a second test at the water left just three hundred (Judges 7:1–8). The chapter gives the reason before it describes the tests.</p><p>At night the men blew trumpets, broke jars and held torches. The Lord turned the enemy’s swords against one another (7:16–22). Scripture gives no reason to boast about the survivors’ drinking technique.</p>",
+  verses:[{"t":"The people with you are too many for me to give the Midianites into their hand.","r":"Judges 7:2"}],
+  timeline:[["c. 1170 BC","Gideon dismisses most of his army"],["Then","The Midianite camp turns on itself"]],
+  why:"A small force can remind us who deserves the credit for deliverance.",
+  sources:[["Judges 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Judges%207&version=NKJV"],["Judges 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/judges-7/"]]
+},
+{
+  id:"david-saul",
+  topic:"history",
+  book:"1 Samuel",
+  year:-1015,
+  q:"Why did David spare Saul in the cave?",
+  short:"<mark>David refused to seize the throne by killing the king the Lord had anointed.</mark>",
+  tags:["David","Saul","revenge"],
+  places:["en-gedi"],
+  body:"<p>David’s men saw Saul’s arrival in the cave as a God-given opportunity. David secretly cut Saul’s robe and was troubled even by that act (1 Samuel 24:1–7).</p><p>From a distance he displayed the cloth, confronted Saul with the truth and appealed to God for judgment (24:8–15). David and his men then returned to their stronghold (24:22).</p>",
+  verses:[{"t":"My hand shall not be against you.","r":"1 Samuel 24:12"}],
+  timeline:[["c. 1015 BC","Saul enters the cave"],["Then","David shows him the corner of his robe"]],
+  why:"Refusing revenge did not require David to abandon safety or pretend Saul’s pursuit was just.",
+  sources:[["1 Samuel 24 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Samuel%2024&version=NKJV"],["1 Samuel 24 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-samuel-24/"]]
+},
+{
+  id:"david-covenant",
+  topic:"history",
+  book:"2 Samuel",
+  year:-1000,
+  q:"What house did God promise to build for David?",
+  short:"<mark>God promised a royal line and an enduring throne.</mark>",
+  tags:["David","covenant","throne"],
+  places:["jerusalem"],
+  body:"<p>David wanted to build a house for the ark. Through Nathan, God reminded David that He had taken him from tending sheep and established him as ruler (2 Samuel 7:1–11).</p><p>A son of David would build the temple, yet the promise reached beyond one building and one reign (7:12–16). Gabriel announced that Jesus would receive David’s throne and reign forever (Luke 1:30–33).</p>",
+  verses:[{"t":"Your throne shall be established forever.","r":"2 Samuel 7:16"}],
+  timeline:[["c. 1000 BC","David proposes a sanctuary"],["Then","Nathan announces the promise to David’s family"]],
+  why:"The title Son of David carries a promise about the lasting rule of Jesus.",
+  sources:[["2 Samuel 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Samuel%207&version=NKJV"],["2 Samuel 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-samuel-7/"]]
+},
+{
+  id:"carmel",
+  topic:"history",
+  book:"1 Kings",
+  year:-860,
+  q:"What was at stake on Mount Carmel?",
+  short:"<mark>Elijah called Israel to stop dividing its allegiance between the Lord and Baal.</mark>",
+  tags:["Elijah","Baal","fire"],
+  places:["mount-carmel"],
+  body:"<p>The people initially gave no answer. Baal’s prophets called for fire without response. Elijah repaired the Lord’s altar with twelve stones and ordered water poured over the sacrifice (1 Kings 18:20–35).</p><p>His prayer asked God to turn the people’s hearts back. When the Lord sent fire, the people fell on their faces and confessed Him as God (18:36–39).</p>",
+  verses:[{"t":"How long will you go limping between two different opinions?","r":"1 Kings 18:21"}],
+  timeline:[["c. 860 BC","Elijah gathers the people"],["Then","The Lord answers by fire"]],
+  why:"Elijah’s prayer exposes the goal of the confrontation, a people returning to God.",
+  sources:[["1 Kings 18 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Kings%2018&version=NKJV"],["1 Kings 18 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-kings-18/"]]
+},
+{
+  id:"naaman",
+  topic:"history",
+  book:"2 Kings",
+  year:-850,
+  q:"Why was Naaman angry about washing in the Jordan?",
+  short:"<mark>He expected a public healing ceremony and thought the rivers of Damascus were better.</mark>",
+  tags:["Naaman","Elisha","leprosy"],
+  places:["damascus","jordan-river"],
+  body:"<p>An Israelite servant girl pointed Naaman toward the prophet in Samaria. Elisha sent instructions through a messenger instead of coming out to perform the dramatic act Naaman imagined (2 Kings 5:1–12).</p><p>His servants asked whether he would have attempted something difficult. He finally dipped seven times as instructed and returned to confess Israel’s God (5:13–16). Elisha refused payment.</p>",
+  verses:[{"t":"It is a great word the prophet has spoken to you; will you not do it?","r":"2 Kings 5:13"}],
+  timeline:[["c. 850 BC","Naaman leaves angry"],["Then","He listens to his servants and is cleansed"]],
+  why:"The powerful commander needed to hear people whose rank was far below his own.",
+  sources:[["2 Kings 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%205&version=NKJV"],["2 Kings 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-5/"]]
+},
+{
+  id:"josiah",
+  topic:"history",
+  book:"2 Kings",
+  year:-622,
+  q:"What happened when Josiah heard the lost Book of the Law?",
+  short:"<mark>He grieved over Judah’s disobedience and sought the Lord’s word for his people.</mark>",
+  tags:["Josiah","Huldah","law"],
+  places:["jerusalem"],
+  body:"<p>During temple repairs Hilkiah found the book and gave it to Shaphan. As the words were read, Josiah tore his clothes and sent messengers to inquire of the Lord (2 Kings 22:3–14).</p><p>Huldah confirmed judgment and spoke of God hearing the king’s humble response. Josiah gathered the people, read the covenant publicly and removed objects of idolatry (22:15–23:8).</p>",
+  verses:[{"t":"He tore his clothes.","r":"2 Kings 22:11"}],
+  timeline:[["c. 622 BC","The book is found during repairs"],["Then","Josiah renews the covenant"]],
+  why:"Josiah let Scripture examine the practices an entire nation had come to accept.",
+  sources:[["2 Kings 22 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%2022&version=NKJV"],["2 Kings 22 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-22/"]]
+},
+{
+  id:"esther",
+  topic:"history",
+  book:"Esther",
+  year:-474,
+  q:"Why did Esther risk appearing before the king uninvited?",
+  short:"<mark>Her people faced destruction, and her position gave her an opportunity to plead for them.</mark>",
+  tags:["Esther","Mordecai","courage"],
+  places:["susa"],
+  body:"<p>Haman had obtained a decree against the Jews. Esther explained that entering the inner court without a summons could cost her life (Esther 3:8–15, 4:10–11).</p><p>Mordecai warned that palace walls would not secure her safety. Esther asked the Jews in Susa to fast with her, then approached the king without knowing whether he would extend the scepter (4:12–5:2).</p>",
+  verses:[{"t":"If I perish, I perish.","r":"Esther 4:16"}],
+  timeline:[["c. 474 BC","The Jews in Susa fast"],["Then","The king extends the golden scepter"]],
+  why:"Courage can include asking a community to stand with us before taking a risk for others.",
+  sources:[["Esther 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Esther%204&version=NKJV"],["Esther 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/esther-4/"]]
+},
+{
+  id:"nehemiah",
+  topic:"history",
+  book:"Nehemiah",
+  year:-445,
+  q:"How did Nehemiah combine prayer with practical planning?",
+  short:"<mark>He prayed over Jerusalem’s condition and prepared specific requests for the king.</mark>",
+  tags:["Nehemiah","prayer","walls"],
+  places:["susa","jerusalem"],
+  body:"<p>News of ruined walls and burned gates moved Nehemiah to mourn, confess sin and pray for favor (Nehemiah 1:1–11). When the king asked what he wanted, Nehemiah prayed again.</p><p>He requested leave, travel letters and timber. After inspecting the walls at night he invited the people to rebuild and told them how God had helped him (2:5–18).</p>",
+  verses:[{"t":"I prayed to the God of heaven.","r":"Nehemiah 2:4"}],
+  timeline:[["c. 445 BC","The king notices Nehemiah’s sadness"],["Then","Nehemiah requests help and surveys the damage"]],
+  why:"A detailed plan can be an expression of dependence on God.",
+  sources:[["Nehemiah 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Nehemiah%202&version=NKJV"],["Nehemiah 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/nehemiah-2/"]]
+},
+{
+  id:"jonah",
+  topic:"history",
+  book:"Jonah",
+  year:-760,
+  q:"Why was Jonah upset when Nineveh repented?",
+  short:"<mark>Jonah had feared all along that God would show mercy to Israel’s enemies.</mark>",
+  tags:["Jonah","mercy","repentance"],
+  places:["nineveh"],
+  body:"<p>Nineveh believed God’s warning and turned from violence. God withheld the announced disaster (Jonah 3:5–10). Jonah complained by reciting truths about God’s patience and kindness.</p><p>The Lord used a plant Jonah valued to question his priorities. Jonah grieved its loss while resenting compassion for a whole city (4:5–11). The book leaves God’s final question with the reader.</p>",
+  verses:[{"t":"I knew that you are a gracious God and merciful.","r":"Jonah 4:2"}],
+  timeline:[["c. 760 BC","Nineveh turns from violence"],["Then","God questions Jonah’s anger"]],
+  why:"Do I delight in the mercy of God when it reaches someone I regard as an enemy?",
+  sources:[["Jonah 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Jonah%204&version=NKJV"],["Jonah 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/jonah-4/"]]
+},
+{
+  id:"daniel-prayer",
+  topic:"history",
+  book:"Daniel",
+  year:-539,
+  q:"Why did Daniel pray toward Jerusalem despite the king’s decree?",
+  short:"<mark>Daniel continued his established practice of worship even when it became a crime.</mark>",
+  tags:["Daniel","prayer","exile"],
+  places:["babylon"],
+  body:"<p>The new law forbade petitions to anyone except the king for thirty days. Daniel knew it was signed. He went home and prayed with thanksgiving as he had before (Daniel 6:6–11).</p><p>Solomon had prayed for exiles who would turn toward the land and the city in repentance (1 Kings 8:46–50). Daniel’s open windows expressed a hope that imperial orders could not erase.</p>",
+  verses:[{"t":"He got down on his knees three times a day and prayed and gave thanks before his God, as he had done previously.","r":"Daniel 6:10"}],
+  timeline:[["c. 539 BC","The decree is signed"],["Then","Daniel continues to pray three times daily"]],
+  why:"Habits formed in ordinary days can sustain faithfulness when those habits become costly.",
+  sources:[["Daniel 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Daniel%206&version=NKJV"],["Daniel 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/daniel-6/"]]
+},
+{
+  id:"philip-eunuch",
+  topic:"first",
+  book:"Acts",
+  year:34,
+  q:"How did Philip explain Isaiah to the Ethiopian official?",
+  short:"<mark>Philip began with the servant led like a sheep to slaughter and told him about Jesus.</mark>",
+  tags:["Philip","Ethiopia","Isaiah"],
+  places:["jerusalem","gaza","ashdod"],
+  body:"<p>The official was returning from worship in Jerusalem. Philip heard him reading Isaiah 53:7–8 and asked whether he understood it. The man invited Philip into his chariot and asked whom Isaiah meant (Acts 8:26–34).</p><p>Philip began where the man was reading. Their conversation led to a request for baptism, and the traveler continued home rejoicing (8:35–40).</p>",
+  verses:[{"t":"Beginning with this Scripture he told him the good news about Jesus.","r":"Acts 8:35"}],
+  timeline:[["c. AD 34","Philip joins the chariot"],["Then","The official is baptized"]],
+  why:"A good first step in sharing Scripture is to ask what the reader already understands.",
+  sources:[["Acts 8 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%208&version=NKJV"],["Acts 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-8/"]]
+},
+{
+  id:"cornelius",
+  topic:"first",
+  book:"Acts",
+  year:40,
+  q:"What did Peter’s vision of the sheet teach him about people?",
+  short:"<mark>Peter learned that he must not treat Gentiles as people beyond the reach of the gospel.</mark>",
+  tags:["Peter","Cornelius","Gentiles"],
+  places:["joppa","caesarea"],
+  body:"<p>Peter saw animals he regarded as unclean and heard a command against calling common what God had cleansed. Then messengers arrived from the Roman centurion Cornelius (Acts 10:9–23).</p><p>Inside the centurion’s home Peter explained the vision in terms of people. As he preached forgiveness through Jesus, the Holy Spirit fell on Gentiles and Peter ordered their baptism (10:28–48).</p>",
+  verses:[{"t":"God has shown me that I should not call any person common or unclean.","r":"Acts 10:28"}],
+  timeline:[["c. AD 40","Peter receives the vision in Joppa"],["Then","He enters a Gentile home in Caesarea"]],
+  why:"God challenged a boundary that would have kept Peter from entering the very home where he was sent.",
+  sources:[["Acts 10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2010&version=NKJV"],["Acts 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-10/"]]
+},
+{
+  id:"antioch-name",
+  topic:"first",
+  book:"Acts",
+  year:44,
+  q:"Where were disciples first called Christians?",
+  short:"<mark>Acts first records the name in Antioch, where Barnabas and Saul taught the growing church.</mark>",
+  tags:["Christians","Barnabas","Saul"],
+  places:["antioch","jerusalem","tarsus"],
+  body:"<p>Believers scattered after Stephen’s death carried the message far beyond Jerusalem. At Antioch the Lord brought many to faith. Barnabas came from Jerusalem and rejoiced at the grace he saw (Acts 11:19–24).</p><p>Barnabas found Saul in Tarsus and brought him back. They taught together for a year. Luke then records the name Christians, without telling us who coined it (11:25–26).</p>",
+  verses:[{"t":"In Antioch the disciples were first called Christians.","r":"Acts 11:26"}],
+  timeline:[["c. AD 44","Barnabas recognizes God’s work"],["Then","He and Saul teach the church together"]],
+  why:"The first community associated with this name soon sent relief to believers facing famine (Acts 11:27–30).",
+  sources:[["Acts 11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2011&version=NKJV"],["Acts 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-11/"]]
+},
+{
+  id:"lydia",
+  topic:"first",
+  book:"Acts",
+  year:50,
+  q:"How did Lydia respond to the gospel in Philippi?",
+  short:"<mark>The Lord opened her heart to Paul’s message, and she opened her home to his companions.</mark>",
+  tags:["Lydia","Paul","hospitality"],
+  places:["philippi","thyatira"],
+  body:"<p>Paul and his fellow workers went outside the city to a riverside place of prayer. Lydia, a merchant from Thyatira who sold purple goods, listened to their teaching (Acts 16:11–14).</p><p>Following the baptism of her household, Lydia urged the travelers to stay with her. After leaving prison Paul and Silas returned to her house to encourage the believers (16:15, 40).</p>",
+  verses:[{"t":"The Lord opened her heart to pay attention to what was said by Paul.","r":"Acts 16:14"}],
+  timeline:[["c. AD 50","Paul speaks beside the river"],["Then","Lydia welcomes the missionaries"]],
+  why:"An ordinary home became a place where a new Christian community could find encouragement.",
+  sources:[["Acts 16 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2016&version=NKJV"],["Acts 16 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-16/"]]
+},
+{
+  id:"bereans",
+  topic:"first",
+  book:"Acts",
+  year:50,
+  q:"Why does Acts commend the Bereans for checking Paul’s teaching?",
+  short:"<mark>They welcomed the message eagerly and examined Scripture daily to see whether it was true.</mark>",
+  tags:["Bereans","Paul","discernment"],
+  places:["berea","thessalonica"],
+  body:"<p>In Thessalonica Paul had argued from Scripture that the Messiah had to suffer and rise (Acts 17:1–3). After opposition arose, the missionaries went to the synagogue at Berea.</p><p>The Bereans listened readily and tested what they heard against the Scriptures available to them. Many believed (17:10–12). Careful examination and eager faith belonged together.</p>",
+  verses:[{"t":"They received the word with all eagerness, examining the Scriptures daily to see if these things were so.","r":"Acts 17:11"}],
+  timeline:[["c. AD 50","Paul and Silas arrive at Berea"],["Then","Many believe after examining Scripture"]],
+  why:"Keep an open Bible beside a sermon, even when the teacher is someone you trust.",
+  sources:[["Acts 17 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2017&version=NKJV"],["Acts 17 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-17/"]]
+},
+{
+  id:"conscience",
+  topic:"doctrine",
+  book:"Romans",
+  year:57,
+  q:"How should Christians handle disagreements of conscience?",
+  short:"<mark>Welcome one another and refuse to make a disputed practice a test of belonging to Christ.</mark>",
+  tags:["conscience","disagreement","unity"],
+  places:["rome"],
+  body:"<p>In Rome one believer ate freely while another ate vegetables. Paul forbade contempt from the first and judgment from the second. Both were accountable to the Lord (Romans 14:1–12).</p><p>Freedom also carries responsibility. Paul would give up a food rather than use it to injure someone Christ died for (14:13–23). His subject is disputed practices, not permission to disregard clear commands.</p>",
+  differ:{"views":[["Freedom to participate","Some can receive a particular food with thanksgiving and a clear conscience."],["Freedom to abstain","Others honor the Lord by abstaining from what they cannot receive in faith."]],"unity":"Christ died and rose to be Lord of both. Let us keep our unity in Christ (John 17:21, Ephesians 4:3, Romans 14)."},
+  verses:[{"t":"God has welcomed him.","r":"Romans 14:3"}],
+  timeline:[["c. AD 57","Paul calls for mutual welcome"],["Then","He urges believers to pursue peace"]],
+  why:"A shared meal can show whether we prize a brother or sister above getting our own way.",
+  sources:[["Romans 14 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%2014&version=NKJV"],["Romans 14 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/romans-14/"]]
+},
+{
+  id:"fruit-spirit",
+  topic:"doctrine",
+  book:"Galatians",
+  year:49,
+  q:"How does the fruit of the Spirit differ from spiritual gifts?",
+  short:"<mark>Fruit describes the character the Spirit grows in believers. Gifts equip different members to serve.</mark>",
+  tags:["fruit","Spirit","character"],
+  places:[],
+  body:"<p>Paul contrasts the works of the flesh with love, joy, peace and the other qualities of life in the Spirit. He then warns against provoking and envying one another (Galatians 5:16–26).</p><p>The same Spirit distributes different abilities for the common good (1 Corinthians 12:4–11). A striking gift cannot excuse loveless behavior, as the next chapter makes clear (13:1–3).</p>",
+  verses:[{"t":"The fruit of the Spirit is love.","r":"Galatians 5:22"}],
+  timeline:[["c. AD 49","Paul contrasts flesh and Spirit"],["Then","He calls for gentle restoration in Galatians 6:1"]],
+  why:"A useful question after serving is how the people around me experienced my patience and kindness.",
+  sources:[["Galatians 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Galatians%205&version=NKJV"],["Galatians 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/galatians-5/"]]
+},
+{
+  id:"armor-god",
+  topic:"doctrine",
+  book:"Ephesians",
+  year:61,
+  q:"What does it mean to put on the armor of God?",
+  short:"<mark>Paul calls believers to stand against evil in the Lord’s strength using what He supplies.</mark>",
+  tags:["armor","prayer","spiritual warfare"],
+  places:["ephesus"],
+  body:"<p>The enemy is spiritual, so Paul warns against treating flesh and blood as the ultimate adversary. Truth, righteousness and readiness from the gospel of peace equip believers to stand (Ephesians 6:10–15).</p><p>Faith is a shield, salvation a helmet and God’s word the Spirit’s sword. Paul immediately calls for persistent prayer and asks for courage to speak the gospel from prison (6:16–20).</p>",
+  verses:[{"t":"Put on the whole armor of God.","r":"Ephesians 6:11"}],
+  timeline:[["c. AD 61","Paul calls the church to stand"],["Then","He asks for prayer for bold speech"]],
+  why:"When conflict becomes personal, remember that the person across from you is someone to whom you can bring peace.",
+  sources:[["Ephesians 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ephesians%206&version=NKJV"],["Ephesians 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ephesians-6/"]]
+},
+{
+  id:"philippians-strength",
+  topic:"hard",
+  book:"Philippians",
+  year:61,
+  q:"Does Philippians 4:13 promise success at anything I attempt?",
+  short:"<mark>Paul is describing the strength Christ gives him to live faithfully in plenty or hunger.</mark>",
+  tags:["contentment","strength","Paul"],
+  places:["philippi"],
+  body:"<p>The Philippians renewed their support for Paul. He thanked them while explaining that he had learned contentment in very different circumstances (Philippians 4:10–12).</p><p>Read verse 13 between the list of hardships and his thanks for their help in verse 14. Christ strengthened Paul through need, and his friends still did a beautiful thing by sharing his burden.</p>",
+  verses:[{"t":"I can do all things through him who strengthens me.","r":"Philippians 4:13"}],
+  timeline:[["c. AD 61","The Philippians renew their support"],["Then","Paul explains the secret of contentment"]],
+  why:"We can pray for strength to endure a loss without calling the loss a failure of faith.",
+  sources:[["Philippians 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Philippians%204&version=NKJV"],["Philippians 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/philippians-4/"]]
+},
+{
+  id:"faith-works-james",
+  topic:"hard",
+  book:"James",
+  year:47,
+  q:"Are James and Paul contradicting each other about Abraham’s faith?",
+  short:"<mark>Paul asks how a sinner is counted righteous. James asks what kind of faith can leave a hungry neighbor unaided.</mark>",
+  tags:["James","faith","works","Abraham"],
+  places:[],
+  body:"<p>Paul cites Genesis 15:6 to show that Abraham trusted God and received righteousness apart from wages he could earn (Romans 4:1–5). James challenges a claim to faith that produces only kind words (James 2:14–18).</p><p>James points to Abraham’s later obedience in Genesis 22. He says faith worked together with his actions and the earlier Scripture was fulfilled (James 2:21–23). Living trust becomes visible in obedience.</p>",
+  verses:[{"t":"Faith by itself, if it does not have works, is dead.","r":"James 2:17"}],
+  timeline:[["c. AD 47","James describes a neighbor lacking food"],["Then","He points to Abraham and Rahab"]],
+  why:"A brother who needs dinner can experience the reality of our faith through a meal.",
+  sources:[["James 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=James%202&version=NKJV"],["James 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/james-2/"]]
+}
+];
+
+window.QUESTIONS=[...window.QA1,...window.QA2];
