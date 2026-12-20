@@ -469,7 +469,7 @@
   }
   let contextLoad = null;
   const loadContext = () => contextLoad || (contextLoad = new Promise((ok, fail) => {
-    const s = document.createElement('script'); s.src = 'data/context.js'; s.onload = ok; s.onerror = () => { contextLoad = null; fail(); }; document.head.append(s);
+    const s = document.createElement('script'); s.src = '/data/context.js'; s.onload = ok; s.onerror = () => { contextLoad = null; fail(); }; document.head.append(s);
   }));
   function Verse({v}) {
     const [context, setContext] = useState(() => window.KJV_CONTEXT?.[v.r]);
