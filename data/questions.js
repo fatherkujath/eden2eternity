@@ -14,13 +14,13 @@ window.QA1 = [
   <div class="views">
     <div class="view"><b>Joshua wrote at Shechem</b><span>At the covenant renewal he "wrote these words in the Book of the Law of God" (24:26).</span></div>
     <div class="view"><b>"We" crossed over</b><span>Joshua 5:1 describes the Jordan drying up "until we had crossed over", in the words of someone who was there.</span></div>
-    <div class="view"><b>Rahab was still alive</b><span>Joshua 6:25 says Rahab "dwells in Israel to this day", so the line was written in her lifetime.</span></div>
+    <div class="view"><b>Rahab was still alive</b><span>Joshua 6:25 says Rahab "has lived in Israel to this day", so the line was written in her lifetime.</span></div>
   </div>
-  <p><b>An objection answered.</b> Some point to the account of Joshua's death (24:29–33) as proof that he couldn't have written the book. But no one writes his own obituary. That faithful priests completed the record under the Spirit's leading is exactly what the tradition says. Deuteronomy ends the same way, with Moses' death written by Joshua. Both books are equally God's Word, "for prophecy never came by the will of man, but holy men of God spoke as they were moved by the Holy Spirit" (2 Peter 1:21).</p>`,
+  <p><b>An objection answered.</b> Some point to the account of Joshua's death (24:29–33) as proof that he couldn't have written the book. But no one writes his own obituary. That faithful priests completed the record under the Spirit's leading is exactly what the tradition says. Deuteronomy ends the same way, with Moses' death written by Joshua. Both books are equally God's Word, "for no prophecy was ever produced by the will of man, but men spoke from God as they were carried along by the Holy Spirit" (2 Peter 1:21).</p>`,
   verses:[{t:"Joshua wrote these words in the Book of the Law of God.",r:"Joshua 24:26"},{t:"After these things Joshua the son of Nun, the servant of the LORD, died, being 110 years old.",r:"Joshua 24:29"}],
   timeline:[["c. 1406 BC","Israel crosses the Jordan from Shittim to Gilgal (Joshua 3–4)"],["c. 1406–1390 BC","Campaigns in Canaan; the land is divided among the tribes"],["c. 1385 BC","Joshua renews the covenant at Shechem and writes it down"],["Soon after","Joshua dies at 110 and is buried at Timnath Serah; Eleazar's death follows"],["c. AD 500","The Talmud records the Jewish tradition of Joshua's authorship"]],
-  why:"Joshua picks up exactly where Deuteronomy ends. One leader dies, the next takes up the pen, and God's promises keep moving forward: \"Not a word failed of any good thing which the LORD had spoken\" (Joshua 21:45).",
-  sources:[["Bava Batra 14b","Sefaria (the Talmud passage itself)","https://www.sefaria.org/Bava_Batra.14b"],["Book of Joshua: authorship and date","BiblicalTraining.org","https://www.biblicaltraining.org/library/book-joshua"],["Joshua 24 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Joshua%2024&version=NKJV"]]
+  why:"Joshua picks up exactly where Deuteronomy ends. One leader dies, the next takes up the pen, and God's promises keep moving forward: \"Not one word of all the good promises that the LORD had made to the house of Israel had failed\" (Joshua 21:45).",
+  sources:[["Bava Batra 14b","Sefaria (the Talmud passage itself)","https://www.sefaria.org/Bava_Batra.14b"],["Book of Joshua: authorship and date","BiblicalTraining.org","https://www.biblicaltraining.org/library/book-joshua"],["Joshua 24 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Joshua%2024&version=ESV"]]
 },
 {
   id:"eden-geography", topic:"history", book:"Genesis", year:-4004,
@@ -30,7 +30,7 @@ window.QA1 = [
   places:["qurna","babylon","ur","ararat"],
   visual:"<svg viewBox=\"0 0 480 450\" role=\"img\" aria-label=\"Map of the Middle East today with the Tigris, Euphrates and the rivers proposed as the Pishon and Gihon\">\n<rect width=\"480\" height=\"450\" fill=\"#2a251d\"/>\n<path d=\"M0 0 H195 V14 C150 20 80 18 0 22 Z\" fill=\"#14305a\"/>\n<path d=\"M0 60 C40 70 90 62 112 70 C108 110 104 140 96 176 C70 172 30 176 0 182 Z\" fill=\"#14305a\"/>\n<path d=\"M60 182 C80 230 150 330 222 440 L232 450 L214 450 C150 360 90 270 52 186 Z\" fill=\"#14305a\"/>\n<path d=\"M322 0 H380 C390 30 384 60 356 76 C338 74 326 66 322 52 C318 36 320 20 322 0 Z\" fill=\"#14305a\"/>\n<path d=\"M300 182 C320 190 350 214 392 222 C410 224 424 226 430 236 C418 250 398 248 376 240 C340 230 312 218 296 196 Z\" fill=\"#14305a\"/>\n<path d=\"M430 236 C440 250 470 262 480 266 V300 C460 290 440 270 424 246 Z\" fill=\"#14305a\"/>\n<text class=\"w\" x=\"18\" y=\"120\">Mediterranean</text><text class=\"w\" x=\"120\" y=\"300\" transform=\"rotate(58 120 300)\">Red Sea</text>\n<text class=\"w\" x=\"334\" y=\"34\">Caspian</text><text class=\"w\" x=\"330\" y=\"246\" transform=\"rotate(20 330 246)\">Persian Gulf</text>\n<text class=\"c\" x=\"70\" y=\"46\">TURKEY</text><text class=\"c\" x=\"140\" y=\"128\">SYRIA</text><text class=\"c\" x=\"196\" y=\"150\">IRAQ</text>\n<text class=\"c\" x=\"372\" y=\"130\">IRAN</text><text class=\"c\" x=\"200\" y=\"330\">SAUDI ARABIA</text><text class=\"c\" x=\"10\" y=\"250\">EGYPT</text>\n<text class=\"c\" x=\"270\" y=\"206\">KUWAIT</text>\n<ellipse cx=\"205\" cy=\"42\" rx=\"58\" ry=\"30\" fill=\"#e5525f22\" stroke=\"#e5525f\" stroke-dasharray=\"4 3\"/>\n<ellipse cx=\"296\" cy=\"186\" rx=\"46\" ry=\"30\" fill=\"#7aa2f722\" stroke=\"#7aa2f7\" stroke-dasharray=\"4 3\"/>\n<path d=\"M172 52 C200 66 220 76 226 85 C236 104 240 118 246 130 C254 136 262 140 267 142 C278 152 284 160 291 165\" fill=\"none\" stroke=\"#5fa8ff\" stroke-width=\"2.5\"/>\n<path d=\"M200 31 C182 36 168 42 162 48 C152 58 148 66 150 75 C156 84 160 88 165 91 C172 95 176 98 181 100 C194 106 202 110 210 114 C222 120 230 126 237 130 C252 144 264 156 274 165 C280 166 286 166 291 165\" fill=\"none\" stroke=\"#5fa8ff\" stroke-width=\"2.5\"/>\n<path d=\"M291 165 C298 170 303 175 307 182\" fill=\"none\" stroke=\"#5fa8ff\" stroke-width=\"2.5\"/>\n<path d=\"M332 140 C322 150 314 156 310 162 C307 170 306 174 305 178\" fill=\"none\" stroke=\"#7aa2f7\" stroke-width=\"2\"/>\n<path d=\"M174 262 C196 252 214 246 225 240 C240 230 250 222 256 217 C270 204 282 194 292 187\" fill=\"none\" stroke=\"#7aa2f7\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<path d=\"M202 28 C222 28 238 32 248 34 C258 38 264 43 270 45 C286 42 298 38 320 40\" fill=\"none\" stroke=\"#e5525f\" stroke-width=\"2\"/>\n<path d=\"M285 90 C294 84 300 80 307 75 C314 72 318 70 324 68\" fill=\"none\" stroke=\"#e5525f\" stroke-width=\"2\"/>\n<path d=\"M45 182 C56 220 62 250 67 270 C72 310 76 340 72 365 C70 380 68 390 67 398 C88 412 110 428 136 450\" fill=\"none\" stroke=\"#f0a35e\" stroke-width=\"2\"/>\n<g><polygon points=\"245,28 251,38 239,38\" fill=\"#fff\"/><text x=\"254\" y=\"26\">Mt Ararat</text></g>\n<text x=\"104\" y=\"98\" style=\"fill:#9fd0ff\">Euphrates</text>\n<text x=\"250\" y=\"122\" style=\"fill:#9fd0ff\">Tigris (Hiddekel)</text>\n<text x=\"313\" y=\"150\" style=\"fill:#aac4ff\">Karun = Gihon?</text>\n<text x=\"176\" y=\"276\" style=\"fill:#aac4ff\">Wadi al-Batin = Pishon? (dry bed)</text>\n<text x=\"252\" y=\"58\" style=\"fill:#ff9aa4\">Aras = Gihon?</text>\n<text x=\"252\" y=\"98\" style=\"fill:#ff9aa4\">Qezel Ozan = Pishon?</text>\n<text x=\"80\" y=\"384\" style=\"fill:#f6c08c\">Nile = Gihon?</text>\n<text class=\"v\" x=\"128\" y=\"12\" style=\"fill:#ff9aa4\">Highlands view</text>\n<text class=\"v\" x=\"316\" y=\"200\" style=\"fill:#aac4ff\">Gulf-head view</text>\n<circle cx=\"291\" cy=\"165\" r=\"3.5\" fill=\"#fff\"/><text x=\"214\" y=\"186\">Qurna: rivers join</text>\n</svg>",
   cap:"Today's Middle East, showing the two named rivers (blue) and the main candidates for the other two. A simplified sketch; positions are approximate.",
-  body:`<p>Genesis 2:10–14 says one river flowed out of Eden to water the garden, then divided into four "riverheads": the <b>Pishon</b>, around Havilah (with its gold, bdellium and onyx); the <b>Gihon</b>, around Cush; the <b>Hiddekel</b> (Tigris), east of Assyria; and the <b>Euphrates</b>. Verse 8 adds that the garden was planted "eastward in Eden", so Eden was a wider region and the garden one part of it.</p>
+  body:`<p>Genesis 2:10–14 says one river flowed out of Eden to water the garden, then divided into four "rivers": the <b>Pishon</b>, around Havilah (with its gold, bdellium and onyx); the <b>Gihon</b>, around Cush; the <b>Hiddekel</b> (Tigris), east of Assyria; and the <b>Euphrates</b>. Verse 8 adds that the garden was planted "in Eden, in the east", so Eden was a wider region and the garden one part of it.</p>
   <p>Today the Tigris and Euphrates rise separately in eastern Turkey and run <i>together</i>, meeting near Qurna in southern Iraq. They don't divide from one source, and no one has identified the Pishon or Gihon for certain. "Gihon" is also the name of Jerusalem's spring (2 Chronicles 32:30), and "Havilah" appears later as a region of Arabia (Genesis 25:18).</p>`,
   differ:{views:[
     ["Erased by the Flood","The global Flood reshaped the earth, and today's rivers flow over layers laid down by it. Noah's family likely named the new rivers after the ones they had known, so the garden's site can't be found today."],
@@ -40,8 +40,8 @@ window.QA1 = [
     unity:"Every one of these views takes Eden as a real place in real history. Believers can hold the map loosely while holding the Word firmly. The garden we lost is promised back in Christ, with the river of life and the tree of life (Revelation 22:1–2)."},
   verses:[{t:"The LORD God planted a garden in Eden.",r:"Genesis 2:8"},{t:"A river flowed out of Eden to water the garden, and there it divided and became four rivers.",r:"Genesis 2:10"}],
   timeline:[["c. 4004 BC","God plants the garden in Eden"],["c. 2348 BC","The Flood reshapes the earth's surface"],["c. 2242 BC","Noah's descendants settle the plain of Shinar, between the Tigris and Euphrates"],["AD 400s","Augustine and others identify the Gihon with the Nile"],["AD 1554","Calvin notes that Genesis 2 doesn't fit the present rivers"]],
-  why:"Eden isn't a fable. It's humanity's first home, and Scripture ends with its blessings restored: a river \"proceeding from the throne of God and of the Lamb\" (Revelation 22:1).",
-  sources:[["Where Was the Garden of Eden?","Ligonier Ministries","https://learn.ligonier.org/articles/where-was-the-garden-of-eden"],["Where Was the Garden of Eden Located?","Answers in Genesis","https://answersingenesis.org/genesis/garden-of-eden/where-was-the-garden-of-eden-located/"],["Response to a young-earth critique","Reasons to Believe (an old-earth view)","https://reasons.org/christianity/bible/my-response-to-a-young-earth-critique-of-navigating-genesis"],["Genesis 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%202&version=NKJV"]]
+  why:"Eden isn't a fable. It's humanity's first home, and Scripture ends with its blessings restored: a river \"flowing from the throne of God and of the Lamb\" (Revelation 22:1).",
+  sources:[["Where Was the Garden of Eden?","Ligonier Ministries","https://learn.ligonier.org/articles/where-was-the-garden-of-eden"],["Where Was the Garden of Eden Located?","Answers in Genesis","https://answersingenesis.org/genesis/garden-of-eden/where-was-the-garden-of-eden-located/"],["Response to a young-earth critique","Reasons to Believe (an old-earth view)","https://reasons.org/christianity/bible/my-response-to-a-young-earth-critique-of-navigating-genesis"],["Genesis 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%202&version=ESV"]]
 },
 {
   id:"cains-wife", topic:"first", book:"Genesis", year:-3874,
@@ -50,16 +50,16 @@ window.QA1 = [
   tags:["Cain","Adam","Eve","Seth","Nod","family"],places:[],
   body:`<p>Genesis 4:17 mentions Cain's wife without introducing her. Scripture gives the answer in pieces:</p>
   <div class="views">
-    <div class="view"><b>Adam and Eve had many children</b><span>Genesis traces only the sons who carry the story. Seth was born when Adam was 130 (5:3), and Adam lived 800 more years "and had sons and daughters" (5:4).</span></div>
-    <div class="view"><b>Everyone came from one family</b><span>Eve is "the mother of all living" (3:20), and God "has made from one blood every nation of men" (Acts 17:26). So Cain's wife was family.</span></div>
-    <div class="view"><b>Cain feared other people</b><span>"Anyone who finds me will kill me" (4:14) shows that relatives were already spreading out.</span></div>
+    <div class="view"><b>Adam and Eve had many children</b><span>Genesis traces only the sons who carry the story. Seth was born when Adam was 130 (5:3), and Adam lived 800 more years "had other sons and daughters" (5:4).</span></div>
+    <div class="view"><b>Everyone came from one family</b><span>Eve is "the mother of all living" (3:20), and God "made from one man every nation of mankind" (Acts 17:26). So Cain's wife was family.</span></div>
+    <div class="view"><b>Cain feared other people</b><span>"Whoever finds me will kill me" (4:14) shows that relatives were already spreading out.</span></div>
     <div class="view"><b>The Law came later</b><span>God forbade marrying a sister at Sinai (Leviticus 18:9), around 1445 BC. Abraham married his half-sister Sarah (Genesis 20:12) without rebuke. Near creation, human genes carried far fewer harmful mutations, so the reason behind that later law didn't yet apply.</span></div>
   </div>
   <p>Ancient Jewish tradition agrees: the Book of Jubilees (not Scripture) names her Awan, Cain's sister.</p>`,
   verses:[{t:"The man called his wife's name Eve, because she was the mother of all living.",r:"Genesis 3:20"},{t:"The days of Adam after he fathered Seth were 800 years; and he had other sons and daughters.",r:"Genesis 5:4"}],
   timeline:[["c. 4004 BC","Adam and Eve created"],["Before 3874 BC","Cain kills Abel and settles in Nod with his wife"],["c. 3874 BC","Seth born, when Adam is 130"],["c. 1445 BC","The Law at Sinai forbids marrying a sister"]],
   why:"Every person on earth comes from the same first family. That shared origin is the root of human dignity and equality (Acts 17:26), and the reason the gospel is for every nation.",
-  sources:[["Who Was Cain's Wife?","Ligonier Ministries","https://learn.ligonier.org/articles/cains-wife"],["Where Did Cain Get His Wife?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/faq/don_stewart/don_stewart_717.cfm"],["Genesis 4–5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%204-5&version=NKJV"]]
+  sources:[["Who Was Cain's Wife?","Ligonier Ministries","https://learn.ligonier.org/articles/cains-wife"],["Where Did Cain Get His Wife?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/faq/don_stewart/don_stewart_717.cfm"],["Genesis 4–5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%204-5&version=ESV"]]
 },
 {
   id:"long-lifespans", topic:"first", book:"Genesis", year:-3074,
@@ -69,48 +69,48 @@ window.QA1 = [
   body:`<p>Genesis 5 lists ten generations from Adam to Noah, and nearly every man lives more than 900 years. After the Flood the numbers drop: Shem 600, Abraham 175, Isaac 180, Jacob 147, Joseph 110, Moses 120. Psalm 90, a prayer of Moses, puts a normal life at 70 to 80.</p>
   <div class="views">
     <div class="view"><b>A different world before the Flood</b><span>Creation was still close to "very good" (Genesis 1:31). The human body carried far fewer inherited defects, and the earth itself was transformed by the Flood.</span></div>
-    <div class="view"><b>God set a limit</b><span>"His days shall be one hundred and twenty years" (Genesis 6:3). After the Flood, lifespans fell toward that mark.</span></div>
-    <div class="view"><b>Death spreads after the fall</b><span>Genesis 5 repeats the refrain "and he died." "Through one man sin entered the world, and death through sin" (Romans 5:12).</span></div>
+    <div class="view"><b>God set a limit</b><span>"His days shall be 120 years" (Genesis 6:3). After the Flood, lifespans fell toward that mark.</span></div>
+    <div class="view"><b>Death spreads after the fall</b><span>Genesis 5 repeats the refrain "and he died." "Sin came into the world through one man, and death through sin" (Romans 5:12).</span></div>
   </div>
-  <p><b>An objection answered.</b> Some suggest the ages are symbolic. But Genesis gives them as precise numbers inside a genealogy that Luke traces all the way to Jesus (Luke 3:36–38), and they read as history. Enoch stands out: he "walked with God; and he was not, for God took him" (5:24), an early sign that death won't have the last word.</p>`,
+  <p><b>An objection answered.</b> Some suggest the ages are symbolic. But Genesis gives them as precise numbers inside a genealogy that Luke traces all the way to Jesus (Luke 3:36–38), and they read as history. Enoch stands out: he "walked with God, and he was not, for God took him" (5:24), an early sign that death won't have the last word.</p>`,
   verses:[{t:"Thus all the days of Methuselah were 969 years, and he died.",r:"Genesis 5:27"},{t:"The years of our life are seventy, or even by reason of strength eighty.",r:"Psalm 90:10"}],
   timeline:[["c. 3074 BC","Adam dies at 930"],["c. 3017 BC","Enoch is taken by God"],["c. 2348 BC","Methuselah dies in the year of the Flood"],["c. 1991 BC","Lifespans near 175 by Abraham's time"],["c. 1406 BC","Moses dies at 120 (Deuteronomy 34:7)"]],
-  why:"The shrinking ages are a slow picture of what sin costs. God's answer is resurrection: \"as in Adam all die, even so in Christ all shall be made alive\" (1 Corinthians 15:22).",
-  sources:[["Why Did the First Humans Live for So Long?","Desiring God","https://desiringgod.org/interviews/why-did-the-first-humans-live-for-so-long"],["Did Adam Live Over 900 Years?","Answers in Genesis","https://answersingenesis.org/articles/nab2/adam-and-noah-live"],["Genesis 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%205&version=NKJV"]]
+  why:"The shrinking ages are a slow picture of what sin costs. God's answer is resurrection: \"as in Adam all die, so also in Christ shall all be made alive\" (1 Corinthians 15:22).",
+  sources:[["Why Did the First Humans Live for So Long?","Desiring God","https://desiringgod.org/interviews/why-did-the-first-humans-live-for-so-long"],["Did Adam Live Over 900 Years?","Answers in Genesis","https://answersingenesis.org/articles/nab2/adam-and-noah-live"],["Genesis 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%205&version=ESV"]]
 },
 {
   id:"nephilim", topic:"first", book:"Genesis", year:-2468,
   q:"Who were the \"sons of God\" and the Nephilim in Genesis 6?",
   short:`It's one of the hardest passages in Scripture, and faithful believers read it in more than one way. Every reading agrees on the point: <mark>wickedness was spreading fast</mark>, and God was patient for <mark>120 years</mark> before the Flood.`,
   tags:["Nephilim","giants","angels","Seth","Flood","Anak"],places:[],
-  body:`<p>In four short verses, "the sons of God" take wives from "the daughters of men," God sets a limit of 120 years, and the Nephilim appear, "mighty men who were of old, men of renown." Then the Flood comes. The Nephilim show up again in Numbers 13:33, where Israel's spies see the sons of Anak and feel "like grasshoppers."</p>`,
+  body:`<p>In four short verses, "the sons of God" take wives from "the daughters of man," God sets a limit of 120 years, and the Nephilim appear, "the mighty men who were of old, the men of renown." Then the Flood comes. The Nephilim show up again in Numbers 13:33, where Israel's spies see the sons of Anak and feel "like grasshoppers."</p>`,
   differ:{views:[
     ["Fallen angels (the oldest view)","Elsewhere \"sons of God\" means angels (Job 1:6; 2:1), and many read Jude 6–7 and 1 Peter 3:19–20 as pointing back to this event. The question this view must answer: Jesus says angels don't marry (Matthew 22:30)."],
     ["The line of Seth","Augustine and many Reformers held that Seth's godly line (Genesis 5) married into Cain's ungodly line (Genesis 4), the two families just traced. The question here: \"daughters of men\" seems to mean all women."],
     ["Royal tyrants","Ancient kings called themselves sons of a god, and Scripture calls rulers \"gods\" (Psalm 82:6). On this view, violent rulers took whatever women they wanted, as Cain's descendant Lamech did (4:19–24)."]],
-    unity:"Godly scholars have held each of these views, and none of them touches the gospel. What the passage makes plain is God's holiness, His patience, and His grace: \"Noah found grace in the eyes of the LORD\" (6:8). Let's hold our view with humility and keep \"the unity of the Spirit in the bond of peace\" (Ephesians 4:3)."},
+    unity:"Godly scholars have held each of these views, and none of them touches the gospel. What the passage makes plain is God's holiness, His patience, and His grace: \"Noah found favor in the eyes of the LORD\" (6:8). Let's hold our view with humility and keep \"the unity of the Spirit in the bond of peace\" (Ephesians 4:3)."},
   verses:[{t:"The sons of God saw that the daughters of man were attractive. And they took as their wives any they chose.",r:"Genesis 6:2"},{t:"Noah found favor in the eyes of the LORD.",r:"Genesis 6:8"}],
   timeline:[["c. 2468 BC","God sets a 120-year limit before judgment (Genesis 6:3)"],["c. 2348 BC","The Flood"],["c. 1445 BC","The spies see the Nephilim, the sons of Anak (Numbers 13:33)"],["AD 400s","Augustine argues for the line of Seth"]],
   why:"Genesis 6 shows how fast life unravels when God's boundaries are ignored, and how God still makes a way of rescue.",
-  sources:[["Who Were the Nephilim and the Sons of God?","Crossway","https://www.crossway.org/articles/who-were-the-nephilim-and-the-sons-of-god-and-daughters-of-man-genesis-6/"],["Who Are the Sons of God, Daughters of Man, and Nephilim?","Southern Seminary (Equip)","https://equip.sbts.edu/article/who-are-the-sons-of-god-daughters-of-man-and-nephilim/"],["Who Were the Nephilim?","Ligonier","https://learn.ligonier.org/podcasts/ask-ligonier/who-were-the-nephilim"],["Genesis 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%206&version=NKJV"]]
+  sources:[["Who Were the Nephilim and the Sons of God?","Crossway","https://www.crossway.org/articles/who-were-the-nephilim-and-the-sons-of-god-and-daughters-of-man-genesis-6/"],["Who Are the Sons of God, Daughters of Man, and Nephilim?","Southern Seminary (Equip)","https://equip.sbts.edu/article/who-are-the-sons-of-god-daughters-of-man-and-nephilim/"],["Who Were the Nephilim?","Ligonier","https://learn.ligonier.org/podcasts/ask-ligonier/who-were-the-nephilim"],["Genesis 6 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%206&version=ESV"]]
 },
 {
   id:"global-flood", topic:"first", book:"Genesis", year:-2348,
   q:"Was Noah's Flood really global?",
-  short:`Genesis describes a <mark>worldwide Flood</mark> that covered "all the high hills under the whole heaven" and destroyed all air-breathing life outside the ark. Jesus and the apostles spoke of it as real history.`,
+  short:`Genesis describes a <mark>worldwide Flood</mark> that covered "all the high mountains under the whole heaven" and destroyed all air-breathing life outside the ark. Jesus and the apostles spoke of it as real history.`,
   tags:["Noah","ark","Flood","Ararat","judgment","2 Peter 3"],places:["ararat"],
   body:`<p>Genesis 6–9 keeps stressing how far the Flood reached:</p>
   <div class="views">
-    <div class="view"><b>Universal words</b><span>"All flesh," "every living thing," and "all the high hills under the whole heaven were covered" (7:19), with the waters 15 cubits above the mountains (7:20).</span></div>
+    <div class="view"><b>Universal words</b><span>"All flesh," "every living thing," and "all the high mountains under the whole heaven were covered" (7:19), with the waters 15 cubits above the mountains (7:20).</span></div>
     <div class="view"><b>A year-long event</b><span>The Flood is dated to the day across more than a year of Noah's life (7:11; 8:14). Local floods don't last a year.</span></div>
     <div class="view"><b>The ark makes no sense otherwise</b><span>If the flood were local, Noah could have moved, and the birds could have flown away. The ark carried every kind of land animal to keep them alive "on the face of all the earth" (7:3).</span></div>
     <div class="view"><b>God's promise</b><span>God promised never again to flood the earth (9:11). There have been many local floods since, so the promise only holds if the Flood was global.</span></div>
   </div>
-  <p>Jesus compared His coming to "the days of Noah," when "the flood came and took them all away" (Matthew 24:37–39). Peter set the Flood beside creation and the final judgment as events on a worldwide scale (2 Peter 3:5–7). Flood stories in cultures around the world echo the same event.</p>`,
+  <p>Jesus compared His coming to "the days of Noah," when "the flood came and swept them all away" (Matthew 24:37–39). Peter set the Flood beside creation and the final judgment as events on a worldwide scale (2 Peter 3:5–7). Flood stories in cultures around the world echo the same event.</p>`,
   verses:[{t:"The waters prevailed so mightily on the earth that all the high mountains under the whole heaven were covered.",r:"Genesis 7:19"},{t:"As were the days of Noah, so will be the coming of the Son of Man.",r:"Matthew 24:37"}],
-  timeline:[["c. 2468 BC","God warns of judgment and gives 120 years"],["c. 2348 BC","The Flood begins in Noah's 600th year"],["c. 2347 BC","The ark rests on the mountains of Ararat; Noah leaves the ark"],["c. AD 30","Jesus compares His return to the days of Noah"],["c. AD 66","Peter writes of the world that \"perished, being flooded\" (2 Peter 3:6)"]],
+  timeline:[["c. 2468 BC","God warns of judgment and gives 120 years"],["c. 2348 BC","The Flood begins in Noah's 600th year"],["c. 2347 BC","The ark rests on the mountains of Ararat; Noah leaves the ark"],["c. AD 30","Jesus compares His return to the days of Noah"],["c. AD 66","Peter writes of the world that \"was deluged with water and perished\" (2 Peter 3:6)"]],
   why:"The Flood is a warning and a promise. God judges sin, and God provides an ark. Today that ark is Christ, and \"in Him\" we are safe (1 Peter 3:20–21).",
-  sources:[["Was Noah's Flood Local or Global?","Ken Ham, Answers in Genesis","https://answersingenesis.org/blogs/ken-ham/2024/04/12/was-noahs-flood-local-or-global/"],["Was Noah's flood global or local?","GotQuestions","https://www.gotquestions.org/global-flood.html"],["Noah's Flood: a historical, global catastrophe","Answers in Genesis","https://answersingenesis.org/noahs-flood/"],["Genesis 6–9 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%206-9&version=NKJV"]]
+  sources:[["Was Noah's Flood Local or Global?","Ken Ham, Answers in Genesis","https://answersingenesis.org/blogs/ken-ham/2024/04/12/was-noahs-flood-local-or-global/"],["Was Noah's flood global or local?","GotQuestions","https://www.gotquestions.org/global-flood.html"],["Noah's Flood: a historical, global catastrophe","Answers in Genesis","https://answersingenesis.org/noahs-flood/"],["Genesis 6–9 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%206-9&version=ESV"]]
 },
 {
   id:"two-creation-accounts", topic:"first", book:"Genesis", year:-4004.5,
@@ -120,11 +120,11 @@ window.QA1 = [
   body:`<p>New readers notice that Genesis 2 seems to tell creation again, in a different order. A closer look shows two views of one event:</p>
   <div class="views">
     <div class="view"><b>Wide shot, then close-up</b><span>Genesis 1:1–2:3 moves day by day through all of creation. Genesis 2:4–25 slows down on day six to show the creation of man and woman and their home.</span></div>
-    <div class="view"><b>"Plants not yet grown"</b><span>Genesis 2:5 refers to cultivated plants of the field, which needed "a man to till the ground." It doesn't contradict the plants made on day three.</span></div>
+    <div class="view"><b>"Plants not yet grown"</b><span>Genesis 2:5 refers to cultivated plants of the field, which needed "a man to work the ground." It doesn't contradict the plants made on day three.</span></div>
     <div class="view"><b>The animals</b><span>Genesis 2:19 can be read "the LORD God <i>had</i> formed every beast," as several translations put it. It recalls animals made earlier and brings them to Adam to name.</span></div>
     <div class="view"><b>Two names for God</b><span>Chapter 1 uses Elohim, the mighty Creator. Chapter 2 adds YHWH (the LORD), the covenant name, because now God is relating personally to the man He made.</span></div>
   </div>
-  <p>Jesus quoted both chapters together as one teaching: "He who made them at the beginning 'made them male and female'" (Genesis 1:27) and "'the two shall become one flesh'" (Genesis 2:24), in Matthew 19:4–5.</p>`,
+  <p>Jesus quoted both chapters together as one teaching: "He who created them from the beginning made them male and female" (Genesis 1:27) and "'the two shall become one flesh'" (Genesis 2:24), in Matthew 19:4–5.</p>`,
   verses:[{t:"In the beginning, God created the heavens and the earth.",r:"Genesis 1:1"},{t:"The LORD God formed the man of dust from the ground and breathed into his nostrils the breath of life.",r:"Genesis 2:7"}],
   timeline:[["c. 4004 BC, days 1–5","God creates light, sky, land and seas, plants, lights in the sky, and sea creatures and birds"],["Day 6","Land animals; then Adam formed and placed in the garden; Eve made (Genesis 2)"],["Day 7","God rests and blesses the seventh day"],["c. AD 30","Jesus quotes Genesis 1 and 2 together (Matthew 19:4–5)"]],
   why:"The God of all the galaxies is also the God who stoops to breathe life into one man and walks with him in a garden. He is both great and near.",
@@ -137,18 +137,18 @@ window.QA1 = [
   tags:["Pharaoh","plagues","Moses","sovereignty","free will","Romans 9"],places:["rameses","pithom","memphis"],
   body:`<p>Before any plague, Pharaoh had already said, "Who is the LORD, that I should obey His voice?" (5:2). He was enslaving Israel and had ordered Hebrew baby boys killed (1:22). Then follow the wording plague by plague:</p>
   <div class="views">
-    <div class="view"><b>Plagues 1–5: Pharaoh's own choice</b><span>His heart "grew hard" (7:22; 8:19; 9:7), or "he hardened his heart" (8:15, 32).</span></div>
-    <div class="view"><b>Plague 6 onward: God's judgment</b><span>"The LORD hardened the heart of Pharaoh" (9:12; 10:20, 27; 11:10). Even then, Pharaoh "sinned yet more" and hardened himself again (9:34).</span></div>
+    <div class="view"><b>Plagues 1–5: Pharaoh's own choice</b><span>His heart "remained hardened" (7:22; 8:19; 9:7), or "he hardened his heart" (8:15, 32).</span></div>
+    <div class="view"><b>Plague 6 onward: God's judgment</b><span>"The LORD hardened the heart of Pharaoh" (9:12; 10:20, 27; 11:10). Even then, Pharaoh "sinned yet again" and hardened himself again (9:34).</span></div>
   </div>
   <p>This is judicial hardening: God gives a person over to the path they insist on (Romans 1:24). God's purpose was never hidden: "the Egyptians shall know that I am the LORD" (7:5). He was also judging the gods of Egypt (12:12). Pharaoh was guilty, not a helpless victim.</p>`,
   differ:{views:[
     ["God's sovereignty emphasized","Many, following Paul in Romans 9:17–18, stress that God freely raised up Pharaoh to display His power, and that He has mercy on whom He wills."],
     ["Human responsibility emphasized","Others stress that Pharaoh hardened himself first and repeatedly, and that God's hardening was His just response to that settled rebellion."]],
-    unity:"Scripture holds both truths together: God is sovereign, and people are accountable. Believers who weigh them differently still worship the same just and merciful God, and they can receive one another \"but not to disputes over doubtful things\" (Romans 14:1)."},
+    unity:"Scripture holds both truths together: God is sovereign, and people are accountable. Believers who weigh them differently still worship the same just and merciful God, and they can receive one another \"but not to quarrel over opinions\" (Romans 14:1)."},
   verses:[{t:"When Pharaoh saw that there was a respite, he hardened his heart and would not listen to them.",r:"Exodus 8:15"},{t:"The LORD hardened the heart of Pharaoh, and he did not listen to them.",r:"Exodus 9:12"}],
   timeline:[["c. 1526 BC","Pharaoh orders Hebrew baby boys killed; Moses is born"],["c. 1446 BC","Pharaoh refuses: \"Who is the LORD?\""],["c. 1446 BC","The ten plagues, the Passover and the Exodus"],["c. AD 57","Paul cites Pharaoh in Romans 9:17–18"]],
-  why:"A heart grows hard one refusal at a time. \"Today, if you will hear His voice, do not harden your hearts\" (Hebrews 3:15).",
-  sources:[["If God Hardened Pharaoh's Heart, Did God Cause the Evil?","BibleProject","https://bibleproject.com/articles/pharaohs-heart-grew-harder/"],["Why Did God Harden Pharaoh's Heart?","Crosswalk","https://www.crosswalk.com/faith/bible-study/why-did-god-harden-pharaohs-heart.html"],["Exodus 7–11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%207-11&version=NKJV"]]
+  why:"A heart grows hard one refusal at a time. \"Today, if you hear his voice, do not harden your hearts\" (Hebrews 3:15).",
+  sources:[["If God Hardened Pharaoh's Heart, Did God Cause the Evil?","BibleProject","https://bibleproject.com/articles/pharaohs-heart-grew-harder/"],["Why Did God Harden Pharaoh's Heart?","Crosswalk","https://www.crosswalk.com/faith/bible-study/why-did-god-harden-pharaohs-heart.html"],["Exodus 7–11 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%207-11&version=ESV"]]
 },
 {
   id:"animal-sacrifices", topic:"first", book:"Leviticus", year:-1444,
@@ -157,15 +157,15 @@ window.QA1 = [
   tags:["sacrifice","blood","atonement","Leviticus","Passover","Hebrews"],places:["mount-sinai","jerusalem"],
   body:`<p>To modern readers the altar can seem harsh. But it shows what sin really costs and what God's mercy really gives:</p>
   <div class="views">
-    <div class="view"><b>Sin is deadly serious</b><span>"The wages of sin is death" (Romans 6:23). Blood was the visible sign of a life given: "the life of the flesh is in the blood… it is the blood that makes atonement for the soul" (Leviticus 17:11).</span></div>
+    <div class="view"><b>Sin is deadly serious</b><span>"The wages of sin is death" (Romans 6:23). Blood was the visible sign of a life given: "the life of the flesh is in the blood… it is the blood that makes atonement by the life" (Leviticus 17:11).</span></div>
     <div class="view"><b>A substitute takes the place</b><span>From the animal skins God made in Eden (Genesis 3:21) to the ram in Isaac's place (Genesis 22:13) and the Passover lamb (Exodus 12), God provided a life in place of the sinner's.</span></div>
-    <div class="view"><b>A shadow of something better</b><span>"It is not possible that the blood of bulls and goats could take away sins" (Hebrews 10:4). The offerings were repeated year after year, pointing to a final sacrifice still to come.</span></div>
-    <div class="view"><b>Fulfilled in Christ</b><span>Jesus "offered one sacrifice for sins forever" (Hebrews 10:12). That's why Christians don't offer animals today.</span></div>
+    <div class="view"><b>A shadow of something better</b><span>"It is impossible for the blood of bulls and goats to take away sins" (Hebrews 10:4). The offerings were repeated year after year, pointing to a final sacrifice still to come.</span></div>
+    <div class="view"><b>Fulfilled in Christ</b><span>Jesus "offered for all time a single sacrifice for sins" (Hebrews 10:12). That's why Christians don't offer animals today.</span></div>
   </div>`,
   verses:[{t:"The life of the flesh is in the blood … for it is the blood that makes atonement by the life.",r:"Leviticus 17:11"},{t:"Without the shedding of blood there is no forgiveness of sins.",r:"Hebrews 9:22"}],
   timeline:[["c. 4004 BC","God clothes Adam and Eve with skins"],["c. 2066–2050 BC","God provides a ram in Isaac's place on Mount Moriah"],["c. 1446 BC","The Passover lamb in Egypt"],["c. 1445 BC","The sacrificial system is given at Sinai"],["AD 30","Christ's once-for-all sacrifice"],["AD 70","The temple is destroyed and the sacrifices end"]],
   why:"Every altar in the Old Testament is a signpost to the cross. The more seriously we take the cost of sin, the more precious the blood of Christ becomes.",
-  sources:[["Why did God require animal sacrifices?","GotQuestions","https://www.gotquestions.org/animal-sacrifices.html"],["The Blood of the Lamb","Ligonier Ministries","https://learn.ligonier.org/articles/blood-lamb"],["Is the Shedding of Blood Necessary for Forgiveness?","Christian Research Institute","https://www.equip.org/articles/is-the-shedding-of-blood-necessary-for-forgiveness/"],["Hebrews 9–10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Hebrews%209-10&version=NKJV"]]
+  sources:[["Why did God require animal sacrifices?","GotQuestions","https://www.gotquestions.org/animal-sacrifices.html"],["The Blood of the Lamb","Ligonier Ministries","https://learn.ligonier.org/articles/blood-lamb"],["Is the Shedding of Blood Necessary for Forgiveness?","Christian Research Institute","https://www.equip.org/articles/is-the-shedding-of-blood-necessary-for-forgiveness/"],["Hebrews 9–10 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Hebrews%209-10&version=ESV"]]
 },
 {
   id:"law-today", topic:"first", book:"Leviticus", year:-1445,
@@ -200,7 +200,7 @@ window.QA1 = [
   verses:[{t:"The iniquity of the Amorites is not yet complete.",r:"Genesis 15:16"},{t:"Because of the wickedness of these nations the LORD your God is driving them out from before you.",r:"Deuteronomy 9:5"}],
   timeline:[["c. 2081 BC","God tells Abraham the Amorites' sin is not yet full"],["c. 1445 BC","Leviticus 18 warns that the land will \"vomit out\" its people"],["c. 1406 BC","Jericho falls; Rahab and her family are spared"],["c. 1400 BC","The Gibeonites make peace and live"],["586 BC","Judah is exiled for the same sins"]],
   why:"Joshua shows that God is patient, that He is just, and that He saves anyone who turns to Him, even a Canaanite woman in Jericho.",
-  sources:[["Destruction and Dispossession of the Canaanites in Joshua","Themelios (David M. Howard Jr.)","https://www.thegospelcoalition.org/themelios/article/destruction-and-dispossession-of-the-canaanites-in-the-book-of-joshua/"],["How Are We to Think About a God Who Commands Genocide?","Talbot Magazine, Biola","https://www.biola.edu/blogs/talbot-magazine/2017/yhwh-and-genocide"],["Why did God command the destruction of the Canaanites?","GotQuestions","https://gotquestions.org/Canaanites-extermination.html"],["Joshua 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Joshua%206&version=NKJV"]]
+  sources:[["Destruction and Dispossession of the Canaanites in Joshua","Themelios (David M. Howard Jr.)","https://www.thegospelcoalition.org/themelios/article/destruction-and-dispossession-of-the-canaanites-in-the-book-of-joshua/"],["How Are We to Think About a God Who Commands Genocide?","Talbot Magazine, Biola","https://www.biola.edu/blogs/talbot-magazine/2017/yhwh-and-genocide"],["Why did God command the destruction of the Canaanites?","GotQuestions","https://gotquestions.org/Canaanites-extermination.html"],["Joshua 6 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Joshua%206&version=ESV"]]
 },
 {
   id:"job-suffering", topic:"first", book:"Job", year:-2000,
@@ -212,7 +212,7 @@ window.QA1 = [
     <div class="view"><b>The reader sees what Job can't</b><span>Chapters 1–2 show a scene in heaven: Satan claims Job serves God only for what he gets. Job never hears this conversation, but his faithfulness proves Satan wrong.</span></div>
     <div class="view"><b>The friends get it wrong</b><span>For 30 chapters they insist that suffering proves sin. God says they have "not spoken of Me what is right" (42:7).</span></div>
     <div class="view"><b>God answers with Himself</b><span>Out of the whirlwind (chapters 38–41), God shows Job the wonders of creation. Job's reply: "now my eye sees You" (42:5).</span></div>
-    <div class="view"><b>The full answer comes in Christ</b><span>God doesn't stay distant from suffering. He enters it at the cross, and He promises a day with no more tears (Revelation 21:4). James holds up "the perseverance of Job" and "the end intended by the Lord" (James 5:11).</span></div>
+    <div class="view"><b>The full answer comes in Christ</b><span>God doesn't stay distant from suffering. He enters it at the cross, and He promises a day with no more tears (Revelation 21:4). James holds up "the steadfastness of Job" and "the purpose of the Lord" (James 5:11).</span></div>
   </div>`,
   verses:[{t:"The LORD gave, and the LORD has taken away; blessed be the name of the LORD.",r:"Job 1:21"},{t:"I had heard of you by the hearing of the ear, but now my eye sees you.",r:"Job 42:5"}],
   timeline:[["c. 2000 BC","Job's life in the land of Uz, in the era of the patriarchs"],["c. 1440 BC","Moses writes Job, according to ancient Jewish tradition"],["AD 30","Christ, the innocent sufferer, dies and rises"],["c. AD 46","James 5:11 points to Job's perseverance"]],
@@ -228,7 +228,7 @@ window.QA1 = [
   <div class="views">
     <div class="view"><b>Mentioning one isn't saying "only one"</b><span>If there were two men, a writer who focuses on the one who spoke isn't wrong.</span></div>
     <div class="view"><b>Translation and summary</b><span>Jesus mostly spoke Aramaic, and the Gospels are written in Greek. The writers give the true sense of His words; they weren't making recordings.</span></div>
-    <div class="view"><b>Different purposes</b><span>Matthew writes for Jewish readers, Mark for Romans, Luke for Theophilus "in orderly sequence," and John so readers "may believe" (20:31). Each one selects and arranges events to make his point.</span></div>
+    <div class="view"><b>Different purposes</b><span>Matthew writes for Jewish readers, Mark for Romans, Luke for Theophilus "an orderly account," and John so readers "may believe" (20:31). Each one selects and arranges events to make his point.</span></div>
     <div class="view"><b>Independent witnesses</b><span>Identical accounts would suggest copying or collusion. Agreement on everything that matters, with variety in small details, is what real eyewitness testimony looks like.</span></div>
   </div>
   <p>Christians have harmonized the four since Tatian's <i>Diatessaron</i> (c. AD 170) and Augustine's <i>Harmony of the Gospels</i> (c. AD 400). Read side by side, the Gospels fill in each other's details.</p>`,
@@ -259,29 +259,29 @@ window.QA1 = [
   q:"Why did Jesus have to die?",
   short:`Because <mark>sin separates us from a holy God</mark> and earns death, and we couldn't pay that debt ourselves. Jesus, the sinless Son of God, <mark>died in our place</mark>, bearing the penalty we deserved, so that we could be forgiven and made right with God.`,
   tags:["cross","atonement","substitution","gospel","sin","resurrection"],places:["jerusalem","golgotha","gethsemane"],
-  body:`<p>The cross was not an accident or a tragedy outside God's plan. Jesus said He came "to give His life a ransom for many" (Mark 10:45). Scripture explains why:</p>
+  body:`<p>The cross was not an accident or a tragedy outside God's plan. Jesus said He came "to give his life as a ransom for many" (Mark 10:45). Scripture explains why:</p>
   <div class="views">
     <div class="view"><b>Our problem: sin</b><span>"All have sinned and fall short of the glory of God" (Romans 3:23), and "the wages of sin is death" (6:23). A just God can't simply overlook evil.</span></div>
-    <div class="view"><b>God's answer: a substitute</b><span>"He was wounded for our transgressions… the LORD has laid on Him the iniquity of us all" (Isaiah 53:5–6). "He made Him who knew no sin to be sin for us, that we might become the righteousness of God in Him" (2 Corinthians 5:21).</span></div>
+    <div class="view"><b>God's answer: a substitute</b><span>"He was pierced for our transgressions… the LORD has laid on him the iniquity of us all" (Isaiah 53:5–6). "He made him to be sin who knew no sin, so that in him we might become the righteousness of God" (2 Corinthians 5:21).</span></div>
     <div class="view"><b>Justice and mercy meet</b><span>At the cross God is "just and the justifier of the one who has faith in Jesus" (Romans 3:26). Sin is punished, and sinners are pardoned.</span></div>
     <div class="view"><b>Victory over death</b><span>Jesus rose on the third day, defeating sin, death and Satan (1 Corinthians 15:3–4, 54–57; Colossians 2:15).</span></div>
   </div>`,
   verses:[{t:"For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.",r:"John 3:16"},{t:"He was pierced for our transgressions; he was crushed for our iniquities.",r:"Isaiah 53:5"}],
   timeline:[["c. 4004 BC","The first promise of a Redeemer who crushes the serpent (Genesis 3:15)"],["c. 1446 BC","The Passover lamb's blood saves Israel"],["c. 700 BC","Isaiah foretells the suffering Servant (Isaiah 53)"],["AD 30","Jesus is crucified under Pontius Pilate"],["AD 30, the third day","Jesus rises from the dead"]],
   why:"The cross shows both how serious our sin is and how great God's love is. \"While we were still sinners, Christ died for us\" (Romans 5:8).",
-  sources:[["The Death of Christ","The Gospel Coalition","https://thegospelcoalition.org/essay/the-death-of-christ"],["Penal Substitutionary Atonement","Ligonier (Simply Put)","https://learn.ligonier.org/podcasts/simply-put/penal-substitutionary-atonement"],["Isaiah 53 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Isaiah%2053&version=NKJV"]]
+  sources:[["The Death of Christ","The Gospel Coalition","https://thegospelcoalition.org/essay/the-death-of-christ"],["Penal Substitutionary Atonement","Ligonier (Simply Put)","https://learn.ligonier.org/podcasts/simply-put/penal-substitutionary-atonement"],["Isaiah 53 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Isaiah%2053&version=ESV"]]
 },
 {
   id:"only-way", topic:"first", book:"John", year:30.1,
   q:"Is Jesus really the only way to God?",
-  short:`Yes. Jesus said, <mark>"No one comes to the Father except through Me"</mark> (John 14:6), and the apostles preached that there is <mark>"no other name under heaven"</mark> by which we must be saved (Acts 4:12). It isn't arrogance; it's the claim of the One who rose from the dead.`,
+  short:`Yes. Jesus said, <mark>"No one comes to the Father except through me"</mark> (John 14:6), and the apostles preached that there is <mark>"no other name under heaven"</mark> by which we must be saved (Acts 4:12). It isn't arrogance; it's the claim of the One who rose from the dead.`,
   tags:["salvation","exclusivity","John 14:6","Acts 4:12","gospel","mediator"],places:["jerusalem"],
   body:`<p>The claim comes from Jesus Himself, not from the church:</p>
   <div class="views">
-    <div class="view"><b>Jesus' own words</b><span>"I am the way, the truth, and the life. No one comes to the Father except through Me" (John 14:6).</span></div>
-    <div class="view"><b>The apostles' preaching</b><span>"Nor is there salvation in any other, for there is no other name under heaven given among men by which we must be saved" (Acts 4:12). "There is one God and one Mediator between God and men, the Man Christ Jesus" (1 Timothy 2:5).</span></div>
+    <div class="view"><b>Jesus' own words</b><span>"I am the way, and the truth, and the life. No one comes to the Father except through me" (John 14:6).</span></div>
+    <div class="view"><b>The apostles' preaching</b><span>"There is salvation in no one else, for there is no other name under heaven given among men by which we must be saved" (Acts 4:12). "There is one God, and there is one mediator between God and men, the man Christ Jesus" (1 Timothy 2:5).</span></div>
     <div class="view"><b>Why only one way?</b><span>Every other path depends on human effort, and no amount of effort can erase sin. Only Jesus lived a sinless life, died for sinners and rose again. If there were another way to be saved, the cross wouldn't have been necessary (Galatians 2:21).</span></div>
-    <div class="view"><b>A wide-open door</b><span>The way is narrow, but it's open to everyone: "whoever calls on the name of the LORD shall be saved" (Romans 10:13), from every tribe and nation (Revelation 7:9).</span></div>
+    <div class="view"><b>A wide-open door</b><span>The way is narrow, but it's open to everyone: "everyone who calls on the name of the Lord will be saved" (Romans 10:13), from every tribe and nation (Revelation 7:9).</span></div>
   </div>
   <p>As R.C. Sproul observed, if Jesus were lying when He said He is the only way, He couldn't be a way at all.</p>`,
   verses:[{t:"I am the way, and the truth, and the life. No one comes to the Father except through me.",r:"John 14:6"},{t:"There is no other name under heaven given among men by which we must be saved.",r:"Acts 4:12"}],
@@ -292,16 +292,16 @@ window.QA1 = [
 {
   id:"saved-before-jesus", topic:"first", book:"Genesis", year:-2081,
   q:"How were people saved before Jesus came?",
-  short:`The same way we are: <mark>by grace, through faith</mark> in God's promise. Abraham "believed in the LORD, and He accounted it to him for righteousness" (Genesis 15:6). Old Testament believers looked <mark>forward</mark> to the Redeemer; we look <mark>back</mark> to Him.`,
+  short:`The same way we are: <mark>by grace, through faith</mark> in God's promise. Abraham "believed the LORD, and he counted it to him as righteousness" (Genesis 15:6). Old Testament believers looked <mark>forward</mark> to the Redeemer; we look <mark>back</mark> to Him.`,
   tags:["salvation","faith","Abraham","Hebrews 11","grace","Old Testament"],places:["ur","haran","hebron"],
   body:`<p>Some assume people in the Old Testament were saved by keeping the Law. Paul says otherwise:</p>
   <div class="views">
     <div class="view"><b>Abraham was saved by faith</b><span>He was declared righteous in Genesis 15, more than 400 years before the Law was given (Romans 4:1–3; Galatians 3:17).</span></div>
-    <div class="view"><b>David was saved by grace</b><span>"Blessed is the man to whom the LORD shall not impute sin" (Psalm 32:2; Romans 4:6–8).</span></div>
-    <div class="view"><b>Sacrifices pointed ahead</b><span>The offerings never took away sin themselves (Hebrews 10:4). They expressed faith in God's coming provision. Christ's death covered "sins that were previously committed" (Romans 3:25).</span></div>
-    <div class="view"><b>The hall of faith</b><span>Hebrews 11 commends Abel, Enoch, Noah, Abraham, Moses and Rahab: "by faith." They "died in faith, not having received the promises, but having seen them afar off" (11:13).</span></div>
+    <div class="view"><b>David was saved by grace</b><span>"Blessed is the man against whom the LORD counts no iniquity" (Psalm 32:2; Romans 4:6–8).</span></div>
+    <div class="view"><b>Sacrifices pointed ahead</b><span>The offerings never took away sin themselves (Hebrews 10:4). They expressed faith in God's coming provision. Christ's death covered "former sins" (Romans 3:25).</span></div>
+    <div class="view"><b>The hall of faith</b><span>Hebrews 11 commends Abel, Enoch, Noah, Abraham, Moses and Rahab: "by faith." They "died in faith, not having received the things promised, but having seen them and greeted them from afar" (11:13).</span></div>
   </div>
-  <p>Jesus said, "Abraham rejoiced to see My day, and he saw it and was glad" (John 8:56).</p>`,
+  <p>Jesus said, "Abraham rejoiced that he would see my day. He saw it and was glad" (John 8:56).</p>`,
   verses:[{t:"He believed the LORD, and he counted it to him as righteousness.",r:"Genesis 15:6"},{t:"Without faith it is impossible to please him.",r:"Hebrews 11:6"}],
   timeline:[["c. 2091 BC","Abram leaves Haran in faith"],["c. 2081 BC","God counts Abram's faith as righteousness (Genesis 15:6)"],["c. 1445 BC","The Law is given, 430 years after the promise (Galatians 3:17)"],["AD 30","Christ's death covers sins past and future"],["c. AD 57","Paul explains Abraham's faith in Romans 4"]],
   why:"God has only ever had one way of salvation, and it has always been grace. The whole Bible is one story pointing to one Savior.",
@@ -316,7 +316,7 @@ window.QA1 = [
   differ:{views:[
     ["Paul","Long held in the East and, after Augustine, in the West. For 1,500 years most Christians believed Paul wrote it. Clement of Alexandria suggested Paul wrote it in Hebrew and Luke translated it."],
     ["Barnabas","Suggested by Tertullian. Barnabas was a Levite (Acts 4:36), which fits the book's focus on the priesthood, and Hebrews calls itself a \"word of exhortation\" (13:22) from the \"Son of Encouragement.\""],
-    ["Apollos","Martin Luther's suggestion. Apollos was \"an eloquent man and mighty in the Scriptures\" from Alexandria (Acts 18:24)."],
+    ["Apollos","Martin Luther's suggestion. Apollos was \"an eloquent man, competent in the Scriptures\" from Alexandria (Acts 18:24)."],
     ["Luke or Clement","Mentioned by Origen as possibilities."]],
     unity:"Believers have disagreed about the writer for 1,800 years and agreed on the book. The church received Hebrews as Scripture because it carries the apostolic message about Christ, our great High Priest. However the question of authorship is answered, the Author behind it is the Holy Spirit (Hebrews 3:7)."},
   verses:[{t:"Long ago, at many times and in many ways, God spoke to our fathers by the prophets, but in these last days he has spoken to us by his Son.",r:"Hebrews 1:1–2"},{t:"Jesus Christ is the same yesterday and today and forever.",r:"Hebrews 13:8"}],
@@ -342,7 +342,7 @@ window.QA2 = [
   verses:[{t:"I will ask the Father, and he will give you another Helper, to be with you forever.",r:"John 14:16"},{t:"Do not grieve the Holy Spirit of God, by whom you were sealed for the day of redemption.",r:"Ephesians 4:30"}],
   timeline:[["c. 4004 BC","The Spirit hovers over the waters at creation (Genesis 1:2)"],["c. AD 27","The Spirit descends on Jesus at His baptism"],["AD 30","Jesus promises the Helper in the upper room (John 14–16)"],["AD 30","Pentecost: the Spirit is poured out (Acts 2)"],["AD 381","The Nicene Creed confesses \"the Lord and Giver of life\""]],
   why:"The Christian life isn't lived in our own strength. The same Spirit who raised Jesus from the dead lives in every believer (Romans 8:11).",
-  sources:[["Who Is the Holy Spirit?","Ligonier Ministries","https://learn.ligonier.org/articles/who-is-the-holy-spirit"],["Who Is the Holy Spirit?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/the-identity-of-the-holy-spirit/04-who-is-the-holy-spirit.cfm"],["John 14–16 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2014-16&version=NKJV"]]
+  sources:[["Who Is the Holy Spirit?","Ligonier Ministries","https://learn.ligonier.org/articles/who-is-the-holy-spirit"],["Who Is the Holy Spirit?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/the-identity-of-the-holy-spirit/04-who-is-the-holy-spirit.cfm"],["John 14–16 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2014-16&version=ESV"]]
 },
 {
   id:"baptism-holy-spirit", topic:"spirit", book:"Acts", year:30.15,
@@ -357,81 +357,81 @@ window.QA2 = [
     unity:"All three agree on what matters most: every believer needs the Spirit's power, and we should earnestly seek to be filled. Chuck Smith put it this way: we can agree to disagree and still keep a spirit of unity and love. \"There is one body and one Spirit… one Lord, one faith, one baptism\" (Ephesians 4:4–5)."},
   verses:[{t:"You will receive power when the Holy Spirit has come upon you, and you will be my witnesses.",r:"Acts 1:8"},{t:"They were all filled with the Holy Spirit and began to speak in other tongues as the Spirit gave them utterance.",r:"Acts 2:4"}],
   timeline:[["c. AD 27","John the Baptist: \"He will baptize you with the Holy Spirit\""],["AD 30","Pentecost in Jerusalem (Acts 2)"],["c. AD 35","Samaritan believers receive the Spirit (Acts 8)"],["c. AD 40","Cornelius' household in Caesarea (Acts 10)"],["c. AD 53","Disciples in Ephesus (Acts 19)"],["1906","The Azusa Street revival"],["1923","The Foursquare Church is founded"],["1965","Calvary Chapel Costa Mesa begins"]],
-  why:"Jesus didn't send His church out powerless. Whatever we call it, every believer is invited to ask: \"how much more will your heavenly Father give the Holy Spirit to those who ask Him!\" (Luke 11:13).",
-  sources:[["Declaration of Faith","The Foursquare Church","https://resources.foursquare.org/wp-content/uploads/sites/2/2024/08/Statement-of-Faith-ENG.pdf"],["Calvary Chapel Distinctives, Part 1","Calvary Chapel Magazine","https://www.calvarychapelmagazine.org/calvary-chapel-distinctives-part-1-r"],["Striking the Balance","Chuck Smith, Calvary Chapel Magazine","https://calvarychapelmagazine.org/articles/striking-the-balance-part-1"],["Acts 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%202&version=NKJV"]]
+  why:"Jesus didn't send His church out powerless. Whatever we call it, every believer is invited to ask: \"how much more will the heavenly Father give the Holy Spirit to those who ask him!\" (Luke 11:13).",
+  sources:[["Declaration of Faith","The Foursquare Church","https://resources.foursquare.org/wp-content/uploads/sites/2/2024/08/Statement-of-Faith-ENG.pdf"],["Calvary Chapel Distinctives, Part 1","Calvary Chapel Magazine","https://www.calvarychapelmagazine.org/calvary-chapel-distinctives-part-1-r"],["Striking the Balance","Chuck Smith, Calvary Chapel Magazine","https://calvarychapelmagazine.org/articles/striking-the-balance-part-1"],["Acts 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%202&version=ESV"]]
 },
 {
   id:"tongues-today", topic:"spirit", book:"1 Corinthians", year:55,
   q:"Is speaking in tongues for today?",
-  short:`Scripture gives no date when the gifts would end, and Paul says plainly, <mark>"do not forbid to speak with tongues"</mark> (1 Corinthians 14:39). He also gives careful rules: in church, tongues need <mark>interpretation</mark>, and everything must be done "decently and in order."`,
+  short:`Scripture gives no date when the gifts would end, and Paul says plainly, <mark>"do not forbid speaking in tongues"</mark> (1 Corinthians 14:39). He also gives careful rules: in church, tongues need <mark>interpretation</mark>, and everything must be done "decently and in order."`,
   tags:["tongues","spiritual gifts","1 Corinthians 14","interpretation","prayer language","continuation"],places:["corinth","jerusalem"],
   body:`<p>Tongues appear in Acts as known languages (Acts 2) and in 1 Corinthians 12–14 as a gift used in prayer and worship. Paul's teaching:</p>
   <div class="views">
-    <div class="view"><b>A real gift of the Spirit</b><span>Listed among the Spirit's gifts (1 Corinthians 12:10). "I wish you all spoke with tongues" (14:5); "I thank my God I speak with tongues more than you all" (14:18).</span></div>
-    <div class="view"><b>Speaking to God</b><span>"He who speaks in a tongue does not speak to men but to God" (14:2), and it builds up the person praying (14:4).</span></div>
+    <div class="view"><b>A real gift of the Spirit</b><span>Listed among the Spirit's gifts (1 Corinthians 12:10). "I want you all to speak in tongues" (14:5); "I thank God that I speak in tongues more than all of you" (14:18).</span></div>
+    <div class="view"><b>Speaking to God</b><span>"One who speaks in a tongue speaks not to men but to God" (14:2), and it builds up the person praying (14:4).</span></div>
     <div class="view"><b>Order in the church</b><span>In public, two or three at most, one at a time, and only with interpretation (14:27–28), because the goal is to build up the church (14:12).</span></div>
-    <div class="view"><b>Love is greater</b><span>Without love, tongues are just "sounding brass" (13:1).</span></div>
+    <div class="view"><b>Love is greater</b><span>Without love, tongues are just "a noisy gong" (13:1).</span></div>
   </div>`,
   differ:{views:[
-    ["Continuationist (Foursquare, Calvary Chapel and others)","The gifts continue until Christ returns, when \"that which is perfect\" comes (13:10). Paul's rules regulate the gift; they don't end it."],
+    ["Continuationist (Foursquare, Calvary Chapel and others)","The gifts continue until Christ returns, when \"the perfect\" comes (13:10). Paul's rules regulate the gift; they don't end it."],
     ["Cessationist","Some godly believers hold that the sign gifts ceased with the apostles once Scripture was complete, and that much of what's called tongues today differs from the New Testament gift."]],
-    unity:"Paul wrote these chapters to a divided church, and he put 1 Corinthians 13 (\"the greatest of these is love\") right in the middle of them. The gifts were given to build up the body, never to divide it. Believers on both sides can honor Christ by \"endeavoring to keep the unity of the Spirit in the bond of peace\" (Ephesians 4:3)."},
+    unity:"Paul wrote these chapters to a divided church, and he put 1 Corinthians 13 (\"the greatest of these is love\") right in the middle of them. The gifts were given to build up the body, never to divide it. Believers on both sides can honor Christ by \"eager to maintain the unity of the Spirit in the bond of peace\" (Ephesians 4:3)."},
   verses:[{t:"So, my brothers, earnestly desire to prophesy, and do not forbid speaking in tongues. But all things should be done decently and in order.",r:"1 Corinthians 14:39–40"},{t:"If I speak in the tongues of men and of angels, but have not love, I am a noisy gong or a clanging cymbal.",r:"1 Corinthians 13:1"}],
   timeline:[["AD 30","Pentecost: the apostles speak in languages they never learned"],["c. AD 55","Paul writes 1 Corinthians 12–14"],["1906","The Azusa Street revival"],["1960s–70s","The charismatic renewal and the Jesus Movement"]],
   why:"Seek the gifts, and seek love more. The test of any gift is whether it builds up the church and glorifies Jesus.",
-  sources:[["Arguments that the gift of tongues has not ceased","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/speaking-in-tongues/04-what-are-the-arguments-that-the-gift-of-tongues-has-not-ceased-but-is-still-to-be-used.cfm"],["Charisma, not charismania","CalvaryChapel.com","https://calvarychapel.com/?p=36644"],["Using Tongues and Prophecy in Worship","Ligonier","https://learn.ligonier.org/devotionals/using-tongues-and-prophecy-in-worship"],["1 Corinthians 14 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2014&version=NKJV"]]
+  sources:[["Arguments that the gift of tongues has not ceased","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/speaking-in-tongues/04-what-are-the-arguments-that-the-gift-of-tongues-has-not-ceased-but-is-still-to-be-used.cfm"],["Charisma, not charismania","CalvaryChapel.com","https://calvarychapel.com/?p=36644"],["Using Tongues and Prophecy in Worship","Ligonier","https://learn.ligonier.org/devotionals/using-tongues-and-prophecy-in-worship"],["1 Corinthians 14 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2014&version=ESV"]]
 },
 {
   id:"prophecy-today", topic:"spirit", book:"1 Thessalonians", year:51,
   q:"What is prophecy today, and how do we test it?",
-  short:`New Testament prophecy is the Spirit prompting a believer to speak for <mark>"edification and exhortation and comfort"</mark> (1 Corinthians 14:3). Scripture commands both: <mark>"Do not despise prophecies. Test all things; hold fast what is good"</mark> (1 Thessalonians 5:20–21).`,
+  short:`New Testament prophecy is the Spirit prompting a believer to speak for <mark>"upbuilding and encouragement and consolation"</mark> (1 Corinthians 14:3). Scripture commands both: <mark>"Do not despise prophecies, but test everything; hold fast what is good"</mark> (1 Thessalonians 5:20–21).`,
   tags:["prophecy","discernment","testing","spiritual gifts","Scripture","order"],places:["thessalonica","corinth"],
   body:`<p>Prophecy today never adds to Scripture, which is complete (Jude 3; Revelation 22:18). Every prophetic word must be weighed (1 Corinthians 14:29). Scripture gives the tests:</p>
   <div class="views">
     <div class="view"><b>Does it agree with Scripture?</b><span>Any word that contradicts the written Word is false, even if it comes from "an angel from heaven" (Galatians 1:8).</span></div>
     <div class="view"><b>Does it exalt Jesus?</b><span>"The testimony of Jesus is the spirit of prophecy" (Revelation 19:10). The Spirit confesses that Jesus Christ has come in the flesh (1 John 4:1–3).</span></div>
     <div class="view"><b>Does it build up?</b><span>True prophecy strengthens, encourages and comforts (1 Corinthians 14:3). It doesn't manipulate, frighten or divide.</span></div>
-    <div class="view"><b>Does it come true, with good fruit?</b><span>"By their fruits you will know them" (Matthew 7:16). A prediction that fails wasn't from the Lord (Deuteronomy 18:22).</span></div>
-    <div class="view"><b>Is it weighed by others?</b><span>"Let two or three prophets speak, and let the others judge" (1 Corinthians 14:29), with humility and accountability to church leadership.</span></div>
+    <div class="view"><b>Does it come true, with good fruit?</b><span>"You will recognize them by their fruits" (Matthew 7:16). A prediction that fails wasn't from the Lord (Deuteronomy 18:22).</span></div>
+    <div class="view"><b>Is it weighed by others?</b><span>"Let two or three prophets speak, and let the others weigh what is said" (1 Corinthians 14:29), with humility and accountability to church leadership.</span></div>
   </div>`,
   verses:[{t:"Do not quench the Spirit. Do not despise prophecies, but test everything; hold fast what is good.",r:"1 Thessalonians 5:19–21"},{t:"The one who prophesies speaks to people for their upbuilding and encouragement and consolation.",r:"1 Corinthians 14:3"}],
-  timeline:[["c. 1406 BC","Moses gives the test of a true prophet (Deuteronomy 18)"],["AD 30","Peter: \"your sons and your daughters shall prophesy\" (Acts 2:17)"],["c. AD 51","Paul: \"test all things\" (1 Thessalonians 5)"],["c. AD 55","Paul's rules for prophecy in church (1 Corinthians 14)"],["c. AD 90","John: \"test the spirits\" (1 John 4:1)"]],
+  timeline:[["c. 1406 BC","Moses gives the test of a true prophet (Deuteronomy 18)"],["AD 30","Peter: \"your sons and your daughters shall prophesy\" (Acts 2:17)"],["c. AD 51","Paul: \"test everything\" (1 Thessalonians 5)"],["c. AD 55","Paul's rules for prophecy in church (1 Corinthians 14)"],["c. AD 90","John: \"test the spirits\" (1 John 4:1)"]],
   why:"Two errors are possible: despising what God is saying, and believing everything anyone says. The Bible's way is open hearts with Bibles open.",
   sources:[["How can modern prophetic utterances be tested?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/the-various-gifts-of-the-holy-spirit/13-if-there-are-modern-day-prophetic-utterances-then-how-can-they-be-tested.cfm"],["10 Things You Should Know about Judging Prophetic Words","Sam Storms","https://www.samstorms.org/enjoying-god-blog/post/10-things-you-should-know-about-judging-prophetic-words"],["Prophecies and Discernment","Ligonier","https://learn.ligonier.org/devotionals/prophecies-and-discernment"]]
 },
 {
   id:"spiritual-gifts", topic:"spirit", book:"1 Corinthians", year:55.1,
   q:"What are the spiritual gifts for?",
-  short:`The Spirit gives every believer gifts <mark>"for the profit of all"</mark> (1 Corinthians 12:7): to <mark>build up the church</mark>, serve others and glorify God. No gift makes anyone more spiritual, and no gift works without love.`,
+  short:`The Spirit gives every believer gifts <mark>"for the common good"</mark> (1 Corinthians 12:7): to <mark>build up the church</mark>, serve others and glorify God. No gift makes anyone more spiritual, and no gift works without love.`,
   tags:["spiritual gifts","body of Christ","service","love","edification","1 Corinthians 12"],places:["corinth","rome","ephesus"],
   body:`<p>The New Testament lists gifts in four places: 1 Corinthians 12, Romans 12, Ephesians 4 and 1 Peter 4. They range from the miraculous (healings, miracles, prophecy, tongues) to the everyday (serving, teaching, giving, leading, mercy).</p>
   <div class="views">
-    <div class="view"><b>Every believer has a gift</b><span>"To each one is given the manifestation of the Spirit" (1 Corinthians 12:7), "distributing to each one individually as He wills" (12:11).</span></div>
+    <div class="view"><b>Every believer has a gift</b><span>"To each is given the manifestation of the Spirit" (1 Corinthians 12:7), "who apportions to each one individually as he wills" (12:11).</span></div>
     <div class="view"><b>One body, many parts</b><span>The eye can't say to the hand, "I have no need of you" (12:21). Every member matters, especially the ones who seem weaker (12:22).</span></div>
-    <div class="view"><b>To build up the church</b><span>"Seek that you may excel for the edification of the church" (14:12). The gifts equip "the saints for the work of ministry… till we all come to the unity of the faith" (Ephesians 4:12–13).</span></div>
+    <div class="view"><b>To build up the church</b><span>"Strive to excel in building up the church" (14:12). The gifts equip "the saints for the work of ministry… until we all attain to the unity of the faith" (Ephesians 4:12–13).</span></div>
     <div class="view"><b>Governed by love</b><span>Paul places the love chapter (1 Corinthians 13) between the chapters on gifts. Gifts without love profit nothing (13:2–3).</span></div>
   </div>`,
   verses:[{t:"To each is given the manifestation of the Spirit for the common good.",r:"1 Corinthians 12:7"},{t:"As each has received a gift, use it to serve one another, as good stewards of God's varied grace.",r:"1 Peter 4:10"}],
   timeline:[["AD 30","The Spirit is poured out at Pentecost"],["c. AD 55","1 Corinthians 12–14"],["c. AD 57","Romans 12"],["c. AD 61","Ephesians 4"],["c. AD 64","1 Peter 4"]],
   why:"Your gift isn't for you. It's God's grace passing through you to someone else. Ask: who could be built up by what God has given me?",
-  sources:[["What is the purpose of spiritual gifts?","GotQuestions","https://www.gotquestions.org/purpose-of-spiritual-gifts.html"],["What is the purpose of spiritual gifts?","Don Stewart, Blue Letter Bible","https://blueletterbible.org/Comm/stewart_don/faq/introduction-to-the-gifts-of-the-holy-spirit/11-what-is-the-purpose-of-spiritual-gifts.cfm"],["1 Corinthians 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2012&version=NKJV"]]
+  sources:[["What is the purpose of spiritual gifts?","GotQuestions","https://www.gotquestions.org/purpose-of-spiritual-gifts.html"],["What is the purpose of spiritual gifts?","Don Stewart, Blue Letter Bible","https://blueletterbible.org/Comm/stewart_don/faq/introduction-to-the-gifts-of-the-holy-spirit/11-what-is-the-purpose-of-spiritual-gifts.cfm"],["1 Corinthians 12 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2012&version=ESV"]]
 },
 {
   id:"healing-today", topic:"spirit", book:"James", year:46,
   q:"Does God still heal today?",
-  short:`Yes. God is <mark>"the LORD who heals you"</mark> (Exodus 15:26), Jesus "is the same yesterday, today, and forever" (Hebrews 13:8), and James tells the sick to <mark>call the elders to pray and anoint with oil</mark>. God heals in His wisdom and timing, and every believer's final healing is the resurrection.`,
+  short:`Yes. God is <mark>"the LORD, your healer"</mark> (Exodus 15:26), Jesus "is the same yesterday and today and forever" (Hebrews 13:8), and James tells the sick to <mark>call the elders to pray and anoint with oil</mark>. God heals in His wisdom and timing, and every believer's final healing is the resurrection.`,
   tags:["healing","James 5","prayer","anointing","faith","Foursquare"],places:["jerusalem","lystra"],
   body:`<p>"Jesus Christ the Healer" is one of the four parts of the Foursquare Gospel, and Christians across the church pray for the sick with expectation.</p>
   <div class="views">
-    <div class="view"><b>God's character</b><span>"I am the LORD who heals you" (Exodus 15:26). "Bless the LORD, O my soul… who heals all your diseases" (Psalm 103:2–3).</span></div>
-    <div class="view"><b>Jesus' ministry</b><span>He healed "every sickness and every disease among the people" (Matthew 4:23), and He sent His disciples to do the same (Luke 9:1–2).</span></div>
-    <div class="view"><b>The church's practice</b><span>"Is anyone among you sick? Let him call for the elders… and the prayer of faith will save the sick" (James 5:14–15). The Spirit gives "gifts of healings" (1 Corinthians 12:9).</span></div>
+    <div class="view"><b>God's character</b><span>"I am the LORD, your healer" (Exodus 15:26). "Bless the LORD, O my soul… who heals all your diseases" (Psalm 103:2–3).</span></div>
+    <div class="view"><b>Jesus' ministry</b><span>He healed "every disease and every affliction among the people" (Matthew 4:23), and He sent His disciples to do the same (Luke 9:1–2).</span></div>
+    <div class="view"><b>The church's practice</b><span>"Is anyone among you sick? Let him call for the elders… and the prayer of faith will save the one who is sick" (James 5:14–15). The Spirit gives "gifts of healing" (1 Corinthians 12:9).</span></div>
     <div class="view"><b>Trusting God when healing doesn't come</b><span>Paul left Trophimus sick (2 Timothy 4:20) and told Timothy to take some wine for his stomach (1 Timothy 5:23), and Paul's own "thorn" remained (2 Corinthians 12:7–9). God also heals through doctors and medicine; Luke was "the beloved physician" (Colossians 4:14).</span></div>
   </div>`,
   verses:[{t:"Is anyone among you sick? Let him call for the elders of the church, and let them pray over him, anointing him with oil in the name of the Lord.",r:"James 5:14"},{t:"Jesus Christ is the same yesterday and today and forever.",r:"Hebrews 13:8"}],
-  timeline:[["c. 1446 BC","\"I am the LORD who heals you\" at Marah (Exodus 15:26)"],["c. AD 27–30","Jesus heals throughout Galilee and Judea"],["c. AD 30","A lame man is healed at the temple gate (Acts 3)"],["c. AD 46","James writes about praying for the sick"],["1923","Foursquare proclaims Jesus as Savior, Baptizer, Healer and Coming King"]],
+  timeline:[["c. 1446 BC","\"I am the LORD, your healer\" at Marah (Exodus 15:26)"],["c. AD 27–30","Jesus heals throughout Galilee and Judea"],["c. AD 30","A lame man is healed at the temple gate (Acts 3)"],["c. AD 46","James writes about praying for the sick"],["1923","Foursquare proclaims Jesus as Savior, Baptizer, Healer and Coming King"]],
   why:"Pray boldly for healing, and trust God fully with the answer. His grace is sufficient either way (2 Corinthians 12:9).",
-  sources:[["Should a person who is sick seek supernatural healing?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/divine-reading/17-should-a-person-who-is-sick-seek-to-supernatural-healing.cfm"],["Declaration of Faith: Divine Healing","The Foursquare Church","https://resources.foursquare.org/wp-content/uploads/sites/2/2024/08/Statement-of-Faith-ENG.pdf"],["James 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=James%205&version=NKJV"]]
+  sources:[["Should a person who is sick seek supernatural healing?","Don Stewart, Blue Letter Bible","https://www.blueletterbible.org/Comm/stewart_don/faq/divine-reading/17-should-a-person-who-is-sick-seek-to-supernatural-healing.cfm"],["Declaration of Faith: Divine Healing","The Foursquare Church","https://resources.foursquare.org/wp-content/uploads/sites/2/2024/08/Statement-of-Faith-ENG.pdf"],["James 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=James%205&version=ESV"]]
 },
 {
   id:"rapture", topic:"end", book:"1 Thessalonians", year:51.2,
@@ -440,16 +440,16 @@ window.QA2 = [
   tags:["rapture","second coming","resurrection","1 Thessalonians 4","harpazo","blessed hope"],places:["thessalonica","corinth"],
   body:`<p>The Thessalonian believers grieved that some of their number had died before Jesus returned. Paul comforted them with this:</p>
   <div class="views">
-    <div class="view"><b>The Lord Himself descends</b><span>"With a shout, with the voice of an archangel, and with the trumpet of God" (1 Thessalonians 4:16).</span></div>
+    <div class="view"><b>The Lord Himself descends</b><span>"With a cry of command, with the voice of an archangel, and with the sound of the trumpet of God" (1 Thessalonians 4:16).</span></div>
     <div class="view"><b>The dead rise first</b><span>Believers who have died are raised with new, imperishable bodies (1 Corinthians 15:52).</span></div>
     <div class="view"><b>The living are caught up</b><span>"Caught up together with them in the clouds to meet the Lord in the air" (4:17), changed "in a moment, in the twinkling of an eye" (1 Corinthians 15:51–52).</span></div>
-    <div class="view"><b>Forever with the Lord</b><span>"And thus we shall always be with the Lord. Therefore comfort one another with these words" (4:17–18).</span></div>
+    <div class="view"><b>Forever with the Lord</b><span>"And so we will always be with the Lord. Therefore encourage one another with these words" (4:17–18).</span></div>
   </div>
-  <p>Jesus also promised, "I will come again and receive you to Myself; that where I am, there you may be also" (John 14:3).</p>`,
+  <p>Jesus also promised, "I will come again and will take you to myself, that where I am you may be also" (John 14:3).</p>`,
   verses:[{t:"We who are alive, who are left, will be caught up together with them in the clouds to meet the Lord in the air.",r:"1 Thessalonians 4:17"},{t:"I will come again and will take you to myself.",r:"John 14:3"}],
-  timeline:[["AD 30","Jesus promises to come again (John 14:3)"],["AD 30","The angels at the ascension: \"this same Jesus… will so come\" (Acts 1:11)"],["c. AD 51","Paul writes 1 Thessalonians 4"],["c. AD 55","Paul: \"we shall all be changed\" (1 Corinthians 15)"],["Future","The Lord descends; the dead in Christ rise"]],
-  why:"The rapture is meant to bring comfort and readiness, not fear: \"looking for the blessed hope\" (Titus 2:13).",
-  sources:[["What does it mean that we will meet the Lord in the air?","GotQuestions","https://www.gotquestions.org/meet-the-Lord-in-the-air.html"],["What Is the Rapture?","Ligonier","https://learn.ligonier.org/articles/what-is-the-rapture"],["1 Thessalonians 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Thessalonians%204&version=NKJV"]]
+  timeline:[["AD 30","Jesus promises to come again (John 14:3)"],["AD 30","The angels at the ascension: \"this Jesus… will come in the same way\" (Acts 1:11)"],["c. AD 51","Paul writes 1 Thessalonians 4"],["c. AD 55","Paul: \"we shall all be changed\" (1 Corinthians 15)"],["Future","The Lord descends; the dead in Christ rise"]],
+  why:"The rapture is meant to bring comfort and readiness, not fear: \"waiting for our blessed hope\" (Titus 2:13).",
+  sources:[["What does it mean that we will meet the Lord in the air?","GotQuestions","https://www.gotquestions.org/meet-the-Lord-in-the-air.html"],["What Is the Rapture?","Ligonier","https://learn.ligonier.org/articles/what-is-the-rapture"],["1 Thessalonians 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Thessalonians%204&version=ESV"]]
 },
 {
   id:"rapture-timing", topic:"end", book:"Revelation", year:95,
@@ -458,24 +458,24 @@ window.QA2 = [
   tags:["rapture","tribulation","pre-tribulation","post-tribulation","Daniel's 70th week","imminence"],places:["thessalonica","patmos"],
   body:`<p>Many link the tribulation to Daniel's 70th week (Daniel 9:27), a seven-year period of judgment before Christ returns to reign.</p>`,
   differ:{views:[
-    ["Pre-tribulation","The church is taken before the tribulation begins. Reasons given: \"God did not appoint us to wrath\" (1 Thessalonians 5:9); Jesus promised to keep believers \"from the hour of trial\" (Revelation 3:10); the church isn't mentioned on earth in Revelation 4–18; and Christ's return can happen at any moment. This is the view of Calvary Chapel and many Pentecostal churches."],
+    ["Pre-tribulation","The church is taken before the tribulation begins. Reasons given: \"God has not destined us for wrath\" (1 Thessalonians 5:9); Jesus promised to keep believers \"from the hour of trial\" (Revelation 3:10); the church isn't mentioned on earth in Revelation 4–18; and Christ's return can happen at any moment. This is the view of Calvary Chapel and many Pentecostal churches."],
     ["Mid-tribulation and pre-wrath","The church goes through part of the tribulation and is taken before God's wrath is poured out in its second half."],
     ["Post-tribulation","The rapture and the visible second coming are one event at the end of the tribulation (Matthew 24:29–31). Believers are kept through the trial rather than taken out of it."]],
     unity:"These positions concern timing, not the gospel. Every view agrees that Jesus will return bodily, that the dead will be raised, and that we must be ready. Respected teachers have held each one. Let's \"encourage one another with these words\" (1 Thessalonians 4:18) rather than divide over them, and live as people who expect Him any day."},
   verses:[{t:"God has not destined us for wrath, but to obtain salvation through our Lord Jesus Christ.",r:"1 Thessalonians 5:9"},{t:"I will keep you from the hour of trial that is coming on the whole world.",r:"Revelation 3:10"}],
   timeline:[["c. 538 BC","Daniel receives the prophecy of the 70 weeks"],["c. AD 30","Jesus' Olivet Discourse on the end of the age (Matthew 24)"],["c. AD 51","Paul writes 1 Thessalonians 4–5"],["c. AD 95","John's Revelation on Patmos"],["1800s–1900s","Pre-tribulation teaching spreads through Bible conferences"]],
-  why:"Whatever the timing, Jesus' command is the same: \"Watch therefore, for you do not know what hour your Lord is coming\" (Matthew 24:42).",
+  why:"Whatever the timing, Jesus' command is the same: \"Therefore, stay awake, for you do not know on what day your Lord is coming\" (Matthew 24:42).",
   sources:[["Definitions and observations concerning the Second Coming","Desiring God","https://www.desiringgod.org/articles/definitions-and-observations-concerning-the-second-coming-of-christ"],["Four Views on the Rapture","John Ankerberg Show","https://jashow.org/articles/wp-content/uploads/2024/01/Four-Views-on-the-Rapture.pdf"],["Is a Pretribulation Rapture Biblical?","Crosswalk","https://www.crosswalk.com/faith/bible-study/is-a-pretribulation-rapture-biblical.html"]]
 },
 {
   id:"seventy-weeks", topic:"end", book:"Daniel", year:-538,
   q:"What are Daniel's \"seventy weeks\"?",
-  short:`In Daniel 9, the angel Gabriel announced <mark>70 "sevens" (490 years)</mark> for Israel and Jerusalem. From the decree to rebuild Jerusalem until <mark>"Messiah the Prince"</mark> would be 69 sevens (483 years). Then the Messiah would be "cut off," centuries before Jesus was born.`,
+  short:`In Daniel 9, the angel Gabriel announced <mark>70 "sevens" (490 years)</mark> for Israel and Jerusalem. From the decree to rebuild Jerusalem until <mark>"Messiah the Prince" (NKJV)</mark> would be 69 sevens (483 years). Then the Messiah would be "cut off," centuries before Jesus was born.`,
   tags:["Daniel 9","seventy weeks","Messiah","Artaxerxes","prophecy","tribulation"],places:["babylon","jerusalem","susa"],
   body:`<p>Daniel was praying in Babylon about the end of the 70-year exile (9:2). Gabriel answered with a far longer timeline:</p>
   <div class="views">
-    <div class="view"><b>Six goals</b><span>"To finish the transgression, to make an end of sins, to make reconciliation for iniquity, to bring in everlasting righteousness, to seal up vision and prophecy, and to anoint the Most Holy" (9:24).</span></div>
-    <div class="view"><b>The countdown starts</b><span>"From the going forth of the command to restore and build Jerusalem" (9:25). Most connect this to Artaxerxes' decree, either to Ezra (457 BC) or to Nehemiah (445/444 BC).</span></div>
+    <div class="view"><b>Six goals</b><span>"To finish the transgression, to put an end to sin, and to atone for iniquity, to bring in everlasting righteousness, to seal both vision and prophet, and to anoint a most holy place" (9:24).</span></div>
+    <div class="view"><b>The countdown starts</b><span>"From the going out of the word to restore and build Jerusalem" (9:25). Most connect this to Artaxerxes' decree, either to Ezra (457 BC) or to Nehemiah (445/444 BC).</span></div>
     <div class="view"><b>69 sevens to the Messiah</b><span>Counted from 457 BC, 483 years lands on about AD 27, when Jesus was baptized and began His ministry. Counted from 445 BC with 360-day prophetic years, the reckoning lands on His triumphal entry in AD 32–33 (Sir Robert Anderson's calculation).</span></div>
     <div class="view"><b>"Messiah shall be cut off"</b><span>Then the city and the sanctuary would be destroyed (9:26). Jesus was crucified, and Jerusalem and the temple fell in AD 70.</span></div>
   </div>`,
@@ -502,23 +502,23 @@ window.QA2 = [
   verses:[{t:"They came to life and reigned with Christ for a thousand years.",r:"Revelation 20:4"},{t:"I saw a new heaven and a new earth.",r:"Revelation 21:1"}],
   timeline:[["c. AD 95","John records the vision of Revelation 20 on Patmos"],["c. AD 150","Justin Martyr teaches an earthly millennial reign"],["c. AD 180","Irenaeus expects a future kingdom on earth"],["c. AD 420","Augustine popularizes the amillennial view"],["Future","Christ reigns; then the new heaven and new earth"]],
   why:"However you read Revelation 20, history is heading somewhere: to the visible reign of King Jesus.",
-  sources:[["Views of the Millennium","The Gospel Coalition","https://www.thegospelcoalition.org/essay/views-of-the-millennium/"],["The Millennial Maze","Ligonier","https://learn.ligonier.org/articles/millennial-maze"],["The Millennium, Part I","Ligonier","https://learn.ligonier.org/devotionals/millennium-part-i"],["Revelation 20 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Revelation%2020&version=NKJV"]]
+  sources:[["Views of the Millennium","The Gospel Coalition","https://www.thegospelcoalition.org/essay/views-of-the-millennium/"],["The Millennial Maze","Ligonier","https://learn.ligonier.org/articles/millennial-maze"],["The Millennium, Part I","Ligonier","https://learn.ligonier.org/devotionals/millennium-part-i"],["Revelation 20 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Revelation%2020&version=ESV"]]
 },
 {
   id:"antichrist", topic:"end", book:"2 Thessalonians", year:51.5,
   q:"Who is the Antichrist?",
-  short:`Scripture warns of a final <mark>"man of sin"</mark> who will oppose God, claim to be God and deceive the world before Christ returns. John adds that <mark>"many antichrists"</mark> are already at work. Christ will destroy him "with the brightness of His coming."`,
-  tags:["Antichrist","man of sin","beast","2 Thessalonians 2","Revelation 13","deception"],places:["thessalonica","patmos"],
+  short:`Scripture warns of a final <mark>"man of lawlessness"</mark> who will oppose God, claim to be God and deceive the world before Christ returns. John adds that <mark>"many antichrists"</mark> are already at work. Christ will destroy him "by the appearance of his coming."`,
+  tags:["Antichrist","man of lawlessness","beast","2 Thessalonians 2","Revelation 13","deception"],places:["thessalonica","patmos"],
   body:`<p>The word "antichrist" appears only in John's letters, but the figure is described in several places:</p>
   <div class="views">
-    <div class="view"><b>The man of sin</b><span>He "opposes and exalts himself above all that is called God," sits in God's temple claiming to be God, and comes "with all power, signs, and lying wonders" (2 Thessalonians 2:3–4, 9).</span></div>
+    <div class="view"><b>The man of lawlessness</b><span>He "opposes and exalts himself against every so-called god," sits in God's temple claiming to be God, and comes "with all power and false signs and wonders" (2 Thessalonians 2:3–4, 9).</span></div>
     <div class="view"><b>The beast</b><span>He rises with authority from the dragon, blasphemes God, makes war on the saints, and demands worship, with the number 666 (Revelation 13).</span></div>
     <div class="view"><b>Daniel's little horn</b><span>Daniel 7–8 and 9:27 describe a king who speaks against the Most High and breaks a covenant.</span></div>
-    <div class="view"><b>A spirit already at work</b><span>"Even now many antichrists have come" (1 John 2:18): anyone who denies that Jesus is the Christ come in the flesh (1 John 4:3; 2 John 7).</span></div>
+    <div class="view"><b>A spirit already at work</b><span>"So now many antichrists have come" (1 John 2:18): anyone who denies that Jesus is the Christ come in the flesh (1 John 4:3; 2 John 7).</span></div>
   </div>
-  <p>Many readers, especially premillennialists, expect a future individual. Through history, others identified him with Rome, emperors, or false religious powers. Scripture's focus isn't guessing names but staying faithful: the man of sin's end is certain (2 Thessalonians 2:8).</p>`,
+  <p>Many readers, especially premillennialists, expect a future individual. Through history, others identified him with Rome, emperors, or false religious powers. Scripture's focus isn't guessing names but staying faithful: the man of lawlessness's end is certain (2 Thessalonians 2:8).</p>`,
   verses:[{t:"Let no one deceive you in any way. For that day will not come, unless the rebellion comes first, and the man of lawlessness is revealed, the son of destruction.",r:"2 Thessalonians 2:3"},{t:"Children, it is the last hour, and as you have heard that antichrist is coming, so now many antichrists have come.",r:"1 John 2:18"}],
-  timeline:[["c. 550 BC","Daniel's vision of the little horn (Daniel 7)"],["167 BC","Antiochus IV desecrates the temple, a preview of the abomination"],["c. AD 51","Paul writes about the man of sin"],["c. AD 90","John warns of many antichrists"],["c. AD 95","Revelation 13: the beast"]],
+  timeline:[["c. 550 BC","Daniel's vision of the little horn (Daniel 7)"],["167 BC","Antiochus IV desecrates the temple, a preview of the abomination"],["c. AD 51","Paul writes about the man of lawlessness"],["c. AD 90","John warns of many antichrists"],["c. AD 95","Revelation 13: the beast"]],
   why:"The best protection against deception is knowing the real Christ well and loving the truth (2 Thessalonians 2:10).",
   sources:[["Who Is the Antichrist?","Ligonier","https://learn.ligonier.org/devotionals/who-is-the-antichrist"],["Who is the antichrist?","Bible Hub","https://biblehub.com/q/who_is_the_antichrist.htm"],["Antichrist","Encyclopedia of the Bible, Bible Gateway","https://www.biblegateway.com/resources/encyclopedia-of-the-bible/Antichrist"]]
 },
@@ -530,7 +530,7 @@ window.QA2 = [
   body:`<div class="views">
     <div class="view"><b>Promises that stand</b><span>God promised Abraham the land "forever" (Genesis 13:15), David an everlasting throne (2 Samuel 7:16), and Israel a new covenant (Jeremiah 31:31–37), saying Israel would cease as a nation only if the sun and moon stopped shining.</span></div>
     <div class="view"><b>Scattered and regathered</b><span>Moses foresaw both the scattering and the return (Deuteronomy 30:3–5). Ezekiel saw dry bones come together first and receive breath afterward (Ezekiel 37), a return to the land in unbelief, then spiritual life.</span></div>
-    <div class="view"><b>A future salvation</b><span>"Blindness in part has happened to Israel until the fullness of the Gentiles has come in. And so all Israel will be saved" (Romans 11:25–26). "They will look on Me whom they pierced" (Zechariah 12:10).</span></div>
+    <div class="view"><b>A future salvation</b><span>"A partial hardening has come upon Israel, until the fullness of the Gentiles has come in. And in this way all Israel will be saved" (Romans 11:25–26). "They look on me, on him whom they have pierced" (Zechariah 12:10).</span></div>
     <div class="view"><b>Gentiles grafted in</b><span>Gentile believers are wild branches grafted into Israel's olive tree, and must not boast against the natural branches (Romans 11:17–21).</span></div>
   </div>`,
   differ:{views:[
@@ -540,7 +540,7 @@ window.QA2 = [
   verses:[{t:"The gifts and the calling of God are irrevocable.",r:"Romans 11:29"},{t:"I will take you from the nations and gather you from all the countries and bring you into your own land.",r:"Ezekiel 36:24"}],
   timeline:[["c. 2091 BC","God promises the land to Abram"],["c. 1406 BC","Moses foretells scattering and regathering (Deuteronomy 30)"],["c. 586 BC","Ezekiel's vision of the dry bones"],["AD 70","Jerusalem falls and the Jewish people are scattered"],["c. AD 57","Paul writes Romans 11"],["1948","The State of Israel is founded"],["1967","Jerusalem comes under Israeli control"]],
   why:"Israel's story shows God's faithfulness. If He keeps His promises to Abraham's family, He will keep every promise He has made to you.",
-  sources:[["What is the significance of Israel becoming a nation in 1948?","GotQuestions","https://www.gotquestions.org/Israel-nation-1948.html"],["Is Romans 11:26 about Israel's future?","Bible Hub","https://biblehub.com/q/Is_Romans_11_26_about_Israel_s_future.htm"],["Romans 11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%2011&version=NKJV"]]
+  sources:[["What is the significance of Israel becoming a nation in 1948?","GotQuestions","https://www.gotquestions.org/Israel-nation-1948.html"],["Is Romans 11:26 about Israel's future?","Bible Hub","https://biblehub.com/q/Is_Romans_11_26_about_Israel_s_future.htm"],["Romans 11 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%2011&version=ESV"]]
 },
 {
   id:"canon", topic:"reliable", book:"2 Timothy", year:367,
@@ -560,7 +560,7 @@ window.QA2 = [
   sources:[["Establishing the New Testament Canon","Lifeway","https://www.lifeway.com/en/articles/bible-study-establishing-new-testament-canon"],["367: Athanasius Defines the New Testament","Christianity Today","https://www.christianitytoday.com/?p=83721"],["The New Testament: How Do We Know for Sure?","Christianity Today","https://christianitytoday.com/1988/02/new-testament-how-do-we-know-for-sure"]]
 },
 {
-  id:"manuscripts", topic:"reliable", book:"2 Peter", year:125,
+  id:"manuscripts", topic:"reliable", book:"Isaiah", year:125,
   q:"Can we trust that the Bible we have is what was originally written?",
   short:`Yes. The New Testament is the <mark>best-attested book of the ancient world</mark>: more than <mark>5,800 Greek manuscripts</mark>, over 20,000 in other languages, and thousands of quotations by early Christians. The Dead Sea Scrolls showed the Old Testament was copied with remarkable care for 1,000 years.`,
   tags:["manuscripts","textual criticism","Dead Sea Scrolls","Isaiah Scroll","reliability","preservation"],places:["qumran","alexandria","jerusalem"],
@@ -591,23 +591,23 @@ window.QA2 = [
   <p>Many times critics said a person or place never existed, until the spade proved the Bible right.</p>`,
   verses:[{t:"The rest of the deeds of Hezekiah … and how he made the pool and the conduit and brought water into the city…",r:"2 Kings 20:20"},{t:"Go, wash in the pool of Siloam.",r:"John 9:7"}],
   timeline:[["c. 1208 BC","The Merneptah Stele names Israel"],["c. 840 BC","The Tel Dan Stele: \"House of David\""],["c. 701 BC","Hezekiah's Tunnel; Sennacherib's Prism"],["539 BC","The Cyrus Cylinder"],["c. AD 26–36","The Pilate Stone"],["1961 / 1993 / 2004","Pilate Stone, Tel Dan Stele and Pool of Siloam discovered"]],
-  why:"Christianity is rooted in real places and real events. \"We did not follow cunningly devised fables\" (2 Peter 1:16).",
+  why:"Christianity is rooted in real places and real events. \"We did not follow cleverly devised myths\" (2 Peter 1:16).",
   sources:[["10 Crucial Archaeological Discoveries Related to the Bible","Crossway","https://crossway.org/articles/10-crucial-archaeological-discoveries-related-to-the-bible"],["How Archaeology Confirms the Bible","Bible Hub","https://www.biblehub.com/articles/How_Archaeology_Confirms_the_Bible.htm"],["Artifacts with Bible connections","History.com","https://www.history.com/articles/artifacts-bible-connections"]]
 },
 {
   id:"inspired-inerrant", topic:"reliable", book:"2 Timothy", year:67.2,
   q:"What do \"inspired\" and \"inerrant\" mean?",
-  short:`<mark>Inspired</mark> means "God-breathed": God is the ultimate author of Scripture, working through human writers. <mark>Inerrant</mark> means that because God cannot lie, Scripture is <mark>true and without error</mark> in everything it affirms.`,
+  short:`<mark>Inspired</mark> means "God-breathed": God is the ultimate author of Scripture, working through human writers. <mark>Inerrant</mark> means that because God never lies, Scripture is <mark>true and without error</mark> in everything it affirms.`,
   tags:["inspiration","inerrancy","2 Timothy 3:16","Chicago Statement","authority","God-breathed"],places:[],
   body:`<div class="views">
-    <div class="view"><b>God-breathed</b><span>"All Scripture is given by inspiration of God" (2 Timothy 3:16). The Greek word <i>theopneustos</i> means "breathed out by God."</span></div>
-    <div class="view"><b>Through human writers</b><span>"Holy men of God spoke as they were moved by the Holy Spirit" (2 Peter 1:21). God used their personalities, languages and styles, yet the words are His.</span></div>
-    <div class="view"><b>True in all it affirms</b><span>"Your word is truth" (John 17:17). God "cannot lie" (Titus 1:2), so His Word is trustworthy in history and science as well as faith. The Chicago Statement on Biblical Inerrancy (1978), signed by hundreds of evangelical leaders, set this out carefully.</span></div>
+    <div class="view"><b>God-breathed</b><span>"All Scripture is breathed out by God" (2 Timothy 3:16). The Greek word <i>theopneustos</i> means "breathed out by God."</span></div>
+    <div class="view"><b>Through human writers</b><span>"Men spoke from God as they were carried along by the Holy Spirit" (2 Peter 1:21). God used their personalities, languages and styles, yet the words are His.</span></div>
+    <div class="view"><b>True in all it affirms</b><span>"Your word is truth" (John 17:17). God "never lies" (Titus 1:2), so His Word is trustworthy in history and science as well as faith. The Chicago Statement on Biblical Inerrancy (1978), signed by hundreds of evangelical leaders, set this out carefully.</span></div>
     <div class="view"><b>Read rightly</b><span>Inerrancy applies to the original writings, read according to their genre and intent. Poetry is poetry, round numbers are round numbers, and the writers describe things as they appear, as we still say "sunrise."</span></div>
   </div>
   <p>Jesus Himself treated Scripture this way: "the Scripture cannot be broken" (John 10:35), and not one jot or tittle will pass from the law (Matthew 5:18).</p>`,
   verses:[{t:"All Scripture is breathed out by God and profitable for teaching, for reproof, for correction, and for training in righteousness.",r:"2 Timothy 3:16"},{t:"Sanctify them in the truth; your word is truth.",r:"John 17:17"}],
-  timeline:[["c. 1446–1406 BC","Moses writes at God's command"],["c. AD 30","Jesus: \"the Scripture cannot be broken\""],["c. AD 66","Peter: men \"moved by the Holy Spirit\""],["c. AD 67","Paul: \"All Scripture is God-breathed\""],["1978","The Chicago Statement on Biblical Inerrancy"]],
+  timeline:[["c. 1446–1406 BC","Moses writes at God's command"],["c. AD 30","Jesus: \"the Scripture cannot be broken\""],["c. AD 66","Peter: men \"carried along by the Holy Spirit\""],["c. AD 67","Paul: \"All Scripture is breathed out by God\""],["1978","The Chicago Statement on Biblical Inerrancy"]],
   why:"If the Bible is God's own Word, it's the one voice in your life that will never mislead you. That's why it has the final word.",
   sources:[["The Chicago Statement on Biblical Inerrancy","Ligonier","https://learn.ligonier.org/articles/chicago-statement"],["Doctrine of Scripture: Defining Our Terms","Ligonier","https://www.ligonier.org/blog/doctrine-scripture-defining-our-terms/"],["What is the Chicago Statement on Biblical Inerrancy?","GotQuestions","https://www.gotquestions.org/Chicago-Statement-Biblical-Inerrancy.html"]]
 },
@@ -618,7 +618,7 @@ window.QA2 = [
   tags:["Apocrypha","deuterocanonical","Maccabees","canon","Septuagint","Jerome"],places:["alexandria","jerusalem"],
   body:`<p>Books like Tobit, Judith, Wisdom, Sirach and 1–2 Maccabees appear in Catholic and Orthodox Bibles. Reasons Protestants have given for not including them:</p>
   <div class="views">
-    <div class="view"><b>Not in the Hebrew Bible</b><span>To the Jews were "committed the oracles of God" (Romans 3:2), and Israel's Scriptures never included these books.</span></div>
+    <div class="view"><b>Not in the Hebrew Bible</b><span>To the Jews were "entrusted with the oracles of God" (Romans 3:2), and Israel's Scriptures never included these books.</span></div>
     <div class="view"><b>Never quoted as Scripture</b><span>The New Testament quotes the Old Testament hundreds of times, but never quotes the Apocrypha as Scripture.</span></div>
     <div class="view"><b>They don't claim prophetic authority</b><span>1 Maccabees itself mentions a time "when prophets ceased to appear" (9:27). Some books also contain historical errors or teachings that conflict with Scripture.</span></div>
     <div class="view"><b>Early hesitation</b><span>Jerome (c. 400), who translated the Latin Bible, said they could be read for edification but not for establishing doctrine.</span></div>
@@ -642,7 +642,7 @@ window.QA2 = [
   verses:[{"t":"God meant it for good.","r":"Genesis 50:20"}],
   timeline:[["c. 1859 BC","Jacob dies in Egypt"],["Then","Joseph reassures his frightened brothers"]],
   why:"Joseph could name the wrong plainly and still entrust judgment to God.",
-  sources:[["Genesis 50 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2050&version=NKJV"],["Genesis 50 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-50/"]]
+  sources:[["Genesis 50 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2050&version=ESV"],["Genesis 50 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-50/"]]
 },
 {
   id:"passover-night",
@@ -657,7 +657,7 @@ window.QA2 = [
   verses:[{"t":"When I see the blood, I will pass over you.","r":"Exodus 12:13"}],
   timeline:[["c. 1446 BC","Families eat the Passover"],["Then","Israel sets out from Rameses"]],
   why:"Paul calls Christ our Passover in 1 Corinthians 5:7. Remembering the rescue helps us understand that name.",
-  sources:[["Exodus 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%2012&version=NKJV"],["Exodus 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/exodus-12/"]]
+  sources:[["Exodus 12 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%2012&version=ESV"],["Exodus 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/exodus-12/"]]
 },
 {
   id:"jordan-stones",
@@ -672,7 +672,7 @@ window.QA2 = [
   verses:[{"t":"What do those stones mean to you?","r":"Joshua 4:6"}],
   timeline:[["c. 1406 BC","Israel crosses on dry ground"],["Then","Joshua sets up the stones at Gilgal"]],
   why:"A child’s question was part of God’s plan for passing on the story.",
-  sources:[["Joshua 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Joshua%204&version=NKJV"],["Joshua 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/joshua-4/"]]
+  sources:[["Joshua 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Joshua%204&version=ESV"],["Joshua 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/joshua-4/"]]
 },
 {
   id:"judges-cycle",
@@ -687,7 +687,7 @@ window.QA2 = [
   verses:[{"t":"The LORD raised up judges.","r":"Judges 2:16"}],
   timeline:[["c. 1350 BC","The early generations turn to idols"],["Then","God raises up deliverers repeatedly"]],
   why:"Relief from trouble can leave the heart unchanged. Israel needed a lasting deliverer.",
-  sources:[["Judges 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Judges%202&version=NKJV"],["Judges 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/judges-2/"]]
+  sources:[["Judges 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Judges%202&version=ESV"],["Judges 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/judges-2/"]]
 },
 {
   id:"ruth-david",
@@ -702,7 +702,7 @@ window.QA2 = [
   verses:[{"t":"He was the father of Jesse, the father of David.","r":"Ruth 4:17"}],
   timeline:[["c. 1100 BC","Boaz marries Ruth"],["Then","The Lord gives them Obed"]],
   why:"Matthew 1:5–6 names Ruth in the family line of Jesus. Her loyalty to Naomi mattered across generations.",
-  sources:[["Ruth 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ruth%204&version=NKJV"],["Ruth 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ruth-4/"]]
+  sources:[["Ruth 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ruth%204&version=ESV"],["Ruth 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ruth-4/"]]
 },
 {
   id:"samuel-call",
@@ -717,7 +717,7 @@ window.QA2 = [
   verses:[{"t":"Speak, for your servant hears.","r":"1 Samuel 3:10"}],
   timeline:[["c. 1093 BC","Samuel hears his name"],["Then","He tells Eli the whole message"]],
   why:"Listening to God included faithfully repeating even the words Samuel wished he could leave out.",
-  sources:[["1 Samuel 3 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Samuel%203&version=NKJV"],["1 Samuel 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-samuel-3/"]]
+  sources:[["1 Samuel 3 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Samuel%203&version=ESV"],["1 Samuel 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-samuel-3/"]]
 },
 {
   id:"israel-king",
@@ -732,7 +732,7 @@ window.QA2 = [
   verses:[{"t":"They have not rejected you, but they have rejected me from being king over them.","r":"1 Samuel 8:7"}],
   timeline:[["c. 1050 BC","The elders assemble at Ramah"],["Then","The people insist on a king"]],
   why:"Deuteronomy 17:14–20 already made provision for kings. The danger lay in placing Israel’s trust in a human ruler.",
-  sources:[["1 Samuel 8 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Samuel%208&version=NKJV"],["1 Samuel 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-samuel-8/"]]
+  sources:[["1 Samuel 8 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Samuel%208&version=ESV"],["1 Samuel 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-samuel-8/"]]
 },
 {
   id:"david-capital",
@@ -747,7 +747,7 @@ window.QA2 = [
   verses:[{"t":"David took the stronghold of Zion.","r":"2 Samuel 5:7"}],
   timeline:[["c. 1003 BC","All Israel recognizes David"],["Then","David takes Jerusalem"]],
   why:"The city came to hold both the king’s throne and the ark of God’s covenant.",
-  sources:[["2 Samuel 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Samuel%205&version=NKJV"],["2 Samuel 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-samuel-5/"]]
+  sources:[["2 Samuel 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Samuel%205&version=ESV"],["2 Samuel 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-samuel-5/"]]
 },
 {
   id:"solomon-prayer",
@@ -762,7 +762,7 @@ window.QA2 = [
   verses:[{"t":"Will God indeed dwell on the earth?","r":"1 Kings 8:27"}],
   timeline:[["c. 959 BC","The ark enters the temple"],["Then","Solomon prays before Israel"]],
   why:"Solomon’s prayer makes room for people far beyond Israel to know and fear the Lord.",
-  sources:[["1 Kings 8 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Kings%208&version=NKJV"],["1 Kings 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-kings-8/"]]
+  sources:[["1 Kings 8 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Kings%208&version=ESV"],["1 Kings 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-kings-8/"]]
 },
 {
   id:"divided-kingdom",
@@ -777,7 +777,7 @@ window.QA2 = [
   verses:[{"t":"What portion do we have in David?","r":"1 Kings 12:16"}],
   timeline:[["c. 931 BC","Rehoboam rejects the petition"],["Then","Jeroboam becomes king in the north"]],
   why:"From here on, watch whether a prophet addresses northern Israel or southern Judah. They have different kings.",
-  sources:[["1 Kings 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Kings%2012&version=NKJV"],["1 Kings 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-kings-12/"]]
+  sources:[["1 Kings 12 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Kings%2012&version=ESV"],["1 Kings 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-kings-12/"]]
 },
 {
   id:"samaria-exile",
@@ -792,7 +792,7 @@ window.QA2 = [
   verses:[{"t":"This occurred because the people of Israel had sinned against the LORD their God.","r":"2 Kings 17:7"}],
   timeline:[["c. 722 BC","Samaria falls"],["Then","Assyria resettles the region"]],
   why:"Judah survived the siege in the north, yet verse 19 warns that Judah was following the same path.",
-  sources:[["2 Kings 17 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%2017&version=NKJV"],["2 Kings 17 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-17/"]]
+  sources:[["2 Kings 17 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%2017&version=ESV"],["2 Kings 17 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-17/"]]
 },
 {
   id:"judah-exile",
@@ -807,7 +807,7 @@ window.QA2 = [
   verses:[{"t":"He burned the house of the LORD and the king's house and all the houses of Jerusalem.","r":"2 Kings 25:9"}],
   timeline:[["c. 586 BC","The city falls"],["Then","Survivors are led to Babylon"]],
   why:"Even in exile the family of David survived. Matthew 1:11–16 traces that line to Jesus.",
-  sources:[["2 Kings 25 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%2025&version=NKJV"],["2 Kings 25 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-25/"]]
+  sources:[["2 Kings 25 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%2025&version=ESV"],["2 Kings 25 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-25/"]]
 },
 {
   id:"cyrus-return",
@@ -822,7 +822,7 @@ window.QA2 = [
   verses:[{"t":"The LORD stirred up the spirit of Cyrus king of Persia.","r":"Ezra 1:1"}],
   timeline:[["c. 538 BC","Cyrus issues a proclamation"],["Then","Families prepare for the journey"]],
   why:"A Persian king, willing neighbors and returning worshipers all served the promise God had made.",
-  sources:[["Ezra 1 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ezra%201&version=NKJV"],["Ezra 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ezra-1/"]]
+  sources:[["Ezra 1 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ezra%201&version=ESV"],["Ezra 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ezra-1/"]]
 },
 {
   id:"bethlehem-birth",
@@ -837,7 +837,7 @@ window.QA2 = [
   verses:[{"t":"A Savior, who is Christ the Lord.","r":"Luke 2:11"}],
   timeline:[["c. 5 BC","Joseph and Mary travel south"],["Then","Shepherds find the child"]],
   why:"The shepherds heard royal news and found a baby lying in a feeding trough.",
-  sources:[["Luke 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%202&version=NKJV"],["Luke 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-2/"]]
+  sources:[["Luke 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%202&version=ESV"],["Luke 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-2/"]]
 },
 {
   id:"simeon",
@@ -852,7 +852,7 @@ window.QA2 = [
   verses:[{"t":"My eyes have seen your salvation.","r":"Luke 2:30"}],
   timeline:[["c. 5 BC","Mary and Joseph present Jesus"],["Then","Simeon blesses God and Anna gives thanks"]],
   why:"Simeon could face death in peace because of the child he held.",
-  sources:[["Luke 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%202&version=NKJV"],["Luke 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-2/"]]
+  sources:[["Luke 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%202&version=ESV"],["Luke 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-2/"]]
 },
 {
   id:"boy-temple",
@@ -867,7 +867,7 @@ window.QA2 = [
   verses:[{"t":"Did you not know that I must be in my Father's house?","r":"Luke 2:49"}],
   timeline:[["c. AD 8","His parents search Jerusalem"],["Then","Jesus goes home with them"]],
   why:"Luke lets us see both the Son’s unique relationship with God and His everyday obedience at home.",
-  sources:[["Luke 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%202&version=NKJV"],["Luke 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-2/"]]
+  sources:[["Luke 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%202&version=ESV"],["Luke 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-2/"]]
 },
 {
   id:"jesus-baptism",
@@ -882,7 +882,7 @@ window.QA2 = [
   verses:[{"t":"Thus it is fitting for us to fulfill all righteousness.","r":"Matthew 3:15"}],
   timeline:[["c. AD 27","John baptizes Jesus"],["Then","The Father speaks from heaven"]],
   why:"The Father’s declaration prepares us for the tempter’s challenge to the Son in the next chapter.",
-  sources:[["Matthew 3 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%203&version=NKJV"],["Matthew 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-3/"]]
+  sources:[["Matthew 3 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%203&version=ESV"],["Matthew 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-3/"]]
 },
 {
   id:"wilderness-test",
@@ -897,7 +897,7 @@ window.QA2 = [
   verses:[{"t":"It is written.","r":"Matthew 4:4"}],
   timeline:[["c. AD 27","Jesus fasts forty days"],["Then","The devil leaves and angels minister to Jesus"]],
   why:"Even a true verse can be misused. Jesus shows how one passage guards our reading of another.",
-  sources:[["Matthew 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%204&version=NKJV"],["Matthew 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-4/"]]
+  sources:[["Matthew 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%204&version=ESV"],["Matthew 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-4/"]]
 },
 {
   id:"cana-sign",
@@ -912,7 +912,7 @@ window.QA2 = [
   verses:[{"t":"His disciples believed in him.","r":"John 2:11"}],
   timeline:[["c. AD 27","Servants fill the jars"],["Then","The master tastes the wine"]],
   why:"John 20:30–31 explains why John selected signs like this one. He wants readers to believe in Jesus and have life.",
-  sources:[["John 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%202&version=NKJV"],["John 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-2/"]]
+  sources:[["John 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%202&version=ESV"],["John 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-2/"]]
 },
 {
   id:"sychar-well",
@@ -927,7 +927,7 @@ window.QA2 = [
   verses:[{"t":"I who speak to you am he.","r":"John 4:26"}],
   timeline:[["c. AD 27","Jesus rests by the well"],["Then","The Samaritans invite Him to stay"]],
   why:"Someone who began by asking why Jesus would speak to her ended up inviting a town to meet Him.",
-  sources:[["John 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%204&version=NKJV"],["John 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-4/"]]
+  sources:[["John 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%204&version=ESV"],["John 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-4/"]]
 },
 {
   id:"roof-healing",
@@ -942,7 +942,7 @@ window.QA2 = [
   verses:[{"t":"Son, your sins are forgiven.","r":"Mark 2:5"}],
   timeline:[["c. AD 28","Friends lower the man"],["Then","He carries his own bed home"]],
   why:"The crowd could see strong legs. Jesus wanted them to grasp His authority over guilt as well.",
-  sources:[["Mark 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%202&version=NKJV"],["Mark 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-2/"]]
+  sources:[["Mark 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%202&version=ESV"],["Mark 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-2/"]]
 },
 {
   id:"storm",
@@ -957,7 +957,7 @@ window.QA2 = [
   verses:[{"t":"Peace! Be still!","r":"Mark 4:39"}],
   timeline:[["c. AD 28","A storm fills the boat"],["Then","Jesus commands the sea and questions their fear"]],
   why:"Mark lets the disciples’ question linger. What does this rescue tell us about Jesus?",
-  sources:[["Mark 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%204&version=NKJV"],["Mark 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-4/"]]
+  sources:[["Mark 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%204&version=ESV"],["Mark 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-4/"]]
 },
 {
   id:"nain-widow",
@@ -972,7 +972,7 @@ window.QA2 = [
   verses:[{"t":"Do not weep.","r":"Luke 7:13"}],
   timeline:[["c. AD 28","Jesus meets the widow"],["Then","Her son sits up and speaks"]],
   why:"The command to stop weeping came from the One who could give her son back. We can sit with mourners without demanding they stop grieving.",
-  sources:[["Luke 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%207&version=NKJV"],["Luke 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-7/"]]
+  sources:[["Luke 7 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%207&version=ESV"],["Luke 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-7/"]]
 },
 {
   id:"lazarus-tears",
@@ -987,7 +987,7 @@ window.QA2 = [
   verses:[{"t":"Jesus wept.","r":"John 11:35"}],
   timeline:[["c. AD 30","Jesus joins the mourners"],["Then","Lazarus comes out alive"]],
   why:"Tears at a graveside are compatible with strong faith in the resurrection.",
-  sources:[["John 11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2011&version=NKJV"],["John 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-11/"]]
+  sources:[["John 11 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2011&version=ESV"],["John 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-11/"]]
 },
 {
   id:"footwashing",
@@ -1003,7 +1003,7 @@ window.QA2 = [
   verses:[{"t":"You also ought to wash one another's feet.","r":"John 13:14"}],
   timeline:[["c. AD 30","Jesus takes up a towel"],["Then","He explains His example"]],
   why:"Whose inconvenient need have I quietly decided is someone else’s job?",
-  sources:[["John 13 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2013&version=NKJV"],["John 13 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-13/"]]
+  sources:[["John 13 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2013&version=ESV"],["John 13 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-13/"]]
 },
 {
   id:"emmaus-road",
@@ -1018,7 +1018,7 @@ window.QA2 = [
   verses:[{"t":"He interpreted to them in all the Scriptures the things concerning himself.","r":"Luke 24:27"}],
   timeline:[["c. AD 30","Jesus explains the Scriptures"],["Then","The travelers return to the disciples"]],
   why:"The cross that seemed to end their hope was part of the very redemption they longed for.",
-  sources:[["Luke 24 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2024&version=NKJV"],["Luke 24 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-24/"]]
+  sources:[["Luke 24 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2024&version=ESV"],["Luke 24 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-24/"]]
 },
 {
   id:"justification",
@@ -1033,7 +1033,7 @@ window.QA2 = [
   verses:[{"t":"We have peace with God through our Lord Jesus Christ.","r":"Romans 5:1"}],
   timeline:[["c. AD 57","Paul writes to believers in Rome"],["Then","He explains why they can rejoice even in trials"]],
   why:"When conscience brings up a real sin, confess it and look to Christ’s finished work for your standing with God.",
-  sources:[["Romans 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%205&version=NKJV"],["Romans 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/romans-5/"]]
+  sources:[["Romans 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%205&version=ESV"],["Romans 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/romans-5/"]]
 },
 {
   id:"adoption",
@@ -1048,7 +1048,7 @@ window.QA2 = [
   verses:[{"t":"Abba! Father!","r":"Romans 8:15"}],
   timeline:[["c. AD 57","Paul describes life in the Spirit"],["Then","He looks ahead to bodily redemption"]],
   why:"A suffering Christian can still approach God with the confidence of a child who belongs at home.",
-  sources:[["Romans 8 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%208&version=NKJV"],["Romans 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/romans-8/"]]
+  sources:[["Romans 8 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%208&version=ESV"],["Romans 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/romans-8/"]]
 },
 {
   id:"sanctification",
@@ -1063,7 +1063,7 @@ window.QA2 = [
   verses:[{"t":"This is the will of God, your sanctification.","r":"1 Thessalonians 4:3"}],
   timeline:[["c. AD 51","Paul urges the church to grow"],["Then","He prays for God to complete His work"]],
   why:"The way we treat another person’s body, time and trust belongs to our worship of God.",
-  sources:[["1 Thessalonians 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Thessalonians%204&version=NKJV"],["1 Thessalonians 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-thessalonians-4/"]]
+  sources:[["1 Thessalonians 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Thessalonians%204&version=ESV"],["1 Thessalonians 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-thessalonians-4/"]]
 },
 {
   id:"incarnation",
@@ -1078,7 +1078,7 @@ window.QA2 = [
   verses:[{"t":"The Word became flesh and dwelt among us.","r":"John 1:14"}],
   timeline:[["c. 5 BC","Jesus is born in Bethlehem"],["Then","His disciples witness His glory"]],
   why:"The One we approach for mercy knows human weakness from experience and has never sinned (Hebrews 4:15–16).",
-  sources:[["John 1 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%201&version=NKJV"],["John 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-1/"]]
+  sources:[["John 1 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%201&version=ESV"],["John 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-1/"]]
 },
 {
   id:"grace-works",
@@ -1093,7 +1093,7 @@ window.QA2 = [
   verses:[{"t":"We are his workmanship.","r":"Ephesians 2:10"}],
   timeline:[["c. AD 61","Paul reminds the Ephesians of grace"],["Then","He describes a changed walk"]],
   why:"We can help a neighbor freely when we have nothing left to prove to God.",
-  sources:[["Ephesians 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ephesians%202&version=NKJV"],["Ephesians 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ephesians-2/"]]
+  sources:[["Ephesians 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ephesians%202&version=ESV"],["Ephesians 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ephesians-2/"]]
 },
 {
   id:"repentance",
@@ -1108,7 +1108,7 @@ window.QA2 = [
   verses:[{"t":"For godly grief produces a repentance that leads to salvation without regret.","r":"2 Corinthians 7:10"}],
   timeline:[["c. AD 56","Titus reports the church’s response"],["Then","Paul rejoices over their changed conduct"]],
   why:"After an apology, ask what harm can be repaired and what obedience looks like today.",
-  sources:[["2 Corinthians 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Corinthians%207&version=NKJV"],["2 Corinthians 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-corinthians-7/"]]
+  sources:[["2 Corinthians 7 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Corinthians%207&version=ESV"],["2 Corinthians 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-corinthians-7/"]]
 },
 {
   id:"new-birth",
@@ -1124,7 +1124,7 @@ window.QA2 = [
   verses:[{"t":"Unless one is born again he cannot see the kingdom of God.","r":"John 3:3"}],
   timeline:[["c. AD 27","Nicodemus visits at night"],["Then","Jesus points him to the Son"]],
   why:"A long religious résumé cannot give life. Jesus invites even a teacher to come to Him in faith.",
-  sources:[["John 3 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%203&version=NKJV"],["John 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-3/"]]
+  sources:[["John 3 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%203&version=ESV"],["John 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-3/"]]
 },
 {
   id:"intercession",
@@ -1139,7 +1139,7 @@ window.QA2 = [
   verses:[{"t":"He always lives to make intercession for them.","r":"Hebrews 7:25"}],
   timeline:[["c. AD 67","Hebrews explains Christ’s lasting priesthood"],["Then","The writer invites believers to draw near in Hebrews 10:19–22"]],
   why:"When you struggle to find words for prayer, remember who already represents you before the Father.",
-  sources:[["Hebrews 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Hebrews%207&version=NKJV"],["Hebrews 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/hebrews-7/"]]
+  sources:[["Hebrews 7 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Hebrews%207&version=ESV"],["Hebrews 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/hebrews-7/"]]
 },
 {
   id:"church-body",
@@ -1154,7 +1154,7 @@ window.QA2 = [
   verses:[{"t":"You are the body of Christ and individually members of it.","r":"1 Corinthians 12:27"}],
   timeline:[["c. AD 55","Paul addresses divisions at Corinth"],["Then","He shows the church the way of love in chapter 13"]],
   why:"Think of someone whose quiet work you would miss. Paul gives us reason to honor that person now.",
-  sources:[["1 Corinthians 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2012&version=NKJV"],["1 Corinthians 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-corinthians-12/"]]
+  sources:[["1 Corinthians 12 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2012&version=ESV"],["1 Corinthians 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-corinthians-12/"]]
 },
 {
   id:"lords-supper",
@@ -1170,7 +1170,7 @@ window.QA2 = [
   verses:[{"t":"You proclaim the Lord's death until he comes.","r":"1 Corinthians 11:26"}],
   timeline:[["c. AD 55","Paul recalls Jesus’ words at supper"],["Then","He corrects the way Corinth gathers"]],
   why:"Remembering a Savior who gave Himself rules out humiliating a poorer believer at His table.",
-  sources:[["1 Corinthians 11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2011&version=NKJV"],["1 Corinthians 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-corinthians-11/"]]
+  sources:[["1 Corinthians 11 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2011&version=ESV"],["1 Corinthians 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-corinthians-11/"]]
 },
 {
   id:"resurrection-body",
@@ -1185,7 +1185,7 @@ window.QA2 = [
   verses:[{"t":"What is sown is perishable; what is raised is imperishable.","r":"1 Corinthians 15:42"}],
   timeline:[["c. AD 55","Paul answers objections in Corinth"],["Then","He describes the change at the last trumpet"]],
   why:"Paul ends with a reason to keep serving. Because Christ rose, our labor in Him has a future.",
-  sources:[["1 Corinthians 15 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2015&version=NKJV"],["1 Corinthians 15 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-corinthians-15/"]]
+  sources:[["1 Corinthians 15 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Corinthians%2015&version=ESV"],["1 Corinthians 15 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-corinthians-15/"]]
 },
 {
   id:"forgiveness",
@@ -1200,7 +1200,7 @@ window.QA2 = [
   verses:[{"t":"Forgiving one another.","r":"Ephesians 4:32"}],
   timeline:[["c. AD 61","Paul addresses anger and harmful speech"],["Then","He calls the church to walk in love in Ephesians 5:1–2"]],
   why:"You can surrender revenge without pretending trust has already been restored.",
-  sources:[["Ephesians 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ephesians%204&version=NKJV"],["Ephesians 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ephesians-4/"]]
+  sources:[["Ephesians 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ephesians%204&version=ESV"],["Ephesians 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ephesians-4/"]]
 },
 {
   id:"abraham-isaac",
@@ -1215,7 +1215,7 @@ window.QA2 = [
   verses:[{"t":"God will provide for himself the lamb for a burnt offering.","r":"Genesis 22:8"}],
   timeline:[["c. 2050 BC","Abraham and Isaac climb the mountain"],["Then","God spares Isaac and provides a ram"]],
   why:"No one may use this unique test to justify harming a child.",
-  sources:[["Genesis 22 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2022&version=NKJV"],["Genesis 22 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-22/"]]
+  sources:[["Genesis 22 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2022&version=ESV"],["Genesis 22 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-22/"]]
 },
 {
   id:"uzzah-ark",
@@ -1230,7 +1230,7 @@ window.QA2 = [
   verses:[{"t":"God struck him down there because of his error.","r":"2 Samuel 6:7"}],
   timeline:[["c. 1003 BC","The procession stops"],["Then","Three months later David brings the ark to Jerusalem"]],
   why:"David learned to ask what God had commanded before trying again.",
-  sources:[["2 Samuel 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Samuel%206&version=NKJV"],["2 Samuel 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-samuel-6/"]]
+  sources:[["2 Samuel 6 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Samuel%206&version=ESV"],["2 Samuel 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-samuel-6/"]]
 },
 {
   id:"elisha-bears",
@@ -1245,7 +1245,7 @@ window.QA2 = [
   verses:[{"t":"Go up, you baldhead!","r":"2 Kings 2:23"}],
   timeline:[["c. 850 BC","Elisha leaves Jericho"],["Then","The group mocks him near Bethel"]],
   why:"Keep the severity of the story in view without adding details to make the victims seem more deserving.",
-  sources:[["2 Kings 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%202&version=NKJV"],["2 Kings 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-2/"]]
+  sources:[["2 Kings 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%202&version=ESV"],["2 Kings 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-2/"]]
 },
 {
   id:"psalm-babylon",
@@ -1261,7 +1261,7 @@ window.QA2 = [
   verses:[{"t":"By the waters of Babylon.","r":"Psalm 137:1"}],
   timeline:[["c. 580 BC","Exiles mourn Zion"],["Then","Their captors demand a song"]],
   why:"We can bring the ugliest wounds to God in prayer and still obey Jesus’ call to love our enemies.",
-  sources:[["Psalm 137 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Psalms%20137&version=NKJV"],["Psalm 137 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/psalm-137/"]]
+  sources:[["Psalm 137 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Psalms%20137&version=ESV"],["Psalm 137 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/psalm-137/"]]
 },
 {
   id:"proverbs-fool",
@@ -1276,7 +1276,7 @@ window.QA2 = [
   verses:[{"t":"Lest you be like him yourself.","r":"Proverbs 26:4"}],
   timeline:[["c. 700 BC","Hezekiah’s men copy Solomon’s proverbs (25:1)"],["Then","The collection pairs two warnings about answering fools"]],
   why:"Before replying, ask whether your words will expose an error or simply repeat it.",
-  sources:[["Proverbs 26 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Proverbs%2026&version=NKJV"],["Proverbs 26 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/proverbs-26/"]]
+  sources:[["Proverbs 26 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Proverbs%2026&version=ESV"],["Proverbs 26 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/proverbs-26/"]]
 },
 {
   id:"jeremiah-plans",
@@ -1291,7 +1291,7 @@ window.QA2 = [
   verses:[{"t":"To give you a future and a hope.","r":"Jeremiah 29:11"}],
   timeline:[["c. 594 BC","Jeremiah writes to Babylon"],["Then","The exiles are told to settle down and pray"]],
   why:"This verse gives us reason to trust the One who keeps His promises. It supplies no deadline for a new job or an end to hardship.",
-  sources:[["Jeremiah 29 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Jeremiah%2029&version=NKJV"],["Jeremiah 29 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/jeremiah-29/"]]
+  sources:[["Jeremiah 29 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Jeremiah%2029&version=ESV"],["Jeremiah 29 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/jeremiah-29/"]]
 },
 {
   id:"judge-not",
@@ -1306,7 +1306,7 @@ window.QA2 = [
   verses:[{"t":"First take the log out of your own eye.","r":"Matthew 7:5"}],
   timeline:[["c. AD 28","Jesus warns against hypocrisy"],["Then","He teaches how to recognize false prophets"]],
   why:"Before correcting someone, confess where you need the very mercy you are about to offer.",
-  sources:[["Matthew 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%207&version=NKJV"],["Matthew 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-7/"]]
+  sources:[["Matthew 7 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%207&version=ESV"],["Matthew 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-7/"]]
 },
 {
   id:"hate-family",
@@ -1321,7 +1321,7 @@ window.QA2 = [
   verses:[{"t":"He cannot be my disciple.","r":"Luke 14:26"}],
   timeline:[["c. AD 29","Jesus turns to the crowds"],["Then","He gives two examples of counting the cost"]],
   why:"We can honor parents and still refuse a demand to abandon Christ.",
-  sources:[["Luke 14 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2014&version=NKJV"],["Luke 14 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-14/"]]
+  sources:[["Luke 14 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2014&version=ESV"],["Luke 14 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-14/"]]
 },
 {
   id:"rich-ruler",
@@ -1336,7 +1336,7 @@ window.QA2 = [
   verses:[{"t":"Sell all that you have and give to the poor.","r":"Mark 10:21"}],
   timeline:[["c. AD 29","The man walks away sorrowful"],["Then","Jesus teaches about wealth and salvation"]],
   why:"The harder question may be what I would refuse to give up if Jesus asked.",
-  sources:[["Mark 10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%2010&version=NKJV"],["Mark 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-10/"]]
+  sources:[["Mark 10 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%2010&version=ESV"],["Mark 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-10/"]]
 },
 {
   id:"sword-peace",
@@ -1351,7 +1351,7 @@ window.QA2 = [
   verses:[{"t":"I have not come to bring peace, but a sword.","r":"Matthew 10:34"}],
   timeline:[["c. AD 28","Jesus sends out the Twelve"],["Then","He warns of opposition at home"]],
   why:"A peaceful witness may still meet hostility. We need neither provoke it nor abandon Jesus to avoid it.",
-  sources:[["Matthew 10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%2010&version=NKJV"],["Matthew 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-10/"]]
+  sources:[["Matthew 10 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%2010&version=ESV"],["Matthew 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-10/"]]
 },
 {
   id:"faith-mountains",
@@ -1366,7 +1366,7 @@ window.QA2 = [
   verses:[{"t":"Believe that you have received it, and it will be yours.","r":"Mark 11:24"}],
   timeline:[["c. AD 30","Peter notices the withered tree"],["Then","Jesus teaches about prayer and forgiveness"]],
   why:"An unanswered request alone gives us no warrant to accuse a grieving believer of weak faith.",
-  sources:[["Mark 11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%2011&version=NKJV"],["Mark 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-11/"]]
+  sources:[["Mark 11 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%2011&version=ESV"],["Mark 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-11/"]]
 },
 {
   id:"thorn-flesh",
@@ -1382,7 +1382,7 @@ window.QA2 = [
   verses:[{"t":"My grace is sufficient for you.","r":"2 Corinthians 12:9"}],
   timeline:[["c. AD 56","Paul recounts his repeated prayers"],["Then","He tells Corinth how Christ answered"]],
   why:"Paul prayed for relief without shame. Continued weakness did not mean Christ had abandoned him.",
-  sources:[["2 Corinthians 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Corinthians%2012&version=NKJV"],["2 Corinthians 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-corinthians-12/"]]
+  sources:[["2 Corinthians 12 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Corinthians%2012&version=ESV"],["2 Corinthians 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-corinthians-12/"]]
 },
 {
   id:"genealogy-women",
@@ -1397,7 +1397,7 @@ window.QA2 = [
   verses:[{"t":"Boaz the father of Obed by Ruth.","r":"Matthew 1:5"}],
   timeline:[["c. 5 BC","Matthew traces David’s line"],["Then","The genealogy reaches Mary and Jesus"]],
   why:"Family shame and foreign ancestry posed no obstacle to God’s faithfulness.",
-  sources:[["Matthew 1 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%201&version=NKJV"],["Matthew 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-1/"]]
+  sources:[["Matthew 1 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%201&version=ESV"],["Matthew 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-1/"]]
 },
 {
   id:"magi",
@@ -1412,7 +1412,7 @@ window.QA2 = [
   verses:[{"t":"They offered him gifts, gold and frankincense and myrrh.","r":"Matthew 2:11"}],
   timeline:[["c. 4 BC","The visitors ask about a king"],["Then","They worship Jesus and take another road home"]],
   why:"The detail Matthew stresses is the contrast between outsiders who worship and a king who plots.",
-  sources:[["Matthew 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%202&version=NKJV"],["Matthew 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-2/"]]
+  sources:[["Matthew 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%202&version=ESV"],["Matthew 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-2/"]]
 },
 {
   id:"egypt-flight",
@@ -1427,7 +1427,7 @@ window.QA2 = [
   verses:[{"t":"Out of Egypt I called my son.","r":"Matthew 2:15"}],
   timeline:[["c. 4 BC","Joseph takes the child to Egypt"],["Then","The family returns and settles in Nazareth"]],
   why:"Reading Hosea alongside Matthew lets us see how the faithful Son carries Israel’s story forward.",
-  sources:[["Matthew 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%202&version=NKJV"],["Matthew 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-2/"]]
+  sources:[["Matthew 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%202&version=ESV"],["Matthew 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-2/"]]
 },
 {
   id:"john-lamb",
@@ -1442,7 +1442,7 @@ window.QA2 = [
   verses:[{"t":"The Lamb of God.","r":"John 1:29"}],
   timeline:[["c. AD 27","John identifies Jesus"],["Then","Two disciples begin following Him"]],
   why:"John’s title tells us what we need Jesus to do about our guilt.",
-  sources:[["John 1 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%201&version=NKJV"],["John 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-1/"]]
+  sources:[["John 1 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%201&version=ESV"],["John 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-1/"]]
 },
 {
   id:"andrew",
@@ -1457,7 +1457,7 @@ window.QA2 = [
   verses:[{"t":"We have found the Messiah.","r":"John 1:41"}],
   timeline:[["c. AD 27","Andrew spends time with Jesus"],["Then","He introduces Simon to Him"]],
   why:"A quiet invitation from a brother stands near the beginning of Peter’s public ministry.",
-  sources:[["John 1 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%201&version=NKJV"],["John 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-1/"]]
+  sources:[["John 1 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%201&version=ESV"],["John 1 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-1/"]]
 },
 {
   id:"nazareth-rejection",
@@ -1472,7 +1472,7 @@ window.QA2 = [
   verses:[{"t":"All in the synagogue were filled with wrath.","r":"Luke 4:28"}],
   timeline:[["c. AD 28","Jesus reads Isaiah"],["Then","His neighbors drive Him out"]],
   why:"How do we respond when God gives a blessing we wanted to someone we consider an outsider?",
-  sources:[["Luke 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%204&version=NKJV"],["Luke 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-4/"]]
+  sources:[["Luke 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%204&version=ESV"],["Luke 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-4/"]]
 },
 {
   id:"fish-catch",
@@ -1487,7 +1487,7 @@ window.QA2 = [
   verses:[{"t":"I am a sinful man, O Lord.","r":"Luke 5:8"}],
   timeline:[["c. AD 28","The nets begin to break"],["Then","Jesus calls Simon to gather people"]],
   why:"Jesus already knew the truth Peter confessed and still called him into service.",
-  sources:[["Luke 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%205&version=NKJV"],["Luke 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-5/"]]
+  sources:[["Luke 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%205&version=ESV"],["Luke 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-5/"]]
 },
 {
   id:"matthew-table",
@@ -1502,7 +1502,7 @@ window.QA2 = [
   verses:[{"t":"Those who are well have no need of a physician.","r":"Mark 2:17"}],
   timeline:[["c. AD 28","Levi leaves his booth"],["Then","Jesus answers criticism at the meal"]],
   why:"We can extend hospitality to someone who has yet to put their life in order.",
-  sources:[["Mark 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%202&version=NKJV"],["Mark 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-2/"]]
+  sources:[["Mark 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%202&version=ESV"],["Mark 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-2/"]]
 },
 {
   id:"twelve-number",
@@ -1517,7 +1517,7 @@ window.QA2 = [
   verses:[{"t":"He called his disciples and chose from them twelve.","r":"Luke 6:13"}],
   timeline:[["c. AD 28","Jesus spends the night in prayer"],["Then","He names the apostles"]],
   why:"Their witness began with time spent in the company of Jesus.",
-  sources:[["Luke 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%206&version=NKJV"],["Luke 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-6/"]]
+  sources:[["Luke 6 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%206&version=ESV"],["Luke 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-6/"]]
 },
 {
   id:"poor-spirit",
@@ -1532,7 +1532,7 @@ window.QA2 = [
   verses:[{"t":"Blessed are the poor in spirit.","r":"Matthew 5:3"}],
   timeline:[["c. AD 28","Jesus sits down to teach"],["Then","He describes those who mourn and the meek"]],
   why:"A person who comes to God empty-handed is ready to receive a gift.",
-  sources:[["Matthew 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%205&version=NKJV"],["Matthew 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-5/"]]
+  sources:[["Matthew 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%205&version=ESV"],["Matthew 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-5/"]]
 },
 {
   id:"salt-light",
@@ -1547,7 +1547,7 @@ window.QA2 = [
   verses:[{"t":"Let your light shine before others.","r":"Matthew 5:16"}],
   timeline:[["c. AD 28","Jesus compares disciples to light"],["Then","He warns about performing for praise"]],
   why:"Would I still give if the recipient never learned my name?",
-  sources:[["Matthew 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%205&version=NKJV"],["Matthew 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-5/"]]
+  sources:[["Matthew 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%205&version=ESV"],["Matthew 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-5/"]]
 },
 {
   id:"lords-prayer",
@@ -1562,7 +1562,7 @@ window.QA2 = [
   verses:[{"t":"Give us this day our daily bread.","r":"Matthew 6:11"}],
   timeline:[["c. AD 28","Jesus teaches His disciples to pray"],["Then","He addresses anxiety about necessities"]],
   why:"Praying for our bread may prompt me to share what is in my cupboard.",
-  sources:[["Matthew 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%206&version=NKJV"],["Matthew 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-6/"]]
+  sources:[["Matthew 6 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%206&version=ESV"],["Matthew 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-6/"]]
 },
 {
   id:"enemy-love",
@@ -1577,7 +1577,7 @@ window.QA2 = [
   verses:[{"t":"Love your enemies and pray for those who persecute you.","r":"Matthew 5:44"}],
   timeline:[["c. AD 28","Jesus addresses retaliation"],["Then","He calls His hearers to pray for persecutors"]],
   why:"A first act of love can be praying for an enemy’s repentance while maintaining a safe boundary.",
-  sources:[["Matthew 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%205&version=NKJV"],["Matthew 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-5/"]]
+  sources:[["Matthew 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%205&version=ESV"],["Matthew 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-5/"]]
 },
 {
   id:"centurion",
@@ -1592,7 +1592,7 @@ window.QA2 = [
   verses:[{"t":"Not even in Israel have I found such faith.","r":"Luke 7:9"}],
   timeline:[["c. AD 28","The elders plead for the servant"],["Then","Messengers return to find him well"]],
   why:"Faith rests on the authority of Christ even when we have no merit to offer.",
-  sources:[["Luke 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%207&version=NKJV"],["Luke 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-7/"]]
+  sources:[["Luke 7 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%207&version=ESV"],["Luke 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-7/"]]
 },
 {
   id:"sower",
@@ -1607,7 +1607,7 @@ window.QA2 = [
   verses:[{"t":"The sower sows the word.","r":"Mark 4:14"}],
   timeline:[["c. AD 28","Jesus teaches from a boat"],["Then","He explains the soils to His followers"]],
   why:"Which ordinary concern is crowding out a word of Scripture I already know?",
-  sources:[["Mark 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%204&version=NKJV"],["Mark 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-4/"]]
+  sources:[["Mark 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%204&version=ESV"],["Mark 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-4/"]]
 },
 {
   id:"jairus-delay",
@@ -1622,7 +1622,7 @@ window.QA2 = [
   verses:[{"t":"Do not fear, only believe.","r":"Mark 5:36"}],
   timeline:[["c. AD 28","Jesus speaks peace to the woman"],["Then","He raises Jairus’s daughter"]],
   why:"The story gives us reason to trust Christ with delays we cannot explain without promising the same outcome in every illness.",
-  sources:[["Mark 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%205&version=NKJV"],["Mark 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-5/"]]
+  sources:[["Mark 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Mark%205&version=ESV"],["Mark 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/mark-5/"]]
 },
 {
   id:"loaves",
@@ -1637,7 +1637,7 @@ window.QA2 = [
   verses:[{"t":"That nothing may be lost.","r":"John 6:12"}],
   timeline:[["c. AD 29","The crowd eats its fill"],["Then","The disciples gather twelve baskets"]],
   why:"Abundant provision and careful stewardship belong together in this meal.",
-  sources:[["John 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%206&version=NKJV"],["John 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-6/"]]
+  sources:[["John 6 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%206&version=ESV"],["John 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-6/"]]
 },
 {
   id:"peter-water",
@@ -1652,7 +1652,7 @@ window.QA2 = [
   verses:[{"t":"Lord, save me.","r":"Matthew 14:30"}],
   timeline:[["c. AD 29","Peter steps onto the water"],["Then","Jesus takes his hand"]],
   why:"Even a frightened disciple can pray a three-word prayer to the right Person.",
-  sources:[["Matthew 14 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%2014&version=NKJV"],["Matthew 14 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-14/"]]
+  sources:[["Matthew 14 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%2014&version=ESV"],["Matthew 14 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-14/"]]
 },
 {
   id:"bread-life",
@@ -1668,7 +1668,7 @@ window.QA2 = [
   verses:[{"t":"I am the bread of life.","r":"John 6:35"}],
   timeline:[["c. AD 29","The crowd seeks Jesus after the feeding"],["Then","Jesus teaches in Capernaum"]],
   why:"What am I asking Jesus to give me that has become more important to me than Jesus Himself?",
-  sources:[["John 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%206&version=NKJV"],["John 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-6/"]]
+  sources:[["John 6 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%206&version=ESV"],["John 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-6/"]]
 },
 {
   id:"petermessiah",
@@ -1683,7 +1683,7 @@ window.QA2 = [
   verses:[{"t":"You are the Christ.","r":"Matthew 16:16"}],
   timeline:[["c. AD 29","Peter confesses Jesus’ identity"],["Then","He objects to the prediction of suffering"]],
   why:"A correct title for Jesus must be joined to a willingness to follow the path He chooses.",
-  sources:[["Matthew 16 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%2016&version=NKJV"],["Matthew 16 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-16/"]]
+  sources:[["Matthew 16 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Matthew%2016&version=ESV"],["Matthew 16 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/matthew-16/"]]
 },
 {
   id:"transfiguration",
@@ -1698,7 +1698,7 @@ window.QA2 = [
   verses:[{"t":"This is my Son, my Chosen One; listen to him!","r":"Luke 9:35"}],
   timeline:[["c. AD 29","Jesus prays on the mountain"],["Then","The disciples hear the Father"]],
   why:"The sight of glory confirms the words about suffering that the disciples found hard to accept.",
-  sources:[["Luke 9 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%209&version=NKJV"],["Luke 9 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-9/"]]
+  sources:[["Luke 9 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%209&version=ESV"],["Luke 9 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-9/"]]
 },
 {
   id:"good-samaritan",
@@ -1713,7 +1713,7 @@ window.QA2 = [
   verses:[{"t":"You go, and do likewise.","r":"Luke 10:37"}],
   timeline:[["c. AD 29","A lawyer asks about eternal life"],["Then","Jesus sends him to practice mercy"]],
   why:"Neighbor love begins by moving toward a need, even across a boundary of distrust.",
-  sources:[["Luke 10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2010&version=NKJV"],["Luke 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-10/"]]
+  sources:[["Luke 10 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2010&version=ESV"],["Luke 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-10/"]]
 },
 {
   id:"martha-mary",
@@ -1728,7 +1728,7 @@ window.QA2 = [
   verses:[{"t":"Mary has chosen the good portion.","r":"Luke 10:42"}],
   timeline:[["c. AD 29","Martha welcomes Jesus"],["Then","Jesus defends Mary’s place as a learner"]],
   why:"When serving makes us resent someone else’s attention to Jesus, it is time to listen again.",
-  sources:[["Luke 10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2010&version=NKJV"],["Luke 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-10/"]]
+  sources:[["Luke 10 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2010&version=ESV"],["Luke 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-10/"]]
 },
 {
   id:"elder-son",
@@ -1743,7 +1743,7 @@ window.QA2 = [
   verses:[{"t":"He was angry and refused to go in.","r":"Luke 15:28"}],
   timeline:[["c. AD 29","The father welcomes the younger son"],["Then","He goes out to plead with the older son"]],
   why:"Can I celebrate God’s mercy toward someone whose sins have cost me something?",
-  sources:[["Luke 15 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2015&version=NKJV"],["Luke 15 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-15/"]]
+  sources:[["Luke 15 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%2015&version=ESV"],["Luke 15 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-15/"]]
 },
 {
   id:"thomas",
@@ -1758,7 +1758,7 @@ window.QA2 = [
   verses:[{"t":"My Lord and my God!","r":"John 20:28"}],
   timeline:[["c. AD 30","Thomas hears the disciples’ report"],["Then","He encounters the risen Christ"]],
   why:"John wrote so readers who were never in that room could believe and receive life.",
-  sources:[["John 20 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2020&version=NKJV"],["John 20 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-20/"]]
+  sources:[["John 20 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=John%2020&version=ESV"],["John 20 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/john-20/"]]
 },
 {
   id:"abram-call",
@@ -1773,7 +1773,7 @@ window.QA2 = [
   verses:[{"t":"I will bless you and make your name great.","r":"Genesis 12:2"}],
   timeline:[["c. 2091 BC","Abram leaves Haran"],["Then","God renews His promise at Shechem"]],
   why:"From the beginning God’s choice of one family looked toward blessing people far beyond it.",
-  sources:[["Genesis 12 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2012&version=NKJV"],["Genesis 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-12/"]]
+  sources:[["Genesis 12 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2012&version=ESV"],["Genesis 12 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-12/"]]
 },
 {
   id:"jacob-name",
@@ -1788,7 +1788,7 @@ window.QA2 = [
   verses:[{"t":"Your name shall no longer be called Jacob.","r":"Genesis 32:28"}],
   timeline:[["c. 1900 BC","Jacob wrestles through the night"],["Then","He meets Esau with a limp"]],
   why:"The man who struggled for a blessing left with a permanent reminder of dependence.",
-  sources:[["Genesis 32 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2032&version=NKJV"],["Genesis 32 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-32/"]]
+  sources:[["Genesis 32 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Genesis%2032&version=ESV"],["Genesis 32 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/genesis-32/"]]
 },
 {
   id:"burning-bush",
@@ -1803,7 +1803,7 @@ window.QA2 = [
   verses:[{"t":"I will be with you.","r":"Exodus 3:12"}],
   timeline:[["c. 1446 BC","Moses turns aside at Horeb"],["Then","God commissions him to return to Egypt"]],
   why:"Moses could face Pharaoh because the God of Abraham had heard His people.",
-  sources:[["Exodus 3 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%203&version=NKJV"],["Exodus 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/exodus-3/"]]
+  sources:[["Exodus 3 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%203&version=ESV"],["Exodus 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/exodus-3/"]]
 },
 {
   id:"manna",
@@ -1818,7 +1818,7 @@ window.QA2 = [
   verses:[{"t":"I am about to rain bread from heaven for you.","r":"Exodus 16:4"}],
   timeline:[["c. 1446 BC","God provides daily bread"],["Then","Israel gathers twice as much before the Sabbath"]],
   why:"The same God who taught daily dependence also made provision for rest.",
-  sources:[["Exodus 16 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%2016&version=NKJV"],["Exodus 16 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/exodus-16/"]]
+  sources:[["Exodus 16 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Exodus%2016&version=ESV"],["Exodus 16 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/exodus-16/"]]
 },
 {
   id:"bronze-serpent",
@@ -1833,7 +1833,7 @@ window.QA2 = [
   verses:[{"t":"He would look at the bronze serpent and live.","r":"Numbers 21:9"}],
   timeline:[["c. 1407 BC","Moses intercedes for Israel"],["Then","Those who look receive life"]],
   why:"A sign meant to direct faith to God can become an idol if we give the object His honor.",
-  sources:[["Numbers 21 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Numbers%2021&version=NKJV"],["Numbers 21 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/numbers-21/"]]
+  sources:[["Numbers 21 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Numbers%2021&version=ESV"],["Numbers 21 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/numbers-21/"]]
 },
 {
   id:"gideon",
@@ -1848,7 +1848,7 @@ window.QA2 = [
   verses:[{"t":"The people with you are too many for me to give the Midianites into their hand.","r":"Judges 7:2"}],
   timeline:[["c. 1170 BC","Gideon dismisses most of his army"],["Then","The Midianite camp turns on itself"]],
   why:"A small force can remind us who deserves the credit for deliverance.",
-  sources:[["Judges 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Judges%207&version=NKJV"],["Judges 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/judges-7/"]]
+  sources:[["Judges 7 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Judges%207&version=ESV"],["Judges 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/judges-7/"]]
 },
 {
   id:"david-saul",
@@ -1863,7 +1863,7 @@ window.QA2 = [
   verses:[{"t":"My hand shall not be against you.","r":"1 Samuel 24:12"}],
   timeline:[["c. 1015 BC","Saul enters the cave"],["Then","David shows him the corner of his robe"]],
   why:"Refusing revenge did not require David to abandon safety or pretend Saul’s pursuit was just.",
-  sources:[["1 Samuel 24 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Samuel%2024&version=NKJV"],["1 Samuel 24 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-samuel-24/"]]
+  sources:[["1 Samuel 24 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Samuel%2024&version=ESV"],["1 Samuel 24 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-samuel-24/"]]
 },
 {
   id:"david-covenant",
@@ -1878,7 +1878,7 @@ window.QA2 = [
   verses:[{"t":"Your throne shall be established forever.","r":"2 Samuel 7:16"}],
   timeline:[["c. 1000 BC","David proposes a sanctuary"],["Then","Nathan announces the promise to David’s family"]],
   why:"The title Son of David carries a promise about the lasting rule of Jesus.",
-  sources:[["2 Samuel 7 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Samuel%207&version=NKJV"],["2 Samuel 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-samuel-7/"]]
+  sources:[["2 Samuel 7 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Samuel%207&version=ESV"],["2 Samuel 7 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-samuel-7/"]]
 },
 {
   id:"carmel",
@@ -1893,7 +1893,7 @@ window.QA2 = [
   verses:[{"t":"How long will you go limping between two different opinions?","r":"1 Kings 18:21"}],
   timeline:[["c. 860 BC","Elijah gathers the people"],["Then","The Lord answers by fire"]],
   why:"Elijah’s prayer exposes the goal of the confrontation, a people returning to God.",
-  sources:[["1 Kings 18 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Kings%2018&version=NKJV"],["1 Kings 18 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-kings-18/"]]
+  sources:[["1 Kings 18 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Kings%2018&version=ESV"],["1 Kings 18 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-kings-18/"]]
 },
 {
   id:"naaman",
@@ -1908,7 +1908,7 @@ window.QA2 = [
   verses:[{"t":"It is a great word the prophet has spoken to you; will you not do it?","r":"2 Kings 5:13"}],
   timeline:[["c. 850 BC","Naaman leaves angry"],["Then","He listens to his servants and is cleansed"]],
   why:"The powerful commander needed to hear people whose rank was far below his own.",
-  sources:[["2 Kings 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%205&version=NKJV"],["2 Kings 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-5/"]]
+  sources:[["2 Kings 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%205&version=ESV"],["2 Kings 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-5/"]]
 },
 {
   id:"josiah",
@@ -1923,7 +1923,7 @@ window.QA2 = [
   verses:[{"t":"He tore his clothes.","r":"2 Kings 22:11"}],
   timeline:[["c. 622 BC","The book is found during repairs"],["Then","Josiah renews the covenant"]],
   why:"Josiah let Scripture examine the practices an entire nation had come to accept.",
-  sources:[["2 Kings 22 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%2022&version=NKJV"],["2 Kings 22 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-22/"]]
+  sources:[["2 Kings 22 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=2%20Kings%2022&version=ESV"],["2 Kings 22 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/2-kings-22/"]]
 },
 {
   id:"esther",
@@ -1938,7 +1938,7 @@ window.QA2 = [
   verses:[{"t":"If I perish, I perish.","r":"Esther 4:16"}],
   timeline:[["c. 474 BC","The Jews in Susa fast"],["Then","The king extends the golden scepter"]],
   why:"Courage can include asking a community to stand with us before taking a risk for others.",
-  sources:[["Esther 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Esther%204&version=NKJV"],["Esther 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/esther-4/"]]
+  sources:[["Esther 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Esther%204&version=ESV"],["Esther 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/esther-4/"]]
 },
 {
   id:"nehemiah",
@@ -1953,7 +1953,7 @@ window.QA2 = [
   verses:[{"t":"I prayed to the God of heaven.","r":"Nehemiah 2:4"}],
   timeline:[["c. 445 BC","The king notices Nehemiah’s sadness"],["Then","Nehemiah requests help and surveys the damage"]],
   why:"A detailed plan can be an expression of dependence on God.",
-  sources:[["Nehemiah 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Nehemiah%202&version=NKJV"],["Nehemiah 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/nehemiah-2/"]]
+  sources:[["Nehemiah 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Nehemiah%202&version=ESV"],["Nehemiah 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/nehemiah-2/"]]
 },
 {
   id:"jonah",
@@ -1968,7 +1968,7 @@ window.QA2 = [
   verses:[{"t":"I knew that you are a gracious God and merciful.","r":"Jonah 4:2"}],
   timeline:[["c. 760 BC","Nineveh turns from violence"],["Then","God questions Jonah’s anger"]],
   why:"Do I delight in the mercy of God when it reaches someone I regard as an enemy?",
-  sources:[["Jonah 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Jonah%204&version=NKJV"],["Jonah 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/jonah-4/"]]
+  sources:[["Jonah 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Jonah%204&version=ESV"],["Jonah 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/jonah-4/"]]
 },
 {
   id:"daniel-prayer",
@@ -1983,7 +1983,7 @@ window.QA2 = [
   verses:[{"t":"He got down on his knees three times a day and prayed and gave thanks before his God, as he had done previously.","r":"Daniel 6:10"}],
   timeline:[["c. 539 BC","The decree is signed"],["Then","Daniel continues to pray three times daily"]],
   why:"Habits formed in ordinary days can sustain faithfulness when those habits become costly.",
-  sources:[["Daniel 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Daniel%206&version=NKJV"],["Daniel 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/daniel-6/"]]
+  sources:[["Daniel 6 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Daniel%206&version=ESV"],["Daniel 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/daniel-6/"]]
 },
 {
   id:"philip-eunuch",
@@ -1998,7 +1998,7 @@ window.QA2 = [
   verses:[{"t":"Beginning with this Scripture he told him the good news about Jesus.","r":"Acts 8:35"}],
   timeline:[["c. AD 34","Philip joins the chariot"],["Then","The official is baptized"]],
   why:"A good first step in sharing Scripture is to ask what the reader already understands.",
-  sources:[["Acts 8 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%208&version=NKJV"],["Acts 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-8/"]]
+  sources:[["Acts 8 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%208&version=ESV"],["Acts 8 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-8/"]]
 },
 {
   id:"cornelius",
@@ -2013,7 +2013,7 @@ window.QA2 = [
   verses:[{"t":"God has shown me that I should not call any person common or unclean.","r":"Acts 10:28"}],
   timeline:[["c. AD 40","Peter receives the vision in Joppa"],["Then","He enters a Gentile home in Caesarea"]],
   why:"God challenged a boundary that would have kept Peter from entering the very home where he was sent.",
-  sources:[["Acts 10 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2010&version=NKJV"],["Acts 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-10/"]]
+  sources:[["Acts 10 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2010&version=ESV"],["Acts 10 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-10/"]]
 },
 {
   id:"antioch-name",
@@ -2028,7 +2028,7 @@ window.QA2 = [
   verses:[{"t":"In Antioch the disciples were first called Christians.","r":"Acts 11:26"}],
   timeline:[["c. AD 44","Barnabas recognizes God’s work"],["Then","He and Saul teach the church together"]],
   why:"The first community associated with this name soon sent relief to believers facing famine (Acts 11:27–30).",
-  sources:[["Acts 11 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2011&version=NKJV"],["Acts 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-11/"]]
+  sources:[["Acts 11 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2011&version=ESV"],["Acts 11 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-11/"]]
 },
 {
   id:"lydia",
@@ -2043,7 +2043,7 @@ window.QA2 = [
   verses:[{"t":"The Lord opened her heart to pay attention to what was said by Paul.","r":"Acts 16:14"}],
   timeline:[["c. AD 50","Paul speaks beside the river"],["Then","Lydia welcomes the missionaries"]],
   why:"An ordinary home became a place where a new Christian community could find encouragement.",
-  sources:[["Acts 16 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2016&version=NKJV"],["Acts 16 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-16/"]]
+  sources:[["Acts 16 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2016&version=ESV"],["Acts 16 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-16/"]]
 },
 {
   id:"bereans",
@@ -2058,7 +2058,7 @@ window.QA2 = [
   verses:[{"t":"They received the word with all eagerness, examining the Scriptures daily to see if these things were so.","r":"Acts 17:11"}],
   timeline:[["c. AD 50","Paul and Silas arrive at Berea"],["Then","Many believe after examining Scripture"]],
   why:"Keep an open Bible beside a sermon, even when the teacher is someone you trust.",
-  sources:[["Acts 17 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2017&version=NKJV"],["Acts 17 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-17/"]]
+  sources:[["Acts 17 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Acts%2017&version=ESV"],["Acts 17 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/acts-17/"]]
 },
 {
   id:"conscience",
@@ -2074,7 +2074,7 @@ window.QA2 = [
   verses:[{"t":"God has welcomed him.","r":"Romans 14:3"}],
   timeline:[["c. AD 57","Paul calls for mutual welcome"],["Then","He urges believers to pursue peace"]],
   why:"A shared meal can show whether we prize a brother or sister above getting our own way.",
-  sources:[["Romans 14 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%2014&version=NKJV"],["Romans 14 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/romans-14/"]]
+  sources:[["Romans 14 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Romans%2014&version=ESV"],["Romans 14 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/romans-14/"]]
 },
 {
   id:"fruit-spirit",
@@ -2089,7 +2089,7 @@ window.QA2 = [
   verses:[{"t":"The fruit of the Spirit is love.","r":"Galatians 5:22"}],
   timeline:[["c. AD 49","Paul contrasts flesh and Spirit"],["Then","He calls for gentle restoration in Galatians 6:1"]],
   why:"A useful question after serving is how the people around me experienced my patience and kindness.",
-  sources:[["Galatians 5 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Galatians%205&version=NKJV"],["Galatians 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/galatians-5/"]]
+  sources:[["Galatians 5 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Galatians%205&version=ESV"],["Galatians 5 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/galatians-5/"]]
 },
 {
   id:"armor-god",
@@ -2104,7 +2104,7 @@ window.QA2 = [
   verses:[{"t":"Put on the whole armor of God.","r":"Ephesians 6:11"}],
   timeline:[["c. AD 61","Paul calls the church to stand"],["Then","He asks for prayer for bold speech"]],
   why:"When conflict becomes personal, remember that the person across from you is someone to whom you can bring peace.",
-  sources:[["Ephesians 6 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ephesians%206&version=NKJV"],["Ephesians 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ephesians-6/"]]
+  sources:[["Ephesians 6 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Ephesians%206&version=ESV"],["Ephesians 6 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/ephesians-6/"]]
 },
 {
   id:"philippians-strength",
@@ -2119,7 +2119,7 @@ window.QA2 = [
   verses:[{"t":"I can do all things through him who strengthens me.","r":"Philippians 4:13"}],
   timeline:[["c. AD 61","The Philippians renew their support"],["Then","Paul explains the secret of contentment"]],
   why:"We can pray for strength to endure a loss without calling the loss a failure of faith.",
-  sources:[["Philippians 4 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Philippians%204&version=NKJV"],["Philippians 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/philippians-4/"]]
+  sources:[["Philippians 4 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Philippians%204&version=ESV"],["Philippians 4 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/philippians-4/"]]
 },
 {
   id:"faith-works-james",
@@ -2134,7 +2134,7 @@ window.QA2 = [
   verses:[{"t":"Faith by itself, if it does not have works, is dead.","r":"James 2:17"}],
   timeline:[["c. AD 47","James describes a neighbor lacking food"],["Then","He points to Abraham and Rahab"]],
   why:"A brother who needs dinner can experience the reality of our faith through a meal.",
-  sources:[["James 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=James%202&version=NKJV"],["James 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/james-2/"]]
+  sources:[["James 2 (ESV)","Bible Gateway","https://www.biblegateway.com/passage/?search=James%202&version=ESV"],["James 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/james-2/"]]
 }
 ];
 

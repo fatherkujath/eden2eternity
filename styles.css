@@ -364,3 +364,30 @@ body:has(dialog[open]){overflow:hidden}
 .sermon>a,.has-sermon{display:block;font-size:14px;color:var(--gold2);margin-bottom:12px}
 .sermon iframe{display:block;border:none;aspect-ratio:16/9;width:100%;border-radius:10px}
 #speaker{max-width:100%}
+
+/* Flow and spacing */
+section.band{padding:72px 0}
+.sec-head{margin-bottom:22px}
+#timeline{padding:56px 0 120px}
+.resume-row{margin:0 0 22px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(120deg,rgba(214,173,94,.08),transparent 70%)}
+.resume-row>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px}
+.resume-row .qlink{margin:0}
+.resume-row .qlink small{display:block;color:var(--gold);font-size:11.5px;margin-bottom:2px}
+.sermon-topics{margin:4px 0 4px}
+.sermon-topics .chip{font-size:13px}
+@media(max-width:600px){
+ section.band{padding:48px 0}
+ .hero .shortcuts{display:none}
+ .hero-in{padding-bottom:110px}
+ .sermon-topics{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+ .sermon-topics>*{flex:0 0 auto}
+}
+.static-q{padding:60px 20px 120px;max-width:860px}
+.static-q h1{font-size:clamp(30px,4vw,48px);margin:0 0 18px}
+.static-q .why{margin-top:20px}
+@media(max-width:600px){
+ .swipe{display:grid;grid-auto-flow:column;grid-auto-columns:86%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-20px;padding-right:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+ .swipe::-webkit-scrollbar{display:none}
+ .swipe>*{scroll-snap-align:start}
+ footer{padding:44px 0 110px}
+}

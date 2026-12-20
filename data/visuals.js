@@ -2,7 +2,7 @@
 window.STUDY_ART = (() => {
   const art = {};
   function add(id, image, alt, caption, credit, url, license = 'Public domain') {
-    (art[id] ||= []).push({image:'assets/study/'+image+'.jpg',thumb:'assets/study/thumb/'+image+'.jpg',alt,caption,credit,url,license,
+    (art[id] ||= []).push({image:'assets/study/'+image+'.webp',thumb:'assets/study/thumb/'+image+'.webp',alt,caption,credit,url,license,
       label:license==='Public domain' && !['river','scroll'].includes(image)?'Artist’s interpretation':
         ['city','temple'].includes(image)?'Scale model':'Photograph'});
   }

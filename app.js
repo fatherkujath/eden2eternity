@@ -30,6 +30,8 @@
   const BOOKS = (window.BK || []).map(b => b[0]);
   const bookIdx = b => { const i = BOOKS.indexOf(b); return i < 0 ? 999 : i; };
   const plain = s => String(s || '').replace(/<[^>]+>/g, '');
+  const DATED = ['history','gospels','hard'];
+  const when = q => DATED.includes(q.topic) ? ' · ' + yr(q.year) : '';
   const yr = y => { const r = Math.round(y); return r <= 0 ? `c. ${-r} BC` : r < 1000 ? `c. AD ${r}` : `${r}`; };
   const PL = M ? Object.fromEntries(M.places.map(p => [p.id, p])) : {};
   const qByPlace = {};
@@ -214,7 +216,7 @@
 
     useEffect(() => {
       // start on the heart of the Bible lands
-      const narrow = innerWidth < 700; const a = narrow ? P(31, 33.9) : P(21, 41.5), b = narrow ? P(40, 26.4) : P(51, 26); Object.assign(vb.current, { x: a[0], y: a[1], w: b[0] - a[0] }); vb.current.h = vb.current.w * M.h / M.w; clamp(); apply();
+      const narrow = innerWidth < 700; const a = narrow ? P(32.6, 34.2) : P(29.6, 35.2), b = narrow ? P(38.2, 28.6) : P(41.6, 28.6); Object.assign(vb.current, { x: a[0], y: a[1], w: b[0] - a[0] }); vb.current.h = vb.current.w * M.h / M.w; clamp(); apply();
       const el = frame.current, pts = new Map(); let moved = 0, pinch0 = 0, w0 = 0, last = null;
       const down = e => { if (e.target.closest('.place-panel,.zoom')) return; pts.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; last = [e.clientX, e.clientY]; if (pts.size === 2) { const [p, q] = [...pts.values()]; pinch0 = Math.hypot(p[0] - q[0], p[1] - q[1]); w0 = vb.current.w; } };
       const move = e => {
@@ -327,7 +329,7 @@
             <span className="kicker" style=${{ marginBottom: '0' }}>${sp.t[0].toUpperCase() + sp.t.slice(1)}</span><h3>${sp.n}</h3>
             <p>${Math.abs(sp.lat).toFixed(2)}° ${sp.lat >= 0 ? 'N' : 'S'}, ${sp.lon.toFixed(2)}° E</p>
             ${(qByPlace[sp.id] || []).length ? html`<p>Questions tied to this place:</p>${qByPlace[sp.id].map(q => html`<button key=${q.id} className="qlink" onClick=${() => emit('openCard', q.id)}>${q.q}</button>`)}` : html`<p>No study question is tied to this place yet.</p>`}
-            <a className="go" target="_blank" rel="noopener" href=${'https://www.biblegateway.com/quicksearch/?quicksearch=' + encodeURIComponent(sp.n.split(' (')[0]) + '&version=ESV'}>Find "${sp.n.split(' (')[0]}" in the NKJV</a></aside>`}
+            <a className="go" target="_blank" rel="noopener" href=${'https://www.biblegateway.com/quicksearch/?quicksearch=' + encodeURIComponent(sp.n.split(' (')[0]) + '&version=ESV'}>Find "${sp.n.split(' (')[0]}" in the ESV ↗</a></aside>`}
           <div className="maphint">Drag to move · pinch, Ctrl + scroll or + / − to zoom</div>
         </div>
         <p className="mapcredit">Coastlines, rivers, lakes and borders: Natural Earth (public domain). Biblical place locations: OpenBible.info Bible Geocoding Data (CC BY). Routes, tribal territories and highlands are drawn approximately.</p>
@@ -438,6 +440,7 @@
 
   const featured = ['two-creation-accounts','why-jesus-died','job-suffering','jordan-stones','new-birth','inspired-inerrant'];
   const byId = new Map(Q.map(q=>[q.id,q]));
+  const BASE_TITLE = 'From Eden to Eternity — Bible questions answered from Scripture';
   const symbols = {
     first:'M3 4h18v13H9l-5 4V4M9 9a3 3 0 116 0c0 2-3 2-3 4M12 15v.1',
     history:'M2 8l10-6 10 6H2M5 11v7m5-7v7m4-7v7m5-7v7M2 21h20',
@@ -450,11 +453,16 @@
     try { return JSON.parse(localStorage.getItem('los.'+key)||'[]').filter(id=>byId.has(id)); }
     catch { return []; }
   }
+  let contextLoad = null;
+  const loadContext = () => contextLoad || (contextLoad = new Promise((ok, fail) => {
+    const s = document.createElement('script'); s.src = 'data/context.js'; s.onload = ok; s.onerror = () => { contextLoad = null; fail(); }; document.head.append(s);
+  }));
   function Verse({v}) {
-    const context = window.KJV_CONTEXT?.[v.r];
+    const [context, setContext] = useState(() => window.KJV_CONTEXT?.[v.r]);
+    const want = e => { if (e.currentTarget.open && !context) loadContext().then(() => setContext(window.KJV_CONTEXT?.[v.r])).catch(() => {}); };
     const [start,end=start] = v.r.split(':')[1].split('–').map(Number);
     return html`<blockquote>“${v.t}”
-      <details><summary>${v.r} · Read in context</summary>
+      <details onToggle=${want}><summary>${v.r} · Read in context</summary>
       ${context && html`<small>King James Version (KJV)</small>
         ${context.map(([n,s])=>html`<p key=${n} className=${n>=start&&n<=end?'quoted':''}><sup>${n}</sup> ${s}</p>`)}`}
       <a target="_blank" rel="noopener" href=${passage(v.r.split(':')[0])}>Full chapter in ESV ↗</a></details>
@@ -511,13 +519,21 @@
     </article>`;
   }
   function SermonLibrary() {
-    const [speaker,setSpeaker]=useState(speakers[0]);
+    const topicsOf=s=>new Set(s.questions.map(id=>byId.get(id)?.topic).filter(Boolean));
+    const withTalks=TOPICS.map(tp=>({...tp,talks:sermons.filter(s=>topicsOf(s).has(tp.id))})).filter(tp=>tp.talks.length);
+    const [by,setBy]=useState('topic'), [topic,setTopic]=useState(withTalks[0]?.id), [speaker,setSpeaker]=useState(speakers[0]), [more,setMore]=useState(false);
+    const list=by==='topic'?withTalks.find(tp=>tp.id===topic)?.talks||[]:sermons.filter(s=>s.preacher===speaker);
+    const shown=more?list:list.slice(0,6);
     return html`<section id="sermons" className="band"><div className="wrap">
       <div className="sec-head"><h2><span className="kicker">Listen and study</span>Sermons</h2>
       <p>Explore ${sermons.length} messages from ${speakers.length} teachers. Test what you hear against Scripture (Acts 17:11). A study passage is a suggested reading for the topic.</p></div>
-      <label className="kicker" htmlFor="speaker">Choose a teacher</label>
-      <select className="book" id="speaker" value=${speaker} onChange=${e=>setSpeaker(e.target.value)}>${speakers.map(n=>html`<option key=${n}>${n}</option>`)}</select>
-      <div className="sermon-grid">${sermons.filter(s=>s.preacher===speaker).map(s=>html`<${Sermon} key=${s.videoId} s=${s} links=${true}/>`)}</div>
+      <div className="tabs">${[['topic','By topic'],['teacher','By teacher']].map(([k,l])=>html`<button key=${k} aria-pressed=${by===k} onClick=${()=>{setBy(k);setMore(false)}}>${l}</button>`)}</div>
+      ${by==='topic'
+        ? html`<div className="chips sermon-topics">${withTalks.map(tp=>html`<button key=${tp.id} className="chip" aria-pressed=${tp.id===topic} onClick=${()=>{setTopic(tp.id);setMore(false)}}>${tp.name} · ${tp.talks.length}</button>`)}</div>`
+        : html`<label className="kicker" htmlFor="speaker">Choose a teacher</label>
+          <select className="book" id="speaker" value=${speaker} onChange=${e=>{setSpeaker(e.target.value);setMore(false)}}>${speakers.map(n=>html`<option key=${n}>${n}</option>`)}</select>`}
+      <div className="sermon-grid swipe">${shown.map(s=>html`<${Sermon} key=${s.videoId} s=${s} links=${true}/>`)}</div>
+      ${list.length>shown.length && html`<button className="btn more" onClick=${()=>setMore(true)}>Show all ${list.length} messages</button>`}
     </div></section>`;
   }
 
@@ -530,7 +546,7 @@
     },[]);
     useEffect(()=>{panel.current.scrollTop=0;setCopy('Copy link');panel.current.querySelector('.dismiss').focus({preventScroll:true});},[q]);
     const copy=async()=>{
-      const url=location.href.split('#')[0]+'#'+q.id;
+      const url=/(^|\.)eden2eternity\.com$/.test(location.hostname)?location.origin+'/q/'+q.id+'/':location.href.split('#')[0]+'#'+q.id;
       try {await navigator.clipboard.writeText(url);setCopy('Link copied');}
       catch { window.prompt('Copy this link',url); }
     };
@@ -540,7 +556,7 @@
     const related=Q.filter(x=>x!==q).sort((a,b)=>score(b)-score(a)).slice(0,3);
     return html`<dialog className="reader" ref=${panel} data-lenis-prevent="true" aria-labelledby="reader-heading"
       onCancel=${e=>{e.preventDefault();close()}} onClick=${e=>{if(e.target===panel.current)close()}}>
-      <div className="readbar">${back?html`<button onClick=${back}>← Previous answer</button>`:html`<span>${q.book} · ${yr(q.year)}</span>`}
+      <div className="readbar">${back?html`<button onClick=${back}>← Previous answer</button>`:html`<span>${q.book}${when(q)}</span>`}
         <button className="dismiss" onClick=${close}>Close ×</button></div>
       <div className="reading" key=${q.id}>
       <span className="kicker">${TNAME[q.topic]} · ${q.book}</span>
@@ -588,10 +604,12 @@
     useEffect(()=>{
       const open=id=>{if(byId.has(id))setStack(s=>[...s,id])};
       const hash=()=>open(location.hash.slice(1));
-      hash(); addEventListener('hashchange',hash);
+      if(window.START_Q)open(window.START_Q); else hash();
+      addEventListener('hashchange',hash);
       const off=on('openCard',open), search=on('search',term=>browse('all','all',term));
       return ()=>{off();search();removeEventListener('hashchange',hash)};
     },[]);
+    useEffect(()=>{if(current)document.title=current.q+' · From Eden to Eternity';},[current]);
     useEffect(()=>{if(current)setRecent(s=>[current.id,...s.filter(id=>id!==current.id)].slice(0,30));},[current]);
     useEffect(()=>{
       try {localStorage.setItem('los.saved',JSON.stringify(saved)); localStorage.setItem('los.recent',JSON.stringify(recent));}
@@ -600,7 +618,9 @@
     const close=()=>{
       document.querySelector("dialog.reader")?.close();
       setStack([]);
-      if(byId.has(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
+      if(location.pathname.startsWith('/q/'))history.replaceState(null,'','/');
+      else if(byId.has(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
+      document.title=BASE_TITLE;
     };
     const toggle=id=>setSaved(s=>s.includes(id)?s.filter(x=>x!==id):[id,...s]);
     const t=text.toLowerCase().trim();
@@ -617,6 +637,8 @@
       <div className="wrap">
         <div className="sec-head"><h2><span className="kicker">Study library</span>Explore by topic</h2>
         <p>Every answer starts with Scripture as the inspired, inerrant Word of God. Where believers differ, explore the views side by side and what unites us in Christ.</p></div>
+        ${recent.length>0 && !current && html`<div className="resume-row"><span className="kicker">Pick up where you left off</span>
+          <div>${recent.slice(0,3).map(id=>byId.get(id)).map(x=>html`<button key=${x.id} className="qlink" onClick=${()=>emit('openCard',x.id)}><small>${TNAME[x.topic]}</small>${x.q}</button>`)}</div></div>`}
         <div className="topics">${TOPICS.map(tp=>html`<button key=${tp.id} aria-pressed=${topic===tp.id} onClick=${()=>browse('all',tp.id)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round"><path d=${symbols[tp.id]}/></svg>
           <span>${tp.name}</span><small>${Q.filter(q=>q.topic===tp.id).length} questions →</small></button>`)}</div>
@@ -630,7 +652,7 @@
           </div>
           <div className="summary" aria-live="polite">${topic==='all'?'':TNAME[topic]+' · '}${hit.length} ${hit.length===1?'question':'questions'}
           ${(text||book||topic!=='all') && html`<button onClick=${()=>browse(mode)}>Clear filters ×</button>`}</div>
-          <div id="qlist" className="cards">${hit.map(q=>html`<article key=${q.id} className="card">
+          <div id="qlist" className=${"cards"+(mode!=="all"?" swipe":"")}>${hit.map(q=>html`<article key=${q.id} className="card">
             <div className="meta"><span className="bk-tag">${q.book}</span> · ${TNAME[q.topic]}</div>
             <div className="question-title">
             <h4><button onClick=${()=>emit('openCard',q.id)}>${q.q}</button></h4>
@@ -653,7 +675,7 @@
     return html`<footer><div className="wrap">
       <h3>About this study</h3>
       <p>Unless otherwise noted, Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
-      <p>Some quotations within answers are from the New King James Version®, © 1982 by Thomas Nelson. Used by permission. All rights reserved. Passages under “Read in context” are from the King James Version (public domain).</p>
+      <p>Quotations marked NKJV are from the New King James Version®, © 1982 by Thomas Nelson. Used by permission. All rights reserved. Passages under “Read in context” are from the King James Version (public domain).</p>
       <p>Timeline dates are approximate. Creation (4004 BC) and the Flood (2348 BC) follow Archbishop Ussher; from Abraham on, dates follow the early-date chronology (Exodus c. 1446 BC, from 1 Kings 6:1). Books' writing dates and authors are the traditional ones.</p>
       <p>Map data: Natural Earth (public domain); biblical place coordinates from OpenBible.info's Bible Geocoding Data (CC BY 4.0). Motion components adapted from React Bits (reactbits.dev). Built with React, GSAP and Lenis.</p>
       <p style=${{ fontFamily: 'var(--serif)', fontSize: '19px', color: '#d8ccb4' }}>“Eager to maintain the unity of the Spirit in the bond of peace.” <span style=${{ fontFamily: 'var(--sans)', fontSize: '13px', color: 'var(--gold)' }}>Ephesians 4:3</span></p>
