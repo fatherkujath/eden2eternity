@@ -122,12 +122,13 @@
     map: 'M9 3L3 5.5v15L9 18l6 2.5 6-2.5v-15L15 5.5zM9 3v15M15 5.5v15',
     time: 'M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10',
     book: 'M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5zM4 21.5A2.5 2.5 0 016.5 19H20v3H6.5',
-    search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5'
+    search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',
+    play: 'M12 2a10 10 0 100 20 10 10 0 000-20zM10 8l6 4-6 4z'
   };
   function Dock({ active }) {
     const [resume,setResume]=useState(null);
     useEffect(()=>on('resume',setResume),[]);
-    const items = [['top','home','Home'],['questions','book','Questions'],['gospels','gospel','Gospels'],['map','map','Map'],['timeline','time','Timeline'],['search','search','Search']];
+    const items = [['top','home','Home'],['questions','book','Questions'],['gospels','gospel','Gospels'],['map','map','Map'],['timeline','time','Timeline'],['sermons','play','Sermons']];
     const go = (e, id) => {
       e.preventDefault();
       if (id === 'search') { const input=document.getElementById('q-search'); input.focus({preventScroll:true}); scrollToEl(input,-180,.5); return; }
@@ -438,9 +439,22 @@
     </section>`;
   }
 
+  /* Guided paths through existing questions, read in order. */
+  const PATHS = [
+    { id:'story', name:'From Eden to Eternity', blurb:'The whole story of Scripture in ten stops, from creation to the resurrection.', ids:['two-creation-accounts','global-flood','abram-call','passover-night','david-covenant','judah-exile','bethlehem-birth','why-jesus-died','emmaus-road','resurrection-body'] },
+    { id:'jesus', name:'Who is Jesus?', blurb:'God and man, the Lamb of God, the bread of life, the risen Lord who prays for us now.', ids:['incarnation','john-lamb','cana-sign','bread-life','petermessiah','why-jesus-died','thomas','intercession'] },
+    { id:'start', name:'New to following Jesus', blurb:'What it means to be born again, forgiven, adopted and made holy.', ids:['only-way','new-birth','repentance','justification','adoption','sanctification','grace-works'] },
+    { id:'trust', name:'Can I trust the Bible?', blurb:'Inspiration, manuscripts, the canon and what the ground has turned up.', ids:['inspired-inerrant','manuscripts','canon','archaeology','gospels-differ','apocrypha'] },
+    { id:'hard', name:'Reading hard verses well', blurb:'Popular verses read in context, and difficult ones read with care.', ids:['judge-not','jeremiah-plans','philippians-strength','faith-mountains','abraham-isaac','psalm-babylon'] }
+  ];
   const featured = ['two-creation-accounts','why-jesus-died','job-suffering','jordan-stones','new-birth','inspired-inerrant'];
   const byId = new Map(Q.map(q=>[q.id,q]));
   const BASE_TITLE = 'From Eden to Eternity — Bible questions answered from Scripture';
+  /* Each open answer has its own address: /q/<id>/ on the live site, #<id> elsewhere. */
+  const QPAGES = /(^|\.)eden2eternity\.com$/.test(location.hostname);
+  const urlFor = id => QPAGES ? '/q/' + id + '/' : location.pathname + location.search + '#' + id;
+  const homeUrl = () => QPAGES ? '/' : location.pathname + location.search;
+  const idFromUrl = () => { const m = location.pathname.match(/^\/q\/([^/]+)\/?$/), id = m ? m[1] : decodeURIComponent(location.hash.slice(1)); return byId.has(id) ? id : null; };
   const symbols = {
     first:'M3 4h18v13H9l-5 4V4M9 9a3 3 0 116 0c0 2-3 2-3 4M12 15v.1',
     history:'M2 8l10-6 10 6H2M5 11v7m5-7v7m4-7v7m5-7v7M2 21h20',
@@ -499,8 +513,7 @@
   const speakers = [...new Set(sermons.map(s=>s.preacher))].sort();
   function Sermon({s,links=false}) {
     const [playing,play]=useState(false);
-    const claude=!!window.claude || /(^|\.)claude\.(ai|site)$|claudeusercontent|claude-artifacts/.test(location.hostname);
-    const [blocked,block]=useState(claude);
+    const [blocked,block]=useState(false);
     useEffect(()=>{
       const onBlock=e=>{
         if(e.effectiveDirective==='frame-src'&&e.blockedURI.includes('youtube-nocookie.com'))block(true);
@@ -537,7 +550,7 @@
     </div></section>`;
   }
 
-  function Reader({q,close,saved,toggle,back}) {
+  function Reader({q,close,saved,toggle,back,path}) {
     const panel=useRef(), [copyLabel,setCopy]=useState('Copy link');
     useEffect(()=>{
       const el=panel.current;
@@ -546,7 +559,7 @@
     },[]);
     useEffect(()=>{panel.current.scrollTop=0;setCopy('Copy link');panel.current.querySelector('.dismiss').focus({preventScroll:true});},[q]);
     const copy=async()=>{
-      const url=/(^|\.)eden2eternity\.com$/.test(location.hostname)?location.origin+'/q/'+q.id+'/':location.href.split('#')[0]+'#'+q.id;
+      const url=location.origin+urlFor(q.id);
       try {await navigator.clipboard.writeText(url);setCopy('Link copied');}
       catch { window.prompt('Copy this link',url); }
     };
@@ -559,6 +572,7 @@
       <div className="readbar">${back?html`<button onClick=${back}>← Previous answer</button>`:html`<span>${q.book}${when(q)}</span>`}
         <button className="dismiss" onClick=${close}>Close ×</button></div>
       <div className="reading" key=${q.id}>
+      ${path && html`<p className="path-bar">Study path · <b>${path.name}</b> · ${path.at+1} of ${path.ids.length}</p>`}
       <span className="kicker">${TNAME[q.topic]} · ${q.book}</span>
       <h2 id="reader-heading">${q.q}</h2>
       <p className="short" dangerouslySetInnerHTML=${{__html:q.short}}></p>
@@ -585,6 +599,8 @@
 
       </div>
       ${messages.length>0 && html`<h3>Sermons and teaching</h3><div className="sermon-grid">${messages.map(s=>html`<${Sermon} key=${s.videoId} s=${s}/>`)}</div>`}
+      ${path && path.at<path.ids.length-1 && html`<button className="btn gold path-next" onClick=${()=>emit('openCard',path.ids[path.at+1])}>Next in “${path.name}”: ${byId.get(path.ids[path.at+1]).q} →</button>`}
+      ${path && path.at===path.ids.length-1 && html`<p className="path-bar">You’ve finished “${path.name}”.</p>`}
       <h3>Related questions</h3>
       ${related.map(x=>html`<button key=${x.id} className="qlink" onClick=${()=>emit('openCard',x.id)}>${x.q}</button>`)}
       </div></dialog>`;
@@ -594,22 +610,33 @@
     const [topic,setTopic]=useState(init.topic||'all'), [book,setBook]=useState(init.book||''), [text,setText]=useState(init.search||'');
     const [mode,setMode]=useState(init.mode||'featured'), [stack,setStack]=useState(init.open||[]);
     const [saved,setSaved]=useState(()=>readList('saved')), [recent,setRecent]=useState(()=>readList('recent'));
-    const [volatile,setVolatile]=useState(false);
+    const [volatile,setVolatile]=useState(false), [pathId,setPath]=useState(null);
     const current=byId.get(stack.at(-1));
+    const activePath=PATHS.find(x=>x.id===pathId), pathAt=current&&activePath?activePath.ids.indexOf(current.id):-1;
     const results=useRef();
     function browse(mode,topic='all',term='') {
       setTopic(topic); setText(term); setBook(''); setMode(mode);
       requestAnimationFrame(()=>scrollToEl(results.current,-15,.55));
     }
     useEffect(()=>{
-      const open=id=>{if(byId.has(id))setStack(s=>[...s,id])};
-      const hash=()=>open(location.hash.slice(1));
-      if(window.START_Q)open(window.START_Q); else hash();
-      addEventListener('hashchange',hash);
+      const open=id=>{
+        if(!byId.has(id))return;
+        setStack(s=>s.at(-1)===id?s:[...s,id]);
+        if(idFromUrl()!==id)history.pushState({q:id},'',urlFor(id));
+      };
+      const first=window.START_Q&&byId.has(window.START_Q)?window.START_Q:idFromUrl();
+      if(first)setStack([first]);
+      // Back and Forward move between answers; leaving an answer's address closes the reader.
+      const pop=()=>{
+        const id=idFromUrl();
+        if(!id){setStack([]);return;}
+        setStack(s=>{const i=s.lastIndexOf(id);return i>=0?s.slice(0,i+1):[...s,id]});
+      };
+      addEventListener('popstate',pop);
       const off=on('openCard',open), search=on('search',term=>browse('all','all',term));
-      return ()=>{off();search();removeEventListener('hashchange',hash)};
+      return ()=>{off();search();removeEventListener('popstate',pop)};
     },[]);
-    useEffect(()=>{if(current)document.title=current.q+' · From Eden to Eternity';},[current]);
+    useEffect(()=>{document.title=current?current.q+' · From Eden to Eternity':BASE_TITLE;},[current]);
     useEffect(()=>{if(current)setRecent(s=>[current.id,...s.filter(id=>id!==current.id)].slice(0,30));},[current]);
     useEffect(()=>{
       try {localStorage.setItem('los.saved',JSON.stringify(saved)); localStorage.setItem('los.recent',JSON.stringify(recent));}
@@ -618,8 +645,7 @@
     const close=()=>{
       document.querySelector("dialog.reader")?.close();
       setStack([]);
-      if(location.pathname.startsWith('/q/'))history.replaceState(null,'','/');
-      else if(byId.has(location.hash.slice(1)))history.replaceState(null,'',location.pathname+location.search);
+      if(idFromUrl())history.pushState(null,'',homeUrl());
       document.title=BASE_TITLE;
     };
     const toggle=id=>setSaved(s=>s.includes(id)?s.filter(x=>x!==id):[id,...s]);
@@ -630,8 +656,6 @@
       (!t||[q.q,plain(q.short),plain(q.body),q.book,TNAME[q.topic],...q.tags,...q.verses.flatMap(v=>[v.r,v.t]),q.differ?.views.flat().join(' '),...q.places.map(p=>PL[p]?.n)].join(' ').toLowerCase().includes(t)));
     useEffect(()=>{
       onState({topic,book,search:text,open:stack,mode});
-      const h=e=>e.detail.setRows('#qlist',hit.map(q=>({Question:q.q,Book:q.book,Topic:TNAME[q.topic],Answer:plain(q.short),Scripture:q.verses.map(v=>v.r).join('; ')})));
-      addEventListener('claude:export',h);return ()=>removeEventListener('claude:export',h);
     },[topic,book,text,mode,saved,recent,stack]);
     return html`<section className="band" id="questions">
       <div className="wrap">
@@ -639,6 +663,8 @@
         <p>Every answer starts with Scripture as the inspired, inerrant Word of God. Where believers differ, explore the views side by side and what unites us in Christ.</p></div>
         ${recent.length>0 && !current && html`<div className="resume-row"><span className="kicker">Pick up where you left off</span>
           <div>${recent.slice(0,3).map(id=>byId.get(id)).map(x=>html`<button key=${x.id} className="qlink" onClick=${()=>emit('openCard',x.id)}><small>${TNAME[x.topic]}</small>${x.q}</button>`)}</div></div>`}
+        <span className="kicker">Study paths</span><div className="paths swipe">${PATHS.map(x=>html`<button key=${x.id} onClick=${()=>{setPath(x.id);emit('openCard',x.ids[0])}}>
+          <b>${x.name}</b><span>${x.blurb}</span><small>${x.ids.length} questions · Start →</small></button>`)}</div>
         <div className="topics">${TOPICS.map(tp=>html`<button key=${tp.id} aria-pressed=${topic===tp.id} onClick=${()=>browse('all',tp.id)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round"><path d=${symbols[tp.id]}/></svg>
           <span>${tp.name}</span><small>${Q.filter(q=>q.topic===tp.id).length} questions →</small></button>`)}</div>
@@ -667,7 +693,7 @@
           ${mode!=='all' && html`<button className="btn more" onClick=${()=>browse('all')}>Browse all ${Q.length} questions →</button>`}
         </div>
       </div>
-      ${current && html`<${Reader} q=${current} close=${close} saved=${saved.includes(current.id)} toggle=${()=>toggle(current.id)} back=${stack.length>1?()=>setStack(s=>s.slice(0,-1)):null}/>`}
+      ${current && html`<${Reader} q=${current} close=${close} saved=${saved.includes(current.id)} toggle=${()=>toggle(current.id)} back=${stack.length>1?()=>history.back():null} path=${pathAt>=0?{...activePath,at:pathAt}:null}/>`}
     </section>`;
   }
 
@@ -688,7 +714,6 @@
     const [active, setActive] = useState('top');
     const onState = p => { Object.assign(state.current, p); };
     useEffect(() => {
-      window.claude?.hot?.snapshot?.(() => state.current);
       if (motion && window.Lenis) {
         try { const l = new Lenis({ lerp: 0.1 }); window.lenisI = l; l.on('scroll', () => ST && ST.update()); G.ticker.add(t => l.raf(t * 1000)); G.ticker.lagSmoothing(0); } catch (e) {}
       }
@@ -711,5 +736,5 @@
   }
 
   const start = d => { ReactDOM.createRoot(rootEl).render(html`<${App} init=${d || {}}/>`); };
-  if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+  start({});
 })();
