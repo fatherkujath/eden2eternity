@@ -2138,4 +2138,1690 @@ window.QA2 = [
 }
 ];
 
-window.QUESTIONS=[...window.QA1,...window.QA2];
+
+
+
+/* QA3 START */
+window.QA3=[
+{
+ "id": "spirit-ot",
+ "topic": "spirit",
+ "book": "Psalms",
+ "year": -1000,
+ "q": "Was the Holy Spirit at work in the Old Testament?",
+ "short": "Yes. <mark>The Spirit was hovering over the waters at creation</mark>, filled craftsmen, judges, kings and prophets, and was promised to all God’s people in the last days.",
+ "tags": [
+  "holy spirit",
+  "old testament",
+  "pentecost"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>The Spirit appears in the Bible’s second verse (Genesis 1:2). He filled Bezalel with skill to build the tabernacle (Exodus 31:3), came upon judges like Gideon and Samson (Judges 6:34; 14:6), and spoke through the prophets (2 Peter 1:21). After his sin with Bathsheba, David prayed, “take not your Holy Spirit from me” (Psalm 51:11).</p><p>The prophets also looked ahead to something greater. God promised to put His Spirit within His people and give them a new heart (Ezekiel 36:26–27), and to pour out His Spirit on all flesh (Joel 2:28). Jesus told the disciples that the Spirit who dwelt with them would be in them (John 14:17), and at Pentecost the promise was fulfilled (Acts 2:16–17).</p>",
+ "differ": {
+  "views": [
+   [
+    "A new indwelling at Pentecost",
+    "Many teach that in the Old Testament the Spirit came upon chosen leaders for particular tasks, and that His permanent indwelling of every believer began at Pentecost (John 7:39; 14:17)."
+   ],
+   [
+    "The same saving work, now poured out",
+    "Others stress that Old Testament believers were also made alive and kept in faith by the Spirit, while Pentecost brought a fuller, worldwide outpouring."
+   ]
+  ],
+  "unity": "Both views agree that the one Spirit has always been at work to save, and that every believer today has received Him. We share one Spirit and stay “eager to maintain the unity of the Spirit in the bond of peace” (Ephesians 4:3)."
+ },
+ "verses": [
+  {
+   "t": "The Spirit of God was hovering over the face of the waters.",
+   "r": "Genesis 1:2"
+  },
+  {
+   "t": "Take not your Holy Spirit from me.",
+   "r": "Psalm 51:11"
+  }
+ ],
+ "timeline": [
+  [
+   "Creation",
+   "The Spirit hovers over the waters"
+  ],
+  [
+   "c. 1000 BC",
+   "David prays that the Spirit will not be taken"
+  ],
+  [
+   "AD 30",
+   "The Spirit is poured out at Pentecost"
+  ]
+ ],
+ "why": "The Spirit who worked in Moses, David and the prophets is the same Spirit who lives in believers today.",
+ "sources": [
+  [
+   "Psalm 51 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Psalm%2051&version=ESV"
+  ],
+  [
+   "Psalm 51 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/psalm-51/"
+  ],
+  [
+   "Genesis 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/genesis-1/"
+  ]
+ ]
+},
+{
+ "id": "pentecost",
+ "topic": "spirit",
+ "book": "Acts",
+ "year": 30.2,
+ "q": "What happened on the day of Pentecost?",
+ "short": "Fifty days after the resurrection, <mark>the Holy Spirit was poured out on the disciples in Jerusalem</mark>. Peter preached Christ, and about three thousand people believed and were baptized.",
+ "tags": [
+  "pentecost",
+  "holy spirit",
+  "church"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>Pentecost was the Feast of Weeks, a harvest festival that drew Jews from across the Roman world (Leviticus 23:15–16; Acts 2:5). The disciples were gathered when a sound like a mighty rushing wind filled the house, tongues as of fire rested on each one, and they began to speak in other languages. Visitors heard “the mighty works of God” in their own tongues (Acts 2:1–11).</p><p>Peter explained that this was what Joel had promised (Acts 2:16–21). He preached the crucified and risen Jesus as Lord and Christ, called the crowd to repent and be baptized, and promised the gift of the Holy Spirit to all whom the Lord calls (2:36–39). The firstfruits of a worldwide harvest were gathered that day.</p>",
+ "verses": [
+  {
+   "t": "I will pour out my Spirit on all flesh.",
+   "r": "Acts 2:17"
+  },
+  {
+   "t": "There were added that day about three thousand souls.",
+   "r": "Acts 2:41"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus ascends and tells the disciples to wait"
+  ],
+  [
+   "Pentecost",
+   "The Spirit is poured out"
+  ],
+  [
+   "Same day",
+   "About three thousand are baptized"
+  ]
+ ],
+ "why": "The church began not with a strategy but with the Spirit, the preached word and repentant hearts.",
+ "sources": [
+  [
+   "Acts 2 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Acts%202&version=ESV"
+  ],
+  [
+   "Acts 2 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/acts-2/"
+  ]
+ ]
+},
+{
+ "id": "grieve-quench",
+ "topic": "spirit",
+ "book": "Ephesians",
+ "year": 61,
+ "q": "What does it mean to grieve or quench the Holy Spirit?",
+ "short": "<mark>We grieve the Spirit by sin that wounds others</mark> and quench Him by resisting or despising His work. Both warnings assume He is a person who loves us.",
+ "tags": [
+  "holy spirit",
+  "speech",
+  "sin"
+ ],
+ "places": [
+  "ephesus",
+  "thessalonica"
+ ],
+ "body": "<p>Paul’s warning “do not grieve the Holy Spirit of God” sits among commands about speech: no corrupting talk, bitterness, wrath or slander, but kindness and forgiveness (Ephesians 4:29–32). Only a person can be grieved. The Spirit who sealed us for the day of redemption is pained when His people tear one another down.</p><p>“Do not quench the Spirit” uses the picture of putting out a fire (1 Thessalonians 5:19). Paul links it to despising prophecies, and he immediately adds “test everything; hold fast what is good” (5:20–21). We neither smother the Spirit’s work nor accept every claim without testing it.</p>",
+ "verses": [
+  {
+   "t": "Do not grieve the Holy Spirit of God, by whom you were sealed for the day of redemption.",
+   "r": "Ephesians 4:30"
+  },
+  {
+   "t": "Do not quench the Spirit.",
+   "r": "1 Thessalonians 5:19"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 51",
+   "Paul writes to Thessalonica: do not quench the Spirit"
+  ],
+  [
+   "c. AD 61",
+   "Paul writes to Ephesus: do not grieve the Spirit"
+  ]
+ ],
+ "why": "How we speak to one another is not a small matter. It touches the heart of God who lives in us.",
+ "sources": [
+  [
+   "Ephesians 4 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Ephesians%204&version=ESV"
+  ],
+  [
+   "Ephesians 4 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/ephesians-4/"
+  ],
+  [
+   "1 Thessalonians 5 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/1-thessalonians-5/"
+  ]
+ ]
+},
+{
+ "id": "blasphemy-spirit",
+ "topic": "spirit",
+ "book": "Mark",
+ "year": 28,
+ "q": "What is blasphemy against the Holy Spirit?",
+ "short": "It is <mark>a settled, hard-hearted rejection of the Spirit’s witness to Jesus</mark> that calls His work evil. Worrying that you have committed it shows a tender conscience, not a hardened one.",
+ "tags": [
+  "holy spirit",
+  "forgiveness",
+  "unpardonable sin"
+ ],
+ "places": [
+  "capernaum"
+ ],
+ "body": "<p>Jesus had been casting out demons by the Spirit of God, and the scribes said He did it by Beelzebul (Mark 3:22; Matthew 12:24–28). Jesus answered that every sin and blasphemy will be forgiven, but blasphemy against the Spirit will not. Mark explains why He said it: “for they were saying, ‘He has an unclean spirit’” (Mark 3:30).</p><p>The sin is not a careless word or a single act. It is looking at the Spirit’s clear testimony to Christ and deliberately calling it the work of Satan, a refusal that turns away from the only source of forgiveness. The gospel promises that whoever comes to Jesus will never be cast out (John 6:37), and that if we confess our sins, He is faithful and just to forgive us (1 John 1:9).</p>",
+ "verses": [
+  {
+   "t": "Every sin and blasphemy will be forgiven people, but the blasphemy against the Spirit will not be forgiven.",
+   "r": "Matthew 12:31"
+  },
+  {
+   "t": "For they were saying, “He has an unclean spirit.”",
+   "r": "Mark 3:30"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 28",
+   "Scribes say Jesus casts out demons by Beelzebul"
+  ],
+  [
+   "Then",
+   "Jesus warns about blasphemy against the Spirit"
+  ]
+ ],
+ "why": "Jesus spoke this warning to hardened critics, not to believers afraid they have gone too far. The door to Him is open.",
+ "sources": [
+  [
+   "Mark 3 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Mark%203&version=ESV"
+  ],
+  [
+   "Mark 3 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/mark-3/"
+  ],
+  [
+   "Matthew 12 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/matthew-12/"
+  ]
+ ]
+},
+{
+ "id": "spirit-prayer",
+ "topic": "spirit",
+ "book": "Romans",
+ "year": 57,
+ "q": "How does the Holy Spirit help us pray?",
+ "short": "<mark>When we do not know what to pray, the Spirit intercedes for us</mark> according to the will of God, so our weakness does not cut us off from the Father.",
+ "tags": [
+  "prayer",
+  "holy spirit",
+  "weakness"
+ ],
+ "places": [
+  "rome",
+  "corinth"
+ ],
+ "body": "<p>Romans 8 describes believers groaning as they wait for the redemption of their bodies (8:22–25). In that waiting the Spirit helps us in our weakness. We do not know what to pray for as we ought, but He intercedes for us with groanings too deep for words, and the Father who searches hearts knows the mind of the Spirit (8:26–27).</p><p>The Spirit also gives us confidence to come to God as His children, crying “Abba! Father!” (8:15–16), and Jude urges believers to keep “praying in the Holy Spirit” (Jude 20). Prayer is not a performance that depends on finding the right words. The Son intercedes for us in heaven (8:34), and the Spirit intercedes within us.</p>",
+ "verses": [
+  {
+   "t": "The Spirit helps us in our weakness. For we do not know what to pray for as we ought, but the Spirit himself intercedes for us with groanings too deep for words.",
+   "r": "Romans 8:26"
+  },
+  {
+   "t": "The Spirit intercedes for the saints according to the will of God.",
+   "r": "Romans 8:27"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 57",
+   "Paul writes Romans from Corinth"
+  ]
+ ],
+ "why": "On the days you cannot find the words, you are still heard. The Spirit carries your prayer to the Father.",
+ "sources": [
+  [
+   "Romans 8 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Romans%208&version=ESV"
+  ],
+  [
+   "Romans 8 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/romans-8/"
+  ]
+ ]
+},
+{
+ "id": "walk-spirit",
+ "topic": "spirit",
+ "book": "Galatians",
+ "year": 49,
+ "q": "What does it mean to walk by the Spirit?",
+ "short": "It means <mark>depending on the Spirit day by day and following His lead</mark>, so that the desires of the flesh lose their grip and His fruit grows in us.",
+ "tags": [
+  "holy spirit",
+  "flesh",
+  "holiness"
+ ],
+ "places": [
+  "antioch-of-pisidia"
+ ],
+ "body": "<p>Paul wrote to churches tempted to return to the law as their way to be right with God. Freedom in Christ is not license to indulge the flesh. Instead: “walk by the Spirit, and you will not gratify the desires of the flesh” (Galatians 5:13–16). The flesh and the Spirit are at war, and Paul names the works of the flesh plainly (5:17–21).</p><p>Walking happens step by step. We put to death the deeds of the body by the Spirit (Romans 8:13), set our minds on the things of the Spirit (8:5–6), and listen to His word. As we do, His fruit grows: love, joy, peace and the rest (Galatians 5:22–23). “If we live by the Spirit, let us also keep in step with the Spirit” (5:25).</p>",
+ "verses": [
+  {
+   "t": "Walk by the Spirit, and you will not gratify the desires of the flesh.",
+   "r": "Galatians 5:16"
+  },
+  {
+   "t": "If we live by the Spirit, let us also keep in step with the Spirit.",
+   "r": "Galatians 5:25"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 48",
+   "Paul plants churches in southern Galatia"
+  ],
+  [
+   "c. AD 49",
+   "He writes Galatians"
+  ]
+ ],
+ "why": "The Christian life is not willpower alone. It is daily dependence on the One who lives in us.",
+ "sources": [
+  [
+   "Galatians 5 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Galatians%205&version=ESV"
+  ],
+  [
+   "Galatians 5 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/galatians-5/"
+  ]
+ ]
+},
+{
+ "id": "spirit-guidance",
+ "topic": "spirit",
+ "book": "Acts",
+ "year": 50,
+ "q": "How does the Holy Spirit guide believers?",
+ "short": "<mark>The Spirit guides us first through the Scriptures He inspired</mark>, and He also opens and closes doors, as He did for Paul on the way to Troas.",
+ "tags": [
+  "guidance",
+  "holy spirit",
+  "decisions"
+ ],
+ "places": [
+  "troas",
+  "philippi"
+ ],
+ "body": "<p>Jesus promised that the Spirit of truth would guide the apostles into all the truth (John 16:13). That promise gave us the New Testament, and the Spirit still leads believers by opening our understanding of His word (1 Corinthians 2:12–13; Psalm 119:105). He never leads against what He has written.</p><p>In Acts the Spirit also directed specific steps. Paul and his companions were forbidden to speak the word in Asia, and “the Spirit of Jesus did not allow them” to enter Bithynia. At Troas a vision called them to Macedonia, and they concluded that God was calling them there (Acts 16:6–10). Guidance came as they kept moving, praying and weighing it together.</p>",
+ "differ": {
+  "views": [
+   [
+    "Guidance mainly through Scripture and wisdom",
+    "Many believers stress that God guides mainly through His word, prayer, wise counsel and circumstances, and they are cautious about treating impressions as direct revelation."
+   ],
+   [
+    "Guidance also through promptings",
+    "Others expect the Spirit to give specific promptings, dreams or words today, always tested by Scripture and the counsel of the church (1 Thessalonians 5:20–21)."
+   ]
+  ],
+  "unity": "Both agree that the Spirit never contradicts His word, and both seek to follow Christ obediently. Let us welcome one another without quarreling over opinions (Romans 14:1) and stay one in Christ (John 17:21)."
+ },
+ "verses": [
+  {
+   "t": "When the Spirit of truth comes, he will guide you into all the truth.",
+   "r": "John 16:13"
+  },
+  {
+   "t": "They attempted to go into Bithynia, but the Spirit of Jesus did not allow them.",
+   "r": "Acts 16:7"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus promises the Spirit of truth"
+  ],
+  [
+   "c. AD 50",
+   "Paul is led through Troas to Macedonia"
+  ]
+ ],
+ "why": "You do not have to find God’s will alone. He has spoken in His word, and He leads those who follow it.",
+ "sources": [
+  [
+   "Acts 16 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Acts%2016&version=ESV"
+  ],
+  [
+   "Acts 16 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/acts-16/"
+  ],
+  [
+   "John 16 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/john-16/"
+  ]
+ ]
+},
+{
+ "id": "sealed-spirit",
+ "topic": "spirit",
+ "book": "Ephesians",
+ "year": 61,
+ "q": "What does it mean to be sealed with the Holy Spirit?",
+ "short": "<mark>God marks believers as His own with the Spirit</mark>, who is the guarantee of the inheritance still to come.",
+ "tags": [
+  "holy spirit",
+  "assurance",
+  "inheritance"
+ ],
+ "places": [
+  "ephesus"
+ ],
+ "body": "<p>In the ancient world a seal showed ownership and authenticity and protected what was inside. Paul says that when the Ephesians heard the gospel and believed, they “were sealed with the promised Holy Spirit” (Ephesians 1:13). God put His own mark on them.</p><p>The Spirit is also “the guarantee of our inheritance,” a word used for a down payment that pledges the rest (1:14; 2 Corinthians 1:22). His presence now is a foretaste of the full redemption to come. That is why Paul can say believers are sealed “for the day of redemption” (Ephesians 4:30).</p>",
+ "differ": {
+  "views": [
+   [
+    "Sealed and kept",
+    "Many see the seal as God’s promise that every true believer will be kept to the end (John 10:28–29; Philippians 1:6)."
+   ],
+   [
+    "Sealed and called to continue",
+    "Others hold that the seal is real and secure for those who continue in faith, and they take seriously the warnings against falling away (Hebrews 3:12–14)."
+   ]
+  ],
+  "unity": "Both views rest assurance on God’s faithfulness and call believers to keep trusting Christ. Let us keep the unity of the Spirit who sealed us (Ephesians 4:3), as Jesus prayed (John 17:21)."
+ },
+ "verses": [
+  {
+   "t": "In him you also, when you heard the word of truth, the gospel of your salvation, and believed in him, were sealed with the promised Holy Spirit.",
+   "r": "Ephesians 1:13"
+  },
+  {
+   "t": "Who is the guarantee of our inheritance until we acquire possession of it.",
+   "r": "Ephesians 1:14"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 61",
+   "Paul writes Ephesians from prison"
+  ]
+ ],
+ "why": "Your security in Christ rests on the mark God has put on you, not on how strong you feel today.",
+ "sources": [
+  [
+   "Ephesians 1 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Ephesians%201&version=ESV"
+  ],
+  [
+   "Ephesians 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/ephesians-1/"
+  ]
+ ]
+},
+{
+ "id": "spirit-convicts",
+ "topic": "spirit",
+ "book": "John",
+ "year": 30,
+ "q": "How does the Holy Spirit convict the world?",
+ "short": "<mark>The Spirit exposes sin, shows the righteousness of Christ and announces that Satan is judged</mark>, opening hearts to the gospel.",
+ "tags": [
+  "holy spirit",
+  "conviction",
+  "evangelism"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>On the night before His death Jesus told the disciples it was to their advantage that He go away, because then He would send the Helper. “When he comes, he will convict the world concerning sin and righteousness and judgment” (John 16:7–8): sin, because people do not believe in Him; righteousness, because He goes to the Father; judgment, because the ruler of this world is judged (16:9–11).</p><p>We see this at Pentecost, when the hearers were “cut to the heart” and asked what they should do (Acts 2:37). Conviction is different from condemnation. The Spirit wounds in order to heal, leading us to repentance and to Christ (2 Corinthians 7:10; Romans 8:1).</p>",
+ "verses": [
+  {
+   "t": "When he comes, he will convict the world concerning sin and righteousness and judgment.",
+   "r": "John 16:8"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus promises the Helper in the upper room"
+  ],
+  [
+   "Pentecost",
+   "The hearers are cut to the heart"
+  ]
+ ],
+ "why": "When we share the gospel, we are not alone. The Spirit is already at work in the hearts of those who hear.",
+ "sources": [
+  [
+   "John 16 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%2016&version=ESV"
+  ],
+  [
+   "John 16 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/john-16/"
+  ]
+ ]
+},
+{
+ "id": "second-coming",
+ "topic": "end",
+ "book": "Acts",
+ "year": 30.3,
+ "q": "What will Jesus’ return be like?",
+ "short": "<mark>Jesus will return personally, bodily and visibly</mark>, in glory, to raise the dead, judge the world and make all things new.",
+ "tags": [
+  "second coming",
+  "return of christ",
+  "hope"
+ ],
+ "places": [
+  "mount-of-olives"
+ ],
+ "body": "<p>As the disciples watched Jesus ascend from the Mount of Olives, two angels said, “This Jesus, who was taken up from you into heaven, will come in the same way as you saw him go into heaven” (Acts 1:9–12). His return will not be secret or symbolic: “every eye will see him” (Revelation 1:7), like lightning that flashes across the sky (Matthew 24:27).</p><p>He will come on the clouds with His angels (Matthew 24:30–31), the dead in Christ will rise (1 Thessalonians 4:16), and He will judge the living and the dead (2 Timothy 4:1). Christians differ on the order of some end-time events, but all confess with the Nicene Creed that He “will come again in glory.”</p>",
+ "verses": [
+  {
+   "t": "This Jesus, who was taken up from you into heaven, will come in the same way as you saw him go into heaven.",
+   "r": "Acts 1:11"
+  },
+  {
+   "t": "Behold, he is coming with the clouds, and every eye will see him.",
+   "r": "Revelation 1:7"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus ascends from the Mount of Olives"
+  ],
+  [
+   "Future",
+   "He returns in glory"
+  ]
+ ],
+ "why": "History is not going in circles. It is heading toward the day we see Jesus.",
+ "sources": [
+  [
+   "Acts 1 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Acts%201&version=ESV"
+  ],
+  [
+   "Acts 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/acts-1/"
+  ],
+  [
+   "Revelation 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/revelation-1/"
+  ]
+ ]
+},
+{
+ "id": "temple-stones",
+ "topic": "end",
+ "book": "Matthew",
+ "year": 30.1,
+ "q": "What did Jesus mean when He said no stone of the temple would be left on another?",
+ "short": "<mark>He foretold the temple’s destruction, fulfilled when Rome burned it in AD 70</mark>, and used it to teach His disciples to watch for His return.",
+ "tags": [
+  "temple",
+  "olivet discourse",
+  "ad 70"
+ ],
+ "places": [
+  "jerusalem",
+  "mount-of-olives"
+ ],
+ "body": "<p>As the disciples admired the temple buildings, Jesus said, “there will not be left here one stone upon another that will not be thrown down” (Matthew 24:1–2). On the Mount of Olives they asked when this would happen and what would be the sign of His coming and of the end of the age (24:3). Luke records His warning: “when you see Jerusalem surrounded by armies, then know that its desolation has come near” (Luke 21:20).</p><p>About forty years later, Roman legions under Titus besieged Jerusalem and destroyed the temple in AD 70, as the Jewish historian Josephus describes. Jesus’ words came true to the letter, and that gives us confidence in what He promised about His return.</p>",
+ "differ": {
+  "views": [
+   [
+    "Largely fulfilled in AD 70",
+    "Some read much of the discourse, especially Matthew 24:4–34, as fulfilled in the fall of Jerusalem, with the following verses pointing to Christ’s return."
+   ],
+   [
+    "Near and far fulfillment",
+    "Others see AD 70 as a first fulfillment that foreshadows a greater tribulation and the visible return of Christ at the end of the age."
+   ]
+  ],
+  "unity": "Both readings honor Jesus as a true prophet and call us to be ready. Let us read together with humility, “eager to maintain the unity of the Spirit in the bond of peace” (Ephesians 4:3)."
+ },
+ "verses": [
+  {
+   "t": "There will not be left here one stone upon another that will not be thrown down.",
+   "r": "Matthew 24:2"
+  },
+  {
+   "t": "When you see Jerusalem surrounded by armies, then know that its desolation has come near.",
+   "r": "Luke 21:20"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus speaks on the Mount of Olives"
+  ],
+  [
+   "AD 70",
+   "Rome destroys the temple"
+  ]
+ ],
+ "why": "Every word Jesus spoke about the temple came true. His promises about the future are just as sure.",
+ "sources": [
+  [
+   "Matthew 24 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Matthew%2024&version=ESV"
+  ],
+  [
+   "Matthew 24 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/matthew-24/"
+  ],
+  [
+   "Luke 21 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/luke-21/"
+  ]
+ ]
+},
+{
+ "id": "day-hour",
+ "topic": "end",
+ "book": "Matthew",
+ "year": 30.1,
+ "q": "Can anyone know the date of Jesus’ return?",
+ "short": "No. <mark>“Concerning that day and hour no one knows”</mark>, so every predicted date has been wrong. Jesus calls us to be ready instead.",
+ "tags": [
+  "second coming",
+  "date setting",
+  "readiness"
+ ],
+ "places": [
+  "mount-of-olives"
+ ],
+ "body": "<p>Jesus said plainly that the day and hour are known only to the Father (Matthew 24:36). He will come like a thief, at an hour we do not expect (24:42–44; 1 Thessalonians 5:2). After the resurrection He told the apostles, “It is not for you to know times or seasons” (Acts 1:7).</p><p>Throughout history people have set dates and been proved wrong, and the failures have harmed faith. Jesus’ answer to “when?” is always “be ready”: faithful servants caring for the household, wise virgins with oil for their lamps, and servants putting their talents to work (Matthew 24:45–25:30).</p>",
+ "verses": [
+  {
+   "t": "Concerning that day and hour no one knows, not even the angels of heaven, nor the Son, but the Father only.",
+   "r": "Matthew 24:36"
+  },
+  {
+   "t": "You also must be ready, for the Son of Man is coming at an hour you do not expect.",
+   "r": "Matthew 24:44"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus teaches on the Mount of Olives"
+  ],
+  [
+   "Today",
+   "The day remains unknown"
+  ]
+ ],
+ "why": "Readiness is not about decoding the calendar but about living faithfully today.",
+ "sources": [
+  [
+   "Matthew 24 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Matthew%2024&version=ESV"
+  ],
+  [
+   "Matthew 24 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/matthew-24/"
+  ]
+ ]
+},
+{
+ "id": "final-judgment",
+ "topic": "end",
+ "book": "Revelation",
+ "year": 95,
+ "q": "What happens at the final judgment?",
+ "short": "<mark>All people will stand before Christ the Judge</mark>. Those who are in Christ are not condemned, and every believer’s works will be shown for what they are.",
+ "tags": [
+  "judgment",
+  "book of life",
+  "justice"
+ ],
+ "places": [
+  "patmos"
+ ],
+ "body": "<p>John saw the dead, great and small, standing before the throne, and books were opened, including the book of life (Revelation 20:11–15). Paul says “we must all appear before the judgment seat of Christ” (2 Corinthians 5:10), and God has appointed Jesus to judge the world (Acts 17:31).</p><p>For those who trust in Christ, the verdict has already been spoken: “There is therefore now no condemnation for those who are in Christ Jesus” (Romans 8:1). Believers will still give an account, and faithful service will be rewarded (1 Corinthians 3:12–15). Everyone is judged by what they have done, and that is why we need a Savior whose work was perfect for us.</p>",
+ "verses": [
+  {
+   "t": "We must all appear before the judgment seat of Christ, so that each one may receive what is due for what he has done in the body, whether good or evil.",
+   "r": "2 Corinthians 5:10"
+  },
+  {
+   "t": "Books were opened. Then another book was opened, which is the book of life.",
+   "r": "Revelation 20:12"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 55",
+   "Paul writes of the judgment seat of Christ"
+  ],
+  [
+   "c. AD 95",
+   "John sees the great white throne"
+  ],
+  [
+   "Future",
+   "The dead are raised and judged"
+  ]
+ ],
+ "why": "Justice will be done. For those in Christ, the Judge is also the Savior who took their judgment.",
+ "sources": [
+  [
+   "Revelation 20 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Revelation%2020&version=ESV"
+  ],
+  [
+   "Revelation 20 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/revelation-20/"
+  ],
+  [
+   "2 Corinthians 5 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/2-corinthians-5/"
+  ]
+ ]
+},
+{
+ "id": "new-creation",
+ "topic": "end",
+ "book": "Revelation",
+ "year": 95,
+ "q": "What will the new heaven and new earth be like?",
+ "short": "<mark>God will dwell with His people on a renewed earth</mark>, with no more death, mourning, crying or pain.",
+ "tags": [
+  "new creation",
+  "heaven",
+  "hope"
+ ],
+ "places": [
+  "patmos"
+ ],
+ "body": "<p>Isaiah heard God promise, “I create new heavens and a new earth” (Isaiah 65:17). John saw it fulfilled: the holy city coming down out of heaven from God, and a loud voice saying that the dwelling place of God is with man (Revelation 21:1–3). “He will wipe away every tear from their eyes, and death shall be no more” (21:4).</p><p>Eternity is not floating on clouds. It is creation set free from its bondage to corruption (Romans 8:21), with resurrected bodies (1 Corinthians 15:42–44), the river of the water of life and the tree of life (Revelation 22:1–2). The story that began in a garden ends in a garden city, and “its lamp is the Lamb” (21:23).</p>",
+ "verses": [
+  {
+   "t": "He will wipe away every tear from their eyes, and death shall be no more.",
+   "r": "Revelation 21:4"
+  },
+  {
+   "t": "For behold, I create new heavens and a new earth.",
+   "r": "Isaiah 65:17"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 700 BC",
+   "Isaiah foretells new heavens and a new earth"
+  ],
+  [
+   "c. AD 95",
+   "John sees the new Jerusalem"
+  ]
+ ],
+ "why": "Every grief in this life is temporary. God is making all things new.",
+ "sources": [
+  [
+   "Revelation 21 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Revelation%2021&version=ESV"
+  ],
+  [
+   "Revelation 21 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/revelation-21/"
+  ],
+  [
+   "Isaiah 65 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/isaiah-65/"
+  ]
+ ]
+},
+{
+ "id": "believer-death",
+ "topic": "end",
+ "book": "Philippians",
+ "year": 61,
+ "q": "What happens to a Christian when they die?",
+ "short": "<mark>The believer goes at once to be with Christ</mark>, which Paul calls “far better,” and awaits the resurrection of the body when Jesus returns.",
+ "tags": [
+  "death",
+  "heaven",
+  "resurrection"
+ ],
+ "places": [
+  "rome",
+  "philippi"
+ ],
+ "body": "<p>Jesus promised the dying thief, “today you will be with me in paradise” (Luke 23:43). Paul wrote that to be away from the body is to be at home with the Lord (2 Corinthians 5:8), and from prison he told the Philippians, “My desire is to depart and be with Christ, for that is far better” (Philippians 1:23).</p><p>That is not yet the end of the story. When Christ returns, the dead in Christ will rise with bodies raised imperishable (1 Thessalonians 4:16; 1 Corinthians 15:52). So Christians grieve, but not as those who have no hope (1 Thessalonians 4:13).</p>",
+ "verses": [
+  {
+   "t": "My desire is to depart and be with Christ, for that is far better.",
+   "r": "Philippians 1:23"
+  },
+  {
+   "t": "Truly, I say to you, today you will be with me in paradise.",
+   "r": "Luke 23:43"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus promises paradise to the dying thief"
+  ],
+  [
+   "c. AD 61",
+   "Paul writes Philippians from prison"
+  ]
+ ],
+ "why": "For those who belong to Jesus, death is a door into His presence, not the end.",
+ "sources": [
+  [
+   "Philippians 1 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Philippians%201&version=ESV"
+  ],
+  [
+   "Philippians 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/philippians-1/"
+  ]
+ ]
+},
+{
+ "id": "hell",
+ "topic": "end",
+ "book": "Matthew",
+ "year": 30.1,
+ "q": "What does the Bible teach about hell?",
+ "short": "<mark>Hell is the just and final judgment of God on unrepented sin</mark>. Jesus spoke about it more than anyone, and He warned of it so that we would flee to Him.",
+ "tags": [
+  "hell",
+  "judgment",
+  "gospel"
+ ],
+ "places": [
+  "mount-of-olives"
+ ],
+ "body": "<p>Jesus described the final separation of the sheep and the goats: “these will go away into eternal punishment, but the righteous into eternal life” (Matthew 25:31–46). He spoke of outer darkness and of unquenchable fire (Matthew 8:12; Mark 9:43–48). Paul wrote of “eternal destruction, away from the presence of the Lord” (2 Thessalonians 1:9), and John saw death and Hades thrown into the lake of fire (Revelation 20:14–15).</p><p>Hell is not a place where God is unfair. It is where His justice meets sin that was never repented of. The same Scriptures show that God takes no pleasure in the death of the wicked (Ezekiel 33:11) and that He sent His Son so that whoever believes in Him should not perish (John 3:16). The warning is real because the rescue is real.</p>",
+ "differ": {
+  "views": [
+   [
+    "Eternal conscious punishment",
+    "The historic teaching of the church, held by most evangelicals, is that the lost experience conscious punishment that never ends (Matthew 25:46; Revelation 14:11)."
+   ],
+   [
+    "Conditional immortality",
+    "A minority of evangelical scholars read “destruction” and “perish” to mean that the lost are finally destroyed after judgment, an end that is eternal in its result."
+   ]
+  ],
+  "unity": "Both views take God’s judgment with deadly seriousness and urge everyone to come to Christ. Let us speak of it with tears, not contempt for one another, “eager to maintain the unity of the Spirit in the bond of peace” (Ephesians 4:3)."
+ },
+ "verses": [
+  {
+   "t": "These will go away into eternal punishment, but the righteous into eternal life.",
+   "r": "Matthew 25:46"
+  },
+  {
+   "t": "They will suffer the punishment of eternal destruction, away from the presence of the Lord.",
+   "r": "2 Thessalonians 1:9"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus teaches about the sheep and the goats"
+  ],
+  [
+   "Future",
+   "The final judgment"
+  ]
+ ],
+ "why": "Jesus warned of hell out of love. Taking it seriously makes the cross, and the call to share the gospel, more precious.",
+ "sources": [
+  [
+   "Matthew 25 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Matthew%2025&version=ESV"
+  ],
+  [
+   "Matthew 25 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/matthew-25/"
+  ],
+  [
+   "2 Thessalonians 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/2-thessalonians-1/"
+  ]
+ ]
+},
+{
+ "id": "reading-revelation",
+ "topic": "end",
+ "book": "Revelation",
+ "year": 95,
+ "q": "How should we read the book of Revelation?",
+ "short": "<mark>Revelation is a prophecy in vivid symbols</mark>, written to strengthen churches under pressure. Whatever our view of its timeline, its message is clear: the Lamb wins, so stay faithful.",
+ "tags": [
+  "revelation",
+  "prophecy",
+  "interpretation"
+ ],
+ "places": [
+  "patmos",
+  "ephesus"
+ ],
+ "body": "<p>Revelation calls itself a revelation of Jesus Christ, a prophecy and a letter to seven real churches in Asia (Revelation 1:1–4). It promises a blessing to those who read it aloud, hear it and keep it (1:3). John was told to write what he had seen, what is, and what is to take place after this (1:19).</p><p>Its symbols often explain themselves or draw on the Old Testament: the lampstands are churches (1:20), the Lamb is Christ (5:6), and the beast echoes Daniel 7. Read it alongside Daniel, Ezekiel and Jesus’ own teaching, and keep its center in view: the slain and risen Lamb on the throne.</p>",
+ "differ": {
+  "views": [
+   [
+    "Futurist",
+    "Most of chapters 4–22 describe events still to come before and at Christ’s return."
+   ],
+   [
+    "Preterist and historicist",
+    "Some see much of the book fulfilled in the first centuries, or unfolding through the history of the church."
+   ],
+   [
+    "Idealist",
+    "Others read its visions as pictures of the conflict between Christ and evil in every age, ending in His victory."
+   ]
+  ],
+  "unity": "Every view confesses the Lamb’s victory and calls the church to endure. Hold your reading with humility and stay one in Christ (John 17:21)."
+ },
+ "verses": [
+  {
+   "t": "Blessed is the one who reads aloud the words of this prophecy, and blessed are those who hear, and who keep what is written in it.",
+   "r": "Revelation 1:3"
+  },
+  {
+   "t": "Write therefore the things that you have seen, those that are and those that are to take place after this.",
+   "r": "Revelation 1:19"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 95",
+   "John receives the vision on Patmos"
+  ],
+  [
+   "Then",
+   "The book is sent to seven churches in Asia"
+  ]
+ ],
+ "why": "Revelation was written to help ordinary believers stay faithful under pressure, and it still does.",
+ "sources": [
+  [
+   "Revelation 1 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Revelation%201&version=ESV"
+  ],
+  [
+   "Revelation 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/revelation-1/"
+  ]
+ ]
+},
+{
+ "id": "waiting-well",
+ "topic": "end",
+ "book": "2 Peter",
+ "year": 66,
+ "q": "How should Christians live while we wait for Jesus to return?",
+ "short": "<mark>In holiness, hope and faithful work</mark>. The promise of His return is meant to change how we live today, not to make us idle.",
+ "tags": [
+  "second coming",
+  "holiness",
+  "patience"
+ ],
+ "places": [
+  "rome"
+ ],
+ "body": "<p>Peter answered scoffers who said nothing had changed since creation. The Lord is not slow but patient, not wishing that any should perish (2 Peter 3:3–9). “Since all these things are thus to be dissolved, what sort of people ought you to be in lives of holiness and godliness” (3:11).</p><p>John adds that everyone who hopes to see Christ “purifies himself as he is pure” (1 John 3:2–3). Paul told the Thessalonians not to stop working while they waited (2 Thessalonians 3:6–12), and Jesus pictured faithful servants busy with the master’s work when He comes (Luke 12:42–43). Hope makes us holy, patient and busy with the gospel.</p>",
+ "verses": [
+  {
+   "t": "What sort of people ought you to be in lives of holiness and godliness.",
+   "r": "2 Peter 3:11"
+  },
+  {
+   "t": "Everyone who thus hopes in him purifies himself as he is pure.",
+   "r": "1 John 3:3"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 66",
+   "Peter writes his second letter"
+  ],
+  [
+   "c. AD 90",
+   "John writes his first letter"
+  ]
+ ],
+ "why": "Our hope of His return is not escapism. It shapes our choices, our patience and our witness today.",
+ "sources": [
+  [
+   "2 Peter 3 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=2%20Peter%203&version=ESV"
+  ],
+  [
+   "2 Peter 3 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/2-peter-3/"
+  ],
+  [
+   "1 John 3 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/1-john-3/"
+  ]
+ ]
+},
+{
+ "id": "ananias-sapphira",
+ "topic": "hard",
+ "book": "Acts",
+ "year": 31,
+ "q": "Why did Ananias and Sapphira die for one lie?",
+ "short": "Their sin was <mark>lying to the Holy Spirit</mark> to look more generous than they were, at the birth of a church built on truth. God’s judgment showed that He is holy and present among His people.",
+ "tags": [
+  "holiness",
+  "judgment",
+  "honesty"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>The first believers in Jerusalem shared freely, and Barnabas sold a field and laid the money at the apostles’ feet (Acts 4:32–37). Ananias and Sapphira sold property too, kept back part of the price and presented the rest as if it were everything. Peter made clear that the land and the money were theirs to keep (5:4). The problem was not how much they gave but the deliberate, agreed lie: “You have not lied to man but to God.”</p><p>The Spirit had just been poured out, and the church was the new temple where God dwelt (1 Corinthians 3:16). As with Nadab and Abihu at the tabernacle (Leviticus 10:1–3) and Achan at Jericho (Joshua 7), God’s judgment at a new beginning showed that He is holy. Most sins are not punished at once, which is mercy and time to repent (2 Peter 3:9). “Great fear came upon the whole church” (Acts 5:11), the right response to a holy God who is near.</p>",
+ "verses": [
+  {
+   "t": "You have not lied to man but to God.",
+   "r": "Acts 5:4"
+  },
+  {
+   "t": "Great fear came upon the whole church and upon all who heard of these things.",
+   "r": "Acts 5:11"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "The Spirit is poured out at Pentecost"
+  ],
+  [
+   "c. AD 31",
+   "Believers share their goods; Ananias and Sapphira lie"
+  ]
+ ],
+ "why": "God does not need our money or our image. He wants honest hearts, and He is holy enough to be feared and kind enough to forgive.",
+ "sources": [
+  [
+   "Acts 5 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Acts%205&version=ESV"
+  ],
+  [
+   "Acts 5 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/acts-5/"
+  ]
+ ]
+},
+{
+ "id": "jesus-history",
+ "topic": "reliable",
+ "book": "Luke",
+ "year": 116,
+ "q": "Is there evidence outside the Bible that Jesus existed?",
+ "short": "Yes. <mark>Jewish and Roman writers of the first and second centuries mention Jesus</mark>, and nearly all historians, believing or not, accept that He lived and was crucified under Pontius Pilate.",
+ "tags": [
+  "history",
+  "josephus",
+  "tacitus"
+ ],
+ "places": [
+  "rome",
+  "jerusalem"
+ ],
+ "body": "<p>Luke anchors Jesus’ story in public history, naming Tiberius, Pilate and Herod (Luke 3:1). Paul told King Agrippa, “this has not been done in a corner” (Acts 26:26). Outside the Bible, the Jewish historian Josephus mentions James, “the brother of Jesus, who was called Christ” (<i>Antiquities</i> 20.200, c. AD 93). The Roman historian Tacitus writes that Christus suffered the extreme penalty under Pontius Pilate in the reign of Tiberius (<i>Annals</i> 15.44, c. AD 116).</p><p>Pliny the Younger describes Christians singing a hymn “to Christ, as to a god” (c. AD 112). These writers do not prove that Jesus rose from the dead, but they confirm the setting the Gospels describe, and the rapid spread of faith in a crucified Messiah still needs an explanation.</p>",
+ "verses": [
+  {
+   "t": "In the fifteenth year of the reign of Tiberius Caesar, Pontius Pilate being governor of Judea.",
+   "r": "Luke 3:1"
+  },
+  {
+   "t": "This has not been done in a corner.",
+   "r": "Acts 26:26"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 93",
+   "Josephus mentions Jesus and His brother James"
+  ],
+  [
+   "c. AD 112",
+   "Pliny describes Christian worship"
+  ],
+  [
+   "c. AD 116",
+   "Tacitus records Christ’s execution under Pilate"
+  ]
+ ],
+ "why": "Christianity rests on events that happened in public history, and it invites examination.",
+ "sources": [
+  [
+   "Luke 3 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Luke%203&version=ESV"
+  ],
+  [
+   "Luke 3 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/luke-3/"
+  ],
+  [
+   "Did Jesus really exist? Is there any historical evidence of Jesus Christ?",
+   "Got Questions",
+   "https://www.gotquestions.org/did-Jesus-exist.html"
+  ]
+ ]
+},
+{
+ "id": "resurrection-evidence",
+ "topic": "reliable",
+ "book": "1 Corinthians",
+ "year": 55,
+ "q": "What is the historical evidence for the resurrection?",
+ "short": "<mark>An early eyewitness creed, an empty tomb, many appearances and transformed disciples</mark> are best explained by Jesus rising from the dead.",
+ "tags": [
+  "resurrection",
+  "evidence",
+  "eyewitnesses"
+ ],
+ "places": [
+  "corinth",
+  "jerusalem"
+ ],
+ "body": "<p>In 1 Corinthians 15:3–8, written about AD 55, Paul passes on a summary he had “received”: Christ died for our sins, was buried, was raised on the third day and appeared to Peter, the Twelve, more than five hundred at once, James and finally Paul. Many scholars date this creed to within a few years of the crucifixion. Paul even notes that most of the five hundred were still alive and could be asked.</p><p>The tomb was empty, and the first witnesses were women, whose testimony carried little weight then, an unlikely detail to invent. Frightened disciples became bold witnesses willing to suffer, and skeptics like James and Paul came to believe. Paul staked everything on it: “if Christ has not been raised, your faith is futile” (15:17).</p>",
+ "verses": [
+  {
+   "t": "Then he appeared to more than five hundred brothers at one time, most of whom are still alive.",
+   "r": "1 Corinthians 15:6"
+  },
+  {
+   "t": "If Christ has not been raised, your faith is futile and you are still in your sins.",
+   "r": "1 Corinthians 15:17"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus rises; the tomb is found empty"
+  ],
+  [
+   "c. AD 55",
+   "Paul writes 1 Corinthians, citing the early creed"
+  ]
+ ],
+ "why": "Christianity stands or falls on a historical event. Its claim can be investigated, and it holds.",
+ "sources": [
+  [
+   "1 Corinthians 15 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=1%20Corinthians%2015&version=ESV"
+  ],
+  [
+   "1 Corinthians 15 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/1-corinthians-15/"
+  ]
+ ]
+},
+{
+ "id": "contradictions",
+ "topic": "reliable",
+ "book": "Proverbs",
+ "year": -700,
+ "q": "Does the Bible contradict itself?",
+ "short": "<mark>Apparent contradictions usually dissolve when we read in context</mark>, notice each writer’s purpose and perspective, and allow for ancient ways of writing.",
+ "tags": [
+  "contradictions",
+  "inerrancy",
+  "interpretation"
+ ],
+ "places": [
+  "jerusalem",
+  "jericho"
+ ],
+ "body": "<p>Scripture claims that “every word of God proves true” (Proverbs 30:5) and that it cannot be broken (John 10:35). Many alleged contradictions come from reading verses out of context, from missing that writers describe the same event from different angles, or from expecting modern precision where ancient writers rounded numbers or arranged events by theme.</p><p>For example, Matthew mentions two blind men near Jericho, while Mark and Luke focus on one, and Mark names him, Bartimaeus (Matthew 20:30; Mark 10:46; Luke 18:35). Mentioning one does not deny there were two. Inerrancy applies to the original writings; a few numbers in later copies show copying slips, which comparing passages and manuscripts helps identify (compare 1 Kings 4:26 with 2 Chronicles 9:25). Handling the word rightly takes patience and humility (2 Timothy 2:15).</p>",
+ "verses": [
+  {
+   "t": "Every word of God proves true; he is a shield to those who take refuge in him.",
+   "r": "Proverbs 30:5"
+  },
+  {
+   "t": "Rightly handling the word of truth.",
+   "r": "2 Timothy 2:15"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 700 BC",
+   "Proverbs 30 is collected"
+  ],
+  [
+   "c. AD 67",
+   "Paul urges Timothy to handle the word rightly"
+  ]
+ ],
+ "why": "Hard questions are not a threat to faith. Careful reading builds confidence in a Bible that tells one consistent story.",
+ "sources": [
+  [
+   "Proverbs 30 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Proverbs%2030&version=ESV"
+  ],
+  [
+   "Proverbs 30 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/proverbs-30/"
+  ],
+  [
+   "2 Timothy 2 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/2-timothy-2/"
+  ]
+ ]
+},
+{
+ "id": "prophecy-fulfilled",
+ "topic": "reliable",
+ "book": "Isaiah",
+ "year": -700,
+ "q": "Does fulfilled prophecy show that the Bible comes from God?",
+ "short": "<mark>God alone declares the end from the beginning</mark>. Specific prophecies, such as the Messiah’s birthplace in Bethlehem and Cyrus by name, point to a divine author.",
+ "tags": [
+  "prophecy",
+  "messiah",
+  "evidence"
+ ],
+ "places": [
+  "bethlehem",
+  "babylon"
+ ],
+ "body": "<p>Through Isaiah God challenged idols to predict the future and claimed that power for Himself, “declaring the end from the beginning” (Isaiah 41:21–23; 46:9–10). Micah, about seven centuries before Jesus, named Bethlehem as the birthplace of Israel’s ruler “whose coming forth is from of old” (Micah 5:2; Matthew 2:4–6). Isaiah named Cyrus as the one who would see Jerusalem rebuilt (Isaiah 44:28–45:1), and Isaiah 53 describes a servant pierced for our transgressions.</p><p>Jesus Himself showed that the Scriptures testify about Him (Luke 24:27, 44). Fulfilled prophecy does not replace faith, but it shows that the Bible’s story is planned and kept by the God who rules history.</p>",
+ "verses": [
+  {
+   "t": "Declaring the end from the beginning and from ancient times things not yet done.",
+   "r": "Isaiah 46:10"
+  },
+  {
+   "t": "But you, O Bethlehem Ephrathah, who are too little to be among the clans of Judah, from you shall come forth for me one who is to be ruler in Israel.",
+   "r": "Micah 5:2"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 700 BC",
+   "Isaiah and Micah prophesy"
+  ],
+  [
+   "538 BC",
+   "Cyrus decrees the return"
+  ],
+  [
+   "c. 5 BC",
+   "Jesus is born in Bethlehem"
+  ]
+ ],
+ "why": "The God who kept His word in the past can be trusted with His promises for the future.",
+ "sources": [
+  [
+   "Isaiah 46 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Isaiah%2046&version=ESV"
+  ],
+  [
+   "Isaiah 46 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/isaiah-46/"
+  ],
+  [
+   "Micah 5 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/micah-5/"
+  ]
+ ]
+},
+{
+ "id": "translations",
+ "topic": "reliable",
+ "book": "Nehemiah",
+ "year": -445,
+ "q": "Why are there so many Bible translations, and which should I read?",
+ "short": "<mark>Translations balance word-for-word accuracy with natural readability</mark>. Any faithful translation from the Hebrew and Greek is God’s word; many readers keep a literal one for study and a readable one alongside.",
+ "tags": [
+  "translation",
+  "esv",
+  "bible reading"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>Translating and explaining Scripture is as old as Ezra, when the Levites read the Law “clearly, and they gave the sense, so that the people understood the reading” (Nehemiah 8:8). At Pentecost, visitors heard the mighty works of God in their own languages (Acts 2:11). God’s word is meant to be understood.</p><p>Formal-equivalence translations such as the ESV, NASB, NKJV and KJV stay close to the original wording. Dynamic-equivalence translations such as the NIV and NLT aim to express the meaning in natural English. Translators work from the best Hebrew and Greek manuscripts, and committees check each other’s work. Choose a reliable translation you will actually read, and compare others when you study a passage closely.</p>",
+ "differ": {
+  "views": [
+   [
+    "Prefer a literal translation",
+    "Many pastors recommend a word-for-word translation for study and preaching, so readers can see the shape of the original."
+   ],
+   [
+    "Value a readable translation",
+    "Others value meaning-based translations for new readers, children and reading long passages, alongside a literal one."
+   ],
+   [
+    "Prefer the King James tradition",
+    "Some believers prefer the KJV or NKJV and the manuscripts behind them."
+   ]
+  ],
+  "unity": "Every faithful translation carries the same gospel. Let us not pass judgment on one another over these choices (Romans 14:13) but stay one in Christ (John 17:21)."
+ },
+ "verses": [
+  {
+   "t": "They read from the book, from the Law of God, clearly, and they gave the sense, so that the people understood the reading.",
+   "r": "Nehemiah 8:8"
+  },
+  {
+   "t": "We hear them telling in our own tongues the mighty works of God.",
+   "r": "Acts 2:11"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 445 BC",
+   "Ezra’s Levites explain the Law"
+  ],
+  [
+   "1611",
+   "The King James Version is published"
+  ],
+  [
+   "2001",
+   "The ESV is published"
+  ]
+ ],
+ "why": "The best translation is the faithful one you read, understand and obey.",
+ "sources": [
+  [
+   "Nehemiah 8 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Nehemiah%208&version=ESV"
+  ],
+  [
+   "Nehemiah 8 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/nehemiah-8/"
+  ]
+ ]
+},
+{
+ "id": "gospel-eyewitnesses",
+ "topic": "reliable",
+ "book": "John",
+ "year": 90,
+ "q": "Were the Gospels written by eyewitnesses?",
+ "short": "<mark>The Gospels come from apostles and their close companions</mark>: Matthew and John were among the Twelve, Mark recorded Peter’s preaching, and Luke carefully gathered eyewitness accounts.",
+ "tags": [
+  "gospels",
+  "eyewitnesses",
+  "authorship"
+ ],
+ "places": [
+  "ephesus",
+  "jerusalem"
+ ],
+ "body": "<p>John’s Gospel ends, “This is the disciple who is bearing witness about these things, and who has written these things” (John 21:24). Luke says he drew on those “who from the beginning were eyewitnesses and ministers of the word” (Luke 1:2). Peter insists, “we were eyewitnesses of his majesty” (2 Peter 1:16).</p><p>Early church writers agree. Papias, writing around AD 110, reports that Mark wrote down Peter’s teaching and that Matthew compiled the sayings of Jesus, and Irenaeus, around AD 180, names all four Gospel writers. The Gospels are full of accurate local detail about places, names and customs that fits first-century Judea.</p>",
+ "verses": [
+  {
+   "t": "This is the disciple who is bearing witness about these things, and who has written these things, and we know that his testimony is true.",
+   "r": "John 21:24"
+  },
+  {
+   "t": "We were eyewitnesses of his majesty.",
+   "r": "2 Peter 1:16"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 50–60s",
+   "Matthew, Mark and Luke are written"
+  ],
+  [
+   "c. AD 90",
+   "John writes his Gospel"
+  ],
+  [
+   "c. AD 110",
+   "Papias records Mark’s link to Peter"
+  ],
+  [
+   "c. AD 180",
+   "Irenaeus names the four Gospels"
+  ]
+ ],
+ "why": "The Gospels are not legends from far away and long ago. They are testimony from people who knew Jesus.",
+ "sources": [
+  [
+   "John 21 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%2021&version=ESV"
+  ],
+  [
+   "John 21 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/john-21/"
+  ],
+  [
+   "2 Peter 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/2-peter-1/"
+  ]
+ ]
+},
+{
+ "id": "jesus-scripture",
+ "topic": "reliable",
+ "book": "Matthew",
+ "year": 28,
+ "q": "What did Jesus believe about the Old Testament?",
+ "short": "<mark>Jesus treated the Old Testament as the very word of God</mark>: true in its history, lasting in its authority and fulfilled in Him.",
+ "tags": [
+  "old testament",
+  "authority",
+  "jesus"
+ ],
+ "places": [
+  "sea-of-galilee"
+ ],
+ "body": "<p>Jesus said that not an iota or a dot will pass from the Law until all is accomplished (Matthew 5:17–18). He answered Satan three times with “It is written” (Matthew 4:4–10) and declared that “Scripture cannot be broken” (John 10:35). He spoke of Adam and Eve, Noah, Jonah and Moses as real people (Matthew 19:4–5; 24:37–38; 12:40; John 5:46).</p><p>After His resurrection He showed the disciples that everything written about Him “in the Law of Moses and the Prophets and the Psalms must be fulfilled” (Luke 24:44), naming the three parts of the Hebrew Bible. If we follow Jesus, we receive the Scriptures as He did.</p>",
+ "verses": [
+  {
+   "t": "Until heaven and earth pass away, not an iota, not a dot, will pass from the Law until all is accomplished.",
+   "r": "Matthew 5:18"
+  },
+  {
+   "t": "Everything written about me in the Law of Moses and the Prophets and the Psalms must be fulfilled.",
+   "r": "Luke 24:44"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 28",
+   "The Sermon on the Mount"
+  ],
+  [
+   "AD 30",
+   "The risen Jesus opens the Scriptures"
+  ]
+ ],
+ "why": "Our view of the Bible should be the same as our Lord’s.",
+ "sources": [
+  [
+   "Matthew 5 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Matthew%205&version=ESV"
+  ],
+  [
+   "Matthew 5 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/matthew-5/"
+  ],
+  [
+   "Luke 24 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/luke-24/"
+  ]
+ ]
+},
+{
+ "id": "science-bible",
+ "topic": "reliable",
+ "book": "Psalms",
+ "year": -1000,
+ "q": "Does science disprove the Bible?",
+ "short": "No. <mark>Modern science grew from the conviction that an orderly Creator made an orderly world</mark>. Where science and a reading of Scripture seem to clash, both deserve careful study.",
+ "tags": [
+  "science",
+  "creation",
+  "apologetics"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>“The heavens declare the glory of God” (Psalm 19:1), and God’s eternal power and divine nature are clearly perceived in the things He has made (Romans 1:20). Many founders of modern science, including Kepler, Boyle, Newton and Faraday, saw their work as studying the Creator’s handiwork. Science describes how the natural world normally works; it cannot rule out the Creator who made it or His acts in history.</p><p>Scripture is not a science textbook, but it is true in everything it affirms, including history. Some apparent conflicts come from assumptions brought to the data, and some from how we read Genesis. God’s works and His word do not finally disagree.</p>",
+ "differ": {
+  "views": [
+   [
+    "Young earth",
+    "Many believers read Genesis 1–11 as teaching a recent creation in six ordinary days; this site’s timeline follows that traditional chronology."
+   ],
+   [
+    "Old earth",
+    "Other evangelicals accept an ancient universe while affirming that God created everything, that Adam and Eve were real people, and that Genesis records real history."
+   ]
+  ],
+  "unity": "Both affirm God as Creator, Scripture as inerrant, and the fall and redemption as real history. Let us study this with charity, welcoming one another without quarreling over opinions (Romans 14:1)."
+ },
+ "verses": [
+  {
+   "t": "The heavens declare the glory of God, and the sky above proclaims his handiwork.",
+   "r": "Psalm 19:1"
+  },
+  {
+   "t": "His invisible attributes, namely, his eternal power and divine nature, have been clearly perceived, ever since the creation of the world, in the things that have been made.",
+   "r": "Romans 1:20"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 1000 BC",
+   "David writes Psalm 19"
+  ],
+  [
+   "1687",
+   "Newton publishes the <i>Principia</i>"
+  ]
+ ],
+ "why": "Christians need not fear honest study of God’s world. Every discovery is a closer look at His handiwork.",
+ "sources": [
+  [
+   "Psalm 19 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Psalm%2019&version=ESV"
+  ],
+  [
+   "Psalm 19 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/psalm-19/"
+  ]
+ ]
+},
+{
+ "id": "other-holy-books",
+ "topic": "reliable",
+ "book": "Acts",
+ "year": 50,
+ "q": "Why trust the Bible over other holy books?",
+ "short": "<mark>The Bible’s claims rest on public history, above all the resurrection</mark>, which God gave as assurance to everyone. Its unity, fulfilled prophecy and its portrait of Jesus set it apart.",
+ "tags": [
+  "world religions",
+  "apologetics",
+  "resurrection"
+ ],
+ "places": [
+  "athens"
+ ],
+ "body": "<p>In Athens, a city full of idols and philosophies, Paul did not ask his hearers to accept a private vision. He pointed to a public event: God “has given assurance to all by raising him from the dead” (Acts 17:16–31). The Bible’s prophets spoke as men carried along by the Holy Spirit (2 Peter 1:21), and their words were tested by fulfillment (Deuteronomy 18:21–22).</p><p>Written by about forty authors over some 1,500 years, the Bible tells one story of creation, fall and redemption centered on Christ. Other religions offer ways to climb up to God; Scripture tells of God coming down to save sinners by grace (Ephesians 2:8–9). We can examine its claims respectfully and confidently.</p>",
+ "verses": [
+  {
+   "t": "He has fixed a day on which he will judge the world in righteousness by a man whom he has appointed; and of this he has given assurance to all by raising him from the dead.",
+   "r": "Acts 17:31"
+  },
+  {
+   "t": "Men spoke from God as they were carried along by the Holy Spirit.",
+   "r": "2 Peter 1:21"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 50",
+   "Paul speaks at the Areopagus in Athens"
+  ]
+ ],
+ "why": "Faith in Christ is not a leap in the dark. It rests on what God has done in the open.",
+ "sources": [
+  [
+   "Acts 17 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Acts%2017&version=ESV"
+  ],
+  [
+   "Acts 17 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/acts-17/"
+  ]
+ ]
+},
+{
+ "id": "nt-dates",
+ "topic": "reliable",
+ "book": "Acts",
+ "year": 62,
+ "q": "How soon after Jesus was the New Testament written?",
+ "short": "<mark>Within the lifetime of eyewitnesses</mark>. Paul’s letters date from about AD 49 to 67, and conservative scholars place the Gospels between the 50s and the 90s.",
+ "tags": [
+  "new testament",
+  "dating",
+  "eyewitnesses"
+ ],
+ "places": [
+  "rome",
+  "corinth"
+ ],
+ "body": "<p>Paul’s earliest letters, Galatians and 1 Thessalonians, were written around AD 49–51, less than twenty years after the crucifixion. In 1 Corinthians (c. AD 55) he quotes an even earlier summary of the gospel that he had “received” (1 Corinthians 15:3). Acts ends with Paul under house arrest in Rome for two years (Acts 28:30–31) and does not record his death, Nero’s persecution or the fall of Jerusalem, which suggests it was finished around AD 62. Luke’s Gospel came before Acts (Acts 1:1).</p><p>By comparison, the earliest surviving biographies of Alexander the Great were written about four centuries after his death. The New Testament was written while people who had seen Jesus could confirm or deny it.</p>",
+ "verses": [
+  {
+   "t": "I delivered to you as of first importance what I also received: that Christ died for our sins in accordance with the Scriptures.",
+   "r": "1 Corinthians 15:3"
+  },
+  {
+   "t": "He lived there two whole years at his own expense, and welcomed all who came to him.",
+   "r": "Acts 28:30"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 49",
+   "Galatians"
+  ],
+  [
+   "c. AD 55",
+   "1 Corinthians"
+  ],
+  [
+   "c. AD 62",
+   "Acts ends with Paul in Rome"
+  ],
+  [
+   "c. AD 95",
+   "Revelation"
+  ]
+ ],
+ "why": "The New Testament comes from the generation that walked with Jesus, not from legends that grew over centuries.",
+ "sources": [
+  [
+   "Acts 28 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Acts%2028&version=ESV"
+  ],
+  [
+   "Acts 28 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/acts-28/"
+  ],
+  [
+   "1 Corinthians 15 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/1-corinthians-15/"
+  ]
+ ]
+}
+];
+/* QA3 END */
+
+window.QUESTIONS=[...window.QA1,...window.QA2,...window.QA3];
