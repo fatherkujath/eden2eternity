@@ -1,5 +1,5 @@
 /* From Eden to Eternity: the 3D world behind the homepage journey, in ink and gold.
-   Creation, Eden and the way out of Eden are three paintings, each cut into layers (journey/ink) that stand at
+   Creation, Eden and the way out of Eden are here; the six scenes after them are in acts.js. They are three paintings, each cut into layers (journey/ink) that stand at
    different depths, so the camera can travel into them. The waves, mist, stars, light and moving ink are added in code.
    Gold is kept for God's light and the tree of life. God is never drawn as a figure. People are small, faceless silhouettes.
    app.js owns the page around it (verses, buttons, panels) and talks to this file through createWorld(). */
@@ -8,6 +8,7 @@ import {
   BufferGeometry, BufferAttribute, PlaneGeometry, ShaderMaterial, WebGLRenderTarget, CanvasTexture,
   LinearFilter, LinearMipmapLinearFilter, NoBlending, DoubleSide, LinearSRGBColorSpace, NoToneMapping
 } from '../vendor/three.min.js';
+import { createActs } from './acts.js';
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -101,10 +102,10 @@ export function createWorld(cv, opts = {}) {
 
   /* the painted layers */
   const waiting = [], pictures = {};
-  const picture = n => pictures[n] || (pictures[n] = (() => {
+  const load = (n, waits) => {
     const img = new Image(), t = new CanvasTexture(img); t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 8; t.needsUpdate = false; t.version = 0;
-    waiting.push(new Promise((ok, no) => { img.onload = () => { t.needsUpdate = true; ok(); }; img.onerror = () => no(new Error('journey/ink/' + n)); })); img.src = new URL('./ink/' + n + '.webp', import.meta.url).href; return t;
-  })());
+    waits.push(new Promise((ok, no) => { img.onload = () => { t.needsUpdate = true; ok(); }; img.onerror = () => no(new Error('journey/ink/' + n)); })); img.src = new URL('./ink/' + n + '.webp', import.meta.url).href; return t;
+  }, picture = n => pictures[n] || (pictures[n] = load(n, waiting));
   const card = (scene, n, points, o) => { // points: rows of [bottom xyz, top xyz, u]
     const g = new BufferGeometry(), p = [], uv = [], I = [];
     points.forEach(([a, b, u], i) => { p.push(...a, ...b); uv.push(u, 0, u, 1); if (i) { const k = i * 2; I.push(k - 2, k, k - 1, k - 1, k, k + 1); } });
@@ -215,9 +216,22 @@ export function createWorld(cv, opts = {}) {
 
   /* ---------- the ink: it draws back from the deep to bare paper, and floods in again when Eden is lost ---------- */
   const flat = new OrthographicCamera(-1, 1, 1, -1, 0, 1), post = new Scene(), sheet = () => new WebGLRenderTarget(4, 4, { minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false, generateMipmaps: false }), day = sheet(), dark = sheet();
-  const film = new ShaderMaterial({ depthTest: false, depthWrite: false, blending: NoBlending, uniforms: { ...U, t: { value: day.texture }, n: { value: dark.texture }, uDry: num(), uDusk: num(), uVeil: num(), uFocus: v2() },
+  const film = new ShaderMaterial({ depthTest: false, depthWrite: false, blending: NoBlending, uniforms: { ...U, t: { value: day.texture }, n: { value: dark.texture }, uDry: num(), uDusk: num(), uVeil: num(), uFocus: v2(), uCover: v3(), uPoint: v2(), uSea: { value: null } },
     vertexShader: `varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-    fragmentShader: COMMON + `varying vec2 v;uniform sampler2D t,n;uniform vec2 uFocus;uniform float uDry,uDusk,uVeil;
+    fragmentShader: COMMON + `varying vec2 v;uniform sampler2D t,n;uniform vec2 uFocus;uniform float uDry,uDusk,uVeil;uniform vec3 uCover;uniform vec2 uPoint;uniform sampler2D uSea;
+    /* What covers the picture between scenes. uCover: how much, which kind, and whether it is opening. b > 0 is covered. */
+    vec3 cover(vec3 c,vec2 q,vec2 as,float ns,float fine){float a=uCover.x,k=uCover.y,b,m;bool open=uCover.z>.5;if(a<=0.)return c;vec2 fo=(v-uPoint)*as;vec3 ink=INK*(.34+.5*smoothstep(.4,.75,ns))*.4,o=ink;
+      if(k<.5||(k>3.5&&k<4.5&&!open)){b=length(fo*vec2(.75,1.))*.8+ns*.5-((1.-a)*1.8-.25);m=smoothstep(-.012,.07,b);c*=1.-.45*smoothstep(-.4,0.,b);} // ink, from the edges in
+      else if(k<1.5){float r=(ns-.5)*.12,s=open?v.y*1.1+step(0.,fo.x)*.37:q.x*.62+.3;b=open?abs(fo.x+r)-(pow(1.-a,1.6)*1.5-.13)+.02*sin(v.y*13.+uTime):a*1.5-.24+.055*sin(q.x*4.5+uTime*.8)+.03*sin(q.x*11.-uTime)+r-v.y; // the sea climbs over everything, and then it parts
+        float d=b*1.3+.12;d=d>.92?.62+abs(mod(d-.92,.6)-.3):d;vec2 fl=(vec2(vn(vec2(s*22.,d*9.-uTime*.8)),vn(vec2(s*30.+5.,d*7.-uTime)))-.5)*vec2(.006,.02);vec4 w=texture2D(uSea,vec2(s*1.4,1.-clamp(d,.005,.99))+fl);
+        m=b<-.098?0.:w.a;o=mix(w.rgb*w.rgb*.9+.01,w.rgb,exp(-max(b,0.)*6.));o=mix(o,vec3(.075,.068,.062)*(.6+.9*ns),smoothstep(.25,1.15,b)*.8);c*=1.-.4*smoothstep(-.3,0.,b);}
+      else if(k<2.5){b=a*1.75-.12-ns*.75-length(q)*.28-fine*.05;m=smoothstep(0.,.45,b);o=mix(vec3(1.,.972,.91),vec3(.93,.875,.80),ns*.6);} // the cloud fills the house
+      else if(k<3.5){if(!open){b=a*1.45-.1+ns*.3-.18-(1.-v.y);m=smoothstep(0.,.22,b);c=mix(c,vec3(dot(c,vec3(.333)))*vec3(1.05,.98,.88),smoothstep(-.5,-.05,b)*.85);c*=1.-.5*smoothstep(-.4,0.,b);} // darkness over the land
+        else{float jag=(vn(vec2(v.y*9.,3.))-.5)*.16+(vn(vec2(v.y*34.,8.))-.5)*.05+(vn(vec2(v.y*110.,2.))-.5)*.014,w=pow(clamp((1.-a)*2.-(1.-v.y)*.85,0.,1.2),2.2)*1.35;b=abs(q.x+jag*(1.+w))-w;m=w<=0.?1.:smoothstep(-.002,.002,b);
+          if(w>0.)o+=leaf(.25+.75*vn(q*120.))*(smoothstep(.012+.008*fine,.004,b)*1.1+exp(-max(b,0.)*16.)*.16);}} // the curtain is torn in two, from top to bottom
+      else if(k<4.5){b=abs(v.y-uPoint.y)*1.25+ns*.55+abs(q.x)*.12-((1.-a)*2.-.3);m=smoothstep(-.03,.10,b);o+=leaf(.6)*exp(-max(b,0.)*7.)*.35*smoothstep(1.,.93,a);c=mix(c,vec3(1.,.86,.6),smoothstep(-.35,0.,b)*.22);} // the third day dawns
+      else{b=open?a*1.25-ns*.3-.02:a*2.1-.12-length(fo)*.95-ns*.3;m=smoothstep(0.,open?.8:.65,b);o=vec3(1.,.975,.905);c=mix(c,vec3(1.,.95,.80),smoothstep(-.6,.1,b)*(open?.2:.75));} // light
+      return mix(c,o,m);}
     void main(){vec2 as=vec2(uRes.x/uRes.y,1.),q=(v-.5)*as,h=(gl_FragCoord.xy-uHand)/uRes.y;float hand=exp(-dot(h,h)*20.)*uCur;
       float ns=fbm(q*3.1+vec2(2.,uTime*.006)),fine=vn(q*42.)*.5+vn(q*95.)*.5;vec2 fo=(v-uFocus)*as;
       float edge=ns*.62*smoothstep(-.05,.5,length(fo))+.12+length(fo*vec2(.62,1.15))*.62+fine*.03;float in1=uDry>=1.?0.:uDry<=0.?1.:1.-smoothstep(edge-.07,edge+.012,uDry*1.75-.28); // the ink draws back from the horizon
@@ -229,21 +243,25 @@ export function createWorld(cv, opts = {}) {
         c+=vec3(.05,.022,-.05)*hand*(.5+fine);c*=1.+fib*.042;c*=1.-.15*smoothstep(.45,1.05,length(q*vec2(.8,1.)));}
       if(in1>.001){vec3 k=texture2D(n,v).rgb;k+=k*hand*vec3(1.1,.85,.5)*smoothstep(.2,.6,uGen)+vec3(.05,.037,.02)*hand*(.4+fine);k*=1.+fib*.10;k*=1.-.35*smoothstep(.5,1.05,length(q*vec2(.8,1.)));if(uDry>0.){float b=edge-(uDry*1.75-.28);k+=leaf(.3+.6*fine)*(smoothstep(.10,0.,b)*.55+smoothstep(.022,0.,b)*.5);}c=mix(c,k,in1);}
       if(in2>.001)c=mix(c,INK*(.34+.5*smoothstep(.4,.75,ns))*(1.-.6*uDusk),in2);
+      c=cover(c,q,as,ns,fine);
       gl_FragColor=vec4(c+(h21(gl_FragCoord.xy+fract(uTime))-.5)*.012,1.);}` });
   const screen = new Mesh(new PlaneGeometry(2, 2), film); screen.frustumCulled = false; post.add(screen);
+
+  /* ---------- the scenes after Eden ---------- */
+  const acts = createActs({ mat, put, A, load, fail: e => setTimeout(() => opts.onFail && opts.onFail(e)), tall: () => tall, warm: act => { Object.values(act.pics).forEach(p => renderer.initTexture(p)); return renderer.compileAsync ? renderer.compileAsync(act.scene, cam).catch(() => {}) : null; } }), END = acts.END;
 
   /* ---------- running it ---------- */
   let W = 0, H = 0, dpr = 1, scale = 1, tall = false, ready = false, half = 0;
   function resize() {
     W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; dpr = Math.min(devicePixelRatio || 1, opts.maxRatio || (low ? 1.5 : 1.75)) * scale; tall = W < H;
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); const w = Math.max(2, W * dpr | 0), h = Math.max(2, H * dpr | 0); day.setSize(w, h); dark.setSize(w, h); U.uRes.value.set(w, h);
-    cam.aspect = W / H; cam.fov = tall ? 58 : W / H < 1.5 ? 54 : W / H > 1.9 ? 46 : 50; cam.updateProjectionMatrix(); half = Math.tan(cam.fov * Math.PI / 360);
+    cam.aspect = W / H; cam.fov = tall ? 58 : W / H < 1.5 ? 54 : Math.min(50, 2 * Math.atan(.829 * H / W) * 180 / Math.PI); /* never wider than the paintings */ cam.updateProjectionMatrix(); half = Math.tan(cam.fov * Math.PI / 360);
     PLACES.stars.dir = tall ? TALL_PLEIADES : PLEIADES; PLACES.moon.dir = tall ? TALL_MOON : MOON; sky.uSeven.value.set(...PLACES.stars.dir).normalize(); sky.uMoon.value.set(...PLACES.moon.dir).normalize();
     PLACES.peak.at = tall ? at(658, 128, DEEP.m2b) : at(166, 40, DEEP.m1);
     PLACES.waters.at = tall ? at(880, 600, 47, DEEP_HY) : at(1130, 646, 26, DEEP_HY); PLACES.shore.at = tall ? at(985, 640, 120) : at(1200, 640, 120);
   }
   const S = { goal: 0, s: 0, gen: 0, genGoal: 0, mx: 0, my: 0, tx: 0, ty: 0, cur: 0, curNow: 0, t: 0 }, f = film.uniforms;
-  const eyes = { deep: {}, paper: {}, gate: {} }; let now = [];
+  const eyes = { deep: {}, paper: {}, gate: {}, act: {} }; let now = [], act = null;
   function eye(name, x, y, z, up, side) { // the lens slides instead of tilting, so the paintings keep their shape
     const e = eyes[name]; e.x = x + S.mx * (name === 'deep' ? .55 : name === 'gate' ? 2.2 : 1.5); e.y = y + Math.sin(S.t * .5) * .08 - S.my * (name === 'deep' ? .25 : .5); e.z = z; e.up = Math.tan(up); e.side = Math.tan(side);
   }
@@ -252,7 +270,21 @@ export function createWorld(cv, opts = {}) {
     const e = eyes[name], m = cam.projectionMatrix.elements; cam.position.set(e.x, e.y, e.z); cam.updateMatrixWorld(); m[8] = e.side / (half * cam.aspect); m[9] = e.up / half;
     U.uCam.value.copy(cam.position); A.uX.value.set(half * cam.aspect, 0, 0); A.uY.value.set(0, half, 0); A.uZ.value.set(e.side, e.up, -1);
   }
+  const sea = () => { if (!f.uSea.value) { f.uSea.value = load('flood/surge', []); f.uSea.value.wrapS = 1000; } /* it repeats */ };
+  const ACT_PLACES = {}; // questions in the later scenes, once each scene has been brought in
+  function later() { // the six scenes after Eden
+    sea(); const m = acts.at(S.s, S.t, half), out = {}; act = m.ready ? m : null; U.uTime.value = S.t; U.uHand.value.set((S.mx * .5 + .5) * U.uRes.value.x, (.5 - S.my * .5) * U.uRes.value.y); U.uCur.value = S.curNow; U.uGen.value = 1; U.uStars.value = 0; U.uGold.value = 1;
+    f.uDry.value = 1; f.uDusk.value = f.uVeil.value = 0; burst.visible = rising.visible = false; now = [m.ready && 'act'];
+    for (const id in PLACES) out[id] = { x: 0, y: 0, on: 0 }; for (const id in ACT_PLACES) out[id] = { x: 0, y: 0, on: 0 };
+    if (!m.ready) { f.uCover.value.x = 1; motes.material.uniforms.uAmt.value = 0; return out; } // still on its way: stay covered
+    const a = m.act, [x, y, z] = m.eye, e = eyes.act; e.x = x + S.mx * a.sway[0]; e.y = y + Math.sin(S.t * .5) * .03 - S.my * a.sway[1]; e.z = z; e.up = m.up; e.side = m.side;
+    f.uCover.value.set(m.cover.amount, m.cover.kind, m.cover.opening); motes.material.uniforms.uAmt.value = .5 * (1 - m.cover.amount) * a.u.uLit.value * (a.id === 'flood' ? 1 - a.rock : 1);
+    let p = a.focus; if (m.cover.kind === 5 && !m.cover.opening) { const l = look('act', a.id === 'tomb' ? a.at(1210, 600, 17) : a.at(836, 480, 600)); p = [l.x / W, 1 - l.y / H]; } else if (m.cover.kind === 4 && m.cover.opening) p = [.5, 1 - look('act', [0, EYE, -9000]).y / H]; f.uPoint.value.set(...p);
+    for (const id in a.places) { const q = tall && a.places[id].tall ? { ...a.places[id], ...a.places[id].tall } : a.places[id], key = a.id + '-' + id, on = smooth(q.from, q.from + .05, m.u) * (1 - smooth(q.to - .05, q.to, m.u)); ACT_PLACES[key] = 1; const l = on > 0 ? look('act', q.at) : { x: 0, y: 0 }; out[key] = { x: l.x, y: l.y, on: l.ahead ? on : 0 }; }
+    return out;
+  }
   function pose() {
+    if (S.s >= 1) return later(); if (S.s > .72) sea(), acts.call(0); f.uCover.value.x = 0; act = null;
     const s = S.s, g = S.gen, part = s < .857 ? 2 : 3, D = Math.PI / 180, up = along(s, 4, s < .37 ? 1 : part) * D; let side = along(s, 5, s < .37 ? 1 : part) * D;
     if (tall) side += (-.36 * smooth(.6, .635, s) * (1 - smooth(.645, .675, s)) + .56 * smooth(.645, .68, s) * (1 - smooth(.695, .73, s))) * .92 + (part > 2 ? .125 : 0); // a phone sees less at once, so it looks left and then right
     if (s < .41) eye('deep', along(s, 1, 1), along(s, 2, 1), along(s, 3, 1), up, side);
@@ -275,10 +307,11 @@ export function createWorld(cv, opts = {}) {
   }
   const worlds = { deep: [deep, dark], paper: [paper, day], gate: [gate, day] };
   function draw() {
+    if (act) worlds.act = [act.act.scene, day];
     now.forEach(n => { if (n && ready) { stand(n); renderer.setRenderTarget(worlds[n][1]); renderer.render(worlds[n][0], cam); } });
     renderer.setRenderTarget(null); renderer.render(post, flat); if (S.s < .34) stand('deep'); renderer.render(gold, cam);
   }
-  const onPaper = () => S.s > .355 && S.s < .965;
+  const onPaper = () => S.s < 1 ? S.s > .355 && S.s < .965 : !!act && act.act.paper(act.u);
   let id = 0, last = 0, going = false, slow = 0, count = 0;
   function tick(now) {
     if (!going) return; id = requestAnimationFrame(tick); const ms = now - last; last = now; if (opts.paused && opts.paused()) return; const dt = Math.min(.05, ms / 1000); S.t += dt;
@@ -292,7 +325,7 @@ export function createWorld(cv, opts = {}) {
     PLACES, loaded,
     start() { if (going) return; going = true; last = performance.now(); id = requestAnimationFrame(tick); },
     stop() { going = false; cancelAnimationFrame(id); },
-    resize, scroll(s, now) { S.goal = clamp(s); if (now) S.s = S.goal; },
+    resize, END, ready: s => s < 1 ? loaded : loaded.then(() => acts.call(Math.min(5, Math.max(0, Math.floor((s - 1) / acts.LEN + 1e-6))))), scroll(s, now) { S.goal = clamp(s, 0, END); if (now) S.s = S.goal; },
     light(on, now) { S.genGoal = on ? 1 : 0; if (now) S.gen = S.genGoal; },
     pointer(x, y, on = 1) { S.tx = x; S.ty = y; S.cur = on; },
     frame(s, gen, t, mx = 0, my = 0, cur = 0) { S.cur = S.curNow = cur; S.s = S.goal = s; S.gen = S.genGoal = gen; S.t = t; S.mx = S.tx = mx; S.my = S.ty = my; const m = pose(); draw(); return m; }, // one still picture
