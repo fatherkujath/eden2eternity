@@ -714,7 +714,7 @@ window.QA2 = [
   tags:["Samuel","Eli","prophet"],
   places:["shiloh"],
   body:"<p>Samuel heard his name at night and ran to Eli three times. Though he served at the sanctuary, he had never yet received the Lord’s word this way (1 Samuel 3:1–9).</p><p>His first message announced judgment on Eli’s own house. Samuel was afraid, yet he told Eli everything. In time all Israel recognized him as the Lord’s prophet (3:11–21).</p>",
-  verses:[{"t":"Speak, for your servant hears.","r":"1 Samuel 3:10"}],
+  verses:[{"t":"Speak, for Your servant hears.","r":"1 Samuel 3:10"}],
   timeline:[["c. 1093 BC","Samuel hears his name"],["Then","He tells Eli the whole message"]],
   why:"Listening to God included faithfully repeating even the words Samuel wished he could leave out.",
   sources:[["1 Samuel 3 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=1%20Samuel%203&version=NKJV"],["1 Samuel 3 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/1-samuel-3/"]]
@@ -849,7 +849,7 @@ window.QA2 = [
   tags:["Simeon","Anna","temple"],
   places:["jerusalem"],
   body:"<p>The Spirit had promised Simeon he would see the Messiah before he died. He entered the temple as Jesus’ parents brought Him in and took the child into his arms (Luke 2:22–32).</p><p>His blessing included a painful word for Mary. Her Son would face opposition and expose people’s hearts. Anna also spoke of Him to those awaiting redemption (2:33–38).</p>",
-  verses:[{"t":"My eyes have seen your salvation.","r":"Luke 2:30"}],
+  verses:[{"t":"My eyes have seen Your salvation.","r":"Luke 2:30"}],
   timeline:[["c. 5 BC","Mary and Joseph present Jesus"],["Then","Simeon blesses God and Anna gives thanks"]],
   why:"Simeon could face death in peace because of the child he held.",
   sources:[["Luke 2 (NKJV)","Bible Gateway","https://www.biblegateway.com/passage/?search=Luke%202&version=NKJV"],["Luke 2 commentary","David Guzik, Enduring Word","https://enduringword.com/bible-commentary/luke-2/"]]
