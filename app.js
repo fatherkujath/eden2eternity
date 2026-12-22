@@ -104,34 +104,42 @@
 
   /* ================= The journey =================
      A scroll-driven walk through one 3D world (journey/world.js). Each glowing place opens a question.
-     Creation and Eden are in world.js, the six scenes after them in journey/acts.js. Each scene's verse, places and "more" list are here.
+     Creation and Eden are in world.js, the six scenes after them in journey/acts.js. Each scene's verse, places, "more" questions and sermons (YouTube ids from data/sermons.js) are here.
      Times run from 0 to END. later(i, u) is the moment u (0 to 1) inside the i-th scene after Eden. */
   const later = (i, u) => 1 + (i + u) * .27, END = later(6, 0);
   const SCENES = [
     { id: 'creation', name: 'Creation', at: .06, from: 0, to: .475, verse: ['And God said, “Let there be light,” and there was light.', 'Genesis 1:3', .03, .2],
       places: { light: ['The first light', 'trinity'], waters: ['The face of the waters', 'spirit-ot'], stars: ['The stars', 'science-bible'], moon: ['The moon', 'two-creation-accounts'], peak: ['The first mountains', 'firstborn-creation'], shore: ['The quiet shore', 'sabbath'] },
-      more: ['who-is-holy-spirit'] },
+      more: ['who-is-holy-spirit'],
+      sermons: ['orpI0WQ4epM', 'dhJSjAaCxI8', 'JT_Q_rat4lE', 'RKrWhBc6YxE'] },
     { id: 'eden', name: 'Eden', at: .505, from: .475, to: 1, verse: ['And the LORD God planted a garden in Eden, in the east, and there he put the man whom he had formed.', 'Genesis 2:8', .468, .545],
       places: { river: ['The river', 'eden-geography'], lamb: ['The lamb', 'animal-sacrifices'], serpent: ['The serpent', 'who-is-satan'], couple: ['The man and the woman', 'image-god'], tree: ['The tree of life', 'long-lifespans'], exile: ['East of Eden', 'cains-wife'] },
-      more: ['why-jesus-died', 'new-creation'] },
+      more: ['why-jesus-died', 'new-creation'],
+      sermons: ['NNlPBqeyXDI', 'hq5s-ZFeGDg'] },
     { id: 'flood', name: 'The Flood', at: later(0, .7), to: later(1, 0), verse: ['“I have set my bow in the cloud, and it shall be a sign of the covenant between me and the earth.”', 'Genesis 9:13', later(0, .6), later(0, .86)],
       places: { water: ['The rising waters', 'nephilim'], ark: ['The ark', 'global-flood'], bow: ['The bow in the cloud', 'saved-before-jesus'], dove: ['The dove', 'jesus-baptism'], calm: ['The calm waters', 'baptism-saved'] },
-      more: ['final-judgment'] },
+      more: ['final-judgment'],
+      sermons: ['ACfP5nOH9uo', 'NNlPBqeyXDI', '5W86BtGKrQ8'] },
     { id: 'exodus', name: 'The Exodus', at: later(1, .56), to: later(2, 0), verse: ['God said to Moses, “I <span class="sc">am who</span> I <span class="sc">am</span>.”', 'Exodus 3:14', later(1, .2), later(1, .46)],
       places: { bush: ['The burning bush', 'burning-bush'], wall: ['The wall of water', 'pharaohs-heart'], dry: ['The dry ground', 'jordan-stones'], people: ['The people', 'forty-years'], pillar: ['The pillar of fire', 'passover-night'], stones: ['The wilderness', 'manna'] },
-      more: ['bronze-serpent', 'law-today'] },
+      more: ['bronze-serpent', 'law-today'],
+      sermons: ['Ajvn8XlgTpM', 'yaSkuMU6vT4', 'j70YCsQUOus'] },
     { id: 'temple', name: 'The Temple', at: later(2, .55), to: later(3, 0), verse: ['“Holy, holy, holy is the <span class="sc">Lord</span> of hosts; the whole earth is full of his glory!”', 'Isaiah 6:3', later(2, .15), later(2, .43)],
       places: { covenant: ['The ark of the covenant', 'uzzah-ark'], mercy: ['The mercy seat', 'day-atonement'], glory: ['The cloud of glory', 'solomon-prayer'], palms: ['The holy place', 'tabernacle'], stones: ['The great stones', 'temple-stones'], wings: ['The cherubim', 'intercession'] },
-      more: ['david-covenant', 'boy-temple'] },
+      more: ['david-covenant', 'boy-temple'],
+      sermons: ['Ajvn8XlgTpM', 'MqeploHEWh4'] },
     { id: 'cross', name: 'The Cross', at: later(3, .62), to: later(4, 0), verse: ['“Behold, the Lamb of God, who takes away the sin of the world!”', 'John 1:29', later(3, .14), later(3, .4)],
       places: { cross: ['The cross', 'why-jesus-died'], torn: ['The torn sky', 'only-way'], flowers: ['The red flowers', 'john-lamb'], hill: ['The hill', 'forgiveness'], rocks: ['The split rocks', 'justification'] },
-      more: ['saved-before-jesus', 'lords-supper'] },
+      more: ['saved-before-jesus', 'lords-supper'],
+      sermons: ['TD-6wHnGZdo', 'xd-IRUkf0no', 'RDuZ6H3FYts', 'XajXpH908Yg', 'SL8mJQ39zjw', 'B6HGjKSt5PM'] },
     { id: 'tomb', name: 'The Empty Tomb', at: later(4, .6), to: later(5, 0), verse: ['He is not here, for he has risen, as he said. Come, see the place where he lay.', 'Matthew 28:6', later(4, .63), later(4, .82)],
       places: { stone: ['The stone rolled away', 'jesus-history'], linens: ['The folded linen', 'resurrection-body'], women: ['The women at dawn', 'resurrection-evidence'], road: ['The road', 'emmaus-road'], garden: ['The garden', 'believer-death'] },
-      more: ['thomas'] },
+      more: ['thomas'],
+      sermons: ['rN4ejWNciWo', 'p-4Ials6gKA', '3clg7nsp7Os'] },
     { id: 'city', name: 'The New Jerusalem', at: later(5, .52), to: later(6, 1), verse: ['And the city has no need of sun or moon to shine on it, for the glory of God gives it light, and its lamp is the Lamb.', 'Revelation 21:23', later(5, .62), later(5, .87)],
       places: { tree: ['The tree of life', 'new-creation'], fruit: ['The fruit in its season', 'millennium'], light: ['The light of the city', 'second-coming'], gates: ['The open gates', 'final-judgment'], walls: ['The city', 'reading-revelation'], people: ['The people walking in', 'waiting-well'] },
-      more: ['day-hour', 'rapture', 'hell'] }
+      more: ['day-hour', 'rapture', 'hell'],
+      sermons: ['ra1jWSWzQPc', 'f7witCMZ-O0'] }
   ];
   const deepPlaces = new Set(['creation', 'eden']); // later scenes name their places scene-place, as acts.js does
   const PLACE = Object.assign({}, ...SCENES.map(x => Object.fromEntries(Object.entries(x.places).map(([k, [name, q]]) => [deepPlaces.has(x.id) ? k : x.id + '-' + k, { name, q, scene: x }]))));
@@ -163,7 +171,8 @@
 
   /* A small panel over the scene: the short answer, and the way to the full study. */
   function PlacePanel({ open, close, show }) {
-    const ref = useRef(null), q = open.place && byId.get(PLACE[open.place].q);
+    const ref = useRef(null), talk = useRef(null), q = open.place && byId.get(PLACE[open.place].q);
+    const talks = open.scene ? open.scene.sermons.map(id => sermons.find(s => s.videoId === id)).filter(Boolean) : [];
     useEffect(() => { const el = ref.current; el.showModal(); return () => el.close(); }, []);
     useEffect(() => { ref.current.scrollTop = 0; }, [open]);
     const study = id => { close(); emit('openCard', id); };
@@ -175,8 +184,11 @@
           <p className="short" dangerouslySetInnerHTML=${{ __html: q.short }}></p>
           <blockquote>“${q.verses[0].t}”<cite>${q.verses[0].r}</cite></blockquote>
           <div className="place-go"><button className="btn gold" onClick=${() => study(q.id)}>Read the full study</button><button className="btn" onClick=${() => show({ scene: PLACE[open.place].scene })}>more</button></div>`
-        : html`<span className="kicker">${open.scene.name}</span><h2 id="place-title">Questions from this scene</h2>
-          <div className="place-list">${[...Object.values(open.scene.places).map(p => p[1]), ...open.scene.more].map(id => html`<button className="qlink" key=${id} onClick=${() => study(id)}>${byId.get(id).q}</button>`)}</div>`}
+        : html`<span className="kicker">${open.scene.name}</span><h2 id="place-title">More from this scene</h2>
+          ${talks.length > 0 && html`<button className="to-talks" onClick=${() => talk.current.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })}>▶ ${talks.length} sermon${talks.length > 1 ? 's' : ''}</button>`}
+          <h3>Questions</h3>
+          <div className="place-list">${[...Object.values(open.scene.places).map(p => p[1]), ...open.scene.more].map(id => html`<button className="qlink" key=${id} onClick=${() => study(id)}>${byId.get(id).q}</button>`)}</div>
+          ${talks.length > 0 && html`<h3 ref=${talk}>Sermons</h3>${talks.map(s => html`<${Sermon} key=${s.videoId} s=${s}/>`)}`}`}
       </div></dialog>`;
   }
 
@@ -224,7 +236,7 @@
       ['journey/acts.js', 'vendor/three.min.js'].forEach(p => { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = asset(p); document.head.append(l); }); // fetched side by side, not one after another
       import(asset('journey/world.js')).then(m => {
         if (dead || !stage.current) return;
-        try { w = world.current = m.createWorld(cv.current, { quality: small ? 'low' : 'high', onFrame, onFail: e => { console.warn(e); if (!dead) fail(last); }, paused: () => !!document.querySelector('dialog.reader[open],dialog.bible[open]') }); } catch (e) { console.warn(e); fail(); return; }
+        try { w = world.current = m.createWorld(cv.current, { quality: small ? 'low' : 'high', onFrame, onFail: e => { console.warn(e); if (!dead) fail(last); }, paused: () => !!document.querySelector('dialog.reader[open],dialog.bible[open],dialog.place iframe') }); } catch (e) { console.warn(e); fail(); return; }
         const listen = (t, n, f, o) => { t.addEventListener(n, f, o); tidy.push(() => t.removeEventListener(n, f, o)); };
         const move = () => { const s = progress(); w.scroll(s); w.light(s > .0015); };
         const s0 = progress(); w.scroll(s0, true); w.light(s0 > .0015, s0 > .03);
@@ -234,9 +246,10 @@
         listen(window, 'touchstart', touch, { passive: true }); listen(window, 'touchmove', touch, { passive: true }); listen(window, 'touchend', lift, { passive: true });
         listen(cv.current, 'webglcontextlost', e => { e.preventDefault(); if (!dead) fail(); });
         const size = new ResizeObserver(() => { W = stage.current.clientWidth; w.resize(); }); size.observe(cv.current); tidy.push(() => size.disconnect());
-        let seen = true; const go = () => seen && !document.hidden ? w.start() : w.stop();
-        const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); sound.current && sound.current.mute(!seen); }); io.observe(stage.current); tidy.push(() => io.disconnect());
-        listen(document, 'visibilitychange', () => { go(); sound.current && sound.current.mute(document.hidden || !seen); });
+        let seen = true, talking = false; const hush = () => sound.current && sound.current.mute(document.hidden || !seen || talking), go = () => seen && !document.hidden ? w.start() : w.stop();
+        const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); hush(); }); io.observe(stage.current); tidy.push(() => io.disconnect());
+        listen(document, 'visibilitychange', () => { go(); hush(); });
+        tidy.push(on('talk', v => { talking = v; hush(); })); // a sermon is playing: the journey's own sound steps back
         go(); w.loaded.then(() => { if (!dead) setReady(true); return w.all; }).catch(e => { console.warn(e); if (!dead) fail(); });
       }).catch(e => { console.warn(e); if (!dead) fail(); });
       return () => { dead = true; clearTimeout(jump.current); tidy.forEach(f => f()); w && w.dispose(); world.current = null; sound.current && sound.current.stop(); sound.current = null; };
@@ -780,6 +793,7 @@
       document.addEventListener('securitypolicyviolation',onBlock);
       return ()=>document.removeEventListener('securitypolicyviolation',onBlock);
     },[]);
+    useEffect(()=>{if(playing&&!blocked){emit('talk',true);return ()=>emit('talk',false)}},[playing,blocked]);
     return html`<article className="sermon">
       <span className="kicker">${s.preacher} · ${s.kind||'Sermon'}</span>
       <h4>${s.title}</h4>
