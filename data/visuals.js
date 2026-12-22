@@ -30,21 +30,15 @@ window.STUDY_ART = (() => {
   dore('elisha-bears','041','Elisha watches Elijah ascend in a whirlwind.','Immediately before the encounter near Bethel, Elisha took up Elijah’s mantle and crossed the Jordan (2 Kings 2:11–15).');
   dore('inspired-inerrant','046','Baruch sits with a scroll and writing tools.','Jeremiah dictated the words the Lord had given him, and Baruch wrote them on a scroll (Jeremiah 36:1–4).');
   dore('seventy-weeks','049','Daniel sits in prayer beneath a shaft of light.','The prophecy comes during Daniel’s prayer for Jerusalem after reading Jeremiah’s words about the exile (Daniel 9:1–23).');
-  dore('bethlehem-birth','057','Shepherds gather around the infant Jesus in the manger.','The shepherds found the sign the angel had described, a child lying in a manger (Luke 2:12–16). Luke does not specify the building’s design.');
   dore('boy-temple','061','The young Jesus sits among teachers in the temple.','Luke describes a conversation. Jesus listened, asked questions and astonished His hearers with His answers (Luke 2:46–47).');
   dore('healing-today','062','Jesus reaches toward a sick man among a crowd of people seeking help.','The crowds brought their sick to Jesus from across the region (Matthew 4:23–25). This scene illustrates His earthly ministry.');
-  dore('judge-not','063','A crowd listens to Jesus on a hillside.','The warning about judging others belongs to the Sermon on the Mount, which begins with Jesus teaching His disciples (Matthew 5:1–2, 7:1–5).');
   dore('grace-works','073','A traveler tends to a wounded man beside the road.','The Samaritan’s mercy took time, oil, wine and money. His actions give us a picture of love for a neighbor (Luke 10:33–37).');
   dore('repentance','075','A father embraces his returning son.','The younger son had rehearsed a confession on his way home. His father ran to meet him while he was still far off (Luke 15:17–24).');
   dore('justification','077','Two men pray at different distances in the temple.','Jesus says the tax collector who pleaded for mercy went home justified (Luke 18:9–14).');
   dore('sychar-well','078','Jesus speaks with a Samaritan woman beside a stone well.','The woman noticed that Jesus lacked a vessel for drawing from the deep well. Her observation leads into His promise of living water (John 4:9–15).');
-  dore('lazarus-tears','080','At the tomb, Jesus raises His arm toward Lazarus.','The artist shows the moment after Jesus wept, when He called Lazarus out and told those nearby to free him from his graveclothes (John 11:35–44).');
-  dore('lords-supper','082','Jesus gathers with His disciples around the supper table.','Doré imagines the meal Paul recalls in 1 Corinthians 11:23–26. The arrangement of the table is the artist’s choice.');
   dore('faith-mountains','083','Jesus prays among trees in Gethsemane.','In Gethsemane, Jesus combined bold confidence in His Father’s power with submission to His will (Mark 14:32–36).');
-  dore('why-jesus-died','088','Three crosses stand above a crowd on a darkened hill.','Jesus was crucified between two criminals. Luke records both the mockery and the plea for mercy heard there (Luke 23:32–43).');
   dore('gospels-differ','091','Women approach an angel at the open tomb.','Compare Matthew 28:1–8 with Luke 24:1–10. Doré chooses one moment to illustrate the announcement that Jesus had risen.');
   dore('emmaus-road','092','Three travelers walk toward the evening light.','Before the two disciples recognized their companion, He opened the Scriptures to them on the road (Luke 24:25–32).');
-  dore('baptism-holy-spirit','093','The disciples watch Jesus ascend above them.','Just before His ascension Jesus told the disciples to wait for the Father’s promise. Pentecost follows in Acts 2 (Acts 1:4–9).');
   dore('prophecy-today','097','Books burn before a crowd in Ephesus.','An example of rejecting deceptive spiritual practices. At Ephesus, people who had practiced magic publicly destroyed their books (Acts 19:18–20).');
 
   commons('storm','boat','Exposed wooden ribs and planks of a fishing boat recovered from the Sea of Galilee.','This first-century fishing boat shows the open hull of a craft from the disciples’ world. Its owners are unknown (Mark 4:35–41).','Warfieldian','Ancient_Boat_of_Sea_of_Galilee','CC BY-SA 4.0');
@@ -54,7 +48,6 @@ window.STUDY_ART = (() => {
   commons('samaria-exile','siege','Carved stone panels depicting the Assyrian siege of Lachish.','A later Assyrian campaign in Judah. These reliefs depict Lachish in 701 BC, giving a comparison for the siege of Samaria about two decades earlier (2 Kings 17:5–6, 18:13–14).','Mike Peel (www.mikepeel.net)','Lachish_Relief,_British_Museum_6','CC BY-SA 4.0');
   commons('simeon','temple','A model of the Jerusalem temple with its gates and courtyards.','The Israel Museum model reconstructs the Second Temple complex later in the first century. Luke places Simeon’s meeting with Jesus in the temple without naming a particular court (Luke 2:27).','Ariely','Second_Temple','CC BY 3.0');
   commons('david-capital','city','A scale model showing the ridge south of the temple platform.','Follow the narrow ridge toward the foreground to locate the City of David. The buildings in this Jerusalem model represent the much later Second Temple period (2 Samuel 5:6–9).','Ariely','City_of_David','CC BY 3.0');
-  commons('jesus-baptism','baptism','John baptizes Jesus beneath a dove over the river.','Almeida Júnior depicts the Spirit descending like a dove as Jesus comes up from the water (Matthew 3:16–17).','José Ferraz de Almeida Júnior','El_bautismo_de_Jesús,_por_José_Ferraz_de_Almeida_Júnior');
   commons('jordan-stones','river','Aerial view of the Jordan winding across its floodplain.','A 1938 aerial photograph shows the river’s winding channel. Joshua describes a crossing at flood stage without identifying the precise point on this photograph (Joshua 3:15–17).','W. Robert Moore','The_Jordan_River_loops,_aerial_view_1938');
   commons('roof-healing','roof','A man on a stretcher is lowered through an opening above a crowd.','Rode’s engraving draws the eye upward to the opening the four friends made when the crowd blocked the door (Mark 2:1–4).','Bernhard Rode, 1780','Christus_heilet_einen_Gichtbrüchigen');
   commons('roof-healing','capernaum','Dark stone foundations of closely spaced buildings at Capernaum.','The ruins give a sense of the close quarters in Capernaum. Mark does not identify a surviving building as the house in this account.','David Shankbone','Capernaum_ruins_by_David_Shankbone','CC BY-SA 3.0');
@@ -62,7 +55,6 @@ window.STUDY_ART = (() => {
   commons('job-suffering','job','Job sits on the ground as his companions gather around him.','Job’s friends sat with him for seven days in silence before they began arguing over the cause of his suffering (Job 2:11–13).','Ilya Repin','Job_and_his_friends');
   commons('wilderness-test','desert','Jesus sits alone amid stones under a pale sky.','The bare ground brings the first temptation into focus. After forty days of fasting, Jesus was challenged to make bread from stones (Matthew 4:1–4).','Ivan Kramskoi','Christ_in_the_Wilderness_-_Ivan_Kramskoy_-_Google_Cultural_Institute');
   commons('rich-ruler','rich','Jesus gestures toward people in need as the young man looks down.','Hofmann places the poor within sight of the young man. The command to sell his possessions included giving to people like these (Mark 10:21–22).','Heinrich Hofmann','Hoffman-ChristAndTheRichYoungRuler');
-  commons('new-birth','nicodemus','Jesus and Nicodemus sit across from one another in the evening light.','John tells us that Nicodemus came by night. Tanner imagines the setting of their conversation about the new birth (John 3:1–8).','Henry Ossawa Tanner','Henry_Ossawa_Tanner_-_Jesus_and_nicodemus');
   commons('samuel-call','samuel','Hannah presents her young son Samuel to Eli.','Before Samuel heard the Lord call him, Hannah brought him to Shiloh to fulfill her vow (1 Samuel 1:24–28).','Gerbrand van den Eeckhout','Gerbrand_van_den_Eeckhout_-_Anna_toont_haar_zoon_Samuël_aan_de_priester_Eli');
   commons('footwashing','washing','Jesus kneels beside Peter on the right as the other disciples prepare for washing.','Look to the far right of Tintoretto’s painting. The One the disciples call Lord has left the table and taken a servant’s place (John 13:3–15). The architecture reflects the painter’s own world.','Tintoretto','El_Lavatorio_(Tintoretto)');
 
@@ -200,7 +192,8 @@ window.STUDY_ART = (() => {
   ink('lamp-path','A person walks a dark, winding path with a small lamp lighting the next few steps.',{
     'walk-spirit':'A lamp carried low shows only the next few steps. Paul describes life in the Spirit as a walk, taken one step at a time (Galatians 5:16, 25).',
     'spirit-guidance':'Psalm 119:105 calls God’s word a lamp for the feet and a light for the path. The Spirit leads by the Scriptures He inspired.',
-    'blind-faith':'The road ahead is dark, but the traveler isn’t walking blind. Faith goes further than we can see, and it has light to go by (Hebrews 11:1).'});
+    'blind-faith':'The road ahead is dark, but the traveler isn’t walking blind. Faith goes further than we can see, and it has light to go by (Hebrews 11:1).',
+    'new-birth':'Nicodemus came to Jesus by night (John 3:2). Jesus told him that whoever does what is true comes to the light (John 3:21).'});
   ink('eastern-sky','Dark clouds part above low hills, and golden light pours through.',{
     'second-coming':'Jesus compared His coming to lightning that flashes from east to west. No one will miss it (Matthew 24:27, Revelation 1:7).',
     'day-hour':'The sky could open on any day. Jesus said that only the Father knows when, so He tells us to be ready (Matthew 24:36, 44).'});
@@ -218,7 +211,8 @@ window.STUDY_ART = (() => {
   ink('hillside','Twelve people sit together on a grassy hillside, facing the light at the top of the hill.',{
     'poor-spirit':'The people on the hill have come only to listen. Jesus began His sermon on the mountain by blessing the poor in spirit (Matthew 5:1–3).',
     'twelve-number':'Twelve listeners on a hillside. Jesus chose the Twelve after a night of prayer on a mountain (Luke 6:12–13).',
-    'good-teacher':'When Jesus finished teaching on the mountain, the crowds were astonished, because He taught as one who had authority (Matthew 7:28–29).'});
+    'good-teacher':'When Jesus finished teaching on the mountain, the crowds were astonished, because He taught as one who had authority (Matthew 7:28–29).',
+    'judge-not':'The warning about judging others comes from the Sermon on the Mount, where Jesus taught His disciples on a mountainside (Matthew 5:1–2, 7:1–5).'});
   ink('samaritan','A man walks beside a donkey on a rocky road, holding up the wounded traveler riding on it.',{
     'good-samaritan':'The Samaritan put the wounded man on his own animal and brought him to an inn (Luke 10:34).',
     'enemy-love':'Jews and Samaritans were not on friendly terms (John 4:9). The Samaritan in Jesus’ story cared for the wounded man anyway (Luke 10:33–35).',
@@ -299,7 +293,8 @@ window.STUDY_ART = (() => {
     'fiery-trial':'Peter told suffering believers to throw every worry on God, because He cares for them (1 Peter 5:7).'});
   ink('manger','A stone manger filled with straw and light stands in the mouth of a dark cave.',{
     'incarnation':'Mary laid her newborn son in a feeding trough (Luke 2:7). John says that the Word, who was God, became flesh (John 1:1, 14).',
-    'genealogy-women':'Tamar, Rahab, Ruth and the wife of Uriah all stand in the family line that leads to Mary and the manger (Matthew 1:3–16).'});
+    'genealogy-women':'Tamar, Rahab, Ruth and the wife of Uriah all stand in the family line that leads to Mary and the manger (Matthew 1:3–16).',
+    'bethlehem-birth':'The shepherds were told to look for a baby lying in a manger. Joseph had come to Bethlehem, David’s town, for the census (Luke 2:4–7, 12).'});
   ink('lamb-river','A white lamb stands on a riverbank in a beam of golden light, with a red flower at its feet.',{
     'john-lamb':'John was baptizing at the river when he saw Jesus coming and called Him the Lamb of God (John 1:28–29).',
     'andrew':'Andrew heard John call Jesus the Lamb of God. He followed Jesus, then went to find his brother Simon (John 1:35–42).'});
@@ -329,7 +324,8 @@ window.STUDY_ART = (() => {
     'church-body':'Every cushion is different, and there is room for each one. Paul says that no member of the body can tell another, “I have no need of you” (1 Corinthians 12:21).',
     'matthew-table':'Levi held a great feast in his house, and tax collectors sat at the table with Jesus (Luke 5:29).',
     'antioch-name':'In Antioch Jews and Gentiles came to share one faith and one table (Acts 11:20–26, Galatians 2:11–12).',
-    'martha-mary':'Martha was busy with much serving while Mary sat and listened to Jesus (Luke 10:39–40).'});
+    'martha-mary':'Martha was busy with much serving while Mary sat and listened to Jesus (Luke 10:39–40).',
+    'lords-supper':'Bread broken at a shared table. Paul reminded Corinth that some were going hungry at the Lord’s Supper, and told them to wait for one another (1 Corinthians 11:20–22, 33).'});
   ink('olive-graft','A young branch is grafted into an ancient olive tree with light glowing in its roots.',{
     'election':'Paul pictures God’s people as an olive tree with branches grafted in. The root holds up the branches (Romans 11:17–18).',
     'israel-prophecy':'Paul compares Gentile believers to wild olive branches grafted into Israel’s tree. He says that God is able to graft the natural branches in again (Romans 11:17–24).'});
@@ -367,10 +363,12 @@ window.STUDY_ART = (() => {
     'lost-gospels':'Old books do turn up. Many of the “lost gospels” were found at Nag Hammadi in Egypt in 1945. Most scholars date Thomas and Judas to the second century.'});
   ink('dove','A white dove comes down with open wings in front of a golden light.',{
     'who-is-holy-spirit':'When Jesus was baptized, the Holy Spirit came down on Him in bodily form like a dove (Luke 3:22).',
-    'sealed-spirit':'The Spirit who came down on Jesus like a dove is given to everyone who believes, as God’s own seal (Ephesians 1:13–14).'});
+    'sealed-spirit':'The Spirit who came down on Jesus like a dove is given to everyone who believes, as God’s own seal (Ephesians 1:13–14).',
+    'jesus-baptism':'As Jesus came up from the water, the Spirit of God came down like a dove and the Father spoke from heaven (Matthew 3:16–17).'});
   ink('pentecost','A group of men and women raise their hands and faces, with a small flame above each head.',{
     'pentecost':'There was a sound like a mighty rushing wind, and what looked like tongues of fire rested on each of them (Acts 2:2–3).',
-    'spirit-convicts':'After the Spirit came at Pentecost, Peter’s hearers were cut to the heart and asked what they should do (Acts 2:37).'});
+    'spirit-convicts':'After the Spirit came at Pentecost, Peter’s hearers were cut to the heart and asked what they should do (Acts 2:37).',
+    'baptism-holy-spirit':'Jesus told His followers to wait in Jerusalem for the Father’s promise. At Pentecost they were all filled with the Holy Spirit (Acts 1:4–5, 2:1–4).'});
   ink('low-flame','A small oil lamp burns very low on a dark ledge, with smoke drifting from its wick.',{
     'grieve-quench':'To quench is to put out a fire. Paul tells us not to do that to the Spirit’s work (1 Thessalonians 5:19).',
     'blasphemy-spirit':'If you’re afraid that your light has gone out, remember that God’s Servant will not put out a smoking wick (Matthew 12:20).',
@@ -404,11 +402,13 @@ window.STUDY_ART = (() => {
   ink('cross','An empty wooden cross stands on a hill as light splits a dark sky.',{
     'only-way':'Jesus said that no one comes to the Father except through Him, and at the cross He opened the way (John 14:6, Hebrews 10:19–20).',
     'forgiveness':'From the cross Jesus prayed for the people who put Him there (Luke 23:34). We forgive because God in Christ forgave us (Ephesians 4:32).',
-    'survived-cross':'The soldiers saw that Jesus was already dead, and one of them pierced His side with a spear (John 19:33–34).'});
+    'survived-cross':'The soldiers saw that Jesus was already dead, and one of them pierced His side with a spear (John 19:33–34).',
+    'why-jesus-died':'Jesus said that He came to give His life as a ransom for many (Mark 10:45). The cross stands empty because He rose again (1 Corinthians 15:3–4).'});
   ink('tomb','A round stone is rolled away from a tomb in a garden, and linen cloths lie inside.',{
     'resurrection-body':'The tomb was empty because Jesus’ own body was raised. He is the firstfruits of all who will be raised (1 Corinthians 15:20).',
     'resurrection-evidence':'Women found the stone rolled away on the first day of the week (Luke 24:1–3). Jesus’ followers preached an empty tomb in the city where He was buried.',
-    'stolen-body':'The linen cloths were still there, and the face cloth was folded up by itself (John 20:6–7). Thieves would hardly have stopped to do that.'});
+    'stolen-body':'The linen cloths were still there, and the face cloth was folded up by itself (John 20:6–7). Thieves would hardly have stopped to do that.',
+    'lazarus-tears':'Lazarus was buried in a cave with a stone across it. Jesus wept with those who mourned, then had the stone moved and called him out alive (John 11:35–44).'});
   ink('city','A golden city with open gates shines behind a river lined with fruit trees.',{
     'new-creation':'John saw the holy city, with the river of the water of life and the tree of life on each side of it (Revelation 21:2, 22:1–2).',
     'reading-revelation':'Revelation is full of symbols, and it ends with a clear hope: God lives with His people, and there is no more death (Revelation 21:3–4).'});
