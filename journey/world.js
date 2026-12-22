@@ -56,18 +56,23 @@ function along(s, k, part) { // smooth curve through uneven keys, kept inside on
 
 const COMMON = /* glsl */`
 precision highp float;
+#ifdef SOFT
+const int FINE=3,ROUGH=2;const float FULL=1.1,FULLER=1.28;
+#else
+const int FINE=5,ROUGH=3;const float FULL=1.,FULLER=1.1;
+#endif
 uniform float uTime,uPeak,uGrow,uGold,uCur,uGen,uStars;uniform vec2 uRes,uHand;uniform vec3 uCam;
 const vec3 PAPER=vec3(.988,.937,.867),INK=vec3(.085,.075,.07);
 float h21(vec2 p){p=fract(p*vec2(234.34,435.345));p+=dot(p,p+34.23);return fract(p.x*p.y);}
 vec2 h22(vec2 p){return vec2(h21(p),h21(p+17.71));}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=mat2(.8,-.6,.6,.8)*p*2.03+vec2(11.3,7.7);a*=.5;}return s;}
-float fbm3(vec2 p){float s=0.,a=.5;for(int i=0;i<3;i++){s+=a*vn(p);p=mat2(.8,-.6,.6,.8)*p*2.03+vec2(11.3,7.7);a*=.5;}return s*1.1;}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<FINE;i++){s+=a*vn(p);p=mat2(.8,-.6,.6,.8)*p*2.03+vec2(11.3,7.7);a*=.5;}return s*FULL;}
+float fbm3(vec2 p){float s=0.,a=.5;for(int i=0;i<ROUGH;i++){s+=a*vn(p);p=mat2(.8,-.6,.6,.8)*p*2.03+vec2(11.3,7.7);a*=.5;}return s*FULLER;}
 vec3 leaf(float v){return mix(mix(vec3(.55,.33,.07),vec3(.90,.65,.20),smoothstep(0.,.5,v)),vec3(1.,.92,.62),smoothstep(.5,1.,v));} // gold leaf, dark to bright
 // Let there be light: q is a place in the Creation painting. Its gold breaks out from the horizon first, and then the ink greys.
 vec3 dawn(vec3 c,vec2 q){vec2 e=(q-vec2(830.,487.))*vec2(1.,1.3)/1000.;float r=length(e),n=fbm3(q*.011+3.),front=uGen*1.75-.13;
   float au=max(smoothstep(.12,.30,c.r-c.b),smoothstep(.72,.9,c.r)*smoothstep(.35,.15,r)),lit=smoothstep(0.,.34,front-r-n*.34),lead=smoothstep(0.,.14,front*1.3-r-n*.22);
-  vec3 dark=vec3(.019,.017,.016)+c*c*.03;float tw=fbm3(q*vec2(.03,.06)+vec2(uTime*.35,-uTime*.2));
+  vec3 dark=vec3(.019,.017,.016)+c*c*.03;float tw=au>0.?fbm3(q*vec2(.03,.06)+vec2(uTime*.35,-uTime*.2)):0.;
   vec3 g=c*mix(.80+tw*.45,1.,smoothstep(.62,.9,c.g));float wave=exp(-pow((front*1.3-r-n*.2-.06)*7.,2.))*(1.-smoothstep(.75,1.,uGen));
   vec3 o=mix(mix(dark,c,lit),mix(dark,g,lead),au);o+=vec3(1.,.72,.3)*wave*(.07+.6*au)*smoothstep(-.02,.1,front);
   o+=vec3(1.,.8,.42)*(exp(-r*230.)*.9)*smoothstep(.1,0.,uGen)*(.7+.3*sin(uTime*1.3));
@@ -92,12 +97,13 @@ const PLACES = {
 };
 
 export function createWorld(cv, opts = {}) {
-  const low = opts.quality === 'low';
+  const soft = opts.quality === 'soft', low = soft || opts.quality === 'low'; // soft: no graphics card, the processor does the drawing
+  const defines = soft ? { SOFT: 1 } : {}; // and with fewer layers of grain
   const renderer = new WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false, depth: false, preserveDrawingBuffer: !!opts.keep });
   renderer.outputColorSpace = LinearSRGBColorSpace; renderer.toneMapping = NoToneMapping; renderer.autoClear = false; renderer.setClearColor(0, 1);
   const deep = new Scene(), paper = new Scene(), gate = new Scene(), gold = new Scene(), cam = new PerspectiveCamera(50, 1, .5, 4000), num = (v = 0) => ({ value: v }), v2 = () => ({ value: new Vector2() }), v3 = () => ({ value: new Vector3() });
   const U = { uTime: num(), uPeak: num(), uGrow: num(), uGold: num(), uGen: num(), uStars: num(), uCur: num(), uRes: v2(), uHand: v2(), uCam: v3() }, A = { uX: v3(), uY: v3(), uZ: v3() }; // A: the directions seen at the middle and edges of the screen
-  const mat = (vs, fs, u = {}, o = {}) => new ShaderMaterial({ vertexShader: COMMON + vs, fragmentShader: COMMON + fs, uniforms: { ...U, ...u }, transparent: true, depthTest: false, depthWrite: false, side: DoubleSide, ...o });
+  const mat = (vs, fs, u = {}, o = {}) => new ShaderMaterial({ vertexShader: COMMON + vs, fragmentShader: COMMON + fs, defines, uniforms: { ...U, ...u }, transparent: true, depthTest: false, depthWrite: false, side: DoubleSide, ...o });
   const put = (scene, m, order) => { m.frustumCulled = false; m.renderOrder = order; scene.add(m); return m; };
 
   /* the painted layers */
@@ -120,7 +126,7 @@ export function createWorld(cv, opts = {}) {
       uniform sampler2D t;uniform vec4 uBox;uniform vec2 uSoft;uniform float uKind,uRise,uD,uInk,uA;varying vec2 v;varying float vW;varying vec3 vP;
       void main(){vec2 q=v;if(uKind>.5&&uKind<2.5)q+=(vec2(vn(v*9.+uTime*.35),vn(v*9.+4.-uTime*.3))-.5)*.0032*smoothstep(.2,.6,v.y);
         if(uKind>4.5){
-          if(uKind<5.5){q=vec2(1.-abs(1.-mod(v.x,2.)),max(v.y,.03));vec4 c=texture2D(t,q);vec2 w=vec2(mix(uBox.x,uBox.z,q.x),mix(uBox.w,uBox.y,v.y));c.rgb=mix(c.rgb,vec3(.105,.097,.09)*(.7+.5*vn(v*vec2(46.,9.))),smoothstep(.2,-.12,v.y));
+          if(uKind<5.5){q=vec2(1.-abs(1.-mod(v.x,2.)),max(v.y,.03));vec4 c=texture2D(t,q);if(c.a<.004)discard;vec2 w=vec2(mix(uBox.x,uBox.z,q.x),mix(uBox.w,uBox.y,v.y));c.rgb=mix(c.rgb,vec3(.105,.097,.09)*(.7+.5*vn(v*vec2(46.,9.))),smoothstep(.2,-.12,v.y));
             gl_FragColor=vec4(dawn(c.rgb,w),c.a*smoothstep(1.5,5.,vW));return;} // waves
           float fx=step(.012,abs(v.x-.505))*smoothstep(.0,.05,abs(v.x-.505)-.05);q+=vec2(vn(v*vec2(5.,7.)-vec2(0.,uTime*.9))-.5,vn(v*vec2(6.,5.)+vec2(3.,-uTime*1.1))-.5)*vec2(.035,.03)*fx*smoothstep(.15,.3,v.y);
           vec4 c=texture2D(t,q);float f=pow(vn(v*vec2(38.,80.)+vec2(uTime*.4,-uTime*1.5)),3.);c.rgb+=vec3(1.,.82,.4)*f*.55;vec2 h=(v-vec2(.505,.52))*vec2(1.,1.25);float glow=exp(-dot(h,h)*13.)*.34*(.85+.15*sin(uTime*1.7))*smoothstep(.5,.3,abs(v.x-.5))*smoothstep(.5,.36,abs(v.y-.5));
@@ -159,17 +165,17 @@ export function createWorld(cv, opts = {}) {
   /* the sky over the deep: the painted storm, with the stars and the moon behind it */
   put(deep, new Mesh(new PlaneGeometry(2, 2), mat(`varying vec2 vP;void main(){vP=position.xy;gl_Position=vec4(position.xy,0.,1.);}`, `
     uniform sampler2D t;uniform vec3 uX,uY,uZ,uMoon,uSeven;varying vec2 vP;
-    float splat(vec2 q,float den,float seed){vec2 i=floor(q),f=fract(q)-.5;vec2 o=(h22(i+seed)-.5)*.7;float h=h21(i+seed*3.),z=mix(.018,.085,pow(h21(i+seed+9.),6.));return step(1.-den,h)*smoothstep(z,z*.55,length(f-o)*(1.+.5*(vn(q*24.)-.5)));}
+    float splat(vec2 q,float den,float seed){vec2 i=floor(q),f=fract(q)-.5;vec2 o=(h22(i+seed)-.5)*.7;float h=h21(i+seed*3.);if(h<1.-den)return 0.;float z=mix(.018,.085,pow(h21(i+seed+9.),6.)),l=length(f-o);if(l*.75>z)return 0.;return smoothstep(z,z*.55,l*(1.+.5*(vn(q*24.)-.5)));}
     void main(){vec3 d=normalize(uZ+uX*vP.x+uY*vP.y);vec2 a=vec2(d.x,d.y)/-d.z,q=vec2(836.,487.)+vec2(a.x,-a.y)*1009.;float high=smoothstep(90.,-170.,q.y);
       vec2 w=q+(vec2(fbm3(q*.0042+vec2(uTime*.018,0.)),fbm3(q*.0042+vec2(7.,uTime*.015)))-.45)*vec2(60.,30.)*smoothstep(487.,300.,q.y);w.x+=(uCam.x)*3.*(1.-w.y/487.);
       float over=max(-w.y,0.);w.y=w.y<0.?over*.45:w.y;w.x+=over*.9;vec2 uv=vec2(1.-abs(1.-mod(w.x/1672.,2.)),1.-w.y/487.);vec3 c=texture2D(t,uv).rgb;c*=mix(1.,.42,high);c=dawn(c,q);
-      float open=uStars*smoothstep(.26,.07,dot(c,vec3(.33)))*smoothstep(.10,.24,a.y)*(.35+.65*smoothstep(.34,.6,fbm3(a*4.2+1.)+high*.3));
+      if(uStars>0.){float open=uStars*smoothstep(.26,.07,dot(c,vec3(.33)))*smoothstep(.10,.24,a.y)*(.35+.65*smoothstep(.34,.6,fbm3(a*4.2+1.)+high*.3));
       float s=splat(a*17.,.5,1.)*.6+splat(a*9.,.42,4.)+splat(a*38.,.4,7.)*.38;s*=.72+.28*sin(uTime*(1.+h21(floor(a*17.))*2.)+h21(floor(a*9.))*40.);s*=open;
       vec2 e=a-uSeven.xy/-uSeven.z;c*=1.-.45*uStars*exp(-dot(e,e)*160.);
-      for(int i=0;i<7;i++){float k=float(i);vec2 o=vec2(k<1.?0.:k<2.?.030:k<3.?-.026:k<4.?.012:k<5.?-.038:k<6.?-.010:.046,k<1.?0.:k<2.?.012:k<3.?.018:k<4.?-.022:k<5.?-.008:k<6.?.034:-.016);float l=length(e-o);s+=(smoothstep(.0056,.003,l*(1.+.3*vn(a*300.)))*1.1+exp(-l*200.)*.4)*uStars;}
+      if(dot(e,e)<.02)for(int i=0;i<7;i++){float k=float(i);vec2 o=vec2(k<1.?0.:k<2.?.030:k<3.?-.026:k<4.?.012:k<5.?-.038:k<6.?-.010:.046,k<1.?0.:k<2.?.012:k<3.?.018:k<4.?-.022:k<5.?-.008:k<6.?.034:-.016);float l=length(e-o);s+=(smoothstep(.0056,.003,l*(1.+.3*vn(a*300.)))*1.1+exp(-l*200.)*.4)*uStars;}
       c+=vec3(.98,.93,.85)*s;
-      vec2 m=(a-uMoon.xy/-uMoon.z)/.056;float l=length(m)+(vn(m*3.)-.5)*.03;vec3 mo=PAPER*(1.-.34*smoothstep(.42,.72,fbm(m*1.5+2.))-.42*smoothstep(-.1,1.2,dot(m,vec2(.72,-.5))));
-      c+=vec3(.20,.185,.17)*exp(-max(l-1.,0.)*1.2)*(.5+fbm3(m*1.1))*uStars*smoothstep(7.,1.,l);c=mix(c,mo,smoothstep(1.,.95,l)*uStars);
+      vec2 m=(a-uMoon.xy/-uMoon.z)/.056;float l=length(m)+(vn(m*3.)-.5)*.03;vec3 mo=l>1.?PAPER:PAPER*(1.-.34*smoothstep(.42,.72,fbm(m*1.5+2.))-.42*smoothstep(-.1,1.2,dot(m,vec2(.72,-.5))));
+      if(l<7.)c+=vec3(.20,.185,.17)*exp(-max(l-1.,0.)*1.2)*(.5+fbm3(m*1.1))*uStars*smoothstep(7.,1.,l);c=mix(c,mo,smoothstep(1.,.95,l)*uStars);}
       gl_FragColor=vec4(c,1.);}`, { t: { value: picture('sky') }, ...A, uMoon: v3(), uSeven: v3() }, { transparent: false })), -9000);
   const sky = deep.children[deep.children.length - 1].material.uniforms;
 
@@ -218,7 +224,7 @@ export function createWorld(cv, opts = {}) {
 
   /* ---------- the ink: it draws back from the deep to bare paper, and floods in again when Eden is lost ---------- */
   const flat = new OrthographicCamera(-1, 1, 1, -1, 0, 1), post = new Scene(), sheet = () => new WebGLRenderTarget(4, 4, { minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false, generateMipmaps: false }), day = sheet(), dark = sheet();
-  const film = new ShaderMaterial({ depthTest: false, depthWrite: false, blending: NoBlending, uniforms: { ...U, t: { value: day.texture }, n: { value: dark.texture }, uDry: num(), uDusk: num(), uVeil: num(), uFocus: v2(), uCover: v3(), uPoint: v2(), uSea: { value: null } },
+  const film = new ShaderMaterial({ defines, depthTest: false, depthWrite: false, blending: NoBlending, uniforms: { ...U, t: { value: day.texture }, n: { value: dark.texture }, uDry: num(), uDusk: num(), uVeil: num(), uFocus: v2(), uCover: v3(), uPoint: v2(), uSea: { value: null } },
     vertexShader: `varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
     fragmentShader: COMMON + `varying vec2 v;uniform sampler2D t,n;uniform vec2 uFocus;uniform float uDry,uDusk,uVeil;uniform vec3 uCover;uniform vec2 uPoint;uniform sampler2D uSea;
     /* What covers the picture between scenes. uCover: how much, which kind, and whether it is opening. b > 0 is covered. */
@@ -255,7 +261,7 @@ export function createWorld(cv, opts = {}) {
   /* ---------- running it ---------- */
   let W = 0, H = 0, dpr = 1, scale = 1, tall = false, ready = false, whole = false, half = 0;
   function resize() {
-    W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; dpr = Math.min(devicePixelRatio || 1, opts.maxRatio || (low ? 1.5 : 1.75), opts.maxRatio || Math.sqrt((low ? 1.2e6 : 2.3e6) / (W * H))) * scale; /* the paintings hold no more detail than this */ tall = W < H;
+    W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; dpr = Math.min(devicePixelRatio || 1, opts.maxRatio || (low ? 1.5 : 1.75), opts.maxRatio || Math.sqrt((soft ? 5e5 : low ? 1.2e6 : 2.3e6) / (W * H))) * scale; /* the paintings hold no more detail than this */ tall = W < H;
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); const w = Math.max(2, W * dpr | 0), h = Math.max(2, H * dpr | 0); day.setSize(w, h); dark.setSize(w, h); U.uRes.value.set(w, h);
     cam.aspect = W / H; cam.fov = tall ? 58 : W / H < 1.5 ? 54 : Math.min(50, 2 * Math.atan(.829 * H / W) * 180 / Math.PI); /* never wider than the paintings */ cam.updateProjectionMatrix(); half = Math.tan(cam.fov * Math.PI / 360);
     PLACES.stars.dir = tall ? TALL_PLEIADES : PLEIADES; PLACES.moon.dir = tall ? TALL_MOON : MOON; sky.uSeven.value.set(...PLACES.stars.dir).normalize(); sky.uMoon.value.set(...PLACES.moon.dir).normalize();
@@ -315,18 +321,18 @@ export function createWorld(cv, opts = {}) {
   }
   const onPaper = () => S.s < 1 ? S.s > .355 && S.s < .965 : !!act && act.act.paper(act.u);
   let id = 0, last = 0, going = false, slow = 0, count = 0;
-  let before = 0, limit = 24;
+  let before = 0, limit = soft ? 42 : 24;
   function pace() { // keep it smooth on slower machines: draw fewer dots, but only where that helps
     if (before && slow > before * .93) { scale /= .7; limit = slow * 1.3; before = 0; } // half the dots and no faster: the browser itself is holding the pace (battery saving, a 30 Hz screen), so stay sharp
-    else if (slow > limit && scale > .5) { before = slow; scale *= .7; }
-    else { before = 0; return; }
+    else if (slow > limit && scale > (soft ? .75 : .5)) { before = slow; scale *= .7; }
+    else { before = 0; if (soft && slow > 130 && opts.onSlow) opts.onSlow(); return; }
     count = slow = 0; resize();
   }
   function tick(now) {
-    if (!going) return; id = requestAnimationFrame(tick); const ms = now - last; last = now; if (opts.paused && opts.paused()) return; const dt = Math.min(.05, ms / 1000); S.t += dt;
+    if (!going) return; id = requestAnimationFrame(tick); const ms = now - last; last = now; if (opts.paused && opts.paused()) return; const dt = Math.min(soft ? .1 : .05, ms / 1000); S.t += dt;
     S.s += ((ready ? whole || S.s > .28 ? S.goal : Math.min(S.goal, .27) : 0) - S.s) * (1 - Math.exp(-dt * 9)); S.gen += clamp((ready ? S.genGoal : 0) - S.gen, -dt * .8, dt * (S.s > .12 ? 1.2 : .4)); S.mx += (S.tx - S.mx) * (1 - Math.exp(-dt * 5)); S.my += (S.ty - S.my) * (1 - Math.exp(-dt * 5)); S.curNow += (S.cur - S.curNow) * (1 - Math.exp(-dt * 4));
     const marks = pose(); opts.onFrame && opts.onFrame(marks, S.s, S.gen, onPaper()); if (!ready || !whole && S.s > .28 && S.s < 1) return; draw();
-    if (ms < 200) { slow = mix(slow || ms, ms, .04); if (++count > 70) pace(); }
+    if (ms < (soft ? 600 : 200)) { slow = mix(slow || ms, ms, .04); if (++count > 70) pace(); }
   }
   resize();
   /* first the dark waters, so that the journey can begin; then the garden and the way out of it */

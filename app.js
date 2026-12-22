@@ -162,7 +162,7 @@
   ];
   const PALE = new Set(['land', 'river', 'garden', 'tree', 'exile', 'temple', 'tomb', 'city']); // dark letters on these
   const asset = p => new URL(p, document.baseURI).href;
-  let canPlay = false, noCard = false; // noCard: the browser draws 3D without a graphics card, which is too slow to enjoy
+  let canPlay = false, noCard = false; // noCard: the browser draws 3D without a graphics card, so the world is drawn smaller
   try {
     const gl = document.createElement('canvas').getContext('webgl2'), info = gl && gl.getExtension('WEBGL_debug_renderer_info');
     canPlay = !!gl; noCard = !!info && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)); gl && gl.getExtension('WEBGL_lose_context')?.loseContext();
@@ -198,7 +198,7 @@
   const skip = () => scrollToEl(document.getElementById('questions'), -10);
 
   function StillJourney({ show, play }) {
-    return html`<div className="stills">
+    return html`<div className=${'stills' + (play || reduce ? '' : ' drift')}>
       <div className="still dark"><h1>In the beginning</h1></div>
       ${STILLS.map(([pic, sid, wide, tall], i) => { const sc = SCENES.find(x => x.id === sid), first = STILLS.findIndex(x => x[1] === sid) === i; return html`<section className=${'still s-' + sid + (PALE.has(pic) ? ' paper' : '') + (deepPlaces.has(sid) ? '' : ' tale')} key=${pic} id=${first ? 'still-' + sid : null} aria-label=${sc.name}>
         ${[['w', wide], ['t', tall]].map(([k, dots]) => html`<div className=${'frame ' + k} key=${k}><img src=${asset('journey/stills/' + pic + '-' + k + '.webp')} loading=${i ? 'lazy' : 'eager'} decoding="async" alt=""/>
@@ -212,7 +212,7 @@
     </div>`;
   }
 
-  function LiveJourney({ show, fail, still }) {
+  function LiveJourney({ show, fail, slow, still }) {
     const sec = useRef(null), cv = useRef(null), stage = useRef(null), spots = useRef({}), world = useRef(null), sound = useRef(null), jump = useRef(0);
     const [scene, setScene] = useState('creation'), [ready, setReady] = useState(false), [noisy, setNoisy] = useState(false);
     const progress = () => { const el = sec.current; if (!el) return 0; const r = el.getBoundingClientRect(); return END * Math.min(1, Math.max(0, -r.top / (r.height - stage.current.clientHeight))); };
@@ -236,7 +236,7 @@
       ['journey/acts.js', 'vendor/three.min.js'].forEach(p => { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = asset(p); document.head.append(l); }); // fetched side by side, not one after another
       import(asset('journey/world.js')).then(m => {
         if (dead || !stage.current) return;
-        try { w = world.current = m.createWorld(cv.current, { quality: small ? 'low' : 'high', onFrame, onFail: e => { console.warn(e); if (!dead) fail(last); }, paused: () => !!document.querySelector('dialog.reader[open],dialog.bible[open],dialog.place iframe') }); } catch (e) { console.warn(e); fail(); return; }
+        try { w = world.current = m.createWorld(cv.current, { quality: noCard ? 'soft' : small ? 'low' : 'high', onFrame, onSlow: () => { if (!dead && store.get('los.still') !== '0') slow(last); }, onFail: e => { console.warn(e); if (!dead) fail(last); }, paused: () => !!document.querySelector('dialog.reader[open],dialog.bible[open],dialog.place iframe') }); } catch (e) { console.warn(e); fail(); return; }
         const listen = (t, n, f, o) => { t.addEventListener(n, f, o); tidy.push(() => t.removeEventListener(n, f, o)); };
         const move = () => { const s = progress(); w.scroll(s); w.light(s > .0015); };
         const s0 = progress(); w.scroll(s0, true); w.light(s0 > .0015, s0 > .03);
@@ -282,10 +282,11 @@
   }
 
   function Journey() {
-    const [mode, setMode] = useState(() => !canPlay || reduce || store.get('los.still') === '1' || noCard && store.get('los.still') !== '0' ? 'still' : 'live'), [broken, setBroken] = useState(!canPlay), [open, show] = useState(null);
+    const [mode, setMode] = useState(() => !canPlay || reduce || store.get('los.still') === '1' ? 'still' : 'live'), [broken, setBroken] = useState(!canPlay), [open, show] = useState(null);
     const swap = m => { store.set('los.still', m === 'still' ? '1' : '0'); setMode(m); window.lenisI ? window.lenisI.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0); setTimeout(() => ST && ST.refresh(), 200); };
+    const stills = at => { setMode('still'); at && at !== 'creation' && setTimeout(() => { const el = document.getElementById('still-' + at); el && el.scrollIntoView(); }, 60); };
     return html`<header id="top">
-      ${mode === 'live' ? html`<${LiveJourney} show=${show} fail=${at => { setBroken(true); setMode('still'); at && at !== 'creation' && setTimeout(() => { const el = document.getElementById('still-' + at); el && el.scrollIntoView(); }, 60); }} still=${() => swap('still')}/>`
+      ${mode === 'live' ? html`<${LiveJourney} show=${show} fail=${at => { setBroken(true); stills(at); }} slow=${stills} still=${() => swap('still')}/>`
         : html`<${StillJourney} show=${show} play=${broken ? null : () => swap('live')}/>`}
       <${Invitation} still=${mode === 'still'}/>
       ${open && html`<${PlacePanel} open=${open} show=${show} close=${() => show(null)}/>`}
