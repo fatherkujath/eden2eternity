@@ -511,6 +511,8 @@ footer{padding-top:10px}footer .wrap{grid-template-columns:minmax(0,1fr)}
 .tale .frame{position:relative;left:auto;top:auto;transform:none;width:100%}
 .tale::after{display:none}.tale .frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#000,transparent 9%,transparent 78%,#000)}.tale.paper .frame::after{background:linear-gradient(180deg,#fbf0de,transparent 9%,transparent 78%,#fbf0de)}
 .tale .still-text{position:relative;bottom:auto;padding:0 20px 110px;margin-top:-12px}.tale .verse,.tale .verse *{text-shadow:none}.tale .still-qs{max-width:1000px}.tale .spot{z-index:2}
+/* No 3D at all in this browser: the pictures at least come closer as they pass */
+@supports(animation-timeline:view()){.drift .still{overflow:clip}.drift .frame{transform-origin:50% 0;animation:nearer linear both;animation-timeline:view()}}@keyframes nearer{from{scale:1}to{scale:1.14}}
 @media(max-aspect-ratio:4/5){.still .frame.w{display:none}.still .frame.t{display:block}}
 @media(max-width:760px){
 .journey{height:1500vh}
