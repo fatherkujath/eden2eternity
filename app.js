@@ -44,6 +44,9 @@
 
   const scrollToEl = (el, offset = -20, dur) => {
     if (!el) return;
+    // The journey is very tall. Cross it in one step rather than rushing the whole world past.
+    const end = document.getElementById('ask')?.offsetTop || 0, to = window.scrollY + el.getBoundingClientRect().top + offset;
+    if (to > end + 50 && window.scrollY < end - innerHeight) { window.lenisI ? window.lenisI.scrollTo(to, { immediate: true, force: true }) : window.scrollTo({ top: to, behavior: 'instant' }); return; }
     if (window.lenisI) window.lenisI.scrollTo(el, { offset, duration: dur ?? 1.4 });
     else window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+offset,behavior:reduce?'instant':'smooth'});
   };
@@ -133,7 +136,7 @@
     const go = (e, id) => {
       e.preventDefault();
       if (id === 'search') { const input=document.getElementById('q-search'); input.focus({preventScroll:true}); scrollToEl(input,-180,.5); return; }
-      if (id === 'top') { window.lenisI ? window.lenisI.scrollTo(0, { duration: 1.6 }) : scrollTo({ top: 0, behavior: reduce?'instant':'smooth' }); return; }
+      if (id === 'top') { const near = scrollY < innerHeight * 2.5; window.lenisI ? window.lenisI.scrollTo(0, near ? { duration: 1.6 } : { immediate: true, force: true }) : scrollTo({ top: 0, behavior: reduce || !near ? 'instant' : 'smooth' }); return; }
       scrollToEl(document.getElementById(id), id === 'timeline' ? 0 : -10);
     };
     return html`<nav className="dock" aria-label="Sections">
@@ -144,31 +147,161 @@
         <span className="tip">${label}</span></a>`)}</nav>`;
   }
 
-  /* ================= Hero ================= */
-  function Hero() {
-    const prog = useRef(0), inner = useRef(null), sec = useRef(null);
+  /* ================= The journey =================
+     A scroll-driven walk through one 3D world (journey/world.js). Each glowing place opens a question.
+     To add a scene: extend the path in world.js, then add its verse, places and "more" list here. */
+  const SCENES = [
+    { id: 'creation', name: 'Creation', at: .06, from: 0, to: .475, verse: ['And God said, “Let there be light,” and there was light.', 'Genesis 1:3', .03, .2],
+      places: { light: ['The first light', 'trinity'], waters: ['The face of the waters', 'spirit-ot'], stars: ['The stars', 'science-bible'], moon: ['The moon', 'two-creation-accounts'], peak: ['The first mountains', 'firstborn-creation'], shore: ['The quiet shore', 'sabbath'] },
+      more: ['who-is-holy-spirit'] },
+    { id: 'eden', name: 'Eden', at: .505, from: .475, to: 1, verse: ['And the LORD God planted a garden in Eden, in the east, and there he put the man whom he had formed.', 'Genesis 2:8', .485, .56],
+      places: { river: ['The river', 'eden-geography'], lamb: ['The lamb', 'animal-sacrifices'], serpent: ['The serpent', 'who-is-satan'], couple: ['The man and the woman', 'image-god'], tree: ['The tree of life', 'long-lifespans'], exile: ['East of Eden', 'cains-wife'] },
+      more: ['why-jesus-died', 'new-creation'] },
+    ...['The Flood', 'The Exodus', 'The Temple', 'The Cross', 'The Empty Tomb', 'The New Jerusalem'].map(name => ({ id: name, name, soon: true }))
+  ];
+  const BUILT = SCENES.filter(x => !x.soon);
+  const PLACE = Object.assign({}, ...BUILT.map(x => Object.fromEntries(Object.entries(x.places).map(([k, [name, q]]) => [k, { name, q, scene: x }]))));
+  /* The still version: pictures taken from the same world. [picture, scene, places as [id, x%, y%] for wide and tall screens] */
+  const STILLS = [
+    ['light', 'creation', [['light', 50.7, 49.1], ['waters', 39.3, 59.4]], [['light', 51.9, 50.2], ['waters', 22.5, 57.7]]],
+    ['heavens', 'creation', [['stars', 26.2, 21.9], ['moon', 67.7, 29.1]], [['stars', 24.1, 26.5], ['moon', 64.8, 36.5]]],
+    ['land', 'creation', [['peak', 63, 36.7], ['shore', 41.2, 69.9]], [['peak', 83.1, 41.5], ['shore', 27.4, 65.4]]],
+    ['river', 'eden', [['river', 50.4, 61.7]], [['river', 50.9, 59.4]]],
+    ['garden', 'eden', [['lamb', 85.7, 66.9], ['serpent', 26.9, 54.6], ['couple', 39.5, 53.9]], [['lamb', 75.9, 54.9], ['serpent', 13.4, 51.8]]],
+    ['tree', 'eden', [['tree', 50, 36.3]], [['tree', 50, 42.5]]],
+    ['exile', 'eden', [['exile', 46.7, 46.1]], [['exile', 41.7, 48.2]]]
+  ];
+  const asset = p => new URL(p, document.baseURI).href;
+  const canPlay = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+  const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
+  /* A small panel over the scene: the short answer, and the way to the full study. */
+  function PlacePanel({ open, close, show }) {
+    const ref = useRef(null), q = open.place && byId.get(PLACE[open.place].q);
+    useEffect(() => { const el = ref.current; el.showModal(); return () => el.close(); }, []);
+    useEffect(() => { ref.current.scrollTop = 0; }, [open]);
+    const study = id => { close(); emit('openCard', id); };
+    return html`<dialog className="place" ref=${ref} data-lenis-prevent="true" aria-labelledby="place-title" onCancel=${e => { e.preventDefault(); close(); }} onClick=${e => { if (e.target === ref.current) close(); }}>
+      <div className="place-in">
+        <button className="x" onClick=${close} aria-label="Close and return to the journey">×</button>
+        ${q ? html`<span className="kicker">${PLACE[open.place].name}</span>
+          <h2 id="place-title">${q.q}</h2>
+          <p className="short" dangerouslySetInnerHTML=${{ __html: q.short }}></p>
+          <blockquote>“${q.verses[0].t}”<cite>${q.verses[0].r}</cite></blockquote>
+          <div className="place-go"><button className="btn gold" onClick=${() => study(q.id)}>Read the full study</button><button className="btn" onClick=${() => show({ scene: PLACE[open.place].scene })}>more</button></div>`
+        : html`<span className="kicker">${open.scene.name}</span><h2 id="place-title">Questions from this scene</h2>
+          <div className="place-list">${[...Object.values(open.scene.places).map(p => p[1]), ...open.scene.more].map(id => html`<button className="qlink" key=${id} onClick=${() => study(id)}>${byId.get(id).q}</button>`)}</div>`}
+      </div></dialog>`;
+  }
+
+  function SceneMarker({ at, go }) {
+    return html`<nav className="scenes" aria-label="Scenes"><ol>${SCENES.map(x => html`<li key=${x.id}>${x.soon
+      ? html`<span className="soon" title=${x.name + ' is coming next'}><b>${x.name}</b><i></i></span>`
+      : html`<button aria-current=${at === x.id ? 'step' : null} onClick=${() => go(x)}><b>${x.name}</b><i></i></button>`}</li>`)}</ol></nav>`;
+  }
+  const skip = () => scrollToEl(document.getElementById('questions'), -10);
+
+  function StillJourney({ show, play }) {
+    return html`<div className="stills">
+      <div className="still dark"><h1>In the beginning</h1></div>
+      ${STILLS.map(([pic, sid, wide, tall], i) => { const sc = BUILT.find(x => x.id === sid), first = STILLS.findIndex(x => x[1] === sid) === i; return html`<section className="still" key=${pic} id=${first ? 'still-' + sid : null} aria-label=${sc.name}>
+        ${[['w', wide], ['t', tall]].map(([k, dots]) => html`<div className=${'frame ' + k} key=${k}><img src=${asset('journey/stills/' + pic + '-' + k + '.webp')} loading=${i ? 'lazy' : 'eager'} decoding="async" alt=""/>
+          ${dots.map(([id, x, y]) => html`<button key=${id} className=${'spot on ' + id} tabIndex="-1" aria-hidden="true" style=${{ left: x + '%', top: y + '%' }} onClick=${() => show({ place: id })}><i></i></button>`)}</div>`)}
+        <div className="still-text">
+          ${first && html`<div className="verse on"><span className="kicker">${sc.name}</span><p>${sc.verse[0]}</p><cite>${sc.verse[1]} · ESV</cite></div>`}
+          <div className="still-qs">${[...new Set([...wide, ...tall].map(d => d[0]))].map(id => html`<button key=${id} onClick=${() => show({ place: id })}>${byId.get(PLACE[id].q).q}</button>`)}
+          ${STILLS.map(x => x[1]).lastIndexOf(sid) === i && html`<button onClick=${() => show({ scene: sc })}>more</button>`}</div>
+        </div></section>`; })}
+      <div className="j-tools"><button onClick=${skip}>Skip to the study</button>${play && html`<button onClick=${play}>Play the journey</button>`}</div>
+    </div>`;
+  }
+
+  function LiveJourney({ show, open, fail, still }) {
+    const sec = useRef(null), cv = useRef(null), stage = useRef(null), spots = useRef({}), world = useRef(null), sound = useRef(null);
+    const [scene, setScene] = useState('creation'), [ready, setReady] = useState(false), [noisy, setNoisy] = useState(false);
+    const progress = () => { const el = sec.current, r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - stage.current.clientHeight))); };
     useEffect(() => {
-      if (!motion || !ST) return;
-      const st = ST.create({ trigger: sec.current, start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => { prog.current = s.progress; } });
-      const tw = G.to(inner.current, { yPercent: -18, opacity: 0, scale: 0.94, ease: 'none', scrollTrigger: { trigger: sec.current, start: 'top top', end: 'bottom 20%', scrub: true } });
-      G.from(inner.current.querySelectorAll('.fadein'), { opacity: 0, y: 20, duration: 1, stagger: 0.12, delay: 1.3, ease: 'power2.out' });
-      return () => { st.kill(); tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); };
+      let dead = false, w = null, tidy = [], last = '';
+      const small = matchMedia('(pointer: coarse)').matches || innerWidth < 760 || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+      const texts = [...stage.current.querySelectorAll('[data-from]')].map(el => ({ el, a: +el.dataset.from, b: +el.dataset.to })), opening = stage.current.querySelector('.opening');
+      function onFrame(spotsAt, s, gen) {
+        const W = stage.current.clientWidth;
+        for (const id in spotsAt) {
+          const p = spotsAt[id], el = spots.current[id]; if (!el) continue; const on = p.on > .5 && p.x > 12 && p.x < W - 12 && p.y > 60;
+          if (on) { el.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`; el.classList.toggle('flip', p.x > W * .6); }
+          if (on !== el.classList.contains('on')) { el.classList.toggle('on', on); el.tabIndex = on ? 0 : -1; }
+        }
+        opening.style.opacity = Math.max(0, 1 - gen * 9 - s * 30);
+        for (const t of texts) { const on = s > t.a && s < t.b && gen > .5; if (on !== t.on) { t.on = on; t.el.classList.toggle('on', on); } }
+        const now = BUILT.find(x => s < x.to) || BUILT[BUILT.length - 1]; if (now.id !== last) { last = now.id; setScene(last); }
+        sound.current && sound.current.set(s, gen);
+      }
+      import(asset('journey/world.js')).then(m => {
+        if (dead) return;
+        try { w = world.current = m.createWorld(cv.current, { quality: small ? 'low' : 'high', onFrame, paused: () => !!document.querySelector('dialog.reader[open],dialog.bible[open]') }); } catch (e) { console.warn(e); fail(); return; }
+        const listen = (t, n, f, o) => { t.addEventListener(n, f, o); tidy.push(() => t.removeEventListener(n, f, o)); };
+        const move = () => { const s = progress(); w.scroll(s); w.light(s > .0015); };
+        const s0 = progress(); w.scroll(s0, true); w.light(s0 > .0015, s0 > .03);
+        listen(window, 'scroll', move, { passive: true });
+        listen(window, 'pointermove', e => { if (e.pointerType === 'mouse') w.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1, 1); }, { passive: true });
+        let rest = 0; const touch = e => { const t = e.touches[0]; if (!t) return; clearTimeout(rest); w.pointer(t.clientX / innerWidth * 2 - 1, t.clientY / innerHeight * 2 - 1, 1); }, lift = () => { rest = setTimeout(() => w.pointer(0, 0, 0), 1600); };
+        listen(window, 'touchstart', touch, { passive: true }); listen(window, 'touchmove', touch, { passive: true }); listen(window, 'touchend', lift, { passive: true });
+        listen(cv.current, 'webglcontextlost', e => { e.preventDefault(); if (!dead) fail(); });
+        const size = new ResizeObserver(() => w.resize()); size.observe(cv.current); tidy.push(() => size.disconnect());
+        let seen = true; const go = () => seen && !document.hidden ? w.start() : w.stop();
+        const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); sound.current && sound.current.mute(!seen); }); io.observe(stage.current); tidy.push(() => io.disconnect());
+        listen(document, 'visibilitychange', () => { go(); sound.current && sound.current.mute(document.hidden || !seen); });
+        go(); setReady(true);
+      }).catch(e => { console.warn(e); if (!dead) fail(); });
+      return () => { dead = true; tidy.forEach(f => f()); w && w.dispose(); world.current = null; sound.current && sound.current.stop(); sound.current = null; };
     }, []);
-    return html`<header className="hero" id="top" ref=${sec}>
-      <${Starfield} progress=${prog}/>
-      <div className="hero-in" ref=${inner}>
-        <p className="eyebrow fadein"><${ShinyText}>From Eden to Eternity<//></p>
-        <${SplitText} text="In the beginning, God created the heavens and the earth."/>
-        <p className="hero-ref fadein">Genesis 1:1 · ESV</p>
-        <form className="ask fadein" onSubmit=${e=>{e.preventDefault();emit('search',e.currentTarget.elements.term.value.trim())}}>
+    useEffect(() => { world.current && world.current.highlight(open?.place || null); }, [open]);
+    const hot = id => world.current && world.current.highlight(id || open?.place || null);
+    const go = x => { const el = sec.current, y = el.offsetTop + x.at * (el.offsetHeight - stage.current.clientHeight); window.lenisI ? window.lenisI.scrollTo(y, { duration: 2.6 }) : scrollTo({ top: y, behavior: 'smooth' }); };
+    const hear = () => {
+      if (sound.current) { sound.current.stop(); sound.current = null; setNoisy(false); return; }
+      const ctx = new (window.AudioContext || window.webkitAudioContext)(); setNoisy(true); // made inside the click, as browsers require
+      import(asset('journey/sound.js')).then(m => { sound.current = m.createSound(ctx); }).catch(() => { ctx.close(); setNoisy(false); });
+    };
+    const now = BUILT.find(x => x.id === scene);
+    return html`<div className="journey" ref=${sec}><div className=${'stage' + (ready ? ' ready' : '')} ref=${stage}>
+      <canvas ref=${cv} aria-hidden="true"></canvas><div className="j-shade" aria-hidden="true"></div>
+      <div className="j-over">
+        <div className="opening"><h1>In the beginning</h1><div className="scrollhint" aria-hidden="true"><i></i>Scroll</div></div>
+        ${BUILT.map(x => html`<div className="verse" key=${x.id} data-from=${x.verse[2]} data-to=${x.verse[3]}><span className="kicker">${x.name}</span><p>${x.verse[0]}</p><cite>${x.verse[1]} · ESV</cite></div>`)}
+        <div className="spots">${Object.entries(PLACE).map(([id, p]) => html`<button key=${id} className=${'spot ' + id} tabIndex="-1" ref=${el => { spots.current[id] = el; }} aria-label=${p.name + ': ' + byId.get(p.q).q}
+          onPointerEnter=${() => hot(id)} onPointerLeave=${() => hot()} onFocus=${() => hot(id)} onBlur=${() => hot()} onClick=${() => show({ place: id })}><i></i><span><small>${p.name}</small>${byId.get(p.q).q}</span></button>`)}</div>
+        <p className="j-brand">From Eden to Eternity</p>
+        <div className="j-tools"><button aria-pressed=${noisy} onClick=${hear}>${noisy ? 'Sound on' : 'Sound off'}</button><button onClick=${still}>Still view</button><button className="skip" onClick=${skip}>Skip to the study</button></div>
+        <${SceneMarker} at=${scene} go=${go}/>
+        <button className="j-more" onClick=${() => show({ scene: now })}><small>${now.name}</small>more</button>
+      </div></div></div>`;
+  }
+
+  function Journey() {
+    const [mode, setMode] = useState(() => !canPlay || reduce || store.get('los.still') === '1' ? 'still' : 'live'), [broken, setBroken] = useState(!canPlay), [open, show] = useState(null);
+    const swap = m => { store.set('los.still', m === 'still' ? '1' : ''); setMode(m); window.lenisI ? window.lenisI.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0); setTimeout(() => ST && ST.refresh(), 200); };
+    return html`<header id="top">
+      ${mode === 'live' ? html`<${LiveJourney} show=${show} open=${open} fail=${() => { setBroken(true); setMode('still'); }} still=${() => swap('still')}/>`
+        : html`<${StillJourney} show=${show} play=${broken ? null : () => swap('live')}/>`}
+      <${Invitation} still=${mode === 'still'}/>
+      ${open && html`<${PlacePanel} open=${open} show=${show} close=${() => show(null)}/>`}
+    </header>`;
+  }
+
+  /* Where the journey lands: an open question. */
+  function Invitation() {
+    const prog = useRef(0);
+    return html`<section id="ask" className="invite"><${Starfield} progress=${prog}/>
+      <div className="invite-in">
+        <h2>What do you want to ask?</h2>
+        <form className="ask" onSubmit=${e=>{e.preventDefault();emit('search',e.currentTarget.elements.term.value.trim())}}>
           <input type="search" name="term" id="q-search" aria-label="Search all questions" placeholder="What would you like to study?"/>
           <button className="btn gold">Search</button>
         </form>
-        <div className="shortcuts fadein">${[['questions',Q.length+' questions'],['bible','Read the Bible'],['gospels','Gospels'],['map','Bible map'],['timeline','Timeline'],['sermons','Sermons']].map(([id,label])=>html`<button key=${id} onClick=${()=>scrollToEl(document.getElementById(id),-10)}>${label} ↗</button>`)}</div>
-      </div>
-      <div className="scrollhint" aria-hidden="true"><i></i>Scroll</div>
-    </header>`;
+        <div className="invite-qs">${featured.map(id=>html`<button key=${id} className="qlink" onClick=${()=>emit('openCard',id)}>${byId.get(id).q}</button>`)}</div>
+        <div className="shortcuts">${[['questions',Q.length+' questions'],['bible','Read the Bible'],['gospels','Gospels'],['map','Bible map'],['timeline','Timeline'],['sermons','Sermons']].map(([id,label])=>html`<button key=${id} onClick=${()=>scrollToEl(document.getElementById(id),-10)}>${label} ↗</button>`)}</div>
+      </div></section>`;
   }
 
   /* ================= Map ================= */
@@ -843,7 +976,7 @@
       <p>Quotations marked NKJV are from the New King James Version®, © 1982 by Thomas Nelson. Used by permission. All rights reserved. Passages under “Read in context” are from the King James Version (public domain).</p>
       <p>In the Bible reader, each chapter carries its own copyright notice. NKJV, NLT and NIV text is served through API.Bible, which counts chapter views without names or email addresses.</p>
       <p>Timeline dates are approximate. Creation (4004 BC) and the Flood (2348 BC) follow Archbishop Ussher; from Abraham on, dates follow the early-date chronology (Exodus c. 1446 BC, from 1 Kings 6:1). Books' writing dates and authors are the traditional ones.</p>
-      <p>Map data: Natural Earth (public domain); biblical place coordinates from OpenBible.info's Bible Geocoding Data (CC BY 4.0). Motion components adapted from React Bits (reactbits.dev). Built with React, GSAP and Lenis.</p>
+      <p>Map data: Natural Earth (public domain); biblical place coordinates from OpenBible.info's Bible Geocoding Data (CC BY 4.0). Motion components adapted from React Bits (reactbits.dev). Built with React, GSAP, Lenis and three.js.</p>
       <p style=${{ fontFamily: 'var(--serif)', fontSize: '19px', color: '#d8ccb4' }}>“Eager to maintain the unity of the Spirit in the bond of peace.” <span style=${{ fontFamily: 'var(--sans)', fontSize: '13px', color: 'var(--gold)' }}>Ephesians 4:3</span></p>
     </div></footer>`;
   }
@@ -1104,7 +1237,7 @@
       return () => io.disconnect();
     }, []);
     return html`<${React.Fragment}>
-      <${Hero}/>
+      <${Journey}/>
       <${Questions} init=${init} onState=${onState}/>
       <${BibleSection}/>
       <${GospelStudy}/>

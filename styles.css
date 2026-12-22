@@ -507,3 +507,84 @@ section.band{padding:72px 0}
 .tl-foot{padding:8px 14px;flex-wrap:wrap;gap:8px}.tl-foot span{flex:1 0 100%;min-width:0}.tl-lane h5 small{display:none}
 }
 @media(max-width:1000px){.tl-view{display:block}.tl-view .event-detail{height:auto;min-height:0;border-left:0;padding:22px 20px 4px;overflow:visible}.tl-step{position:static;margin-top:18px;background:none}}
+
+/* ---------- the journey ---------- */
+.hero.static{background:#000}
+.hero.static .hero-in{animation:late 1s 1.4s both}@keyframes late{from{opacity:0}}
+.journey{height:1250vh;background:#000}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#000}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}
+.stage.ready canvas{opacity:1}
+.j-over{position:absolute;inset:0 0 auto;height:100vh;height:100svh}
+.j-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0006,transparent 16%,transparent 58%,#0009)}
+.opening{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.opening h1,.still.dark h1{font-size:clamp(34px,6vw,84px);font-weight:500;color:#e9dcc0;letter-spacing:.04em;text-align:center;padding:0 20px;animation:dawn 3s .3s both}
+@keyframes dawn{from{opacity:0;filter:blur(12px)}}
+.opening .scrollhint{bottom:104px;color:#c9bda6;animation:dawn 2s 2.4s both}
+.verse{position:absolute;left:0;right:0;bottom:120px;margin:auto;max-width:860px;padding:0 24px;text-align:center;pointer-events:none;opacity:0;transform:translateY(16px);filter:blur(8px);transition:opacity 1.3s,transform 1.3s,filter 1.3s;text-shadow:0 1px 3px #000b,0 0 34px #000c}
+.verse.on{opacity:1;transform:none;filter:none}
+.verse p{margin:0;font:500 clamp(25px,3.3vw,44px)/1.22 var(--serif);color:#fffaf0;text-wrap:balance}
+.verse .kicker{color:#fff0c4;font-size:15px;text-shadow:0 1px 4px #000,0 0 16px #000}
+.verse cite{display:block;margin-top:12px;font:500 14px var(--sans);color:#f1e4c8}
+.j-brand{position:absolute;left:26px;top:22px;margin:0;color:#fff3d6;text-shadow:0 1px 10px #000a;font:600 17px var(--display);pointer-events:none}
+.j-tools{position:absolute;right:22px;top:16px;display:flex;gap:8px;z-index:4}
+.j-tools button,.j-more,.still-qs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #fff3;background:#0b0a0f8c;color:#f6ecd8;font:500 14px var(--sans);cursor:pointer;backdrop-filter:blur(10px)}
+.j-tools button:hover,.j-more:hover,.still-qs button:hover,.j-tools [aria-pressed=true]{border-color:var(--gold2);color:#fff}
+.j-more{position:absolute;left:22px;bottom:24px;z-index:3}.j-more small{font:600 14px var(--display);color:var(--gold2);margin-right:10px}
+.scenes{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:3}
+.scenes ol{list-style:none;margin:0;padding:0;display:grid;justify-items:end}
+.scenes button,.scenes .soon{display:flex;align-items:center;gap:12px;min-height:36px;padding:0 8px;border:0;background:none;color:#fff;font:500 13px var(--sans);text-shadow:0 1px 6px #000}
+.scenes button{cursor:pointer}
+.scenes b{font-weight:500;opacity:0;transform:translateX(6px);transition:.25s}.scenes:hover b,.scenes [aria-current] b,.scenes button:focus-visible b{opacity:1;transform:none}
+.scenes .soon b{color:#ddd3c1}
+.scenes i{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 6px #0009;transition:.3s}
+.scenes .soon i{width:5px;height:5px;margin-right:2px;opacity:.6}
+.scenes [aria-current] i{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 0 4px #f3d89240,0 0 18px var(--gold2)}
+.spot{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;padding:0;border:0;background:none;visibility:hidden;opacity:0;transition:opacity .5s,visibility .5s;z-index:2}
+.spot.on{visibility:visible;opacity:1}
+.spot i{position:absolute;inset:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle,#fff6dcd9 0 3px,#ffdf9a73 5px,#ffd27a26 13px,transparent 26px);animation:shimmer 3.4s ease-in-out infinite;transition:background .3s}
+.spot i::after{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid #fff0c8b3;box-shadow:0 0 12px #ffcf7a80,inset 0 0 8px #ffcf7a4d;transition:.35s}
+.spot:hover i::after,.spot:focus-visible i::after{inset:5px;border-color:#fff;box-shadow:0 0 30px #ffd98c,inset 0 0 18px #ffd98c99}
+.spot:focus-visible{outline:0}
+.spot.light i{background:none}.spot.light i::after{border:2px solid #b36a1899;box-shadow:0 0 14px #ffb64d}
+@keyframes shimmer{50%{opacity:.55;transform:scale(.88)}}
+.spot span{position:absolute;left:62px;top:-4px;width:max-content;max-width:260px;padding:10px 14px;border-radius:14px;background:#0d0b12d9;border:1px solid #ffe3a640;color:#fff8e8;font:500 15px/1.35 var(--sans);text-align:left;opacity:0;transform:translateX(-8px);transition:.25s;pointer-events:none}
+.spot.flip span{left:auto;right:62px}
+.spot small{display:block;color:var(--gold2);font-size:13px}
+.spot:hover span,.spot:focus-visible span{opacity:1;transform:none}
+@media(hover:none){.spot span{display:none}}
+.place{margin:auto 28px auto auto;width:min(440px,calc(100% - 32px));max-height:min(720px,86dvh);padding:0;border:1px solid #d6ad5e59;border-radius:24px;background:#0f0d14e8;color:var(--ink);backdrop-filter:blur(18px);overscroll-behavior:contain;box-shadow:0 40px 90px #000a}
+.place::backdrop{background:linear-gradient(270deg,#000a,#0002 60%)}
+.place[open]{animation:arrive .5s cubic-bezier(.2,.8,.2,1)}@keyframes arrive{from{opacity:0;transform:translateX(24px)}}
+.place-in{padding:28px}
+.place .x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;color:#d8ccb4;font-size:26px;cursor:pointer}
+.place .kicker{padding-right:40px}
+.place h2{font-size:clamp(24px,2.4vw,30px);line-height:1.16;color:#fff6e2}
+.place .short{font:500 20px/1.45 var(--serif);margin:16px 0}
+.place blockquote{margin:0 0 22px;padding-left:16px;border-left:2px solid var(--gold);font:italic 500 19px/1.4 var(--serif);color:#e2d6bd}
+.place cite{display:block;font:500 13px var(--sans);color:var(--gold2);margin-top:6px}
+.place-go{display:flex;flex-wrap:wrap;gap:10px}.place-list{margin-top:16px}
+.stills{position:relative;background:#000}
+.still{position:relative;height:100vh;height:100svh;overflow:hidden;display:grid}
+.still.dark{place-items:center}
+.still .frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,177.78svh);aspect-ratio:16/9}
+.still .frame.t{display:none;width:max(100vw,50svh);aspect-ratio:1/2}
+.still img{width:100%;height:100%;display:block}
+.still::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#000 0,transparent 14%,transparent 50%,#000b 86%,#000)}
+.still-text{position:absolute;z-index:3;left:0;right:0;bottom:108px;padding:0 20px;display:grid;gap:20px;justify-items:center}
+.still-text .verse{position:static;padding:0}
+.still-qs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.still-qs button{min-height:44px;padding:8px 16px}
+.invite{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(1200px 700px at 50% 120%,#3b2812,transparent 65%),#000}
+.invite canvas{position:absolute;inset:0;width:100%;height:100%}
+.invite-in{position:relative;z-index:2;width:min(1000px,100%);padding:64px 20px 130px;text-align:center}
+.invite h2{font-size:clamp(34px,4.7vw,64px);color:#fff2d6}
+.invite-qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin:26px 0 14px}.invite-qs .qlink{margin:0;padding:14px 16px;font-size:15px;background:#17141ecc}
+@media(max-aspect-ratio:4/5){.still .frame.w{display:none}.still .frame.t{display:block}}
+@media(max-width:760px){
+.journey{height:1050vh}
+.j-brand{display:none}.j-tools{right:10px;top:12px;gap:6px}.j-tools button{padding:0 11px;font-size:13px}
+.verse{bottom:150px;padding:0 44px 0 20px}.j-more{left:12px;bottom:88px}.opening .scrollhint{bottom:112px}
+.scenes{right:2px;top:46%}.scenes button,.scenes .soon{min-height:30px;padding:0 10px}.scenes .soon{min-height:18px}.scenes b{display:none}.scenes button{min-width:44px;min-height:44px;justify-content:flex-end}
+.place{margin:auto auto 0;width:100%;max-width:100%;max-height:78dvh;border-radius:24px 24px 0 0;border-width:1px 0 0}.place::backdrop{background:linear-gradient(0deg,#000b,#0002 80%)}
+.place[open]{animation-name:rise}@keyframes rise{from{transform:translateY(60px);opacity:0}}
+.place-in{padding:24px 20px 28px}.still-text{bottom:88px;padding:0 14px}.still-text .verse{padding:0}.still-qs button{font-size:13.5px;padding:8px 13px}}
