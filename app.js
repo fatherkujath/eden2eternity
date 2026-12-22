@@ -106,7 +106,9 @@
      A scroll-driven walk through one 3D world (journey/world.js). Each glowing place opens a question.
      Creation and Eden are in world.js, the six scenes after them in journey/acts.js. Each scene's verse, places, "more" questions and sermons (YouTube ids from data/sermons.js) are here.
      Times run from 0 to END. later(i, u) is the moment u (0 to 1) inside the i-th scene after Eden. */
-  const later = (i, u) => 1 + (i + u) * .27, END = later(6, 0);
+  const LENS = [.36, .52, .27, .27, .27, .27]; // how long each of those scenes is; journey/acts.js has the same list
+  const later = (i, u) => 1 + LENS.slice(0, i).reduce((a, b) => a + b, 0) + u * (LENS[i] || 0), END = later(6, 0);
+  const sceneTime = s => { let i = 5; while (i && s < later(i, 0)) i--; return s < 1 ? -1 : i + (s - later(i, 0)) / LENS[i]; }; // 1.5 is halfway through the second one
   const SCENES = [
     { id: 'creation', name: 'Creation', at: .06, from: 0, to: .475, verse: ['And God said, “Let there be light,” and there was light.', 'Genesis 1:3', .03, .2],
       places: { light: ['The first light', 'trinity'], waters: ['The face of the waters', 'spirit-ot'], stars: ['The stars', 'science-bible'], moon: ['The moon', 'two-creation-accounts'], peak: ['The first mountains', 'firstborn-creation'], shore: ['The quiet shore', 'sabbath'] },
@@ -116,11 +118,11 @@
       places: { river: ['The river', 'eden-geography'], lamb: ['The lamb', 'animal-sacrifices'], serpent: ['The serpent', 'who-is-satan'], couple: ['The man and the woman', 'image-god'], tree: ['The tree of life', 'long-lifespans'], exile: ['East of Eden', 'cains-wife'] },
       more: ['why-jesus-died', 'new-creation'],
       sermons: ['NNlPBqeyXDI', 'hq5s-ZFeGDg'] },
-    { id: 'flood', name: 'The Flood', at: later(0, .7), to: later(1, 0), verse: ['“I have set my bow in the cloud, and it shall be a sign of the covenant between me and the earth.”', 'Genesis 9:13', later(0, .6), later(0, .86)],
+    { id: 'flood', name: 'The Flood', at: later(0, .7), to: later(1, 0), verse: ['“I have set my bow in the cloud, and it shall be a sign of the covenant between me and the earth.”', 'Genesis 9:13', later(0, .6), later(0, .8)],
       places: { water: ['The rising waters', 'nephilim'], ark: ['The ark', 'global-flood'], bow: ['The bow in the cloud', 'saved-before-jesus'], dove: ['The dove', 'jesus-baptism'], calm: ['The calm waters', 'baptism-saved'] },
       more: ['final-judgment'],
       sermons: ['ACfP5nOH9uo', 'NNlPBqeyXDI', '5W86BtGKrQ8'] },
-    { id: 'exodus', name: 'The Exodus', at: later(1, .56), to: later(2, 0), verse: ['God said to Moses, “I <span class="sc">am who</span> I <span class="sc">am</span>.”', 'Exodus 3:14', later(1, .2), later(1, .46)],
+    { id: 'exodus', name: 'The Exodus', at: later(1, .7), to: later(2, 0), verse: ['God said to Moses, “I <span class="sc">am who</span> I <span class="sc">am</span>.”', 'Exodus 3:14', later(1, .16), later(1, .35)],
       places: { bush: ['The burning bush', 'burning-bush'], wall: ['The wall of water', 'pharaohs-heart'], dry: ['The dry ground', 'jordan-stones'], people: ['The people', 'forty-years'], pillar: ['The pillar of fire', 'passover-night'], stones: ['The wilderness', 'manna'] },
       more: ['bronze-serpent', 'law-today'],
       sermons: ['Ajvn8XlgTpM', 'yaSkuMU6vT4', 'j70YCsQUOus'] },
@@ -136,7 +138,7 @@
       places: { stone: ['The stone rolled away', 'jesus-history'], linens: ['The folded linen', 'resurrection-body'], women: ['The women at dawn', 'resurrection-evidence'], road: ['The road', 'emmaus-road'], garden: ['The garden', 'believer-death'] },
       more: ['thomas'],
       sermons: ['rN4ejWNciWo', 'p-4Ials6gKA', '3clg7nsp7Os'] },
-    { id: 'city', name: 'The New Jerusalem', at: later(5, .52), to: later(6, 1), verse: ['And the city has no need of sun or moon to shine on it, for the glory of God gives it light, and its lamp is the Lamb.', 'Revelation 21:23', later(5, .62), later(5, .87)],
+    { id: 'city', name: 'The New Jerusalem', at: later(5, .52), to: END + 1, verse: ['And the city has no need of sun or moon to shine on it, for the glory of God gives it light, and its lamp is the Lamb.', 'Revelation 21:23', later(5, .62), later(5, .87)],
       places: { tree: ['The tree of life', 'new-creation'], fruit: ['The fruit in its season', 'millennium'], light: ['The light of the city', 'second-coming'], gates: ['The open gates', 'final-judgment'], walls: ['The city', 'reading-revelation'], people: ['The people walking in', 'waiting-well'] },
       more: ['day-hour', 'rapture', 'hell'],
       sermons: ['ra1jWSWzQPc', 'f7witCMZ-O0'] }
@@ -153,8 +155,8 @@
     ['garden', 'eden', [['lamb', 85.2, 71.3], ['serpent', 25.5, 56.8], ['couple', 38.5, 56]], [['serpent', 41.4, 55.8], ['couple', 78.7, 55.1]]],
     ['tree', 'eden', [['tree', 49.2, 43.3]], [['tree', 47.6, 44.4]]],
     ['exile', 'eden', [['exile', 56.1, 66.2]], [['exile', 45.5, 63.6]]],
-    ['flood', 'flood', [['flood-bow', 50.3, 9], ['flood-ark', 60.4, 59.3], ['flood-dove', 23, 41.9], ['flood-calm', 68, 87.2]], [['flood-bow', 70.8, 25.3], ['flood-dove', 34, 51.1]]],
-    ['exodus', 'exodus', [['exodus-bush', 14.7, 59.4], ['exodus-people', 33.8, 73.3], ['exodus-pillar', 65.8, 26.6], ['exodus-wall', 31.1, 35.1], ['exodus-dry', 64.6, 76.5], ['exodus-stones', 94.5, 77.5]], [['exodus-pillar', 77.8, 38.3], ['exodus-dry', 77.2, 82.7], ['exodus-stones', 56.9, 90.4]]],
+    ['flood', 'flood', [['flood-bow', 50.3, 9.1], ['flood-ark', 58.9, 60.1], ['flood-dove', 23.1, 42], ['flood-calm', 68, 87]], [['flood-bow', 56, 25.5]]],
+    ['exodus', 'exodus', [['exodus-bush', 11.9, 59.8], ['exodus-people', 32.8, 74.1], ['exodus-pillar', 65.8, 26.6], ['exodus-wall', 30.6, 34.8], ['exodus-dry', 64.7, 77.1], ['exodus-stones', 96.1, 78.7]], [['exodus-bush', 20.6, 66], ['exodus-people', 80.8, 77.9], ['exodus-wall', 73.6, 45.2]]],
     ['temple', 'temple', [['temple-glory', 50, 21.5], ['temple-mercy', 50, 69.5], ['temple-covenant', 50, 80.6], ['temple-wings', 20, 35.3], ['temple-palms', 4.4, 35.3], ['temple-stones', 83.4, 80.1]], [['temple-mercy', 50, 75.1], ['temple-covenant', 50, 87.7]]],
     ['cross', 'cross', [['cross-cross', 48.9, 49.3], ['cross-torn', 58.9, 15.1], ['cross-hill', 57.7, 78.6], ['cross-flowers', 14.1, 80.5], ['cross-rocks', 96.4, 86.7]], [['cross-cross', 45.9, 55.6], ['cross-torn', 76.8, 29.5], ['cross-hill', 78.5, 86.1]]],
     ['tomb', 'tomb', [['tomb-linens', 68.1, 68.9], ['tomb-stone', 87.2, 59.3], ['tomb-women', 20.5, 63.6], ['tomb-road', 32.4, 78.7], ['tomb-garden', 59.7, 15.6]], [['tomb-linens', 39.9, 59.8], ['tomb-stone', 84.8, 51.8], ['tomb-garden', 15, 15.1]]],
@@ -231,7 +233,7 @@
         opening.style.opacity = Math.max(0, 1 - gen * 9 - s * 30);
         for (const t of texts) { const on = s > t.a && s < t.b && gen > .5; if (on !== t.on) { t.on = on; t.el.classList.toggle('on', on); } }
         const now = SCENES.find(x => s < x.to) || SCENES[SCENES.length - 1]; if (now.id !== last) { last = now.id; setScene(last); }
-        sound.current && sound.current.set(s, gen);
+        sound.current && sound.current.set(s, gen, sceneTime(s));
       }
       ['journey/acts.js', 'vendor/three.min.js'].forEach(p => { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = asset(p); document.head.append(l); }); // fetched side by side, not one after another
       import(asset('journey/world.js')).then(m => {

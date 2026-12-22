@@ -11,26 +11,26 @@ export function createSound(ctx) {
   const chord = (level, notes, cut) => { const lp = filter('lowpass', cut), sum = ctx.createGain(); sum.gain.value = 1 / notes.length; notes.forEach((f, i) => [-3, 4].forEach(c => { const o = ctx.createOscillator(); o.type = i % 2 ? 'sine' : 'triangle'; o.frequency.value = f; o.detune.value = c + i; const l = ctx.createOscillator(), a = ctx.createGain(), v = ctx.createGain(); l.frequency.value = .05 + Math.random() * .09; a.gain.value = .3; v.gain.value = .6; l.connect(a); a.connect(v.gain); o.connect(v); v.connect(sum); o.start(); l.start(); })); return node(level, sum, lp); };
   const deep = chord(.5, [55, 82.4], 180), light = chord(.34, [146.8, 220, 293.7, 440, 587.3], 1500), garden = chord(.26, [196, 246.9, 293.7, 392, 493.9], 1700), loss = chord(.34, [110, 130.8, 164.8, 220], 620);
   const sea = hiss(.16, filter('lowpass', 520)), stream = hiss(.05, filter('bandpass', 1700, .6)), wind = hiss(.1, filter('bandpass', 330, 1.4));
-  let s = 0, gen = 0, off = false;
+  let s = 0, k = -1, gen = 0, off = false; // k: which later scene, and how far through it
   const bump = (a, b, x) => Math.max(0, Math.min(1, (x - a) / .06, (b - x) / .06));
   const birds = setInterval(() => {
-    if (off || !(s > .43 && s < .8 || s > 2.16 && s < 2.34) || gen < .9 || Math.random() < .45) return;
+    if (off || !(s > .43 && s < .8 || k > 4.3 && k < 4.96) || gen < .9 || Math.random() < .45) return;
     let at = t() + Math.random() * .5; const base = 2100 + Math.random() * 1700, g = ctx.createGain(); g.gain.value = 0; g.connect(room); const o = ctx.createOscillator(); o.connect(g); o.start(at);
     for (let i = 0, n = 2 + Math.random() * 4 | 0; i < n; i++) { o.frequency.setValueAtTime(base * (1 + Math.random() * .2), at); o.frequency.exponentialRampToValueAtTime(base * (.8 + Math.random() * .5), at + .09); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.035, at + .02); g.gain.linearRampToValueAtTime(0, at + .1); at += .13 + Math.random() * .08; }
     o.stop(at + .1);
   }, 900);
   /* The scenes after Eden, by scene number: 0 Flood, 1 Exodus, 2 Temple, 3 Cross, 4 Empty Tomb, 5 New Jerusalem */
-  function later(k) {
+  function later() {
     const on = (a, b) => bump(a, b, k), peace = on(.5, 1.05);
     deep.to(Math.max(.4, on(3, 3.5), on(2.9, 3.6)));
     light.to(Math.max(peace * .6, on(1.3, 1.95) * .6, on(2.15, 3), on(3.45, 4.05) * .7, on(4.35, 7)));
     garden.to(Math.max(on(4.1, 4.95) * .7, on(5, 7)));
     loss.to(Math.max(on(-1, .45), on(1, 1.35) * .5, on(2.95, 3.5)));
-    sea.to(Math.max(on(-1, 1.1), on(1, 1.95) * .8) * (k < .45 ? 1.6 : 1)); stream.to(on(5.05, 7)); wind.to(Math.max(on(-1, .5) * 1.4, on(1, 1.9) * .7, on(2.9, 3.6)));
+    sea.to(Math.max(on(-1, 1.95) * .8, on(1.2, 1.62) * 1.5) * (k < .45 ? 1.8 : 1)); stream.to(on(5.05, 7)); wind.to(Math.max(on(-1, .5) * 1.4, on(.9, 1.6) * 1.1, on(1.5, 1.9) * .7, on(2.9, 3.6)));
   }
   return {
-    set(a, b) { if (Math.abs(a - s) + Math.abs(b - gen) < .002) return; s = a; gen = b; const lit = Math.min(1, gen * 2);
-      if (s > 1) { later((s - 1) / .27); return; }
+    set(a, b, c) { if (Math.abs(a - s) + Math.abs(b - gen) < .002) return; s = a; gen = b; k = c; const lit = Math.min(1, gen * 2);
+      if (s > 1) { later(); return; }
       deep.to(1 - lit * .6); light.to(lit * Math.max(0, 1 - Math.max(0, s - .34) / .14)); garden.to(bump(.42, .86, s)); loss.to(Math.max(0, Math.min(1, (s - .8) / .08))); sea.to(Math.max(.25, lit) * Math.max(0, 1 - Math.max(0, s - .3) / .14)); stream.to(bump(.4, .78, s)); wind.to(bump(.24, .46, s) * .7 + Math.max(0, (s - .82) / .18)); },
     mute(v) { off = v; out.gain.setTargetAtTime(v ? 0 : .5, t(), .4); },
     stop() { clearInterval(birds); out.gain.setTargetAtTime(0, t(), .25); setTimeout(() => ctx.close(), 1200); }

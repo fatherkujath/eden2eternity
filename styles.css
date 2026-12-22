@@ -411,12 +411,12 @@ footer{padding-top:10px}footer .wrap{grid-template-columns:minmax(0,1fr)}
 .place .btn.gold{background:linear-gradient(180deg,#e6c070,#b98d3e);color:#1a1206;border-color:#e6c070}.place .btn.gold:hover{color:#000}
 .hero.static{background:#000}
 .hero.static .hero-in{animation:late 1s 1.4s both}@keyframes late{from{opacity:0}}
-.journey{height:1700vh;background:#000}
+.journey{height:1920vh;background:#000}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#000}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}
 .stage[data-ready] canvas{opacity:1}
 .j-over{position:absolute;inset:0 0 auto;height:100vh;height:100svh}
-@supports(height:1lvh){.journey{height:1700lvh}}
+@supports(height:1lvh){.journey{height:1920lvh}}
 .j-dark{position:absolute;inset:0;background:#0b0908;opacity:0;pointer-events:none;transition:opacity .5s}.jump .j-dark{opacity:1}.jump .j-over>:is(.verse,.spots,.opening){opacity:0;pointer-events:none}.jump .spot{pointer-events:none}
 .j-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0005,transparent 16%,transparent 58%,#0009);transition:opacity .8s}
 .opening{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
@@ -515,9 +515,9 @@ footer{padding-top:10px}footer .wrap{grid-template-columns:minmax(0,1fr)}
 @supports(animation-timeline:view()){.drift .still{overflow:clip}.drift .frame{transform-origin:50% 0;animation:nearer linear both;animation-timeline:view()}}@keyframes nearer{from{scale:1}to{scale:1.14}}
 @media(max-aspect-ratio:4/5){.still .frame.w{display:none}.still .frame.t{display:block}}
 @media(max-width:760px){
-.journey{height:1500vh}
+.journey{height:1695vh}
 .j-brand{display:none}.j-tools{right:10px;top:12px;gap:6px}.j-tools button{padding:0 11px;font-size:13px}
-.verse{bottom:150px;padding:0 44px 0 20px}.verse:is(.v-eden,.v-flood,.v-city){bottom:150px}.verse.v-exodus{left:0;right:0;max-width:none;bottom:150px}.verse.v-temple,.verse.v-tomb{top:84px;bottom:auto;left:0;right:0;max-width:none;text-align:center;padding:0 24px}.j-more{left:12px;bottom:88px}.opening .scrollhint{bottom:112px}
+.verse{bottom:150px;padding:0 44px 0 20px}.verse:is(.v-eden,.v-flood,.v-city){bottom:150px}.verse.v-exodus{left:0;right:0;max-width:none}.verse.v-exodus,.verse.v-temple,.verse.v-tomb{top:84px;bottom:auto;left:0;right:0;max-width:none;text-align:center;padding:0 24px}.j-more{left:12px;bottom:88px}.opening .scrollhint{bottom:112px}
 .scenes{right:2px;top:46%}.scenes b{display:none}.scenes button{padding:0 10px;min-width:44px;min-height:40px;justify-content:flex-end}
 .place{margin:auto auto 0;width:100%;max-width:100%;max-height:78dvh;border-radius:10px 10px 0 0;border-width:1px 0 0}.place::backdrop{background:linear-gradient(0deg,#000b,#0002 80%)}
 .place[open]{animation-name:rise}@keyframes rise{from{transform:translateY(60px);opacity:0}}
