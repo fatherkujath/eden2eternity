@@ -52,6 +52,11 @@
     else window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+offset,behavior:reduce?'instant':'smooth'});
   };
 
+  /* The thread of prophecy has its own full screen (prophecy/weave.js), loaded when it is opened with emit('prophecy') or emit('prophecy', promise id). */
+  window.PROPHECY = true;
+  let weaving = false;
+  const leaveWeave = then => { if (weaving) { emit('prophecy', false); setTimeout(() => requestAnimationFrame(then), 60); } else requestAnimationFrame(then); }; // back to the main page first, if the thread lies over it
+
   /* ================= React Bits adaptations ================= */
   function ShinyText({ children }) { return html`<span className="shiny">${children}</span>`; }
 
@@ -81,6 +86,7 @@
     map: 'M9 3L3 5.5v15L9 18l6 2.5 6-2.5v-15L15 5.5zM9 3v15M15 5.5v15',
     time: 'M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10',
     book: 'M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5zM4 21.5A2.5 2.5 0 016.5 19H20v3H6.5',
+    thread: 'M5 21c0-7 14-5 14-11 0-4-5-5-7-2s0 7 4 6M5 21l-1.6-3.4M5 21l3.4-1.6',
     ask: 'M4 4h16v12H10l-5 4v-4H4zM9.6 8.4a2.4 2.4 0 114 1.8c-.9.7-1.6 1-1.6 1.9M12 14v.1',
     search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',
     play: 'M12 2a10 10 0 100 20 10 10 0 000-20zM10 8l6 4-6 4z'
@@ -88,9 +94,11 @@
   function Dock({ active }) {
     const [resume,setResume]=useState(null);
     useEffect(()=>on('resume',setResume),[]);
-    const items = [['top','home','Home'],['questions','ask','Questions'],['bible','book','Bible'],['gospels','gospel','Gospels'],['map','map','Map'],['timeline','time','Timeline'],['sermons','play','Sermons']];
+    const items = [['top','home','Home'],['questions','ask','Questions'],['prophecy','thread','Prophecy'],['bible','book','Bible'],['gospels','gospel','Gospels'],['map','map','Map'],['timeline','time','Timeline'],['sermons','play','Sermons']];
     const go = (e, id) => {
       e.preventDefault();
+      if (id === 'prophecy') { emit('prophecy'); return; }
+      if (weaving) { leaveWeave(() => go(e, id)); return; }
       if (id === 'search') { const input=document.getElementById('q-search'); input.focus({preventScroll:true}); scrollToEl(input,-180,.5); return; }
       if (id === 'top') { const near = scrollY < innerHeight * 2.5; window.lenisI ? window.lenisI.scrollTo(0, near ? { duration: 1.6 } : { immediate: true, force: true }) : scrollTo({ top: 0, behavior: reduce || !near ? 'instant' : 'smooth' }); return; }
       scrollToEl(document.getElementById(id), id === 'timeline' ? 0 : -10);
@@ -246,7 +254,7 @@
       ['journey/acts.js', 'vendor/three.min.js'].forEach(p => { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = asset(p); document.head.append(l); }); // fetched side by side, not one after another
       import(asset('journey/world.js')).then(m => {
         if (dead || !stage.current) return;
-        try { w = world.current = m.createWorld(cv.current, { quality: noCard ? 'soft' : small ? 'low' : 'high', onFrame, onSlow: () => { if (!dead && store.get('los.still') !== '0') slow(last); }, onFail: e => { console.warn(e); if (!dead) fail(last); }, paused: () => !!document.querySelector('dialog.reader[open],dialog.bible[open],dialog.place iframe') }); } catch (e) { console.warn(e); fail(); return; }
+        try { w = world.current = m.createWorld(cv.current, { quality: noCard ? 'soft' : small ? 'low' : 'high', onFrame, onSlow: () => { if (!dead && store.get('los.still') !== '0') slow(last); }, onFail: e => { console.warn(e); if (!dead) fail(last); }, paused: () => !!document.querySelector('dialog.reader[open],dialog.bible[open],dialog.place iframe,.weave') }); } catch (e) { console.warn(e); fail(); return; }
         const listen = (t, n, f, o) => { t.addEventListener(n, f, o); tidy.push(() => t.removeEventListener(n, f, o)); };
         const move = () => { const s = progress(); w.scroll(s); w.light(s > .0015); };
         const s0 = progress(); w.scroll(s0, true); w.light(s0 > .0015, s0 > .03);
@@ -314,7 +322,7 @@
           <button className="btn gold">Search</button>
         </form>
         <div className="invite-qs">${featured.map(id=>html`<button key=${id} className="qlink" onClick=${()=>emit('openCard',id)}>${byId.get(id).q}</button>`)}</div>
-        <div className="shortcuts">${[['questions',Q.length+' questions'],['bible','Read the Bible'],['gospels','Gospels'],['map','Bible map'],['timeline','Timeline'],['sermons','Sermons']].map(([id,label])=>html`<button key=${id} onClick=${()=>scrollToEl(document.getElementById(id),-10)}>${label} ↗</button>`)}</div>
+        <div className="shortcuts">${[['questions',Q.length+' questions'],['prophecy','Thread of prophecy'],['bible','Read the Bible'],['gospels','Gospels'],['map','Bible map'],['timeline','Timeline'],['sermons','Sermons']].map(([id,label])=>html`<button key=${id} onClick=${()=>id==='prophecy'?emit('prophecy'):scrollToEl(document.getElementById(id),-10)}>${label} ↗</button>`)}</div>
       </div></section>`;
   }
 
@@ -737,7 +745,9 @@
   /* Each open answer has its own address: /q/<id>/ on the live site, #<id> elsewhere. */
   const QPAGES = /(^|\.)eden2eternity\.com$/.test(location.hostname);
   const urlFor = id => QPAGES ? '/q/' + id + '/' : location.pathname + location.search + '#' + id;
-  const homeUrl = () => QPAGES ? '/' : location.pathname + location.search;
+  const weaveUrl = () => QPAGES ? '/prophecy/' : location.pathname + location.search + '#prophecy';
+  const homeUrl = () => weaving ? weaveUrl() : QPAGES ? '/' : location.pathname + location.search;
+  const atWeave = () => /^\/prophecy\/?$/.test(location.pathname) || location.hash === '#prophecy';
   const idFromUrl = () => { const m = location.pathname.match(/^\/q\/([^/]+)\/?$/), id = m ? m[1] : decodeURIComponent(location.hash.slice(1)); return byId.has(id) ? id : null; };
   const symbols = {
     first:'M3 4h18v13H9l-5 4V4M9 9a3 3 0 116 0c0 2-3 2-3 4M12 15v.1',
@@ -849,7 +859,7 @@
       try {await navigator.clipboard.writeText(url);setCopy('Link copied');}
       catch { window.prompt('Copy this link',url); }
     };
-    function explore(event,detail){ emit('resume',q.id); close(); requestAnimationFrame(()=>emit(event,detail)); }
+    function explore(event,detail){ emit('resume',q.id); close(); leaveWeave(()=>emit(event,detail)); }
     const messages=sermons.filter(s=>s.questions.includes(q.id));
     const score=x=> (x.book===q.book?5:0)+(x.topic===q.topic?3:0)+x.tags.filter(t=>q.tags.includes(t)).length*4+x.places.filter(p=>q.places.includes(p)).length;
     const related=Q.filter(x=>x!==q).sort((a,b)=>score(b)-score(a)).slice(0,3);
@@ -1167,7 +1177,7 @@
     if (!at) return null;
 
     const close = () => { const q = byId.get(idFromUrl()); document.title = q ? q.q : BASE_TITLE; if (pushed.current) { pushed.current = false; history.back(); } else { history.replaceState(null, '', homeUrl()); setAt(null); } };
-    const leave = then => { pushed.current = false; history.replaceState(null, '', homeUrl()); setAt(null); requestAnimationFrame(then); };
+    const leave = then => { pushed.current = false; history.replaceState(null, '', homeUrl()); setAt(null); leaveWeave(then); };
     const step = d => { let { b, c } = at; c += d; if (c < 1) { b -= 1; c = CHAPTERS[b]; } else if (c > CHAPTERS[b]) { b += 1; c = 1; } return b < 0 || b > 65 ? null : { b, c }; };
     const prev = step(-1), next = step(1);
     const pick = v => { setCopied(''); setAt(p => { const n = { ...p, v: p.v === v && !(p.v2 > v) ? 0 : v, v2: v }; if (!n.v) n.v2 = 0; history.replaceState(history.state, '', readUrl({ ...n, t })); return n; }); };
@@ -1235,17 +1245,52 @@
     </div></section>`;
   }
 
+  /* ================= The thread of prophecy ================= */
+  let weaveLoad = null;
+  const loadWeave = () => weaveLoad || (weaveLoad = Promise.all([
+    new Promise((ok, no) => { const s = document.createElement('script'); s.src = asset('data/prophecy.js'); s.onload = ok; s.onerror = no; document.head.append(s); }).then(() => import(asset('prophecy/weave.js'))),
+    new Promise((ok, no) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = asset('prophecy/weave.css'); l.onload = ok; l.onerror = no; document.head.append(l); })
+  ]).then(([m]) => m.createWeave({ React, html, emit, byId, asset, parseRefs, fromRef, CHAPTERS, still: reduce, soft: noCard })).catch(e => { weaveLoad = null; throw e; }));
+  function Prophecy({ change }) {
+    const [state, set] = useState(null), page = useRef(null); // state: null, or { start }
+    useEffect(() => {
+      const open = (start, quiet) => { if (weaving) return; weaving = true; if (!quiet && !atWeave()) history.pushState({ weave: 1 }, '', weaveUrl()); set({ start: typeof start === 'string' ? start : '' }); };
+      const shut = quiet => { if (!weaving) return; weaving = false; if (!quiet) history.pushState(null, '', homeUrl()); set(null); };
+      const off = on('prophecy', start => start === false ? shut() : open(start));
+      const pop = () => { if (atWeave()) open('', true); else if (!idFromUrl() && !readFromUrl()) shut(true); };
+      addEventListener('popstate', pop); if (atWeave()) open('', true);
+      return () => { off(); removeEventListener('popstate', pop); };
+    }, []);
+    const [Weave, ready] = useState(null), [lost, lose] = useState(false);
+    useEffect(() => {
+      document.documentElement.classList.toggle('weaving', !!state); change(!!state);
+      if (!state) { window.lenisI && window.lenisI.start(); return; }
+      window.lenisI && window.lenisI.stop(); lose(false);
+      document.title = 'The thread of prophecy · From Eden to Eternity';
+      loadWeave().then(W => ready(() => W)).catch(e => { console.warn(e); lose(true); });
+      return () => { document.title = BASE_TITLE; };
+    }, [state]);
+    if (!state) return null;
+    return Weave ? html`<${Weave} start=${state.start} close=${() => emit('prophecy', false)}/>`
+      : html`<div className="weave wait" role="status">${lost ? html`<p>The thread could not load. <button className="btn gold" onClick=${() => emit('prophecy', false)}>Go back</button></p>` : 'Picking up the thread…'}</div>`;
+  }
+  function Door() {
+    return html`<section id="prophecy" className="door"><img src=${asset('prophecy/art/door.webp')} width="1800" height="800" loading="lazy" decoding="async" alt=""/>
+      <div className="wrap"><h2>One thread runs through the whole Bible</h2><p>Follow the promises of God from a ruined garden to a city with open gates, and see where each one is kept.</p>
+      <button className="btn" onClick=${() => emit('prophecy')}>Follow the thread of prophecy</button></div></section>`;
+  }
+
   /* ================= App ================= */
   function App({ init }) {
     const state = useRef({ ...init });
-    const [active, setActive] = useState('top');
+    const [active, setActive] = useState('top'), [weave, setWeave] = useState(false);
     const onState = p => { Object.assign(state.current, p); };
-    useEffect(() => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = active === 'top' ? '#000000' : '#fbf0de'; }, [active]);
+    useEffect(() => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = weave ? '#15110d' : active === 'top' ? '#000000' : '#fbf0de'; }, [active, weave]);
     useEffect(() => {
       if (motion && window.Lenis) {
         try { const l = new Lenis({ lerp: 0.16 }); window.lenisI = l; l.on('scroll', () => ST && ST.update()); G.ticker.add(t => l.raf(t * 1000)); G.ticker.lagSmoothing(0); } catch (e) {}
       }
-      const ids = ['top','questions','bible','gospels','map','timeline','sermons'];
+      const ids = ['top','questions','prophecy','bible','gospels','map','timeline','sermons'];
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
       ids.forEach(i => { const el = document.getElementById(i); el && io.observe(el); });
       if (ST) { setTimeout(() => ST.refresh(), 300); document.fonts && document.fonts.ready.then(() => ST.refresh()); }
@@ -1254,13 +1299,15 @@
     return html`<${React.Fragment}>
       <${Journey}/>
       <${Questions} init=${init} onState=${onState}/>
+      <${Door}/>
       <${BibleSection}/>
       <${GospelStudy}/>
       ${M ? html`<${MapSection} init=${init} onState=${onState}/>` : null}
       <${TimelineSection}/>
       <${SermonLibrary}/>
       <${Footer}/>
-      <${Dock} active=${active}/>
+      <${Prophecy} change=${setWeave}/>
+      <${Dock} active=${weave ? 'prophecy' : active}/>
       <${BibleReader}/>
     <//>`;
   }
