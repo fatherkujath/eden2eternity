@@ -44,6 +44,9 @@
 
   const scrollToEl = (el, offset = -20, dur) => {
     if (!el) return;
+    // The journey is very tall. Cross it in one step rather than rushing the whole world past.
+    const end = document.getElementById('ask')?.offsetTop || 0, to = window.scrollY + el.getBoundingClientRect().top + offset;
+    if (to > end + 50 && window.scrollY < end - innerHeight) { window.lenisI ? window.lenisI.scrollTo(to, { immediate: true, force: true }) : window.scrollTo({ top: to, behavior: 'instant' }); return; }
     if (window.lenisI) window.lenisI.scrollTo(el, { offset, duration: dur ?? 1.4 });
     else window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+offset,behavior:reduce?'instant':'smooth'});
   };
@@ -76,45 +79,6 @@
     return React.createElement(tag, { ref, className }, text.split(' ').map((w, i) => html`<${React.Fragment} key=${i}><span className="reveal-w">${w}</span>${' '}<//>`));
   }
 
-  /* SpotlightCard + TiltedCard combined */
-  function Starfield({ progress }) {
-    const ref = useRef(null);
-    useEffect(() => {
-      const cv = ref.current, cx = cv.getContext('2d');
-      let w = 0, h = 0, dpr = 1, stars = [], raf = 0, vis = true, mx = 0, my = 0, t0 = performance.now();
-      const make = () => {
-        dpr = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight;
-        cv.width = w * dpr; cv.height = h * dpr;
-        const n = Math.round(Math.min(900, w * h / 1600));
-        stars = Array.from({ length: n }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * 0.9 + 0.1, tw: Math.random() * 6.28, s: Math.random() < 0.06 ? 1.8 : Math.random() < 0.3 ? 1.1 : 0.7, g: Math.random() < 0.18 }));
-      };
-      const ro = new ResizeObserver(make); ro.observe(cv); make();
-      const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && !raf) raf = requestAnimationFrame(frame); }); io.observe(cv);
-      const mm = e => { mx = (e.clientX / innerWidth - 0.5); my = (e.clientY / innerHeight - 0.5); };
-      addEventListener('pointermove', mm);
-      function frame(now) {
-        raf = 0; if (!vis) return;
-        const t = (now - t0) / 1000, p = progress.current || 0, warp = 1 + p * 2.4;
-        cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
-        const fx = w / 2, fy = h * 0.46;
-        for (const s of stars) {
-          if (!reduce) { s.z -= 0.00025 * warp * warp; if (s.z <= 0.05) { s.z = 1; s.x = Math.random() * 2 - 1; s.y = Math.random() * 2 - 1; } }
-          const k = 0.6 / s.z, x = fx + (s.x * w * 0.6 + mx * 30 * (1 - s.z)) * k, y = fy + (s.y * h * 0.6 + my * 30 * (1 - s.z)) * k;
-          if (x < -10 || x > w + 10 || y < -10 || y > h + 10) continue;
-          const a = (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 1.6 + s.tw))) * Math.min(1, (1 - s.z) * 1.6);
-          const r = s.s * (1.2 - s.z) * (1 + p * 0.8);
-          cx.fillStyle = s.g ? `rgba(243,216,146,${a})` : `rgba(235,232,255,${a})`;
-          if (p > 0.05 && !reduce) { cx.strokeStyle = cx.fillStyle; cx.lineWidth = r; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(fx + (x - fx) * (1 - 0.04 * p * warp), fy + (y - fy) * (1 - 0.04 * p * warp)); cx.stroke(); }
-          else { cx.beginPath(); cx.arc(x, y, r, 0, 6.283); cx.fill(); }
-        }
-        raf = requestAnimationFrame(frame);
-      }
-      raf = requestAnimationFrame(frame);
-      return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); removeEventListener('pointermove', mm); };
-    }, []);
-    return html`<canvas ref=${ref} aria-hidden="true"></canvas>`;
-  }
-
   /* Section navigation */
   const ICONS = {
     gospel:'M10 2h4v6h6v4h-6v10h-4V12H4V8h6z',
@@ -133,7 +97,7 @@
     const go = (e, id) => {
       e.preventDefault();
       if (id === 'search') { const input=document.getElementById('q-search'); input.focus({preventScroll:true}); scrollToEl(input,-180,.5); return; }
-      if (id === 'top') { window.lenisI ? window.lenisI.scrollTo(0, { duration: 1.6 }) : scrollTo({ top: 0, behavior: reduce?'instant':'smooth' }); return; }
+      if (id === 'top') { const near = scrollY < innerHeight * 2.5; window.lenisI ? window.lenisI.scrollTo(0, near ? { duration: 1.6 } : { immediate: true, force: true }) : scrollTo({ top: 0, behavior: reduce || !near ? 'instant' : 'smooth' }); return; }
       scrollToEl(document.getElementById(id), id === 'timeline' ? 0 : -10);
     };
     return html`<nav className="dock" aria-label="Sections">
@@ -144,31 +108,191 @@
         <span className="tip">${label}</span></a>`)}</nav>`;
   }
 
-  /* ================= Hero ================= */
-  function Hero() {
-    const prog = useRef(0), inner = useRef(null), sec = useRef(null);
+  /* ================= The journey =================
+     A scroll-driven walk through one 3D world (journey/world.js). Each glowing place opens a question.
+     Creation and Eden are in world.js, the six scenes after them in journey/acts.js. Each scene's verse, places and "more" list are here.
+     Times run from 0 to END. later(i, u) is the moment u (0 to 1) inside the i-th scene after Eden. */
+  const later = (i, u) => 1 + (i + u) * .27, END = later(6, 0);
+  const SCENES = [
+    { id: 'creation', name: 'Creation', at: .06, from: 0, to: .475, verse: ['And God said, “Let there be light,” and there was light.', 'Genesis 1:3', .03, .2],
+      places: { light: ['The first light', 'trinity'], waters: ['The face of the waters', 'spirit-ot'], stars: ['The stars', 'science-bible'], moon: ['The moon', 'two-creation-accounts'], peak: ['The first mountains', 'firstborn-creation'], shore: ['The quiet shore', 'sabbath'] },
+      more: ['who-is-holy-spirit'] },
+    { id: 'eden', name: 'Eden', at: .505, from: .475, to: 1, verse: ['And the LORD God planted a garden in Eden, in the east, and there he put the man whom he had formed.', 'Genesis 2:8', .468, .545],
+      places: { river: ['The river', 'eden-geography'], lamb: ['The lamb', 'animal-sacrifices'], serpent: ['The serpent', 'who-is-satan'], couple: ['The man and the woman', 'image-god'], tree: ['The tree of life', 'long-lifespans'], exile: ['East of Eden', 'cains-wife'] },
+      more: ['why-jesus-died', 'new-creation'] },
+    { id: 'flood', name: 'The Flood', at: later(0, .7), to: later(1, 0), verse: ['“I have set my bow in the cloud, and it shall be a sign of the covenant between me and the earth.”', 'Genesis 9:13', later(0, .6), later(0, .86)],
+      places: { water: ['The rising waters', 'nephilim'], ark: ['The ark', 'global-flood'], bow: ['The bow in the cloud', 'saved-before-jesus'], dove: ['The dove', 'jesus-baptism'], calm: ['The calm waters', 'baptism-saved'] },
+      more: ['final-judgment'] },
+    { id: 'exodus', name: 'The Exodus', at: later(1, .56), to: later(2, 0), verse: ['God said to Moses, “I <span class="sc">am who</span> I <span class="sc">am</span>.”', 'Exodus 3:14', later(1, .2), later(1, .46)],
+      places: { bush: ['The burning bush', 'burning-bush'], wall: ['The wall of water', 'pharaohs-heart'], dry: ['The dry ground', 'jordan-stones'], people: ['The people', 'forty-years'], pillar: ['The pillar of fire', 'passover-night'], stones: ['The wilderness', 'manna'] },
+      more: ['bronze-serpent', 'law-today'] },
+    { id: 'temple', name: 'The Temple', at: later(2, .55), to: later(3, 0), verse: ['“Holy, holy, holy is the <span class="sc">Lord</span> of hosts; the whole earth is full of his glory!”', 'Isaiah 6:3', later(2, .15), later(2, .43)],
+      places: { covenant: ['The ark of the covenant', 'uzzah-ark'], mercy: ['The mercy seat', 'day-atonement'], glory: ['The cloud of glory', 'solomon-prayer'], palms: ['The holy place', 'tabernacle'], stones: ['The great stones', 'temple-stones'], wings: ['The cherubim', 'intercession'] },
+      more: ['david-covenant', 'boy-temple'] },
+    { id: 'cross', name: 'The Cross', at: later(3, .62), to: later(4, 0), verse: ['“Behold, the Lamb of God, who takes away the sin of the world!”', 'John 1:29', later(3, .14), later(3, .4)],
+      places: { cross: ['The cross', 'why-jesus-died'], torn: ['The torn sky', 'only-way'], flowers: ['The red flowers', 'john-lamb'], hill: ['The hill', 'forgiveness'], rocks: ['The split rocks', 'justification'] },
+      more: ['saved-before-jesus', 'lords-supper'] },
+    { id: 'tomb', name: 'The Empty Tomb', at: later(4, .6), to: later(5, 0), verse: ['He is not here, for he has risen, as he said. Come, see the place where he lay.', 'Matthew 28:6', later(4, .63), later(4, .82)],
+      places: { stone: ['The stone rolled away', 'jesus-history'], linens: ['The folded linen', 'resurrection-body'], women: ['The women at dawn', 'resurrection-evidence'], road: ['The road', 'emmaus-road'], garden: ['The garden', 'believer-death'] },
+      more: ['thomas'] },
+    { id: 'city', name: 'The New Jerusalem', at: later(5, .52), to: later(6, 1), verse: ['And the city has no need of sun or moon to shine on it, for the glory of God gives it light, and its lamp is the Lamb.', 'Revelation 21:23', later(5, .62), later(5, .87)],
+      places: { tree: ['The tree of life', 'new-creation'], fruit: ['The fruit in its season', 'millennium'], light: ['The light of the city', 'second-coming'], gates: ['The open gates', 'final-judgment'], walls: ['The city', 'reading-revelation'], people: ['The people walking in', 'waiting-well'] },
+      more: ['day-hour', 'rapture', 'hell'] }
+  ];
+  const deepPlaces = new Set(['creation', 'eden']); // later scenes name their places scene-place, as acts.js does
+  const PLACE = Object.assign({}, ...SCENES.map(x => Object.fromEntries(Object.entries(x.places).map(([k, [name, q]]) => [deepPlaces.has(x.id) ? k : x.id + '-' + k, { name, q, scene: x }]))));
+  const SceneVerse = ({ v, name }) => html`<span className="kicker">${name}</span><p dangerouslySetInnerHTML=${{ __html: v[0] }}></p><cite>${v[1]} · ESV</cite>`;
+  /* The still version: pictures taken from the same world. [picture, scene, places as [id, x%, y%] for wide and tall screens] */
+  const STILLS = [
+    ['light', 'creation', [['light', 49.6, 49.7], ['waters', 67.7, 68.7]], [['light', 48.9, 49.7], ['waters', 57.9, 61.6]]],
+    ['heavens', 'creation', [['stars', 29.5, 41.5], ['moon', 75.3, 41.5]], [['stars', 26.5, 32], ['moon', 77.1, 42.9]]],
+    ['land', 'creation', [['peak', 12.6, 8.1], ['shore', 64.8, 65.4]], [['peak', 20.3, 22.3], ['shore', 67.3, 63]]],
+    ['river', 'eden', [['river', 49.4, 69.8]], [['river', 48.2, 66.7]]],
+    ['garden', 'eden', [['lamb', 85.2, 71.3], ['serpent', 25.5, 56.8], ['couple', 38.5, 56]], [['serpent', 41.4, 55.8], ['couple', 78.7, 55.1]]],
+    ['tree', 'eden', [['tree', 49.2, 43.3]], [['tree', 47.6, 44.4]]],
+    ['exile', 'eden', [['exile', 56.1, 66.2]], [['exile', 45.5, 63.6]]],
+    ['flood', 'flood', [['flood-bow', 50.3, 9], ['flood-ark', 60.4, 59.3], ['flood-dove', 23, 41.9], ['flood-calm', 68, 87.2]], [['flood-bow', 70.8, 25.3], ['flood-dove', 34, 51.1]]],
+    ['exodus', 'exodus', [['exodus-bush', 14.7, 59.4], ['exodus-people', 33.8, 73.3], ['exodus-pillar', 65.8, 26.6], ['exodus-wall', 31.1, 35.1], ['exodus-dry', 64.6, 76.5], ['exodus-stones', 94.5, 77.5]], [['exodus-pillar', 77.8, 38.3], ['exodus-dry', 77.2, 82.7], ['exodus-stones', 56.9, 90.4]]],
+    ['temple', 'temple', [['temple-glory', 50, 21.5], ['temple-mercy', 50, 69.5], ['temple-covenant', 50, 80.6], ['temple-wings', 20, 35.3], ['temple-palms', 4.4, 35.3], ['temple-stones', 83.4, 80.1]], [['temple-mercy', 50, 75.1], ['temple-covenant', 50, 87.7]]],
+    ['cross', 'cross', [['cross-cross', 48.9, 49.3], ['cross-torn', 58.9, 15.1], ['cross-hill', 57.7, 78.6], ['cross-flowers', 14.1, 80.5], ['cross-rocks', 96.4, 86.7]], [['cross-cross', 45.9, 55.6], ['cross-torn', 76.8, 29.5], ['cross-hill', 78.5, 86.1]]],
+    ['tomb', 'tomb', [['tomb-linens', 68.1, 68.9], ['tomb-stone', 87.2, 59.3], ['tomb-women', 20.5, 63.6], ['tomb-road', 32.4, 78.7], ['tomb-garden', 59.7, 15.6]], [['tomb-linens', 39.9, 59.8], ['tomb-stone', 84.8, 51.8], ['tomb-garden', 15, 15.1]]],
+    ['city', 'city', [['city-tree', 18.4, 45], ['city-fruit', 82.3, 47.1], ['city-light', 50, 26.7], ['city-gates', 58.9, 50.1], ['city-walls', 66.9, 25.7], ['city-people', 42.8, 62.8]], [['city-fruit', 75.8, 55], ['city-walls', 27, 37.2]]]
+  ];
+  const PALE = new Set(['land', 'river', 'garden', 'tree', 'exile', 'temple', 'tomb', 'city']); // dark letters on these
+  const asset = p => new URL(p, document.baseURI).href;
+  const canPlay = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+  const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
+  /* A small panel over the scene: the short answer, and the way to the full study. */
+  function PlacePanel({ open, close, show }) {
+    const ref = useRef(null), q = open.place && byId.get(PLACE[open.place].q);
+    useEffect(() => { const el = ref.current; el.showModal(); return () => el.close(); }, []);
+    useEffect(() => { ref.current.scrollTop = 0; }, [open]);
+    const study = id => { close(); emit('openCard', id); };
+    return html`<dialog className="place" ref=${ref} data-lenis-prevent="true" aria-labelledby="place-title" onCancel=${e => { e.preventDefault(); close(); }} onClick=${e => { if (e.target === ref.current) close(); }}>
+      <div className="place-in">
+        <button className="x" onClick=${close} aria-label="Close and return to the journey">×</button>
+        ${q ? html`<span className="kicker">${PLACE[open.place].name}</span>
+          <h2 id="place-title">${q.q}</h2>
+          <p className="short" dangerouslySetInnerHTML=${{ __html: q.short }}></p>
+          <blockquote>“${q.verses[0].t}”<cite>${q.verses[0].r}</cite></blockquote>
+          <div className="place-go"><button className="btn gold" onClick=${() => study(q.id)}>Read the full study</button><button className="btn" onClick=${() => show({ scene: PLACE[open.place].scene })}>more</button></div>`
+        : html`<span className="kicker">${open.scene.name}</span><h2 id="place-title">Questions from this scene</h2>
+          <div className="place-list">${[...Object.values(open.scene.places).map(p => p[1]), ...open.scene.more].map(id => html`<button className="qlink" key=${id} onClick=${() => study(id)}>${byId.get(id).q}</button>`)}</div>`}
+      </div></dialog>`;
+  }
+
+  function SceneMarker({ at, go }) {
+    return html`<nav className="scenes" aria-label="Scenes"><ol>${SCENES.map(x => html`<li key=${x.id}><button aria-current=${at === x.id ? 'step' : null} onClick=${() => go(x)}><b>${x.name}</b><i></i></button></li>`)}</ol></nav>`;
+  }
+  const skip = () => scrollToEl(document.getElementById('questions'), -10);
+
+  function StillJourney({ show, play }) {
+    return html`<div className="stills">
+      <div className="still dark"><h1>In the beginning</h1></div>
+      ${STILLS.map(([pic, sid, wide, tall], i) => { const sc = SCENES.find(x => x.id === sid), first = STILLS.findIndex(x => x[1] === sid) === i; return html`<section className=${'still s-' + sid + (PALE.has(pic) ? ' paper' : '') + (deepPlaces.has(sid) ? '' : ' tale')} key=${pic} id=${first ? 'still-' + sid : null} aria-label=${sc.name}>
+        ${[['w', wide], ['t', tall]].map(([k, dots]) => html`<div className=${'frame ' + k} key=${k}><img src=${asset('journey/stills/' + pic + '-' + k + '.webp')} loading=${i ? 'lazy' : 'eager'} decoding="async" alt=""/>
+          ${dots.map(([id, x, y]) => html`<button key=${id} className=${'spot on ' + id} tabIndex="-1" aria-hidden="true" style=${{ left: x + '%', top: y + '%' }} onClick=${() => show({ place: id })}><i></i></button>`)}</div>`)}
+        <div className="still-text">
+          ${first && html`<div className="verse on"><${SceneVerse} v=${sc.verse} name=${sc.name}/></div>`}
+          <div className="still-qs">${(deepPlaces.has(sid) ? [...new Set([...wide, ...tall].map(d => d[0]))] : Object.keys(sc.places).map(k => sid + '-' + k)).map(id => html`<button key=${id} onClick=${() => show({ place: id })}>${byId.get(PLACE[id].q).q}</button>`)}
+          ${STILLS.map(x => x[1]).lastIndexOf(sid) === i && html`<button onClick=${() => show({ scene: sc })}>more</button>`}</div>
+        </div></section>`; })}
+      <div className="j-tools"><button onClick=${skip}>Skip to the study</button>${play && html`<button onClick=${play}>Play the journey</button>`}</div>
+    </div>`;
+  }
+
+  function LiveJourney({ show, fail, still }) {
+    const sec = useRef(null), cv = useRef(null), stage = useRef(null), spots = useRef({}), world = useRef(null), sound = useRef(null), jump = useRef(0);
+    const [scene, setScene] = useState('creation'), [ready, setReady] = useState(false), [noisy, setNoisy] = useState(false);
+    const progress = () => { const el = sec.current; if (!el) return 0; const r = el.getBoundingClientRect(); return END * Math.min(1, Math.max(0, -r.top / (r.height - stage.current.clientHeight))); };
     useEffect(() => {
-      if (!motion || !ST) return;
-      const st = ST.create({ trigger: sec.current, start: 'top top', end: 'bottom top', scrub: true, onUpdate: s => { prog.current = s.progress; } });
-      const tw = G.to(inner.current, { yPercent: -18, opacity: 0, scale: 0.94, ease: 'none', scrollTrigger: { trigger: sec.current, start: 'top top', end: 'bottom 20%', scrub: true } });
-      G.from(inner.current.querySelectorAll('.fadein'), { opacity: 0, y: 20, duration: 1, stagger: 0.12, delay: 1.3, ease: 'power2.out' });
-      return () => { st.kill(); tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); };
+      let dead = false, w = null, tidy = [], last = '', light = false;
+      const small = matchMedia('(pointer: coarse)').matches || innerWidth < 760 || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+      const texts = [...stage.current.querySelectorAll('[data-from]')].map(el => ({ el, a: +el.dataset.from, b: +el.dataset.to })), opening = stage.current.querySelector('.opening');
+      function onFrame(spotsAt, s, gen, paper) {
+        if (dead || !stage.current) return;
+        if (paper !== light) { light = paper; stage.current.classList.toggle('paper', paper); } // dark ink on paper, pale letters on the deep
+        const W = stage.current.clientWidth;
+        for (const id in spotsAt) {
+          const p = spotsAt[id], el = spots.current[id]; if (!el) continue; const on = p.on > .5 && p.x > 12 && p.x < W - 12 && p.y > 60;
+          if (on) { el.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`; el.classList.toggle('flip', p.x > W * .6); }
+          if (on !== el.classList.contains('on')) { el.classList.toggle('on', on); el.tabIndex = on ? 0 : -1; }
+        }
+        opening.style.opacity = Math.max(0, 1 - gen * 9 - s * 30);
+        for (const t of texts) { const on = s > t.a && s < t.b && gen > .5; if (on !== t.on) { t.on = on; t.el.classList.toggle('on', on); } }
+        const now = SCENES.find(x => s < x.to) || SCENES[SCENES.length - 1]; if (now.id !== last) { last = now.id; setScene(last); }
+        sound.current && sound.current.set(s, gen);
+      }
+      import(asset('journey/world.js')).then(m => {
+        if (dead || !stage.current) return;
+        try { w = world.current = m.createWorld(cv.current, { quality: small ? 'low' : 'high', onFrame, onFail: e => { console.warn(e); if (!dead) fail(last); }, paused: () => !!document.querySelector('dialog.reader[open],dialog.bible[open]') }); } catch (e) { console.warn(e); fail(); return; }
+        const listen = (t, n, f, o) => { t.addEventListener(n, f, o); tidy.push(() => t.removeEventListener(n, f, o)); };
+        const move = () => { const s = progress(); w.scroll(s); w.light(s > .0015); };
+        const s0 = progress(); w.scroll(s0, true); w.light(s0 > .0015, s0 > .03);
+        listen(window, 'scroll', move, { passive: true });
+        listen(window, 'pointermove', e => { if (e.pointerType === 'mouse') w.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1, 1); }, { passive: true });
+        let rest = 0; const touch = e => { const t = e.touches[0]; if (!t) return; clearTimeout(rest); w.pointer(t.clientX / innerWidth * 2 - 1, t.clientY / innerHeight * 2 - 1, 1); }, lift = () => { rest = setTimeout(() => w.pointer(0, 0, 0), 1600); };
+        listen(window, 'touchstart', touch, { passive: true }); listen(window, 'touchmove', touch, { passive: true }); listen(window, 'touchend', lift, { passive: true });
+        listen(cv.current, 'webglcontextlost', e => { e.preventDefault(); if (!dead) fail(); });
+        const size = new ResizeObserver(() => w.resize()); size.observe(cv.current); tidy.push(() => size.disconnect());
+        let seen = true; const go = () => seen && !document.hidden ? w.start() : w.stop();
+        const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); sound.current && sound.current.mute(!seen); }); io.observe(stage.current); tidy.push(() => io.disconnect());
+        listen(document, 'visibilitychange', () => { go(); sound.current && sound.current.mute(document.hidden || !seen); });
+        go(); w.loaded.then(() => { if (!dead) setReady(true); }).catch(e => { console.warn(e); if (!dead) fail(); });
+      }).catch(e => { console.warn(e); if (!dead) fail(); });
+      return () => { dead = true; clearTimeout(jump.current); tidy.forEach(f => f()); w && w.dispose(); world.current = null; sound.current && sound.current.stop(); sound.current = null; };
     }, []);
-    return html`<header className="hero" id="top" ref=${sec}>
-      <${Starfield} progress=${prog}/>
-      <div className="hero-in" ref=${inner}>
-        <p className="eyebrow fadein"><${ShinyText}>From Eden to Eternity<//></p>
-        <${SplitText} text="In the beginning, God created the heavens and the earth."/>
-        <p className="hero-ref fadein">Genesis 1:1 · ESV</p>
-        <form className="ask fadein" onSubmit=${e=>{e.preventDefault();emit('search',e.currentTarget.elements.term.value.trim())}}>
+    const go = x => {
+      const el = sec.current, w = world.current; if (!w) return; const y = el.offsetTop + x.at / END * (el.offsetHeight - stage.current.clientHeight), L = window.lenisI;
+      if (Math.abs(x.at - progress()) < .3) { L ? L.scrollTo(y, { duration: 2.6 }) : scrollTo({ top: y, behavior: 'smooth' }); return; }
+      const st = stage.current; st.classList.add('jump'); clearTimeout(jump.current); // too far to walk: the light goes down, and comes up there
+      jump.current = setTimeout(() => { if (world.current !== w) return; L ? L.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }); w.scroll(x.at, true); w.light(true, true);
+        w.ready(x.at).catch(() => {}).then(() => { jump.current = setTimeout(() => st.classList.remove('jump'), 120); }); }, 520);
+    };
+    const hear = () => {
+      if (sound.current) { sound.current.stop(); sound.current = null; setNoisy(false); return; }
+      const ctx = new (window.AudioContext || window.webkitAudioContext)(); setNoisy(true); // made inside the click, as browsers require
+      import(asset('journey/sound.js')).then(m => { sound.current = m.createSound(ctx); }).catch(() => { ctx.close(); setNoisy(false); });
+    };
+    const now = SCENES.find(x => x.id === scene);
+    return html`<div className="journey" ref=${sec}><div className="stage" data-ready=${ready || null} ref=${stage}>
+      <canvas ref=${cv} aria-hidden="true"></canvas><div className="j-shade" aria-hidden="true"></div><div className="j-dark" aria-hidden="true"></div>
+      <div className="j-over">
+        <div className="opening"><h1>In the beginning</h1><div className="scrollhint" aria-hidden="true"><i></i>Scroll</div></div>
+        ${SCENES.map(x => html`<div className=${'verse v-' + x.id} key=${x.id} data-from=${x.verse[2]} data-to=${x.verse[3]}><${SceneVerse} v=${x.verse} name=${x.name}/></div>`)}
+        <div className="spots">${Object.entries(PLACE).map(([id, p]) => html`<button key=${id} className=${'spot ' + id} tabIndex="-1" ref=${el => { spots.current[id] = el; }} aria-label=${p.name + ': ' + byId.get(p.q).q}
+          onClick=${() => show({ place: id })}><i></i><span><small>${p.name}</small>${byId.get(p.q).q}</span></button>`)}</div>
+        <p className="j-brand">From Eden to Eternity</p>
+        <div className="j-tools"><button aria-pressed=${noisy} onClick=${hear}>${noisy ? 'Sound on' : 'Sound off'}</button><button onClick=${still}>Still view</button><button className="skip" onClick=${skip}>Skip to the study</button></div>
+        <${SceneMarker} at=${scene} go=${go}/>
+        <button className="j-more" onClick=${() => show({ scene: now })}><small>${now.name}</small>more</button>
+      </div></div></div>`;
+  }
+
+  function Journey() {
+    const [mode, setMode] = useState(() => !canPlay || reduce || store.get('los.still') === '1' ? 'still' : 'live'), [broken, setBroken] = useState(!canPlay), [open, show] = useState(null);
+    const swap = m => { store.set('los.still', m === 'still' ? '1' : ''); setMode(m); window.lenisI ? window.lenisI.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0); setTimeout(() => ST && ST.refresh(), 200); };
+    return html`<header id="top">
+      ${mode === 'live' ? html`<${LiveJourney} show=${show} fail=${at => { setBroken(true); setMode('still'); at && at !== 'creation' && setTimeout(() => { const el = document.getElementById('still-' + at); el && el.scrollIntoView(); }, 60); }} still=${() => swap('still')}/>`
+        : html`<${StillJourney} show=${show} play=${broken ? null : () => swap('live')}/>`}
+      <${Invitation} still=${mode === 'still'}/>
+      ${open && html`<${PlacePanel} open=${open} show=${show} close=${() => show(null)}/>`}
+    </header>`;
+  }
+
+  /* Where the journey lands: an open question. */
+  function Invitation() {
+    return html`<section id="ask" className="invite">
+      <div className="invite-in">
+        <h2>What do you want to ask?</h2>
+        <form className="ask" onSubmit=${e=>{e.preventDefault();emit('search',e.currentTarget.elements.term.value.trim())}}>
           <input type="search" name="term" id="q-search" aria-label="Search all questions" placeholder="What would you like to study?"/>
           <button className="btn gold">Search</button>
         </form>
-        <div className="shortcuts fadein">${[['questions',Q.length+' questions'],['bible','Read the Bible'],['gospels','Gospels'],['map','Bible map'],['timeline','Timeline'],['sermons','Sermons']].map(([id,label])=>html`<button key=${id} onClick=${()=>scrollToEl(document.getElementById(id),-10)}>${label} ↗</button>`)}</div>
-      </div>
-      <div className="scrollhint" aria-hidden="true"><i></i>Scroll</div>
-    </header>`;
+        <div className="invite-qs">${featured.map(id=>html`<button key=${id} className="qlink" onClick=${()=>emit('openCard',id)}>${byId.get(id).q}</button>`)}</div>
+        <div className="shortcuts">${[['questions',Q.length+' questions'],['bible','Read the Bible'],['gospels','Gospels'],['map','Bible map'],['timeline','Timeline'],['sermons','Sermons']].map(([id,label])=>html`<button key=${id} onClick=${()=>scrollToEl(document.getElementById(id),-10)}>${label} ↗</button>`)}</div>
+      </div></section>`;
   }
 
   /* ================= Map ================= */
@@ -843,7 +967,7 @@
       <p>Quotations marked NKJV are from the New King James Version®, © 1982 by Thomas Nelson. Used by permission. All rights reserved. Passages under “Read in context” are from the King James Version (public domain).</p>
       <p>In the Bible reader, each chapter carries its own copyright notice. NKJV, NLT and NIV text is served through API.Bible, which counts chapter views without names or email addresses.</p>
       <p>Timeline dates are approximate. Creation (4004 BC) and the Flood (2348 BC) follow Archbishop Ussher; from Abraham on, dates follow the early-date chronology (Exodus c. 1446 BC, from 1 Kings 6:1). Books' writing dates and authors are the traditional ones.</p>
-      <p>Map data: Natural Earth (public domain); biblical place coordinates from OpenBible.info's Bible Geocoding Data (CC BY 4.0). Motion components adapted from React Bits (reactbits.dev). Built with React, GSAP and Lenis.</p>
+      <p>Map data: Natural Earth (public domain); biblical place coordinates from OpenBible.info's Bible Geocoding Data (CC BY 4.0). Motion components adapted from React Bits (reactbits.dev). Built with React, GSAP, Lenis and three.js.</p>
       <p style=${{ fontFamily: 'var(--serif)', fontSize: '19px', color: '#d8ccb4' }}>“Eager to maintain the unity of the Spirit in the bond of peace.” <span style=${{ fontFamily: 'var(--sans)', fontSize: '13px', color: 'var(--gold)' }}>Ephesians 4:3</span></p>
     </div></footer>`;
   }
@@ -1104,7 +1228,7 @@
       return () => io.disconnect();
     }, []);
     return html`<${React.Fragment}>
-      <${Hero}/>
+      <${Journey}/>
       <${Questions} init=${init} onState=${onState}/>
       <${BibleSection}/>
       <${GospelStudy}/>
