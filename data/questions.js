@@ -5339,4 +5339,1577 @@ window.QA4=[
 ];
 /* QA4 END */
 
-window.QUESTIONS=[...window.QA1,...window.QA2,...window.QA3,...window.QA4];
+/* QA5: apologetics questions */
+window.QA5 = [
+{
+ "id": "god-exists",
+ "topic": "believe",
+ "book": "Romans",
+ "year": 57,
+ "q": "Is there good evidence that God exists?",
+ "short": "Yes. <mark>The world has the marks of something made</mark>: it’s here at all, it runs on order, and we know right from wrong. Paul says God has made Himself plain through creation, and He came closer still in Jesus.",
+ "tags": [
+  "existence of God",
+  "creation",
+  "evidence",
+  "apologetics"
+ ],
+ "places": [
+  "rome"
+ ],
+ "body": "<p>The Bible never sets out a formal proof of God. It opens with Him already there, and Paul says that what can be known about God is plain, because He has shown it in the things He made (Romans 1:19–20). Several clues point the same way.</p><div class=\"views\"><div class=\"view\"><b>Something exists</b><span>Things that begin have causes, and there are good reasons to think the universe began. Its cause would have to lie beyond space, time and matter.</span></div><div class=\"view\"><b>The universe is orderly</b><span>It follows laws that minds can discover. That’s what we would expect if a Mind made it.</span></div><div class=\"view\"><b>Right and wrong are real</b><span>We don’t treat cruelty as a matter of taste. A moral law that stands over everyone makes most sense if there is a Lawgiver (Romans 2:14–15).</span></div><div class=\"view\"><b>Jesus rose</b><span>If God raised Jesus from the dead, He has done far more than leave clues.</span></div></div><p>Thoughtful people still dispute each of these, and none works like a proof in mathematics. Together they make a strong case, and the God they point to is the one Scripture describes.</p>",
+ "verses": [
+  {
+   "t": "For what can be known about God is plain to them, because God has shown it to them.",
+   "r": "Romans 1:19"
+  },
+  {
+   "t": "For every house is built by someone, but the builder of all things is God.",
+   "r": "Hebrews 3:4"
+  }
+ ],
+ "timeline": [
+  [
+   "Creation",
+   "God makes the heavens and the earth (Genesis 1:1)"
+  ],
+  [
+   "c. AD 57",
+   "Paul writes that creation shows God’s power and divine nature"
+  ]
+ ],
+ "why": "If God is there, He can be known. “You will seek me and find me, when you seek me with all your heart” (Jeremiah 29:13).",
+ "sources": [
+  [
+   "Romans 1:18-25 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Romans%201%3A18-25&version=ESV"
+  ],
+  [
+   "The Existence of God",
+   "The Gospel Coalition",
+   "https://www.thegospelcoalition.org/essay/the-existence-of-god/"
+  ],
+  [
+   "Romans 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/romans-1/"
+  ]
+ ]
+},
+{
+ "id": "fine-tuning",
+ "topic": "believe",
+ "book": "Isaiah",
+ "year": -700,
+ "q": "Does the universe look designed?",
+ "short": "It does, even to many scientists who don’t believe in God. <mark>Several of nature’s basic numbers sit in the narrow range that allows life</mark>. Isaiah says God formed the earth to be lived in.",
+ "tags": [
+  "fine-tuning",
+  "design",
+  "science",
+  "creation"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>Physicists have found that if certain constants, such as the strength of gravity or the energy of empty space, were somewhat different, there would be no stars, no chemistry and no life. This is called fine-tuning. Three main explanations are offered.</p><div class=\"views\"><div class=\"view\"><b>It had to be this way</b><span>Perhaps the numbers couldn’t have been different. So far no known law of physics requires them.</span></div><div class=\"view\"><b>We got lucky</b><span>Perhaps there are countless universes and we live in one that works. No other universe has been observed, and whatever produces them would need explaining too.</span></div><div class=\"view\"><b>Someone meant it</b><span>A Creator who wanted living creatures would make a world where they could live.</span></div></div><p>Fine-tuning doesn’t settle the question alone, and physicists and philosophers still debate it. It does fit what Isaiah wrote long before telescopes: God “did not create it empty, he formed it to be inhabited!” (Isaiah 45:18).</p>",
+ "verses": [
+  {
+   "t": "He did not create it empty, he formed it to be inhabited!",
+   "r": "Isaiah 45:18"
+  },
+  {
+   "t": "When I look at your heavens, the work of your fingers, the moon and the stars, which you have set in place, what is man that you are mindful of him, and the son of man that you care for him?",
+   "r": "Psalm 8:3–4"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 1000 BC",
+   "David looks at the night sky and writes Psalm 8"
+  ],
+  [
+   "c. 700 BC",
+   "Isaiah writes that God formed the earth to be inhabited"
+  ],
+  [
+   "1970s onward",
+   "Physicists begin to discuss fine-tuning in detail"
+  ]
+ ],
+ "why": "David looked up and felt small, then remembered that God cares for us. The One who set the stars in place is mindful of you.",
+ "sources": [
+  [
+   "Isaiah 45:18-25 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Isaiah%2045%3A18-25&version=ESV"
+  ],
+  [
+   "Fine-Tuning",
+   "Stanford Encyclopedia of Philosophy",
+   "https://plato.stanford.edu/entries/fine-tuning/"
+  ],
+  [
+   "Psalm 8 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/psalm-8/"
+  ]
+ ]
+},
+{
+ "id": "good-without-god",
+ "topic": "believe",
+ "book": "Romans",
+ "year": 57.1,
+ "q": "Can people be good without believing in God?",
+ "short": "<mark>People who don’t believe in God can be kind, honest and brave</mark>, and Paul tells us why: God’s law is written on their hearts. The harder question is what makes anything truly good if there is no God.",
+ "tags": [
+  "morality",
+  "conscience",
+  "moral law",
+  "atheism"
+ ],
+ "places": [
+  "rome"
+ ],
+ "body": "<p>Christians shouldn’t claim that unbelievers have no morals. Paul said that people who had never received the law of Moses still did what it required at times, and that their consciences bore witness to it (Romans 2:14–15). Everyone is made in God’s image (Genesis 1:27).</p><p>So the argument is about the source of goodness. If the universe is only matter, our moral feelings may help us survive, but it’s hard to see how they could be <i>true</i>, or why anyone would be bound by them. Yet we’re sure that some things, like torturing a child, are wrong whatever anyone thinks. Some philosophers hold that moral truths simply exist without God. Scripture gives them a home in the character of a good God.</p><p>Conscience also tells us that we fall short of the good we know. Being good “enough” was never the way to God. We need forgiveness, and He offers it (Romans 3:23–24).</p>",
+ "verses": [
+  {
+   "t": "They show that the work of the law is written on their hearts, while their conscience also bears witness.",
+   "r": "Romans 2:15"
+  },
+  {
+   "t": "He has told you, O man, what is good; and what does the LORD require of you but to do justice, and to love kindness, and to walk humbly with your God?",
+   "r": "Micah 6:8"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 730 BC",
+   "Micah says that God has told us what is good"
+  ],
+  [
+   "c. AD 57",
+   "Paul writes about conscience in Romans 2"
+  ]
+ ],
+ "why": "Your sense that some things really are right and wrong is worth following to its source.",
+ "sources": [
+  [
+   "Romans 2:12-16 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Romans%202%3A12-16&version=ESV"
+  ],
+  [
+   "The Moral Argument for God",
+   "Biola University, Think Biblically",
+   "https://www.biola.edu/blogs/think-biblically/2026/the-moral-argument-for-god"
+  ],
+  [
+   "Romans 2 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/romans-2/"
+  ]
+ ]
+},
+{
+ "id": "who-made-god",
+ "topic": "believe",
+ "book": "Psalms",
+ "year": -1440,
+ "q": "If God made everything, who made God?",
+ "short": "No one did. <mark>God has no beginning, so He has no maker</mark>. Only things that begin need a cause, and the Bible says God is “from everlasting to everlasting.”",
+ "tags": [
+  "eternity",
+  "creation",
+  "I AM",
+  "existence of God"
+ ],
+ "places": [
+  "mount-sinai"
+ ],
+ "body": "<p>The question assumes that God is one more item in the universe, made like everything else. The Bible describes Someone different. Before the mountains were born, He was already God (Psalm 90:2). When Moses asked His name, He answered, “I AM WHO I AM” (Exodus 3:14). He depends on nothing and no one.</p><p>Is that special pleading? The claim was never that <i>everything</i> has a cause. It’s that everything that <i>begins</i> has one. If every cause needed an earlier cause, the chain would never get started. Something must exist without being made. For centuries many thinkers gave that place to the universe itself. Evidence that the universe had a beginning makes that harder to hold.</p><p>John draws the line clearly: all things were made through the Word, “and without him was not any thing made that was made” (John 1:3). Everything made is on one side. He is on the other.</p>",
+ "verses": [
+  {
+   "t": "Before the mountains were brought forth, or ever you had formed the earth and the world, from everlasting to everlasting you are God.",
+   "r": "Psalm 90:2"
+  },
+  {
+   "t": "God said to Moses, “I AM WHO I AM.”",
+   "r": "Exodus 3:14"
+  }
+ ],
+ "timeline": [
+  [
+   "Before creation",
+   "God is, without beginning"
+  ],
+  [
+   "c. 1446 BC",
+   "God tells Moses His name at the burning bush"
+  ],
+  [
+   "c. 1440 BC",
+   "Moses prays Psalm 90"
+  ]
+ ],
+ "why": "A God who had a beginning could have an end. Because He is everlasting, He can be our “dwelling place in all generations” (Psalm 90:1).",
+ "sources": [
+  [
+   "Psalm 90 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Psalm%2090&version=ESV"
+  ],
+  [
+   "Who Created God? Where Did He Come From?",
+   "Don Stewart, Blue Letter Bible",
+   "https://www.blueletterbible.org/faq/don_stewart/don_stewart_289.cfm"
+  ],
+  [
+   "Psalm 90 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/psalm-90/"
+  ]
+ ]
+},
+{
+ "id": "god-hidden",
+ "topic": "believe",
+ "book": "Acts",
+ "year": 50,
+ "q": "If God is real, why doesn’t He make Himself more obvious?",
+ "short": "Paul told Athens that God <mark>“is actually not far from each one of us”</mark> and wants us to seek Him. He has given enough light to find Him, and He showed His face in Jesus.",
+ "tags": [
+  "hiddenness",
+  "seeking God",
+  "evidence",
+  "Athens"
+ ],
+ "places": [
+  "athens"
+ ],
+ "body": "<p>The Bible doesn’t pretend this is easy. Isaiah said, “Truly, you are a God who hides himself” (Isaiah 45:15), and the psalms often ask where God is. Honest seekers can feel this deeply.</p><p>More spectacular evidence may not do what we expect. Israel walked through the sea and soon worshiped a golden calf (Exodus 14; 32). Some who saw Jesus’ miracles wanted Him dead (John 11:45–53). God wants more than our agreement that He exists. He wants us to know, trust and love Him, and that can’t be forced by a display of power.</p><p>He hasn’t stayed out of sight, though. Creation speaks of Him, conscience speaks of Him, and in Jesus He came where people could see and touch Him. When Philip asked to be shown the Father, Jesus said, “Whoever has seen me has seen the Father” (John 14:9).</p>",
+ "verses": [
+  {
+   "t": "That they should seek God, and perhaps feel their way toward him and find him. Yet he is actually not far from each one of us.",
+   "r": "Acts 17:27"
+  },
+  {
+   "t": "Whoever has seen me has seen the Father.",
+   "r": "John 14:9"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 1446 BC",
+   "Israel sees the sea part, then makes a golden calf"
+  ],
+  [
+   "c. AD 30",
+   "Jesus tells Philip that to see Him is to see the Father"
+  ],
+  [
+   "c. AD 50",
+   "Paul speaks in Athens"
+  ]
+ ],
+ "why": "If God feels hidden, ask Him to show Himself, and read one of the Gospels while you ask. Jesus promised, “seek, and you will find” (Matthew 7:7).",
+ "sources": [
+  [
+   "Acts 17:22-31 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Acts%2017%3A22-31&version=ESV"
+  ],
+  [
+   "Why Doesn’t God Do More to Convince Us of His Existence?",
+   "Crossway",
+   "https://www.crossway.org/articles/why-doesnt-god-do-more-to-convince-us-of-his-existence/"
+  ],
+  [
+   "Acts 17 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/acts-17/"
+  ]
+ ]
+},
+{
+ "id": "why-evil",
+ "topic": "believe",
+ "book": "Genesis",
+ "year": -4004,
+ "q": "If God is good and all-powerful, why is there evil?",
+ "short": "God made a world that was <mark>very good</mark>, and evil came in when His creatures turned from Him. Scripture doesn’t give every reason He allows it. It does show Him <mark>entering our suffering at the cross and promising to end it</mark>.",
+ "tags": [
+  "problem of evil",
+  "suffering",
+  "fall",
+  "hope"
+ ],
+ "places": [],
+ "body": "<p>Skeptics have argued that a good, all-powerful God and evil can’t both exist. Most philosophers today, including many who don’t believe, accept that this doesn’t follow. God could have good reasons for permitting evil that He will one day overcome, even if we can’t see them all. The harder version asks why there is so much, and Scripture takes that pain seriously. Many of the psalms are cries of “How long?”</p><div class=\"views\"><div class=\"view\"><b>Where it came from</b><span>God saw all He had made, and it was very good (Genesis 1:31). Adam’s sin brought death into the world (Romans 5:12).</span></div><div class=\"view\"><b>What God has done</b><span>He didn’t watch from a distance. In Jesus, God was betrayed, tortured and killed, and He turned the worst evil ever done into our rescue (Acts 2:23–24).</span></div><div class=\"view\"><b>How it will end</b><span>He will judge evil and wipe away every tear (Revelation 21:4).</span></div></div><p>There’s a question for unbelief here too. If there is no God, suffering still hurts, but it’s hard to say that anything is truly <i>evil</i>. Our protest makes most sense in a world that was meant to be good.</p>",
+ "verses": [
+  {
+   "t": "And God saw everything that he had made, and behold, it was very good.",
+   "r": "Genesis 1:31"
+  },
+  {
+   "t": "He will wipe away every tear from their eyes, and death shall be no more, neither shall there be mourning, nor crying, nor pain anymore.",
+   "r": "Revelation 21:4"
+  }
+ ],
+ "timeline": [
+  [
+   "In the beginning",
+   "God makes a very good world; Adam and Eve turn from Him"
+  ],
+  [
+   "AD 30",
+   "Jesus suffers, dies and rises"
+  ],
+  [
+   "Future",
+   "God ends death, mourning, crying and pain"
+  ]
+ ],
+ "why": "If you’re asking this because you’re hurting, you don’t need an argument first. Bring the pain to God as the psalms do. He knows what it is to suffer.",
+ "sources": [
+  [
+   "Genesis 3 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Genesis%203&version=ESV"
+  ],
+  [
+   "Logical Problem of Evil",
+   "Internet Encyclopedia of Philosophy",
+   "https://iep.utm.edu/evil-log/"
+  ],
+  [
+   "Genesis 3 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/genesis-3/"
+  ]
+ ]
+},
+{
+ "id": "natural-disasters",
+ "topic": "believe",
+ "book": "Luke",
+ "year": 30,
+ "q": "Why would a good God allow earthquakes and disease?",
+ "short": "Creation itself was damaged by the fall and <mark>groans while it waits to be set free</mark>. Jesus warned us not to treat disaster victims as worse sinners, and He showed God’s heart by healing the sick.",
+ "tags": [
+  "natural evil",
+  "disasters",
+  "disease",
+  "suffering",
+  "creation"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>When a tower in Siloam fell and killed eighteen people, Jesus asked whether they were worse offenders than everyone else in Jerusalem. His answer was no (Luke 13:4–5). He refused to read a tragedy as a verdict on its victims. He used it to warn us all that life is short and that we need to turn to God.</p><p>Paul explains the larger picture. Creation was “subjected to futility” and is in “bondage to corruption” (Romans 8:20–21). The world we live in is still beautiful, but it isn’t the way God first made it or the way He’ll leave it. Some of the harm is also ours, as when buildings are made cheaply or help is kept from the poor.</p><p>We usually can’t say why a particular disaster happened, and we should be slow to try. We can look at Jesus. He healed the sick, calmed a storm and wept at a grave, and He showed what His kingdom will be like when it comes in full.</p>",
+ "verses": [
+  {
+   "t": "Or those eighteen on whom the tower in Siloam fell and killed them: do you think that they were worse offenders than all the others who lived in Jerusalem?",
+   "r": "Luke 13:4"
+  },
+  {
+   "t": "For we know that the whole creation has been groaning together in the pains of childbirth until now.",
+   "r": "Romans 8:22"
+  }
+ ],
+ "timeline": [
+  [
+   "The fall",
+   "The ground is cursed because of sin (Genesis 3:17)"
+  ],
+  [
+   "c. AD 30",
+   "Jesus speaks about the tower in Siloam"
+  ],
+  [
+   "c. AD 57",
+   "Paul writes that creation groans"
+  ],
+  [
+   "Future",
+   "Creation is set free (Romans 8:21)"
+  ]
+ ],
+ "why": "The right response to disaster is to weep with those who weep (Romans 12:15), give what help we can, and hope in the God who will make all things new.",
+ "sources": [
+  [
+   "Luke 13:1-5 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Luke%2013%3A1-5&version=ESV"
+  ],
+  [
+   "When Towers Fall",
+   "Ligonier",
+   "https://learn.ligonier.org/articles/when-towers-fall"
+  ],
+  [
+   "Luke 13 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/luke-13/"
+  ]
+ ]
+},
+{
+ "id": "miracles-possible",
+ "topic": "believe",
+ "book": "Acts",
+ "year": 60,
+ "q": "Can a reasonable person believe in miracles?",
+ "short": "Yes. <mark>If God made the world, He can act in it</mark>. Science tells us what nature does when left to itself, so it can’t rule out God doing something more.",
+ "tags": [
+  "miracles",
+  "science",
+  "Hume",
+  "resurrection"
+ ],
+ "places": [
+  "caesarea"
+ ],
+ "body": "<p>On trial before King Agrippa, Paul asked, “Why is it thought incredible by any of you that God raises the dead?” (Acts 26:8). Everything turns on that word <i>God</i>. If He doesn’t exist, miracles don’t happen. If He does, they’re possible, and each report should be weighed on its evidence.</p><p>The philosopher David Hume argued that uniform human experience always counts more than any report of a miracle. But we only know that experience is uniform if we already know that every report is false, and that is the very thing in question.</p><p>People in the ancient world weren’t simply gullible. Joseph knew where babies come from, and planned to end his engagement (Matthew 1:18–19). Thomas knew that dead men stay dead (John 20:25). They changed their minds because of what happened. Christians don’t have to accept every claim either. Scripture says to “test everything” (1 Thessalonians 5:21).</p>",
+ "verses": [
+  {
+   "t": "Why is it thought incredible by any of you that God raises the dead?",
+   "r": "Acts 26:8"
+  },
+  {
+   "t": "Now Jesus did many other signs in the presence of the disciples, which are not written in this book; but these are written so that you may believe that Jesus is the Christ, the Son of God, and that by believing you may have life in his name.",
+   "r": "John 20:30–31"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 30",
+   "Jesus rises from the dead"
+  ],
+  [
+   "c. AD 60",
+   "Paul defends the resurrection before Agrippa in Caesarea"
+  ],
+  [
+   "1748",
+   "David Hume publishes his essay on miracles"
+  ]
+ ],
+ "why": "The miracle that matters most is the resurrection. If that one happened, the others are no great difficulty.",
+ "sources": [
+  [
+   "Acts 26 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Acts%2026&version=ESV"
+  ],
+  [
+   "Hume’s Critique of Miracles",
+   "Probe Ministries",
+   "https://probe.org/humes-critique-of-miracles"
+  ],
+  [
+   "Acts 26 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/acts-26/"
+  ]
+ ]
+},
+{
+ "id": "blind-faith",
+ "topic": "believe",
+ "book": "Hebrews",
+ "year": 67,
+ "q": "Does faith mean believing without evidence?",
+ "short": "No. In the Bible, <mark>faith is trust in Someone who has shown Himself trustworthy</mark>. It goes further than we can see, and it has good reasons for doing so.",
+ "tags": [
+  "faith",
+  "reason",
+  "evidence",
+  "apologetics"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>Hebrews calls faith “the conviction of things not seen” (Hebrews 11:1). <i>Not seen</i> doesn’t mean <i>without reasons</i>. The people in that chapter trusted God about a future they couldn’t see because they already knew Him. Sarah “considered him faithful who had promised” (11:11).</p><p>The New Testament keeps offering evidence. Luke wrote so that his reader could have certainty (Luke 1:1–4). John recorded signs so that we would believe (John 20:31). Paul reasoned with people in synagogues and marketplaces (Acts 17:17), and Peter told ordinary Christians to have an answer ready for anyone who asks (1 Peter 3:15).</p><p>Knowing the reasons still isn’t the whole of faith. You can be sure that a chair will hold you and stay standing. Faith is sitting down. It means resting your weight on Christ, and Scripture says that God Himself helps us do it (Ephesians 2:8).</p>",
+ "verses": [
+  {
+   "t": "Now faith is the assurance of things hoped for, the conviction of things not seen.",
+   "r": "Hebrews 11:1"
+  },
+  {
+   "t": "Always being prepared to make a defense to anyone who asks you for a reason for the hope that is in you; yet do it with gentleness and respect.",
+   "r": "1 Peter 3:15"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 60",
+   "Luke writes so that Theophilus may have certainty"
+  ],
+  [
+   "c. AD 64",
+   "Peter tells believers to be ready with a reason"
+  ],
+  [
+   "c. AD 67",
+   "Hebrews describes faith"
+  ]
+ ],
+ "why": "You don’t have to switch off your mind to follow Jesus. He told us to love God with all of it (Matthew 22:37).",
+ "sources": [
+  [
+   "Hebrews 11 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Hebrews%2011&version=ESV"
+  ],
+  [
+   "Is Faith Blind?",
+   "Stand to Reason",
+   "https://str.org/w/is-faith-blind-"
+  ],
+  [
+   "Hebrews 11 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/hebrews-11/"
+  ]
+ ]
+},
+{
+ "id": "want-to-believe",
+ "topic": "believe",
+ "book": "Mark",
+ "year": 29,
+ "q": "What if I want to believe but still have doubts?",
+ "short": "Come anyway. A desperate father told Jesus, <mark>“I believe; help my unbelief!”</mark> Jesus didn’t send him away. He healed his son.",
+ "tags": [
+  "doubt",
+  "faith",
+  "unbelief",
+  "seekers"
+ ],
+ "places": [
+  "caesarea-philippi"
+ ],
+ "body": "<p>The father in Mark 9 had watched his son suffer for years, and the disciples had just failed to help. His faith was mixed with doubt, and he said so. Jesus answered that prayer.</p><p>He was gentle with other doubters too. John the Baptist sent from prison to ask whether Jesus was really the One. Jesus pointed him to the evidence, and then praised him to the crowd (Matthew 11:2–11). When Thomas wouldn’t believe without seeing, Jesus came and showed him His hands (John 20:27). Jude tells the church to “have mercy on those who doubt” (Jude 22).</p><p>Doubt is different from refusing to believe. Doubt can still ask, look and pray. So be specific about what troubles you, look for answers, and talk with a Christian you trust. What saves us is Jesus Himself, and weak faith in Him still takes hold of a strong Savior.</p>",
+ "verses": [
+  {
+   "t": "I believe; help my unbelief!",
+   "r": "Mark 9:24"
+  },
+  {
+   "t": "And have mercy on those who doubt.",
+   "r": "Jude 1:22"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 28",
+   "John the Baptist sends his question from prison"
+  ],
+  [
+   "c. AD 29",
+   "A father asks Jesus to help his unbelief"
+  ],
+  [
+   "AD 30",
+   "Jesus shows Thomas His hands and side"
+  ]
+ ],
+ "why": "You can pray the father’s prayer today, word for word. It’s an honest place to start.",
+ "sources": [
+  [
+   "Mark 9:14-29 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Mark%209%3A14-29&version=ESV"
+  ],
+  [
+   "Is It Wrong to Doubt My Faith?",
+   "Ligonier",
+   "https://learn.ligonier.org/articles/is-it-wrong-to-doubt-my-faith"
+  ],
+  [
+   "Mark 9 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/mark-9/"
+  ]
+ ]
+},
+{
+ "id": "jesus-claim-god",
+ "topic": "believe",
+ "book": "John",
+ "year": 29.5,
+ "q": "Did Jesus actually claim to be God?",
+ "short": "Yes, in ways His hearers understood at once. He said, <mark>“before Abraham was, I am,”</mark> forgave sins and accepted worship. Some tried to stone Him for blasphemy.",
+ "tags": [
+  "deity of Christ",
+  "I AM",
+  "Son of Man",
+  "blasphemy"
+ ],
+ "places": [
+  "jerusalem",
+  "capernaum"
+ ],
+ "body": "<p>The Gospels never record Jesus saying the exact words “I am God.” What He did say and do, in first-century Jewish settings, made the claim plain.</p><div class=\"views\"><div class=\"view\"><b>He used God’s name</b><span>“Before Abraham was, I am” (John 8:58) echoes “I AM” in Exodus 3:14. The crowd picked up stones.</span></div><div class=\"view\"><b>He forgave sins</b><span>The scribes in Capernaum asked, “Who can forgive sins but God alone?” (Mark 2:7). Jesus then healed the man to show that He had that authority.</span></div><div class=\"view\"><b>He claimed God’s throne</b><span>At His trial He said they would see Him seated at God’s right hand and coming with the clouds, as in Daniel 7:13–14. The high priest called it blasphemy (Mark 14:62–64).</span></div><div class=\"view\"><b>He accepted worship</b><span>Thomas called Him “My Lord and my God!” and Jesus didn’t correct him (John 20:28–29). Peter and an angel both refused worship (Acts 10:25–26; Revelation 22:8–9).</span></div></div><p>Some say that only John, the latest Gospel, makes Jesus divine. But two of these scenes come from Mark, which is usually thought to be the earliest.</p>",
+ "verses": [
+  {
+   "t": "Truly, truly, I say to you, before Abraham was, I am.",
+   "r": "John 8:58"
+  },
+  {
+   "t": "And Jesus said, “I am, and you will see the Son of Man seated at the right hand of Power, and coming with the clouds of heaven.”",
+   "r": "Mark 14:62"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 28",
+   "Jesus forgives and heals a paralyzed man in Capernaum"
+  ],
+  [
+   "c. AD 29",
+   "“Before Abraham was, I am”"
+  ],
+  [
+   "AD 30",
+   "Jesus answers the high priest and is condemned; Thomas worships Him"
+  ]
+ ],
+ "why": "Jesus’ question to His disciples comes to each of us: “But who do you say that I am?” (Matthew 16:15).",
+ "sources": [
+  [
+   "John 8:48-59 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%208%3A48-59&version=ESV"
+  ],
+  [
+   "Did Jesus Really Claim to Be God?",
+   "Crossway",
+   "https://www.crossway.org/articles/did-jesus-really-claim-to-be-god/"
+  ],
+  [
+   "John 8 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/john-8/"
+  ]
+ ]
+},
+{
+ "id": "good-teacher",
+ "topic": "believe",
+ "book": "Matthew",
+ "year": 29,
+ "q": "Could Jesus have been just a good moral teacher?",
+ "short": "His own words make that hard. <mark>He claimed to forgive sins and to judge the world</mark>. If that was false, He wasn’t a good teacher, and if it’s true, He is far more than one.",
+ "tags": [
+  "deity of Christ",
+  "C.S. Lewis",
+  "trilemma",
+  "teaching"
+ ],
+ "places": [
+  "caesarea-philippi"
+ ],
+ "body": "<p>People in Jesus’ day also had respectful opinions of Him. Some said He was John the Baptist, others Elijah or one of the prophets. Jesus pressed past all of that and asked, “But who do you say that I am?” (Matthew 16:13–16).</p><p>C.S. Lewis made the point famous in <i>Mere Christianity</i>. A mere man who said what Jesus said would be either deceiving people or badly deluded. Yet His teaching and character don’t look like a liar’s or a madman’s. Even His enemies’ officers said, “No one ever spoke like this man!” (John 7:46). That leaves the possibility that He told the truth.</p><p>There’s a fourth suggestion, that His followers invented the claims. But they appear in our earliest sources. Paul’s letters, written within about twenty to thirty years of the cross, already call Jesus Lord and pray to Him (1 Corinthians 8:6; 2 Corinthians 12:8–9). The first believers were Jews who worshiped one God, which makes them unlikely people to make this up.</p>",
+ "verses": [
+  {
+   "t": "He said to them, “But who do you say that I am?”",
+   "r": "Matthew 16:15"
+  },
+  {
+   "t": "The officers answered, “No one ever spoke like this man!”",
+   "r": "John 7:46"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 29",
+   "Jesus questions His disciples near Caesarea Philippi"
+  ],
+  [
+   "c. AD 50–60",
+   "Paul’s letters call Jesus Lord"
+  ],
+  [
+   "1952",
+   "C.S. Lewis publishes <i>Mere Christianity</i>"
+  ]
+ ],
+ "why": "Admiring Jesus from a distance isn’t one of the choices He gave. He calls us to follow Him.",
+ "sources": [
+  [
+   "Matthew 16:13-28 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Matthew%2016%3A13-28&version=ESV"
+  ],
+  [
+   "Evaluating C.S. Lewis’ “Liar, Lunatic, or Lord” Trilemma",
+   "Logos",
+   "https://www.logos.com/grow/evaluating-c-s-lewis-liar-lunatic-or-lord-trilemma/"
+  ],
+  [
+   "Matthew 16 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/matthew-16/"
+  ]
+ ]
+},
+{
+ "id": "pagan-myths",
+ "topic": "believe",
+ "book": "2 Peter",
+ "year": 66,
+ "q": "Was the story of Jesus copied from pagan myths?",
+ "short": "The similarities shrink when you read the old stories themselves. <mark>The Gospels are rooted in Jewish Scripture and recent, public events</mark>, and Peter said plainly that the apostles did not follow “cleverly devised myths.”",
+ "tags": [
+  "mythology",
+  "Mithras",
+  "Osiris",
+  "resurrection",
+  "history"
+ ],
+ "places": [
+  "rome",
+  "athens"
+ ],
+ "body": "<p>You may have seen lists of gods who were supposedly born of a virgin, crucified and raised on the third day. The ancient sources tell different stories.</p><div class=\"views\"><div class=\"view\"><b>Osiris</b><span>In Egyptian myth he is killed and put back together, then rules the realm of the dead. He doesn’t return to ordinary life on earth.</span></div><div class=\"view\"><b>Mithras</b><span>He is shown being born from a rock. Our evidence for his worship in the Roman world begins around the end of the first century, after Christianity had started.</span></div><div class=\"view\"><b>Gods of the seasons</b><span>Stories of gods who die and return often follow the yearly cycle of crops. Jesus was crucified once, under a named Roman governor.</span></div></div><p>The first Christians were Jews with a deep dislike of idols. They explained Jesus from Moses and the prophets (Luke 24:27). When Paul preached the resurrection in Athens, people who knew the myths well didn’t find it familiar. Some mocked (Acts 17:32).</p><p>What about December 25? The Bible gives no date for Jesus’ birth, so nothing in the gospel depends on it.</p>",
+ "verses": [
+  {
+   "t": "For we did not follow cleverly devised myths when we made known to you the power and coming of our Lord Jesus Christ, but we were eyewitnesses of his majesty.",
+   "r": "2 Peter 1:16"
+  },
+  {
+   "t": "But we preach Christ crucified, a stumbling block to Jews and folly to Gentiles.",
+   "r": "1 Corinthians 1:23"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus is crucified under Pontius Pilate and rises"
+  ],
+  [
+   "c. AD 50",
+   "Paul preaches the resurrection in Athens"
+  ],
+  [
+   "c. AD 66",
+   "Peter writes that the apostles were eyewitnesses"
+  ],
+  [
+   "Late 1st century on",
+   "Evidence of Mithras worship appears in the Roman world"
+  ]
+ ],
+ "why": "Many cultures have longed for death to be undone. The gospel says that it happened, at a known place and time.",
+ "sources": [
+  [
+   "2 Peter 1:16-21 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=2%20Peter%201%3A16-21&version=ESV"
+  ],
+  [
+   "What About Pagan Parallels to the Resurrection?",
+   "Crossway",
+   "https://www.crossway.org/articles/what-about-pagan-parallels-to-the-resurrection/"
+  ],
+  [
+   "2 Peter 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/2-peter-1/"
+  ]
+ ]
+},
+{
+ "id": "stolen-body",
+ "topic": "believe",
+ "book": "Matthew",
+ "year": 30.2,
+ "q": "Could the disciples have stolen Jesus’ body?",
+ "short": "It’s the oldest explanation there is, and Matthew reports it himself. But it <mark>admits that the tomb was empty</mark>, and it asks us to believe that the disciples suffered for something they knew was a lie.",
+ "tags": [
+  "resurrection",
+  "empty tomb",
+  "disciples",
+  "evidence"
+ ],
+ "places": [
+  "jerusalem",
+  "golgotha"
+ ],
+ "body": "<p>Matthew says that the guards were paid to tell people the disciples came at night while they slept (Matthew 28:11–15). The story was still going around when he wrote, and about AD 160 Justin Martyr says that it was still being told. It has several problems.</p><div class=\"views\"><div class=\"view\"><b>Sleeping witnesses</b><span>If the guards were asleep, how did they know who took the body?</span></div><div class=\"view\"><b>Frightened men</b><span>The disciples had run away (Matthew 26:56) and were hiding behind locked doors (John 20:19).</span></div><div class=\"view\"><b>The cloths</b><span>The linen was left behind, with the face cloth folded up by itself (John 20:6–7). Thieves in a hurry don’t usually unwrap a body.</span></div><div class=\"view\"><b>What it cost them</b><span>The apostles were beaten and jailed, and James was killed (Acts 5:40; 12:2). People will die for a mistake they believe. It’s hard to explain a whole group suffering for what they knew they had made up.</span></div></div><p>An empty tomb doesn’t prove the resurrection alone. Taken with the many people who saw Jesus alive, it needs a better explanation than theft.</p>",
+ "verses": [
+  {
+   "t": "Tell people, “His disciples came by night and stole him away while we were asleep.”",
+   "r": "Matthew 28:13"
+  },
+  {
+   "t": "For we cannot but speak of what we have seen and heard.",
+   "r": "Acts 4:20"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "The tomb is found empty; the guards are paid to blame the disciples"
+  ],
+  [
+   "c. AD 44",
+   "James the apostle is killed by Herod Agrippa (Acts 12:2)"
+  ],
+  [
+   "c. AD 160",
+   "Justin Martyr mentions that the theft story is still told"
+  ]
+ ],
+ "why": "The men who ran away on Thursday night were preaching in the open a few weeks later. They said it was because they had seen Him.",
+ "sources": [
+  [
+   "Matthew 28 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Matthew%2028&version=ESV"
+  ],
+  [
+   "Dialogue with Trypho, chapter 108",
+   "Justin Martyr, Logos Virtual Library",
+   "https://logoslibrary.org/justin/trypho/108.html"
+  ],
+  [
+   "Matthew 28 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/matthew-28/"
+  ]
+ ]
+},
+{
+ "id": "survived-cross",
+ "topic": "believe",
+ "book": "John",
+ "year": 30.2,
+ "q": "Could Jesus have survived the crucifixion?",
+ "short": "No. <mark>Roman soldiers confirmed His death, and one drove a spear into His side</mark>. Historians of nearly every view accept that Jesus died on the cross.",
+ "tags": [
+  "crucifixion",
+  "resurrection",
+  "swoon theory",
+  "evidence"
+ ],
+ "places": [
+  "golgotha",
+  "jerusalem"
+ ],
+ "body": "<p>The idea that Jesus fainted and later revived in the tomb is sometimes called the swoon theory. It has to get past a lot.</p><div class=\"views\"><div class=\"view\"><b>He was badly hurt before the cross</b><span>Roman flogging could leave a man near death, and Jesus was too weak to carry His cross all the way (Mark 15:15, 21).</span></div><div class=\"view\"><b>The soldiers checked</b><span>They broke the legs of the other two men to hasten death, but saw that Jesus was already dead. One pierced His side with a spear (John 19:32–34).</span></div><div class=\"view\"><b>Pilate checked</b><span>He asked the centurion before he released the body (Mark 15:44–45).</span></div><div class=\"view\"><b>The burial</b><span>He was wrapped in linen and shut in a tomb behind a heavy stone.</span></div></div><p>A 1986 study in the <i>Journal of the American Medical Association</i> concluded that Jesus “was dead when taken down from the cross.” And in the 1800s David Strauss, a critic who didn’t believe in the resurrection, saw a further problem. A half-dead man who needed bandages and care could never have convinced His followers that He had conquered death.</p>",
+ "verses": [
+  {
+   "t": "But one of the soldiers pierced his side with a spear, and at once there came out blood and water.",
+   "r": "John 19:34"
+  },
+  {
+   "t": "And when he learned from the centurion that he was dead, he granted the corpse to Joseph.",
+   "r": "Mark 15:45"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus is crucified, pierced and buried"
+  ],
+  [
+   "1865",
+   "David Strauss argues against the swoon theory"
+  ],
+  [
+   "1986",
+   "A medical study in JAMA reviews the evidence"
+  ]
+ ],
+ "why": "His death was real, so the payment for our sins was real. “It is finished” (John 19:30).",
+ "sources": [
+  [
+   "John 19:28-42 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%2019%3A28-42&version=ESV"
+  ],
+  [
+   "On the Physical Death of Jesus Christ",
+   "JAMA, 1986 (PubMed)",
+   "https://pubmed.ncbi.nlm.nih.gov/3512867/"
+  ],
+  [
+   "John 19 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/john-19/"
+  ]
+ ]
+},
+{
+ "id": "hallucinations",
+ "topic": "believe",
+ "book": "Luke",
+ "year": 30.2,
+ "q": "Were the resurrection appearances hallucinations?",
+ "short": "Hallucinations happen inside one person’s mind. <mark>Groups saw Jesus, touched Him and ate with Him</mark>, and people who weren’t hoping to see Him were convinced too.",
+ "tags": [
+  "resurrection",
+  "appearances",
+  "evidence",
+  "Paul",
+  "James"
+ ],
+ "places": [
+  "jerusalem",
+  "emmaus",
+  "damascus"
+ ],
+ "body": "<p>Grieving people do sometimes sense or see someone they’ve lost, so this is a serious question. The disciples thought of it first. When Jesus stood among them, they supposed they were seeing a spirit. He told them to touch Him, and He ate a piece of fish (Luke 24:36–43).</p><div class=\"views\"><div class=\"view\"><b>Groups saw Him</b><span>Paul lists the Twelve and more than five hundred people at one time (1 Corinthians 15:5–6). Shared, detailed hallucinations aren’t something that psychology has clearly shown to happen.</span></div><div class=\"view\"><b>Unlikely people saw Him</b><span>James had not believed in Him (John 7:5). Paul was hunting down His followers (Acts 9:1–6). Neither was longing for Him to return.</span></div><div class=\"view\"><b>It wasn’t what they expected</b><span>Jews who hoped for resurrection expected it for everyone on the last day (John 11:24). A vision of a dead friend would have told them that he was with God, not that he was out of the grave.</span></div><div class=\"view\"><b>The tomb was empty</b><span>A hallucination leaves the body where it was.</span></div></div><p>Each of these can be argued over. The resurrection explains all of them at once.</p>",
+ "verses": [
+  {
+   "t": "See my hands and my feet, that it is I myself. Touch me, and see. For a spirit does not have flesh and bones as you see that I have.",
+   "r": "Luke 24:39"
+  },
+  {
+   "t": "Who ate and drank with him after he rose from the dead.",
+   "r": "Acts 10:41"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus appears to individuals and to groups over forty days (Acts 1:3)"
+  ],
+  [
+   "c. AD 34",
+   "Paul sees the risen Jesus near Damascus"
+  ],
+  [
+   "c. AD 55",
+   "Paul writes that most of the five hundred are still alive"
+  ]
+ ],
+ "why": "The disciples didn’t say that Jesus lived on in their hearts. They said that they had eaten breakfast with Him (John 21:12).",
+ "sources": [
+  [
+   "Luke 24:36-49 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Luke%2024%3A36-49&version=ESV"
+  ],
+  [
+   "Explaining Away Jesus’ Resurrection: The Recent Revival of Hallucination Theories",
+   "Christian Research Institute",
+   "https://www.equip.org/article/explaining-away-jesus-resurrection-hallucination"
+  ],
+  [
+   "Luke 24 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/luke-24/"
+  ]
+ ]
+},
+{
+ "id": "nicaea-deity",
+ "topic": "believe",
+ "book": "Philippians",
+ "year": 61,
+ "q": "Did a church council decide that Jesus was God?",
+ "short": "No. <mark>Christians were worshiping Jesus as God from the first century</mark>. The Council of Nicaea met in AD 325 to answer a teacher who denied what the church already confessed.",
+ "tags": [
+  "Nicaea",
+  "deity of Christ",
+  "Constantine",
+  "church history"
+ ],
+ "places": [
+  "philippi",
+  "ephesus"
+ ],
+ "body": "<p>Popular novels and videos say that the emperor Constantine had Jesus voted divine. The dates don’t allow it. About AD 61, Paul wrote that Jesus was “in the form of God” and that every knee will bow to Him (Philippians 2:6–11). Many scholars think he was quoting a hymn that was older still. Thomas called Jesus “My Lord and my God!” (John 20:28). Around AD 112 the Roman governor Pliny reported that Christians sang to Christ “as to a god.”</p><p>The council met because a church leader named Arius taught that the Son was a created being, with a beginning. Everyone in the debate honored Jesus as far more than a man. The question was whether He is fully and eternally God, as the Father is. The bishops said yes, and tradition remembers only two who refused to sign the creed.</p><p>Nicaea didn’t choose the books of the Bible either. There’s no record that it discussed them.</p>",
+ "verses": [
+  {
+   "t": "Who, though he was in the form of God, did not count equality with God a thing to be grasped.",
+   "r": "Philippians 2:6"
+  },
+  {
+   "t": "For in him the whole fullness of deity dwells bodily.",
+   "r": "Colossians 2:9"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Thomas worships the risen Jesus"
+  ],
+  [
+   "c. AD 61",
+   "Paul writes Philippians and Colossians"
+  ],
+  [
+   "c. AD 112",
+   "Pliny reports that Christians sing to Christ as to a god"
+  ],
+  [
+   "AD 325",
+   "The Council of Nicaea rejects the teaching of Arius"
+  ]
+ ],
+ "why": "The creed most churches still say today guards something that the first believers sang.",
+ "sources": [
+  [
+   "Philippians 2:5-11 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Philippians%202%3A5-11&version=ESV"
+  ],
+  [
+   "What Really Happened at the Council of Nicea?",
+   "CrossExamined",
+   "https://crossexamined.org/what-really-happened-at-the-council-of-nicea/"
+  ],
+  [
+   "Philippians 2 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/philippians-2/"
+  ]
+ ]
+},
+{
+ "id": "lost-gospels",
+ "topic": "believe",
+ "book": "Luke",
+ "year": 60,
+ "q": "What about “lost gospels” like Thomas and Judas?",
+ "short": "They were written too late to come from the people whose names they carry. <mark>The four Gospels are our earliest accounts</mark>, and they go back to those who knew Jesus.",
+ "tags": [
+  "Gospel of Thomas",
+  "Gospel of Judas",
+  "canon",
+  "Gnosticism"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>These books are real, and anyone can read them. Many were found at Nag Hammadi in Egypt in 1945, and a copy of the Gospel of Judas was published in 2006. Church leaders knew of such writings long before that. About AD 180 Irenaeus wrote against a Gospel of Judas and named the four Gospels the church received.</p><div class=\"views\"><div class=\"view\"><b>When</b><span>Most scholars date Thomas and Judas to the second century. The four Gospels belong to the first.</span></div><div class=\"view\"><b>What they are</b><span>Thomas is a list of 114 sayings with almost no story, and with no account of the cross or the resurrection. Some of its sayings match the Gospels. Others are very different, such as the last one, which says a woman must become male to enter the kingdom.</span></div><div class=\"view\"><b>What they teach</b><span>Many reflect Gnostic ideas, in which the physical world is a mistake and people are saved by secret knowledge. In the Bible, God made the world good, and the gospel is for everyone to hear.</span></div></div><p>Luke tells us how he worked. He followed everything closely and drew on eyewitnesses, so that his reader could be certain (Luke 1:1–4).</p>",
+ "verses": [
+  {
+   "t": "It seemed good to me also, having followed all things closely for some time past, to write an orderly account for you, most excellent Theophilus.",
+   "r": "Luke 1:3"
+  },
+  {
+   "t": "That which we have seen and heard we proclaim also to you.",
+   "r": "1 John 1:3"
+  }
+ ],
+ "timeline": [
+  [
+   "1st century",
+   "Matthew, Mark, Luke and John are written"
+  ],
+  [
+   "2nd century",
+   "The gospels of Thomas and Judas are written"
+  ],
+  [
+   "c. AD 180",
+   "Irenaeus names four Gospels and rejects a Gospel of Judas"
+  ],
+  [
+   "1945",
+   "The Nag Hammadi books are found"
+  ]
+ ],
+ "why": "If you’re curious, read Thomas beside Mark. The difference is easier to see than to describe.",
+ "sources": [
+  [
+   "Luke 1:1-4 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Luke%201%3A1-4&version=ESV"
+  ],
+  [
+   "What Are the “Lost Gospels” that Were Left Out of the Bible?",
+   "North American Mission Board",
+   "https://www.namb.net/apologetics-blog/what-are-the-lost-gospels-that-were-left-out-of-the-bible"
+  ],
+  [
+   "Luke 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/luke-1/"
+  ]
+ ]
+},
+{
+ "id": "never-heard",
+ "topic": "believe",
+ "book": "Romans",
+ "year": 57.2,
+ "q": "What happens to people who never hear about Jesus?",
+ "short": "<mark>God will treat every person justly, and no one is saved except through Jesus</mark>. Scripture is clear on both. Christians differ on how God deals with those who never hear, and all agree that we are sent to tell them.",
+ "tags": [
+  "unevangelized",
+  "missions",
+  "justice",
+  "salvation"
+ ],
+ "places": [
+  "rome",
+  "joppa",
+  "caesarea"
+ ],
+ "body": "<p>Abraham asked, “Shall not the Judge of all the earth do what is just?” (Genesis 18:25). The answer is yes. No one will be condemned for failing to believe a message they never heard. Paul says that people are judged for turning from what they do know of God, through creation and conscience (Romans 1:18–21; 2:12–16).</p><p>That leaves all of us guilty, because no one has lived up to the light they have (Romans 3:23). So Paul asks how people can call on the One they’ve never heard of, and how they can hear unless someone is sent (Romans 10:14–15).</p><p>God is also able to reach people we can’t. Cornelius, a Roman officer, prayed to God without knowing about Jesus, and God sent Peter to him with the gospel (Acts 10).</p>",
+ "differ": {
+  "views": [
+   [
+    "People must hear and believe the gospel",
+    "Most evangelicals hold that, since Christ came, saving faith comes through hearing about Him (Romans 10:17). Many add that God will get the message to anyone who truly seeks Him, as He did for Cornelius."
+   ],
+   [
+    "God may save some who never hear",
+    "Others hope that God may apply Christ’s death to people who respond in faith to the light they have, as He did for believers before Jesus came."
+   ],
+   [
+    "We should leave it with God",
+    "Some say that Scripture doesn’t answer this directly, and that we can trust the Judge to do right."
+   ]
+  ],
+  "unity": "All agree that Jesus is the only Savior, that no one earns salvation, and that He commanded us to take the gospel to all nations (Matthew 28:19). Our different answers should never slow us down in telling people about Him."
+ },
+ "verses": [
+  {
+   "t": "Shall not the Judge of all the earth do what is just?",
+   "r": "Genesis 18:25"
+  },
+  {
+   "t": "How then will they call on him in whom they have not believed? And how are they to believe in him of whom they have never heard? And how are they to hear without someone preaching?",
+   "r": "Romans 10:14"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 2067 BC",
+   "Abraham pleads with God for Sodom"
+  ],
+  [
+   "c. AD 40",
+   "God sends Peter to Cornelius"
+  ],
+  [
+   "c. AD 57",
+   "Paul writes Romans"
+  ]
+ ],
+ "why": "You are reading this, so the question for you is a different one: what will you do with the Jesus you have heard about?",
+ "sources": [
+  [
+   "Romans 10:9-17 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Romans%2010%3A9-17&version=ESV"
+  ],
+  [
+   "What Happens to Those Who Never Hear the Gospel?",
+   "The Gospel Coalition",
+   "https://www.thegospelcoalition.org/article/what-happens-to-those-who-never-hear-gospel"
+  ],
+  [
+   "Romans 10 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/romans-10/"
+  ]
+ ]
+},
+{
+ "id": "church-hypocrites",
+ "topic": "believe",
+ "book": "Matthew",
+ "year": 30.3,
+ "q": "If Christianity is true, why are there so many hypocrites in the church?",
+ "short": "<mark>Jesus condemned religious hypocrisy more sharply than anyone</mark>. When Christians live falsely, they’re disobeying Him. Their failure is real, and it doesn’t make Him any less true.",
+ "tags": [
+  "hypocrisy",
+  "church",
+  "sin",
+  "Pharisees"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>If hypocrisy in the church makes you angry, Jesus is on your side. He called religious leaders whitewashed tombs, clean outside and full of death within (Matthew 23:27). He warned that some who call Him “Lord” don’t belong to Him at all (Matthew 7:21–23).</p><p>It also helps to ask what a hypocrite is. A hypocrite pretends. A Christian who sins, admits it and turns back is something else. The church is for people who know they need mercy, as a hospital is for the sick (Mark 2:17). Anyone who claims to have no sin is deceiving himself (1 John 1:8).</p><p>Some failures are far worse than hypocrisy. If someone in a church has abused you, that was evil, and God hates it. It should be reported to the police, never hidden to protect a church’s name. Jesus had fierce words for anyone who harms “one of these little ones” (Matthew 18:6).</p>",
+ "verses": [
+  {
+   "t": "For they preach, but do not practice.",
+   "r": "Matthew 23:3"
+  },
+  {
+   "t": "If we say we have no sin, we deceive ourselves, and the truth is not in us.",
+   "r": "1 John 1:8"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus confronts hypocrisy in the temple"
+  ],
+  [
+   "c. AD 90",
+   "John writes that none of us is without sin"
+  ]
+ ],
+ "why": "Judge Christianity by Christ. He’s the one person who always lived what He taught.",
+ "sources": [
+  [
+   "Matthew 23 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Matthew%2023&version=ESV"
+  ],
+  [
+   "Is the Church Full of Hypocrites?",
+   "Ligonier",
+   "https://learn.ligonier.org/articles/church-full-hypocrites"
+  ],
+  [
+   "Matthew 23 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/matthew-23/"
+  ]
+ ]
+},
+{
+ "id": "crusades",
+ "topic": "believe",
+ "book": "John",
+ "year": 30.3,
+ "q": "What about the Crusades and other wrongs done in Jesus’ name?",
+ "short": "Terrible things have been done under His name, and Christians should say so. <mark>Jesus told Peter to put his sword away</mark> and told Pilate that His servants don’t fight to bring in His kingdom.",
+ "tags": [
+  "Crusades",
+  "violence",
+  "church history",
+  "slavery"
+ ],
+ "places": [
+  "gethsemane",
+  "jerusalem"
+ ],
+ "body": "<p>When crusaders took Jerusalem in 1099, they massacred Muslims and Jews. People who called themselves Christians have tortured dissenters, persecuted Jews, and bought and sold human beings while quoting the Bible. The history is often more tangled than slogans allow, but we don’t need to excuse any of it.</p><p>The question is whether they were following Jesus or defying Him. When Peter used a sword to defend Him, Jesus stopped him and healed the wounded man (Matthew 26:52; Luke 22:50–51). He taught us to love our enemies (Matthew 5:44), and He died praying for His.</p><p>His teaching has also moved people to great good. In the fourth century Basil of Caesarea built one of the first hospitals. Christians such as William Wilberforce led the fight against the British slave trade, against others who claimed the same faith. When Christians have done wrong, the words of Jesus have been the strongest case against them.</p>",
+ "verses": [
+  {
+   "t": "My kingdom is not of this world. If my kingdom were of this world, my servants would have been fighting.",
+   "r": "John 18:36"
+  },
+  {
+   "t": "Put your sword back into its place. For all who take the sword will perish by the sword.",
+   "r": "Matthew 26:52"
+  }
+ ],
+ "timeline": [
+  [
+   "AD 30",
+   "Jesus tells Peter to put away his sword"
+  ],
+  [
+   "c. AD 370",
+   "Basil builds a hospital at Caesarea in Cappadocia"
+  ],
+  [
+   "1099",
+   "Crusaders capture Jerusalem and kill many of its people"
+  ],
+  [
+   "1807",
+   "Britain bans the slave trade"
+  ]
+ ],
+ "why": "If something done by Christians has kept you from Jesus, read what He said and did. You may find that He objects to it more than you do.",
+ "sources": [
+  [
+   "John 18:33-37 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%2018%3A33-37&version=ESV"
+  ],
+  [
+   "Basil’s House of Healing",
+   "Christian History Institute",
+   "https://christianhistoryinstitute.org/magazine/article/basils-house-of-healing"
+  ],
+  [
+   "What Do We Do When Critics Point to the Atrocities of the Crusades?",
+   "Probe Ministries",
+   "https://probe.org/what-do-we-do-when-critics-point-to-the-atrocities-of-the-crusades/"
+  ]
+ ]
+},
+{
+ "id": "ot-nt-god",
+ "topic": "believe",
+ "book": "Exodus",
+ "year": -1446,
+ "q": "Is the God of the Old Testament different from the God of the New?",
+ "short": "He is the same God. The Old Testament calls Him <mark>“merciful and gracious, slow to anger,”</mark> and in the New Testament Jesus speaks often of judgment. Both show His love and His justice.",
+ "tags": [
+  "Old Testament",
+  "wrath",
+  "mercy",
+  "Marcion"
+ ],
+ "places": [
+  "mount-sinai"
+ ],
+ "body": "<p>This idea is an old one. About AD 144 a teacher named Marcion said that the Old Testament God was a lesser, harsher god, and the church in Rome rejected his teaching. Reading both parts closely shows why.</p><div class=\"views\"><div class=\"view\"><b>Mercy in the Old</b><span>When God tells Moses who He is, He begins with mercy (Exodus 34:6–7). He spares Nineveh (Jonah 3:10), and He takes no pleasure in the death of the wicked (Ezekiel 33:11).</span></div><div class=\"view\"><b>Judgment in the New</b><span>Jesus warned about hell more than anyone else in Scripture. Ananias and Sapphira fell dead (Acts 5:1–11), and Revelation ends with a final judgment.</span></div><div class=\"view\"><b>Both at the cross</b><span>God’s justice and His love meet there. He judged sin, and He bore that judgment for us in His Son (Romans 3:25–26).</span></div></div><p>The Old Testament does cover many more centuries and tells of wars and judgments that trouble us. Those deserve careful answers of their own. But Jesus called the God of Abraham, Isaac and Jacob His Father, and He said that the Scriptures speak about Him (John 5:39).</p>",
+ "verses": [
+  {
+   "t": "The LORD, the LORD, a God merciful and gracious, slow to anger, and abounding in steadfast love and faithfulness.",
+   "r": "Exodus 34:6"
+  },
+  {
+   "t": "Jesus Christ is the same yesterday and today and forever.",
+   "r": "Hebrews 13:8"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 1446 BC",
+   "God declares His name to Moses at Sinai"
+  ],
+  [
+   "AD 30",
+   "God’s justice and love meet at the cross"
+  ],
+  [
+   "c. AD 144",
+   "The church in Rome rejects Marcion’s teaching"
+  ]
+ ],
+ "why": "God’s anger at evil is part of His goodness. A God who didn’t care about cruelty wouldn’t be loving.",
+ "sources": [
+  [
+   "Exodus 34:1-9 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Exodus%2034%3A1-9&version=ESV"
+  ],
+  [
+   "What is Marcionism?",
+   "GotQuestions",
+   "https://www.gotquestions.org/marcionism.html"
+  ],
+  [
+   "Exodus 34 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/exodus-34/"
+  ]
+ ]
+},
+{
+ "id": "evolution-creator",
+ "topic": "believe",
+ "book": "Colossians",
+ "year": 61,
+ "q": "Does evolution mean there is no Creator?",
+ "short": "No. <mark>Evolution is a theory about how living things change. Whether God made the world is a different question</mark>. Christians disagree about evolution itself, and all of them confess that everything was made through Christ and for Him.",
+ "tags": [
+  "evolution",
+  "creation",
+  "science",
+  "Genesis"
+ ],
+ "places": [
+  "colossae"
+ ],
+ "body": "<p>Evolution, even where someone accepts it, begins with living things that already reproduce. It doesn’t explain why there is a universe, why nature follows laws, or where the first life came from. To say that no one is behind it all is a claim of philosophy, and no experiment can show it.</p><p>Scripture’s central claims stand over the whole discussion. God made all things on purpose. He made people in His own image (Genesis 1:27), so we’re more than clever animals. And we have sinned and need a Savior.</p><p>Believers who hold those truths read the early chapters of Genesis in different ways. This site’s timeline follows the traditional chronology.</p>",
+ "differ": {
+  "views": [
+   [
+    "Young earth creation",
+    "God made the world in six ordinary days, thousands of years ago. Living things vary within the kinds He made, but they don’t share one common ancestor."
+   ],
+   [
+    "Old earth creation",
+    "The universe is ancient, and God created the kinds of living things, and Adam and Eve, by special acts over long ages."
+   ],
+   [
+    "Evolutionary creation",
+    "God used evolution to bring about life as He intended. Those who hold this differ about how to understand Adam, and other Christians believe that it doesn’t do justice to Genesis or to Romans 5."
+   ]
+  ],
+  "unity": "All three confess God as the Maker of heaven and earth, people as His image-bearers, and Jesus as the Savior we need. We can hold strong convictions here and still speak to one another with “gentleness and respect” (1 Peter 3:15)."
+ },
+ "verses": [
+  {
+   "t": "All things were created through him and for him.",
+   "r": "Colossians 1:16"
+  },
+  {
+   "t": "Then the LORD God formed the man of dust from the ground and breathed into his nostrils the breath of life, and the man became a living creature.",
+   "r": "Genesis 2:7"
+  }
+ ],
+ "timeline": [
+  [
+   "In the beginning",
+   "God creates the heavens and the earth"
+  ],
+  [
+   "c. AD 61",
+   "Paul writes that all things were made through Christ"
+  ],
+  [
+   "1859",
+   "Charles Darwin publishes <i>On the Origin of Species</i>"
+  ]
+ ],
+ "why": "You don’t have to settle every question about origins before you come to Jesus. Start with who He is.",
+ "sources": [
+  [
+   "Colossians 1:15-20 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Colossians%201%3A15-20&version=ESV"
+  ],
+  [
+   "What Are the Christian Views on Creation?",
+   "Logos",
+   "https://www.logos.com/grow/hall-christian-views-creation/"
+  ],
+  [
+   "Colossians 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/colossians-1/"
+  ]
+ ]
+},
+{
+ "id": "bible-women",
+ "topic": "believe",
+ "book": "Luke",
+ "year": 28.5,
+ "q": "Does the Bible treat women as less than men?",
+ "short": "No. <mark>Men and women are both made in God’s image and are one in Christ</mark>. Jesus taught women, defended them and chose them as the first witnesses of His resurrection.",
+ "tags": [
+  "women",
+  "image of God",
+  "Mary Magdalene",
+  "equality"
+ ],
+ "places": [
+  "bethany",
+  "jerusalem",
+  "sychar"
+ ],
+ "body": "<p>Genesis says that God made both male and female in His image (Genesis 1:27). In a world that often ignored women, Jesus had a long talk about God with a Samaritan woman (John 4), welcomed Mary to sit at His feet as a disciple (Luke 10:39), and was supported by women who traveled with Him (Luke 8:1–3). On Easter morning it was Mary Magdalene who was sent to tell the others (John 20:17–18).</p><p>The Bible also contains terrible stories about women, such as Judges 19. It records what happened in a violent time, when “everyone did what was right in his own eyes” (Judges 21:25). Reporting an evil isn’t approving of it. Some Old Testament laws are hard for us to read, and many of them set limits on customs that were already there. Jesus said that Moses allowed some things because of hard hearts, and He pointed back to how God made us in the beginning (Matthew 19:8).</p><p>Christians do disagree about whether some roles in the church and home are given to men.</p>",
+ "differ": {
+  "views": [
+   [
+    "Equal worth, with some different roles",
+    "Many believe that God gives husbands a calling to loving, self-giving leadership, and that the office of elder or pastor is for qualified men (Ephesians 5:22–33; 1 Timothy 2:12)."
+   ],
+   [
+    "Equal worth, with every role open",
+    "Others believe that those instructions addressed particular situations, and that God calls and gifts women for every ministry. They point to Deborah, Priscilla and Phoebe (Judges 4; Acts 18:26; Romans 16:1)."
+   ]
+  ],
+  "unity": "Both affirm that women and men are equal in worth, share fully in salvation, and receive gifts from the Spirit for serving His church (Acts 2:17–18). Neither leaves any room for contempt or abuse."
+ },
+ "verses": [
+  {
+   "t": "There is neither Jew nor Greek, there is neither slave nor free, there is no male and female, for you are all one in Christ Jesus.",
+   "r": "Galatians 3:28"
+  },
+  {
+   "t": "Mary Magdalene went and announced to the disciples, “I have seen the Lord.”",
+   "r": "John 20:18"
+  }
+ ],
+ "timeline": [
+  [
+   "In the beginning",
+   "God makes male and female in His image"
+  ],
+  [
+   "c. AD 28",
+   "Women travel with Jesus and support His work"
+  ],
+  [
+   "AD 30",
+   "Mary Magdalene is the first to see the risen Jesus"
+  ],
+  [
+   "c. AD 49",
+   "Paul writes Galatians"
+  ]
+ ],
+ "why": "If anyone has used the Bible to belittle or control you, they misused it. Look at how Jesus treated women.",
+ "sources": [
+  [
+   "John 20:11-18 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%2020%3A11-18&version=ESV"
+  ],
+  [
+   "Is Christianity Misogynistic?",
+   "Crossway",
+   "https://crossway.org/articles/is-christianity-misogynistic"
+  ],
+  [
+   "John 20 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/john-20/"
+  ]
+ ]
+},
+{
+ "id": "truth-relative",
+ "topic": "believe",
+ "book": "John",
+ "year": 30.31,
+ "q": "Isn’t truth different for everyone?",
+ "short": "Tastes differ from person to person. <mark>What is true about God, or about whether Jesus rose, doesn’t change with who’s asking</mark>. Jesus said that the truth can be known and that it sets us free.",
+ "tags": [
+  "truth",
+  "relativism",
+  "Pilate",
+  "world religions"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>Pilate asked Jesus, “What is truth?” and walked out without waiting for an answer (John 18:38). Many people share his doubt. It can feel kinder and humbler to say that everyone has their own truth.</p><p>But the idea undoes itself. “There is no truth for everyone” is offered as a truth for everyone. And no one lives by it when reading a medicine label. Religious claims work the same way. Christians say that Jesus died on the cross, and the Qur’an says that He wasn’t crucified (4:157). Both can’t be right, however sincerely each is held.</p><p>Believing that truth is real doesn’t make a person arrogant. We can be wrong, so we should listen well and keep checking. We can also disagree with people and treat them with honor. Christians have a special reason for humility: Jesus said, “I am the way, and the truth, and the life” (John 14:6). Truth is a person we receive, so it gives us nothing to boast about.</p>",
+ "verses": [
+  {
+   "t": "Pilate said to him, “What is truth?”",
+   "r": "John 18:38"
+  },
+  {
+   "t": "And you will know the truth, and the truth will set you free.",
+   "r": "John 8:32"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 29",
+   "Jesus says that the truth will set us free"
+  ],
+  [
+   "AD 30",
+   "Pilate asks, “What is truth?”"
+  ]
+ ],
+ "why": "If truth is real, it’s worth looking for. Jesus invites you to come and see.",
+ "sources": [
+  [
+   "John 18:28-40 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%2018%3A28-40&version=ESV"
+  ],
+  [
+   "Is Truth Relative?",
+   "GotQuestions",
+   "https://www.gotquestions.org/is-truth-relative.html"
+  ],
+  [
+   "John 18 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/john-18/"
+  ]
+ ]
+}
+];
+/* QA5 END */
+
+window.QUESTIONS=[...window.QA1,...window.QA2,...window.QA3,...window.QA4,...window.QA5];

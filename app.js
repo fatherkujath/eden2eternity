@@ -18,6 +18,7 @@
 
   const TOPICS = [
     { id: 'first', name: 'Common questions', blurb: 'Questions many readers ask as they work through the Bible, answered from the Word itself.' },
+    { id: 'believe', name: 'Reasons to believe', blurb: 'Honest questions from skeptics and seekers about God, Jesus, the resurrection and the church, answered with evidence and Scripture.' },
     { id: 'history', name: 'Bible history and context', blurb: 'Who wrote it, where it happened, and how the story fits the real world of the ancient Near East.' },
     { id: 'gospels', name: 'The Gospels and Jesus’ life', blurb: 'Follow Jesus from Bethlehem to the empty tomb through the accounts of Matthew, Mark, Luke and John.' },
     { id: 'doctrine', name: 'Doctrine and theology', blurb: 'What Scripture teaches about God, salvation and our life together in Christ.' },
@@ -732,6 +733,7 @@
   const idFromUrl = () => { const m = location.pathname.match(/^\/q\/([^/]+)\/?$/), id = m ? m[1] : decodeURIComponent(location.hash.slice(1)); return byId.has(id) ? id : null; };
   const symbols = {
     first:'M3 4h18v13H9l-5 4V4M9 9a3 3 0 116 0c0 2-3 2-3 4M12 15v.1',
+    believe:'M12 3a6 6 0 00-3.5 10.9V17h7v-3.1A6 6 0 0012 3M9 20h6M10.5 22.5h3',
     history:'M2 8l10-6 10 6H2M5 11v7m5-7v7m4-7v7m5-7v7M2 21h20',
     gospels:'M10 2h4v6h6v4h-6v10h-4V12H4V8h6z',
     doctrine:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
