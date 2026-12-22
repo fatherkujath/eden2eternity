@@ -6,6 +6,11 @@ window.STUDY_ART = (() => {
       label:license==='Public domain' && !['river','scroll'].includes(image)?'Artist’s interpretation':
         ['city','temple'].includes(image)?'Scale model':'Photograph'});
   }
+  // Ink and gold pictures. One picture can serve several cards, each with its own caption.
+  function ink(image, alt, captions) {
+    for (const id in captions) (art[id] ||= []).push({image:'/assets/study/ink-'+image+'.webp',thumb:'/assets/study/thumb/ink-'+image+'.webp',alt,
+      caption:captions[id],credit:'AI-generated picture made for this site',label:'Illustration'});
+  }
   const gallery = 'https://www.gutenberg.org/files/8710/8710-h/8710-h.htm';
   function dore(id, plate, alt, caption) {
     add(id,'dore-'+plate,alt,caption,'Gustave Doré · The Doré Bible Gallery, plate '+Number(plate),gallery+'#link'+plate);
@@ -192,5 +197,97 @@ window.STUDY_ART = (() => {
   locator('rapture',413,112,550,'thessalonica corinth','Paul wrote to both communities about the resurrection of believers (1 Thessalonians 4:13–18, 1 Corinthians 15:50–54).');
   locator('antichrist',440,115,590,'thessalonica patmos','Paul addressed the Thessalonian church about the man of sin. John received the visions of Revelation on Patmos (2 Thessalonians 2, Revelation 1:9).');
   locator('apocrypha',865,600,610,'alexandria jerusalem','Alexandria was an important center of Greek-speaking Jewish life. Jerusalem was the center of temple worship.');
+  ink('lamp-path','A person walks a dark, winding path with a small lamp lighting the next few steps.',{
+    'walk-spirit':'A lamp carried low shows only the next few steps. Paul describes life in the Spirit as a walk, taken one step at a time (Galatians 5:16, 25).',
+    'spirit-guidance':'Psalm 119:105 calls God’s word a lamp for the feet and a light for the path. The Spirit leads by the Scriptures He inspired.',
+    'blind-faith':'The road ahead is dark, but the traveler isn’t walking blind. Faith goes further than we can see, and it has light to go by (Hebrews 11:1).'});
+  ink('eastern-sky','Dark clouds part above low hills, and golden light pours through.',{
+    'second-coming':'Jesus compared His coming to lightning that flashes from east to west. No one will miss it (Matthew 24:27, Revelation 1:7).',
+    'day-hour':'The sky could open on any day. Jesus said that only the Father knows when, so He tells us to be ready (Matthew 24:36, 44).'});
+  ink('lamps-burning','An oil lamp burns on a stand beside an open door at night, with a jar of oil next to it.',{
+    'waiting-well':'A lit lamp, spare oil and an open door. Jesus told His servants to keep their lamps burning while they wait for Him (Luke 12:35–36).',
+    'salt-light':'No one stands beside this lamp to be admired. It’s on a stand so that everyone in the house can see (Matthew 5:15–16).'});
+  ink('on-the-way','A parent and a small child walk hand in hand along a country road toward the sunrise.',{
+    'shema':'Moses told parents to talk about these words when they sat at home and when they walked along the road (Deuteronomy 6:6–7).',
+    'micah-requires':'Micah’s answer ends with a walk: to walk humbly with your God (Micah 6:8).'});
+  ink('armor','A Roman helmet, shield and sword rest against a rock, with no one wearing them.',{
+    'armor-god':'Paul takes the gear of a Roman soldier and gives each piece a new meaning: faith is the shield, salvation the helmet and God’s word the sword (Ephesians 6:16–17).',
+    'sword-peace':'The sword here lies unused. Jesus was describing the division His followers would face. He wasn’t telling them to fight (Matthew 10:34–36).',
+    'centurion':'A centurion lived by orders given and obeyed. He trusted that Jesus’ word carried the same kind of authority over sickness (Luke 7:7–8).',
+    'crusades':'A sword laid down. When Peter drew his to defend Jesus, Jesus told him to put it back in its place (Matthew 26:52).'});
+  ink('hillside','Twelve people sit together on a grassy hillside, facing the light at the top of the hill.',{
+    'poor-spirit':'The people on the hill have come only to listen. Jesus began His sermon on the mountain by blessing the poor in spirit (Matthew 5:1–3).',
+    'twelve-number':'Twelve listeners on a hillside. Jesus chose the Twelve after a night of prayer on a mountain (Luke 6:12–13).',
+    'good-teacher':'When Jesus finished teaching on the mountain, the crowds were astonished, because He taught as one who had authority (Matthew 7:28–29).'});
+  ink('samaritan','A man walks beside a donkey on a rocky road, holding up the wounded traveler riding on it.',{
+    'good-samaritan':'The Samaritan put the wounded man on his own animal and brought him to an inn (Luke 10:34).',
+    'enemy-love':'Jews and Samaritans were not on friendly terms (John 4:9). The Samaritan in Jesus’ story cared for the wounded man anyway (Luke 10:33–35).',
+    'good-without-god':'Kindness to a stranger turns up in every people and place. Paul says the work of God’s law is written on human hearts (Romans 2:14–15).'});
+  ink('two-talking','Two people sit at either end of a stone bench in a city gate, one speaking and one listening.',{
+    'proverbs-fool':'One speaks and the other holds back a reply. Proverbs 26:4–5 asks us to think before we answer.',
+    'conscience':'Two people who disagree can still share a bench. Paul asked believers to welcome one another without contempt or judgment (Romans 14:1–3).',
+    'truth-relative':'Friends can listen well and still disagree about what’s true. Paul reasoned with people in the marketplace every day (Acts 17:17).'});
+  ink('two-roads','A wide road runs down into darkness, and a narrow, stony path climbs to a small lit gate.',{
+    'hell':'Jesus spoke of a broad way that leads to destruction and a narrow gate that leads to life. He warned us so that we would choose life (Matthew 7:13–14).',
+    'hate-family':'The narrow way can cost us the approval of people we love. Jesus asked the crowd to count that cost before following Him (Luke 14:26–28).'});
+  ink('opened-book','A great scroll lies open on a block of stone, with light pouring down on it.',{
+    'final-judgment':'John saw books opened before the throne, and another book, the book of life (Revelation 20:12).',
+    'assurance':'Jesus told His disciples to rejoice that their names are written in heaven (Luke 10:20). John wrote so that believers may know they have eternal life (1 John 5:13).',
+    'ot-nt-god':'One light falls across the whole scroll. The God who told Moses He is merciful is the same God we meet in Jesus (Exodus 34:6, Hebrews 13:8).'});
+  ink('fallen-stones','Huge cut stones lie in a heap below a broken wall, with a small red flower growing between them.',{
+    'temple-stones':'Jesus said that not one stone of the temple would be left on another. Rome destroyed it in AD 70 (Matthew 24:2).',
+    'jesus-history':'The Jewish historian Josephus described the fall of the temple in AD 70. He also mentions James, “the brother of Jesus, who was called Christ.”',
+    'natural-disasters':'When a tower fell in Siloam and killed eighteen people, Jesus said they were no worse than anyone else in Jerusalem (Luke 13:4–5).'});
+  ink('daniel-window','An old man kneels before an open window, with golden light falling around him.',{
+    'daniel-prayer':'Daniel knelt by windows open toward Jerusalem three times a day, as he had always done (Daniel 6:10).',
+    'spirit-prayer':'We can kneel without knowing what to say. The Spirit helps us in our weakness and intercedes for us (Romans 8:26).'});
+  ink('manna','A clay jar of manna stands on desert ground scattered with white flakes, with tents in the distance.',{
+    'manna':'The manna lay on the ground like frost each morning, and the people gathered what they needed for that day (Exodus 16:14–18).',
+    'forty-years':'Israel’s unbelief cost forty years in the wilderness, and still God fed them. The manna lasted until they reached Canaan (Exodus 16:35).'});
+  ink('jacob','A man leaning on a staff limps up from a river at sunrise.',{
+    'jacob-name':'The sun rose on Jacob as he crossed over Penuel, limping, with a blessing and a new name (Genesis 32:28–31).'});
+  ink('gideon','A torch blazes inside a broken clay jar, with a ram’s horn beside it.',{
+    'gideon':'Each man carried a trumpet and a jar with a torch inside. They broke the jars, and the camp of Midian ran (Judges 7:16–21).'});
+  ink('david-cave','A man stands in the mouth of a cave, holding up a small piece of cloth, his sword still at his side.',{
+    'david-saul':'David held up the corner of Saul’s robe to show that he could have killed him and chose not to (1 Samuel 24:11).'});
+  ink('carmel','Fire falls from the sky onto a stone altar with a trench of water around it.',{
+    'carmel':'The altar was soaked and its trench was full when the fire fell. It burned the sacrifice, the wood and the stones, and dried up the water (1 Kings 18:33–38).'});
+  ink('esther','A woman stands alone between two great columns at the entrance to a dark palace hall.',{
+    'esther':'Anyone who entered the inner court without a summons could be put to death. Esther went in anyway (Esther 4:11, 5:1).',
+    'bible-women':'Esther risked her life to plead for her people, and they were saved (Esther 4:16, 8:3–8). Scripture gives her story a whole book.'});
+  ink('nehemiah','Two people lift a stone into place over a gap in a city wall.',{
+    'nehemiah':'Nehemiah prayed, planned and asked for timber. Then he invited the people of Jerusalem to build together (Nehemiah 2:4–8, 17–18).'});
+  ink('jonah','A great fish swims through deep water, far below a small boat.',{
+    'jonah':'God rescued Jonah from the deep when he prayed (Jonah 2). Jonah was angry when the same mercy reached Nineveh (Jonah 4:1–2).'});
+  ink('chariot','Two people sit in a covered chariot, talking over an open scroll that glows with light.',{
+    'philip-eunuch':'The Ethiopian official asked Philip to climb up and sit with him. Together they read Isaiah 53 (Acts 8:30–35).',
+    'never-heard':'God sent Philip to a desert road to meet one man with a question (Acts 8:26–31). He still sends people with the good news (Romans 10:14–15).'});
+  ink('sheet','A great white sheet full of animals hangs from a bright cloud above a rooftop by the sea.',{
+    'cornelius':'Peter was praying on a rooftop in Joppa when he saw the sheet. Soon afterward messengers from a Gentile’s house were at the gate (Acts 10:9–17).'});
+  ink('dry-bones','People rise to their knees in a valley scattered with dry bones as a golden wind passes over.',{
+    'dry-bones':'The breath of God came into the slain, and they lived (Ezekiel 37:9–10). God told Ezekiel that the bones were the whole house of Israel (37:11).'});
+  ink('song','Two doves rest together on a blossoming pomegranate branch.',{
+    'song-of-songs':'Doves, blossoms and pomegranates run through the Song’s poems about the bride and her groom (Song of Solomon 2:12–14, 7:12).'});
+  ink('ecclesiastes','A winnowing fork stands on an empty threshing floor as chaff blows away toward the setting sun.',{
+    'ecclesiastes-vanity':'Chaff in the wind is a fair picture of hevel, the Hebrew word for breath or vapor. The Preacher tells us to fear the God who lasts (Ecclesiastes 1:14, 12:13).'});
+  ink('magi','Travelers and camels cross a desert ridge at night under one bright star.',{
+    'magi':'Matthew never says how many wise men came. He names three gifts, and he says that the star went before them to Bethlehem (Matthew 2:9–11).'});
+  ink('egypt','Tracks cross pale sand past two palm trees toward a river, with pyramids in the distance.',{
+    'egypt-flight':'Joseph left for Egypt by night with Mary and the child, and they stayed until Herod died (Matthew 2:14–15).'});
+  ink('net','A small fishing boat tips toward a huge net bulging with fish.',{
+    'fish-catch':'After a night with nothing, the nets came up so full that they began to break and the boats began to sink (Luke 5:5–7).',
+    'miracles-possible':'Fishermen knew what an ordinary night’s catch looked like, and this one astonished them (Luke 5:5–9). A miracle stands out because nature is usually so regular.'});
+  ink('peter-water','A man sinking in heavy waves reaches toward a path of golden light on the water.',{
+    'peter-water':'Peter saw the wind, began to sink and cried out. Jesus reached out His hand at once and caught him (Matthew 14:30–31).',
+    'want-to-believe':'Peter was sinking in doubt when he called out, “Lord, save me!” Jesus caught him first and asked about the doubt afterward (Matthew 14:30–31).'});
+  ink('sower','Seed lies on a hard path, on rock, among thorns and in dark soil where wheat is growing.',{
+    'sower':'The seed is the same everywhere. Only the good soil bears a crop that lasts (Mark 4:3–8).'});
+  ink('reaching','A woman kneels at the back of a crowd and stretches out her hand toward a gap filled with light.',{
+    'jairus-delay':'The woman came up behind Jesus in the crowd, hoping only to touch His garment (Mark 5:27–28).',
+    'god-hidden':'Paul said that God made us to seek Him and reach out for Him, though He is not far from each one of us (Acts 17:27).'});
+  ink('nazareth','A village of stone houses sits on top of a cliff, and a lit path leads away from it.',{
+    'nazareth-rejection':'The people of Nazareth led Jesus to the brow of the hill to throw Him down, but He passed through them and went on His way (Luke 4:29–30).'});
+  ink('wolf-lamb','A wolf and a lamb sleep side by side on a grassy hill.',{
+    'millennium':'Isaiah pictured the wolf living with the lamb (Isaiah 11:6). Many readers place that peace in the thousand years of Revelation 20, and others in the new creation.'});
   return art;
 })();

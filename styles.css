@@ -108,7 +108,7 @@ section.band{position:relative;padding:0 0 72px}
 .art-thumb,.enlarge{position:relative;display:block;overflow:hidden;padding:0;background:var(--wash);border:0;cursor:pointer}
 .art-thumb{border-radius:4px;flex:none;width:clamp(96px,11vw,150px);margin-bottom:14px;aspect-ratio:3/2}
 .art-thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.55) saturate(.55);transition:filter .3s}
-.art-thumb:hover img{filter:none}
+.art-thumb:hover img,.art-thumb img[src*="/ink-"]{filter:none}
 .study-art{margin:0 0 24px;border-radius:6px;border:1px solid var(--line);overflow:hidden;background:var(--sheet)}
 .enlarge{width:100%;cursor:zoom-in}
 .enlarge img{width:100%;max-height:min(510px,60vh);object-fit:contain;display:block}
