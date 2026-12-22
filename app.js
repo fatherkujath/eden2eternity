@@ -160,7 +160,11 @@
   ];
   const PALE = new Set(['land', 'river', 'garden', 'tree', 'exile', 'temple', 'tomb', 'city']); // dark letters on these
   const asset = p => new URL(p, document.baseURI).href;
-  const canPlay = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+  let canPlay = false, noCard = false; // noCard: the browser draws 3D without a graphics card, which is too slow to enjoy
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2'), info = gl && gl.getExtension('WEBGL_debug_renderer_info');
+    canPlay = !!gl; noCard = !!info && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)); gl && gl.getExtension('WEBGL_lose_context')?.loseContext();
+  } catch {}
   const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 
   /* A small panel over the scene: the short answer, and the way to the full study. */
@@ -207,13 +211,12 @@
     const [scene, setScene] = useState('creation'), [ready, setReady] = useState(false), [noisy, setNoisy] = useState(false);
     const progress = () => { const el = sec.current; if (!el) return 0; const r = el.getBoundingClientRect(); return END * Math.min(1, Math.max(0, -r.top / (r.height - stage.current.clientHeight))); };
     useEffect(() => {
-      let dead = false, w = null, tidy = [], last = '', light = false;
+      let dead = false, w = null, tidy = [], last = '', light = false, W = innerWidth;
       const small = matchMedia('(pointer: coarse)').matches || innerWidth < 760 || (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
       const texts = [...stage.current.querySelectorAll('[data-from]')].map(el => ({ el, a: +el.dataset.from, b: +el.dataset.to })), opening = stage.current.querySelector('.opening');
       function onFrame(spotsAt, s, gen, paper) {
         if (dead || !stage.current) return;
         if (paper !== light) { light = paper; stage.current.classList.toggle('paper', paper); } // dark ink on paper, pale letters on the deep
-        const W = stage.current.clientWidth;
         for (const id in spotsAt) {
           const p = spotsAt[id], el = spots.current[id]; if (!el) continue; const on = p.on > .5 && p.x > 12 && p.x < W - 12 && p.y > 60;
           if (on) { el.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`; el.classList.toggle('flip', p.x > W * .6); }
@@ -224,6 +227,7 @@
         const now = SCENES.find(x => s < x.to) || SCENES[SCENES.length - 1]; if (now.id !== last) { last = now.id; setScene(last); }
         sound.current && sound.current.set(s, gen);
       }
+      ['journey/acts.js', 'vendor/three.min.js'].forEach(p => { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = asset(p); document.head.append(l); }); // fetched side by side, not one after another
       import(asset('journey/world.js')).then(m => {
         if (dead || !stage.current) return;
         try { w = world.current = m.createWorld(cv.current, { quality: small ? 'low' : 'high', onFrame, onFail: e => { console.warn(e); if (!dead) fail(last); }, paused: () => !!document.querySelector('dialog.reader[open],dialog.bible[open]') }); } catch (e) { console.warn(e); fail(); return; }
@@ -235,17 +239,17 @@
         let rest = 0; const touch = e => { const t = e.touches[0]; if (!t) return; clearTimeout(rest); w.pointer(t.clientX / innerWidth * 2 - 1, t.clientY / innerHeight * 2 - 1, 1); }, lift = () => { rest = setTimeout(() => w.pointer(0, 0, 0), 1600); };
         listen(window, 'touchstart', touch, { passive: true }); listen(window, 'touchmove', touch, { passive: true }); listen(window, 'touchend', lift, { passive: true });
         listen(cv.current, 'webglcontextlost', e => { e.preventDefault(); if (!dead) fail(); });
-        const size = new ResizeObserver(() => w.resize()); size.observe(cv.current); tidy.push(() => size.disconnect());
+        const size = new ResizeObserver(() => { W = stage.current.clientWidth; w.resize(); }); size.observe(cv.current); tidy.push(() => size.disconnect());
         let seen = true; const go = () => seen && !document.hidden ? w.start() : w.stop();
         const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); sound.current && sound.current.mute(!seen); }); io.observe(stage.current); tidy.push(() => io.disconnect());
         listen(document, 'visibilitychange', () => { go(); sound.current && sound.current.mute(document.hidden || !seen); });
-        go(); w.loaded.then(() => { if (!dead) setReady(true); }).catch(e => { console.warn(e); if (!dead) fail(); });
+        go(); w.loaded.then(() => { if (!dead) setReady(true); return w.all; }).catch(e => { console.warn(e); if (!dead) fail(); });
       }).catch(e => { console.warn(e); if (!dead) fail(); });
       return () => { dead = true; clearTimeout(jump.current); tidy.forEach(f => f()); w && w.dispose(); world.current = null; sound.current && sound.current.stop(); sound.current = null; };
     }, []);
     const go = x => {
       const el = sec.current, w = world.current; if (!w) return; const y = el.offsetTop + x.at / END * (el.offsetHeight - stage.current.clientHeight), L = window.lenisI;
-      if (Math.abs(x.at - progress()) < .3) { L ? L.scrollTo(y, { duration: 2.6 }) : scrollTo({ top: y, behavior: 'smooth' }); return; }
+      if (Math.abs(x.at - progress()) < .3) { L ? L.scrollTo(y, { duration: 1.8 }) : scrollTo({ top: y, behavior: 'smooth' }); return; }
       const st = stage.current; st.classList.add('jump'); clearTimeout(jump.current); // too far to walk: the light goes down, and comes up there
       jump.current = setTimeout(() => { if (world.current !== w) return; L ? L.scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }); w.scroll(x.at, true); w.light(true, true);
         w.ready(x.at).catch(() => {}).then(() => { jump.current = setTimeout(() => st.classList.remove('jump'), 120); }); }, 520);
@@ -271,8 +275,8 @@
   }
 
   function Journey() {
-    const [mode, setMode] = useState(() => !canPlay || reduce || store.get('los.still') === '1' ? 'still' : 'live'), [broken, setBroken] = useState(!canPlay), [open, show] = useState(null);
-    const swap = m => { store.set('los.still', m === 'still' ? '1' : ''); setMode(m); window.lenisI ? window.lenisI.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0); setTimeout(() => ST && ST.refresh(), 200); };
+    const [mode, setMode] = useState(() => !canPlay || reduce || store.get('los.still') === '1' || noCard && store.get('los.still') !== '0' ? 'still' : 'live'), [broken, setBroken] = useState(!canPlay), [open, show] = useState(null);
+    const swap = m => { store.set('los.still', m === 'still' ? '1' : '0'); setMode(m); window.lenisI ? window.lenisI.scrollTo(0, { immediate: true, force: true }) : scrollTo(0, 0); setTimeout(() => ST && ST.refresh(), 200); };
     return html`<header id="top">
       ${mode === 'live' ? html`<${LiveJourney} show=${show} fail=${at => { setBroken(true); setMode('still'); at && at !== 'creation' && setTimeout(() => { const el = document.getElementById('still-' + at); el && el.scrollIntoView(); }, 60); }} still=${() => swap('still')}/>`
         : html`<${StillJourney} show=${show} play=${broken ? null : () => swap('live')}/>`}
@@ -1219,7 +1223,7 @@
     const onState = p => { Object.assign(state.current, p); };
     useEffect(() => {
       if (motion && window.Lenis) {
-        try { const l = new Lenis({ lerp: 0.1 }); window.lenisI = l; l.on('scroll', () => ST && ST.update()); G.ticker.add(t => l.raf(t * 1000)); G.ticker.lagSmoothing(0); } catch (e) {}
+        try { const l = new Lenis({ lerp: 0.16 }); window.lenisI = l; l.on('scroll', () => ST && ST.update()); G.ticker.add(t => l.raf(t * 1000)); G.ticker.lagSmoothing(0); } catch (e) {}
       }
       const ids = ['top','questions','bible','gospels','map','timeline','sermons'];
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
