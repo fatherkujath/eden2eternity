@@ -570,7 +570,7 @@ section.band{padding:72px 0}
 .place-go{display:flex;flex-wrap:wrap;gap:10px}.place-list{margin-top:12px}
 .place h3{font:600 22px/1.2 var(--serif);color:#1f1915;margin:24px 0 0;scroll-margin-top:20px}
 .place .to-talks{min-height:44px;padding:0;margin:6px 0 -14px;border:0;background:none;font:500 15px var(--sans);color:#7d5310;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.place .sermon{margin-top:12px;padding:16px;background:#fffaf1;border-color:#b98a3a59;border-radius:10px}
+.place .sermon{margin-top:12px;padding:16px;background:#fffaf1;border:1px solid #b98a3a59;border-radius:10px}
 .place .sermon .kicker{padding:0}.place .sermon h4{font-size:19px;color:#1f1915}.place .sermon>a{color:#7d5310}
 .place .sermon .go{background:none;border-color:#5b4c3c80;color:#2a231d}.place .sermon .go:hover{border-color:#2a231d}
 .paper .j-shade{opacity:0}
