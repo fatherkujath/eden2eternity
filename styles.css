@@ -343,7 +343,7 @@ svg text{font-family:var(--sans);paint-order:stroke;stroke-linejoin:round}
 .weave.wait{display:grid;place-items:center;color:#d6ad5e;font:500 24px var(--serif)}
 .door{position:relative;background:#15110d;color:#f3e7cc;overflow:hidden;margin-bottom:56px}
 .door img{position:absolute;left:50%;top:0;width:max(100%,1000px);height:auto;transform:translateX(-50%)}
-.door .wrap{position:relative;display:grid;justify-items:center;text-align:center;padding:clamp(330px,34vw,600px) 20px 64px;background:radial-gradient(closest-side,#15110d,#15110d00) 50% 100%/100% 90% no-repeat}
+.door .wrap{position:relative;display:grid;justify-items:center;text-align:center;padding:clamp(340px,39vw,720px) 20px 84px;background:radial-gradient(closest-side,#15110d,#15110d00) 50% 100%/100% 90% no-repeat}
 .door h2{font-size:clamp(32px,4.6vw,62px);text-wrap:balance;max-width:15em}
 .door p{font:500 clamp(19px,1.8vw,23px)/1.45 var(--serif);color:#dccfb5;max-width:36em;margin:16px 0 26px;text-wrap:balance}
 .door .btn{background:#e0b45c;border-color:#e0b45c;color:#1a1206}

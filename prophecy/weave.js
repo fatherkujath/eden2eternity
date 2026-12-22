@@ -199,7 +199,7 @@ export function createWeave(ctx) {
   function Debated({ p, side, open, hold }) {
     return html`<article className=${'blk ' + side + ' big k-' + p.s} data-row="" id=${'k-' + p.id}><i className="knot" data-knot=${p.id + ':to'}></i>
       <span className="kicker">${W.strands[p.s][0]}</span><h3>${p.name}</h3><${Quote} v=${p.from}/><p>${p.say}</p>
-      <details><summary>${['', '', 'Two', 'Three'][p.views.length]} ways Christians read this</summary><div className="views">${p.views.map(v => html`<div className="view" key=${v[0]}><b>${v[0]}</b><span>${v[1]}</span></div>`)}</div></details>
+      <details open=${true}><summary>${['', '', 'Two', 'Three'][p.views.length]} ways Christians read this</summary><div className="views">${p.views.map(v => html`<div className="view" key=${v[0]}><b>${v[0]}</b><span>${v[1]}</span></div>`)}</div></details>
       <div className="unity"><h6>What we share</h6><p>${p.unity}</p></div>
       ${p.q && html`<div className="w-go"><button onClick=${() => emit('openCard', p.q)}>${byId.get(p.q).q}</button></div>`}</article>`;
   }
@@ -253,7 +253,8 @@ export function createWeave(ctx) {
       <div className="w-in" ref=${box}><div className="w-weft"><canvas ref=${cv} role="img" aria-label=${W.items.length + ' arcs across the Bible, each from a promise to where it is kept. The same list is below.'} onPointerMove=${e => { if (e.pointerType === 'mouse') { const g = hit(e); if (g && g.id !== pick) setPick(g.id); } }} onClick=${e => { const g = hit(e); if (g) { setPick(g.id); if (e.nativeEvent.pointerType === 'mouse') open(g.id); } }}></canvas></div>
         <div className="w-books" aria-hidden="true">${names.map(([n, b]) => html`<span key=${n} style=${{ left: (3 + (b === 65 ? 1 : map.start[b]) * 94) + '%' }}>${n}</span>`)}</div></div>
       <div className="wrap" style=${{ paddingTop: 0 }}><div className="w-told" aria-live="polite">${p ? html`<div><b>${p.name}</b><span>${p.from[0]} → ${p.to ? p.to[0] : p.past ? 'kept in history' : 'read in different ways'} · ${p.gap}</span></div><button className="btn" onClick=${() => open(p.id)}>Read both</button>` : html`<span>Touch any arc to see the promise it carries.</span>`}</div>
-      <details><summary>All ${W.items.length} threads, in Bible order</summary><div className="w-all">${[...map.arcs].sort((a, b) => a.a - b.a).map(({ p }) => html`<button key=${p.id} className=${'k-' + p.s} onClick=${() => { setPick(p.id); open(p.id); }}><i></i>${p.name}<small>${p.from[0]}</small></button>`)}</div></details></div></section>`;
+      <details><summary>All ${W.items.length} threads, in Bible order</summary><div className="w-all">${[...map.arcs].sort((a, b) => a.a - b.a).map(({ p }) => html`<button key=${p.id} className=${'k-' + p.s} onClick=${() => { setPick(p.id); open(p.id); }}><i></i>${p.name}<small>${p.from[0]}</small></button>`)}</div></details>
+      <p className="w-note">Scripture quotations are from the ESV® Bible, © 2001 by Crossway. The full notice is under “About this study.” Dates and gaps are approximate.</p></div></section>`;
   }
 
   return function Weave({ start, close }) {

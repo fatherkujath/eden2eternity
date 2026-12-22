@@ -54,6 +54,7 @@
   /* The thread of prophecy has its own full screen (prophecy/weave.js), loaded when it is opened with emit('prophecy') or emit('prophecy', promise id). */
   window.PROPHECY = true;
   let weaving = false;
+  const leaveWeave = then => { if (weaving) { emit('prophecy', false); setTimeout(() => requestAnimationFrame(then), 60); } else requestAnimationFrame(then); }; // back to the main page first, if the thread lies over it
 
   /* ================= React Bits adaptations ================= */
   function ShinyText({ children }) { return html`<span className="shiny">${children}</span>`; }
@@ -96,7 +97,7 @@
     const go = (e, id) => {
       e.preventDefault();
       if (id === 'prophecy') { emit('prophecy'); return; }
-      if (weaving) { emit('prophecy', false); requestAnimationFrame(() => requestAnimationFrame(() => go(e, id))); return; }
+      if (weaving) { leaveWeave(() => go(e, id)); return; }
       if (id === 'search') { const input=document.getElementById('q-search'); input.focus({preventScroll:true}); scrollToEl(input,-180,.5); return; }
       if (id === 'top') { const near = scrollY < innerHeight * 2.5; window.lenisI ? window.lenisI.scrollTo(0, near ? { duration: 1.6 } : { immediate: true, force: true }) : scrollTo({ top: 0, behavior: reduce || !near ? 'instant' : 'smooth' }); return; }
       scrollToEl(document.getElementById(id), id === 'timeline' ? 0 : -10);
@@ -856,7 +857,7 @@
       try {await navigator.clipboard.writeText(url);setCopy('Link copied');}
       catch { window.prompt('Copy this link',url); }
     };
-    function explore(event,detail){ emit('resume',q.id); close(); requestAnimationFrame(()=>emit(event,detail)); }
+    function explore(event,detail){ emit('resume',q.id); close(); leaveWeave(()=>emit(event,detail)); }
     const messages=sermons.filter(s=>s.questions.includes(q.id));
     const score=x=> (x.book===q.book?5:0)+(x.topic===q.topic?3:0)+x.tags.filter(t=>q.tags.includes(t)).length*4+x.places.filter(p=>q.places.includes(p)).length;
     const related=Q.filter(x=>x!==q).sort((a,b)=>score(b)-score(a)).slice(0,3);
@@ -1174,7 +1175,7 @@
     if (!at) return null;
 
     const close = () => { const q = byId.get(idFromUrl()); document.title = q ? q.q : BASE_TITLE; if (pushed.current) { pushed.current = false; history.back(); } else { history.replaceState(null, '', homeUrl()); setAt(null); } };
-    const leave = then => { pushed.current = false; history.replaceState(null, '', homeUrl()); setAt(null); requestAnimationFrame(then); };
+    const leave = then => { pushed.current = false; history.replaceState(null, '', homeUrl()); setAt(null); leaveWeave(then); };
     const step = d => { let { b, c } = at; c += d; if (c < 1) { b -= 1; c = CHAPTERS[b]; } else if (c > CHAPTERS[b]) { b += 1; c = 1; } return b < 0 || b > 65 ? null : { b, c }; };
     const prev = step(-1), next = step(1);
     const pick = v => { setCopied(''); setAt(p => { const n = { ...p, v: p.v === v && !(p.v2 > v) ? 0 : v, v2: v }; if (!n.v) n.v2 = 0; history.replaceState(history.state, '', readUrl({ ...n, t })); return n; }); };
