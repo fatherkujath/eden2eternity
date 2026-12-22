@@ -14,19 +14,19 @@ export function createSound(ctx) {
   let s = 0, k = -1, gen = 0, off = false; // k: which later scene, and how far through it
   const bump = (a, b, x) => Math.max(0, Math.min(1, (x - a) / .06, (b - x) / .06));
   const birds = setInterval(() => {
-    if (off || !(s > .43 && s < .8 || k > 4.3 && k < 4.96) || gen < .9 || Math.random() < .45) return;
+    if (off || !(s > .43 && s < .8 || k > 5.3 && k < 5.96) || gen < .9 || Math.random() < .45) return;
     let at = t() + Math.random() * .5; const base = 2100 + Math.random() * 1700, g = ctx.createGain(); g.gain.value = 0; g.connect(room); const o = ctx.createOscillator(); o.connect(g); o.start(at);
     for (let i = 0, n = 2 + Math.random() * 4 | 0; i < n; i++) { o.frequency.setValueAtTime(base * (1 + Math.random() * .2), at); o.frequency.exponentialRampToValueAtTime(base * (.8 + Math.random() * .5), at + .09); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.035, at + .02); g.gain.linearRampToValueAtTime(0, at + .1); at += .13 + Math.random() * .08; }
     o.stop(at + .1);
   }, 900);
-  /* The scenes after Eden, by scene number: 0 Flood, 1 Exodus, 2 Temple, 3 Cross, 4 Empty Tomb, 5 New Jerusalem */
+  /* The scenes after Eden, by scene number: 0 Flood, 1 Exodus, 2 Temple, 3 Bethlehem, 4 Cross, 5 Empty Tomb, 6 New Jerusalem */
   function later() {
     const on = (a, b) => bump(a, b, k), peace = on(.5, 1.05);
-    deep.to(Math.max(.4, on(3, 3.5), on(2.9, 3.6)));
-    light.to(Math.max(peace * .6, on(1.3, 1.95) * .6, on(2.15, 3), on(3.45, 4.05) * .7, on(4.35, 7)));
-    garden.to(Math.max(on(4.1, 4.95) * .7, on(5, 7)));
-    loss.to(Math.max(on(-1, .45), on(1, 1.35) * .5, on(2.95, 3.5)));
-    sea.to(Math.max(on(-1, 1.95) * .8, on(1.2, 1.62) * 1.5) * (k < .45 ? 1.8 : 1)); stream.to(on(5.05, 7)); wind.to(Math.max(on(-1, .5) * 1.4, on(.9, 1.6) * 1.1, on(1.5, 1.9) * .7, on(2.9, 3.6)));
+    deep.to(Math.max(.4, on(2.95, 3.4) * .7, on(3.9, 4.6)));
+    light.to(Math.max(peace * .6, on(1.3, 1.95) * .6, on(2.15, 3), Math.max(0, Math.min(1, (k - 3.12) / .35, (3.98 - k) / .1)) * .85, on(4.45, 5.05) * .7, on(5.35, 8)));
+    garden.to(Math.max(on(5.1, 5.95) * .7, on(6, 8)));
+    loss.to(Math.max(on(-1, .45), on(1, 1.35) * .5, on(3.95, 4.5)));
+    sea.to(Math.max(on(-1, 1.95) * .8, on(1.2, 1.62) * 1.5) * (k < .45 ? 1.8 : 1)); stream.to(on(6.05, 8)); wind.to(Math.max(on(-1, .5) * 1.4, on(.9, 1.6) * 1.1, on(1.5, 1.9) * .7, on(2.95, 3.5) * .5, on(3.9, 4.6)));
   }
   return {
     set(a, b, c) { if (Math.abs(a - s) + Math.abs(b - gen) < .002) return; s = a; gen = b; k = c; const lit = Math.min(1, gen * 2);
