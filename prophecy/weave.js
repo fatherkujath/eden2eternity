@@ -136,13 +136,14 @@ function createThread(scroller, doc, tip, { soft, still, onHead }) {
 function placeOn(ctx) {
   const start = []; let n = 0; ctx.CHAPTERS.forEach((c, i) => { start[i] = n; n += c; });
   const x = ref => { const r = ctx.parseRefs(ref)[0]; return (start[r.b] + r.c - .5) / n; };
-  return { total: n, start: start.map(v => v / n), gap: start[39] / n, arcs: W.items.map(p => ({ p, a: x(p.from[0]), b: p.to ? x(p.to[0]) : p.past ? start[39] / n : 1, open: !p.to })) };
+  return { total: n, start: start.map(v => v / n), gap: start[39] / n, arcs: W.items.map(p => { // history outside the Bible sits between the Testaments, or just after Acts for words Jesus spoke
+    const a = x(p.from[0]); return { p, a, b: p.to ? x(p.to[0]) : p.past ? start[a * n < start[39] ? 39 : 44] / n : 1, open: !p.to }; }) };
 }
 function createArcs(canvas, map, { still, soft, onDone, foot = 26, top = 16 }) {
   const c = canvas.getContext('2d'); let w = 0, h = 0, raf = 0, begun = 0, dead = false, seen = [], dim = null;
   const DPR = () => soft ? 1 : Math.min(2, window.devicePixelRatio || 1);
   const pad = () => Math.max(14, w * .03), X = f => pad() + f * (w - 2 * pad());
-  const spot = (g, t) => { const a = X(g.a), b = X(g.b), r = (b - a) / 2, th = Math.PI * (1 - t), high = Math.min(h - foot - top, (h - foot - top) * Math.pow((b - a) / (w - 2 * pad()), .62)); return [a + r + Math.cos(th) * r, h - foot - Math.sin(th) * high]; };
+  const spot = (g, t) => { const a = X(g.a), b = X(g.b), r = (b - a) / 2, th = Math.PI * (1 - t), high = Math.min(h - foot - top, (h - foot - top) * Math.pow(Math.abs(b - a) / (w - 2 * pad()), .62)); return [a + r + Math.cos(th) * r, h - foot - Math.sin(th) * high]; };
   function arc(g, t0, t1, bold, faint) {
     const [line, light] = INK[g.p.s][1], n = Math.max(2, Math.ceil((t1 - t0) * 64)), path = new Path2D(); for (let i = 0; i <= n; i++) path[i ? 'lineTo' : 'moveTo'](...spot(g, t0 + (t1 - t0) * i / n));
     const pen = (lw, col, al) => { c.lineWidth = lw; c.strokeStyle = col; c.globalAlpha = al; c.stroke(path); }; c.setLineDash(g.open ? [3, 5] : []);
@@ -164,7 +165,16 @@ function createArcs(canvas, map, { still, soft, onDone, foot = 26, top = 16 }) {
   return {
     X, play() { size(); if (still) { all(); onDone && onDone(); return; } base(); seen = []; begun = 0; raf = requestAnimationFrame(step); },
     show(id, f) { cancelAnimationFrame(raf); raf = 0; dim = f || null; if (!w) size(); all(id); }, resize(id) { cancelAnimationFrame(raf); raf = 0; size(); all(id); },
-    near(px, py) { let best = null, d = 22; for (const g of live()) { for (let i = 0; i <= 40; i++) { const [x, y] = spot(g, i / 40), v = Math.hypot(x - px, y - py); if (v < d) { d = v; best = g.p; } } } return best; },
+    close(px, py, reach = 22) { // the arcs within reach, nearest first, measured to the line itself and not only to points along it
+      const found = []; if (!w || py > h - foot + reach) return found;
+      for (const g of live()) {
+        let [ax, ay] = spot(g, 0), d = reach;
+        for (let i = 1; i <= 40; i++) { const [bx, by] = spot(g, i / 40), dx = bx - ax, dy = by - ay, k = clamp(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1); d = Math.min(d, Math.hypot(ax + k * dx - px, ay + k * dy - py)); ax = bx; ay = by; }
+        if (d < reach) found.push([d, g.p]);
+      }
+      return found.sort((m, n) => m[0] - n[0]);
+    },
+    near(px, py, reach) { const g = this.close(px, py, reach)[0]; return g ? g[1] : null; },
     stop() { dead = true; cancelAnimationFrame(raf); }
   };
 }
@@ -219,19 +229,22 @@ export function createWeave(ctx) {
     return out;
   }
 
-  function Panel({ p, close, follow, back }) {
-    const ref = useRef(); useEffect(() => { const d = ref.current; d.showModal(); d.scrollTop = 0; return () => d.close(); }, [p]);
+  function Panel({ p, beside, open, close, follow }) {
+    const ref = useRef(); useEffect(() => { const d = ref.current; d.showModal(); d.focus(); d.scrollTop = 0; return () => d.close(); }, [p]);
     const read = ref => { emit('read', ctx.fromRef(ref)); };
-    return html`<dialog className="place w-panel" ref=${ref} data-lenis-prevent="true" aria-labelledby="w-title" onCancel=${e => { e.preventDefault(); close(); }} onClick=${e => { if (e.target === ref.current) close(); }}><div className="place-in">
+    return html`<dialog className=${'place w-panel k-' + p.s} ref=${ref} tabIndex="-1" data-lenis-prevent="true" aria-labelledby="w-title" onCancel=${e => { e.preventDefault(); close(); }} onClick=${e => { if (e.target === ref.current) close(); }}><div className="place-in">
       <button className="x" onClick=${close} aria-label="Close">×</button><span className="kicker">${W.strands[p.s][0]} · ${p.how === 'shown' ? 'A picture that points ahead' : p.how === 'debated' ? 'Read in different ways' : 'Foretold'}</span><h2 id="w-title">${p.name}</h2>
-      <div className="pair"><h3>${p.how === 'shown' ? 'The picture' : 'The promise'}</h3><${Quote} v=${p.from}/></div>
-      ${p.to && html`<div className="pair"><h3>${{ kept: 'Kept', begun: 'Begun, and still growing', ahead: 'Still ahead' }[p.st]}</h3><${Quote} v=${p.to}/></div>`}
-      ${p.past && html`<div className="pair"><h3>Kept in history</h3><p className="say">${p.past[0]} <a href=${p.past[2]} target="_blank" rel="noopener">${p.past[1]}</a></p></div>`}
+      <div className="w-span" aria-hidden="true"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path className=${p.to && p.st !== 'ahead' || p.past ? '' : 'open'} d="M1 40A49 38 0 0 1 99 40"/></svg><i></i><i className=${p.st === 'kept' ? '' : 'open'}></i></div>
+      <div className="w-both"><div className="pair"><h3>${p.how === 'shown' ? 'The picture' : 'The prophecy'}</h3><${Quote} v=${p.from}/></div>
+      <div className="pair">${p.to ? html`<h3>${{ kept: 'The fulfillment', begun: 'Fulfillment begun, and still growing', ahead: 'Not fulfilled yet. Where it leads' }[p.st]}</h3><${Quote} v=${p.to}/>`
+        : p.past ? html`<h3>Fulfilled in history</h3><p className="say">${p.past[0]} <a href=${p.past[2]} target="_blank" rel="noopener">${p.past[1]}</a></p>`
+        : html`<h3>How Christians read the fulfillment</h3><div className="views">${p.views.map(v => html`<div className="view" key=${v[0]}><b>${v[0]}</b><span>${v[1]}</span></div>`)}</div>`}</div></div>
       <p className="say">${p.say}</p>
-      ${p.views && html`<div className="differ"><div className="views">${p.views.map(v => html`<div className="view" key=${v[0]}><b>${v[0]}</b><span>${v[1]}</span></div>`)}</div><div className="unity"><h6>What we share</h6><p>${p.unity}</p></div></div>`}
+      ${p.views && html`<div className="unity"><h6>What we share</h6><p>${p.unity}</p></div>`}
       ${!p.views && html`<p className="facts">From promise to answer: ${p.gap}.</p>`}
       <div className="place-go" style=${{ marginTop: 20 }}><button className="btn gold" onClick=${() => follow(p.id)}>Follow this thread</button><button className="btn" onClick=${() => read(p.from[0])}>Read ${p.from[0].split(':')[0]}</button>${p.to && html`<button className="btn" onClick=${() => read(p.to[0])}>Read ${p.to[0].split(':')[0]}</button>`}</div>
       ${p.q && html`<div className="place-list"><button className="qlink" onClick=${() => emit('openCard', p.q)}>${byId.get(p.q).q}</button></div>`}
+      ${beside.length > 0 && html`<div className="w-beside"><h3>Arcs right beside this one</h3>${beside.map(b => html`<button key=${b.id} onClick=${() => open(b.id, [p, ...beside.filter(x => x !== b)])}>${b.name}<small>${b.from[0]}</small></button>`)}</div>`}
     </div></dialog>`;
   }
 
@@ -257,9 +270,29 @@ export function createWeave(ctx) {
       <p className="w-note">Scripture quotations are from the ESV® Bible, © 2001 by Crossway. The full notice is under “About this study.” Dates and gaps are approximate.</p></div></section>`;
   }
 
+  function Hero({ open }) { // the first view of the whole Bible: every arc can be chosen
+    const cv = useRef(), tag = useRef(), arcs = useRef(), ready = useRef(false), lit = useRef(null), [near, setNear] = useState(null);
+    useEffect(() => {
+      const el = cv.current, a = arcs.current = createArcs(el, map, { still, soft, foot: Math.round(el.clientHeight * .53), top: 70, onDone: () => { ready.current = true; } }); a.play();
+      let hw = innerWidth; const size = () => { if (innerWidth !== hw) { hw = innerWidth; ready.current = true; a.resize(lit.current); } }; addEventListener('resize', size);
+      return () => { a.stop(); removeEventListener('resize', size); };
+    }, []);
+    const at = e => { const r = cv.current.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r.width]; };
+    const light = p => { const id = p ? p.id : null; if (id === lit.current) return; lit.current = id; setNear(p); arcs.current.show(id); };
+    const move = e => {
+      if (e.pointerType !== 'mouse' || !ready.current) return; const [x, y, w] = at(e); light(arcs.current.near(x, y));
+      tag.current.style.transform = `translate(${clamp(x, 150, w - 150)}px,${y}px) translate(-50%,${y < 150 ? '26px' : 'calc(-100% - 18px)'})`;
+    };
+    const choose = e => { const [x, y] = at(e), mouse = e.nativeEvent.pointerType === 'mouse', found = arcs.current.close(x, y, mouse ? 22 : 30); if (!found.length) return;
+      const [d, p] = found[0]; ready.current = true; light(p); open(p.id, found.slice(1).filter(f => f[0] < d + (mouse ? 6 : 14)).slice(0, 4).map(f => f[1])); };
+    return html`<header className="w-hero" id="w-hero"><canvas ref=${cv} className=${near ? 'on' : ''} aria-hidden="true" onPointerMove=${move} onPointerLeave=${e => { if (e.pointerType === 'mouse' && ready.current) light(null); }} onClick=${choose}></canvas>
+      <div className=${'w-tag' + (near ? ' on' : '')} ref=${tag} aria-hidden="true">${near && html`<b>${near.name}</b><span>${near.from[0]} → ${near.to ? near.to[0] : near.past ? 'kept in history' : 'read in different ways'}</span>`}</div>
+      <div className="w-in"><h1>One thread runs through the whole Bible</h1><p>It starts with a promise in a ruined garden and ends in a city with open gates. Choose any arc to see a prophecy beside its fulfillment, or scroll to follow the thread from the beginning.</p></div></header>`;
+  }
+
   return function Weave({ start, close }) {
-    const scroller = useRef(), doc = useRef(), tip = useRef(), hero = useRef(), thread = useRef(), glide = useRef(0), held = useRef(null);
-    const [openId, open] = useState(null), [from, setFrom] = useState(null), [count, setCount] = useState([0, 0]), [scene, setScene] = useState('');
+    const scroller = useRef(), doc = useRef(), tip = useRef(), thread = useRef(), glide = useRef(0), held = useRef(null);
+    const [[openId, beside], setOpen] = useState([null, []]), open = useRef((id, near = []) => setOpen([id, near])).current, [from, setFrom] = useState(null), [count, setCount] = useState([0, 0]), [scene, setScene] = useState('');
     const stop = () => { cancelAnimationFrame(glide.current); glide.current = 0; };
     const glideTo = (y, then) => {
       const el = scroller.current, a = el.scrollTop, d = Math.round(clamp(y, 0, el.scrollHeight - el.clientHeight)) - a; stop();
@@ -279,15 +312,13 @@ export function createWeave(ctx) {
 
     useEffect(() => {
       const el = scroller.current, t = thread.current = createThread(el, doc.current, tip.current, { soft, still, onHead: past => { const heard = past.filter(k => k.end === 'from').length, done = past.filter(k => k.end === 'to' && BY.get(k.id).st === 'kept').length; setCount([heard, done]); } });
-      const a = createArcs(hero.current, map, { still, soft, foot: Math.round(el.clientHeight * .53), top: 70 }); a.play();
       const hand = () => { stop(); if (held.current) { held.current = null; t.hold(null); } }; ['wheel', 'touchstart', 'keydown'].forEach(n => el.addEventListener(n, hand, { passive: true }));
-      let hw = innerWidth; const size = () => { if (innerWidth !== hw) { hw = innerWidth; a.resize(); } }; addEventListener('resize', size);
       const secs = [...el.querySelectorAll('.w-scene,.w-hero,.loom')], io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setScene(e.target.id); }), { root: el, rootMargin: '-8% 0px -88% 0px' }); secs.forEach(s => io.observe(s));
       el.focus({ preventScroll: true });
       if (start && BY.has(start)) { const row = document.getElementById('w-' + start); if (row) requestAnimationFrame(() => { el.scrollTop = topOf(row) - el.clientHeight * .3; }); }
       else if (start === 'rev-22') requestAnimationFrame(() => { el.scrollTop = topOf(document.getElementById('w-city')); });
       const key = e => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) close(); }; addEventListener('keydown', key);
-      return () => { stop(); t.stop(); a.stop(); io.disconnect(); removeEventListener('keydown', key); removeEventListener('resize', size); };
+      return () => { stop(); t.stop(); io.disconnect(); removeEventListener('keydown', key); };
     }, []);
     const body = useMemo(() => W.scenes.map((s, i) => { const on = i && W.scenes[i - 1].dark, to = W.scenes[i + 1] && W.scenes[i + 1].dark;
       return html`<section key=${s.id} id=${'w-' + s.id} className=${'w-scene s-' + s.id + (s.dark ? ' dark' + (on ? ' on' : '') + (to ? ' to' : '') : '') + (i ? '' : ' first')} aria-label=${s.name}><div className="w-bg"></div>
@@ -298,12 +329,12 @@ export function createWeave(ctx) {
     const s = W.scenes.find(x => 'w-' + x.id === scene), night = !s || s.dark;
     return html`<div className="weave" role="region" aria-label="The thread of prophecy">
       <div className="w-scroll" ref=${scroller} tabIndex="0" data-lenis-prevent="true"><div className="w-doc" ref=${doc}><div className="w-tip" ref=${tip} aria-hidden="true"></div>
-        <header className="w-hero" id="w-hero"><canvas ref=${hero} aria-hidden="true"></canvas><div className="w-in"><h1>One thread runs through the whole Bible</h1><p>It starts with a promise in a ruined garden and ends in a city with open gates. Scroll to take hold of it, and watch each promise find its answer.</p></div></header>
+        <${Hero} open=${open}/>
         ${body}<${Loom} open=${open}/></div></div>
       <div className=${'w-chrome' + (night ? '' : ' paper')}><div className="w-bar"><strong>${scene === 'w-hero' ? 'Prophecy' : ''}</strong><span className="w-count">${count[0]} heard · ${count[1]} kept</span><button className=${scene === 'w-hero' ? '' : 'later'} onClick=${() => aim(document.getElementById('w-loom'))}>See it whole</button><button onClick=${close}>Close ×</button></div>
         <nav className="scenes" aria-label="Scenes"><ol>${W.scenes.map(x => html`<li key=${x.id}><button aria-current=${scene === 'w-' + x.id ? 'step' : null} onClick=${() => glideTo(topOf(document.getElementById('w-' + x.id)) + (x.dark ? 120 : 0))}><b>${x.name}</b><i></i></button></li>`)}</ol></nav>
         ${from && html`<button className="w-back" onClick=${goBack}>← Back to ${BY.get(from).from[0]}</button>`}</div>
-      ${openId && html`<${Panel} key=${openId} p=${BY.get(openId)} close=${() => open(null)} follow=${tools.follow}/>`}
+      ${openId && html`<${Panel} key=${openId} p=${BY.get(openId)} beside=${beside} open=${open} close=${() => open(null)} follow=${tools.follow}/>`}
     </div>`;
   };
 }
