@@ -1,5 +1,5 @@
 /* From Eden to Eternity — app (React 18 + htm, GSAP + ScrollTrigger, Lenis).
-   Motion components (SplitText, ShinyText, ScrollReveal, Dock, Particles)
+   Motion components (SplitText, ShinyText, Dock)
    are adapted from React Bits (reactbits.dev, MIT + Commons Clause) to plain React + GSAP. */
 (function () {
   const rootEl = document.getElementById('root');
@@ -67,16 +67,10 @@
       words.map((w, i) => html`<span className="w" aria-hidden="true" key=${i}>${[...w].map((c, j) => html`<span className="c" key=${j}>${c}</span>`)}</span>${i < words.length - 1 ? ' ' : ''}`));
   }
 
-  function ScrollReveal({ text, className = '', tag = 'p' }) {
-    const ref = useRef(null);
-    useEffect(() => {
-      if (!motion || !ST || !ref.current) return;
-      const ws = ref.current.querySelectorAll('.reveal-w');
-      const tw = G.fromTo(ws, { opacity: 0.12, filter: 'blur(4px)', y: 6 }, { opacity: 1, filter: 'blur(0px)', y: 0, stagger: 0.04, ease: 'none',
-        scrollTrigger: { trigger: ref.current, start: 'top 88%', end: 'bottom 62%', scrub: true } });
-      return () => { tw.scrollTrigger && tw.scrollTrigger.kill(); tw.kill(); };
-    }, [text]);
-    return React.createElement(tag, { ref, className }, text.split(' ').map((w, i) => html`<${React.Fragment} key=${i}><span className="reveal-w">${w}</span>${' '}<//>`));
+  /* Every section after the journey opens with one of the paintings, washed into the page. */
+  function Opener({ art, kicker, title, children }) {
+    return html`<div className="opener"><img src=${asset('assets/ink/' + art + '.webp')} width="1100" height="630" loading="lazy" decoding="async" alt=""/>
+      <div className="wrap"><h2><span className="kicker">${kicker}</span>${title}</h2><p>${children}</p></div></div>`;
   }
 
   /* Section navigation */
@@ -100,7 +94,7 @@
       if (id === 'top') { const near = scrollY < innerHeight * 2.5; window.lenisI ? window.lenisI.scrollTo(0, near ? { duration: 1.6 } : { immediate: true, force: true }) : scrollTo({ top: 0, behavior: reduce || !near ? 'instant' : 'smooth' }); return; }
       scrollToEl(document.getElementById(id), id === 'timeline' ? 0 : -10);
     };
-    return html`<nav className="dock" aria-label="Sections">
+    return html`<nav className=${'dock' + (active === 'top' ? ' home' : '')} aria-label="Sections">
       ${resume && ['map','timeline'].includes(active) && html`<button className="resume" onClick=${()=>emit('openCard',resume)}>← Back to answer</button>`}
       ${items.map(([id, ic, label]) => html`
       <a key=${id} href=${'#' + (id === 'search' ? 'top' : id)} className=${active === id ? 'on' : ''} aria-label=${label} onClick=${e => go(e, id)}>
@@ -436,9 +430,8 @@
     const sp = sel && PL[sel];
 
     return html`<section className="band" id="map" aria-label="Map of the Bible lands">
+      <${Opener} art="road" kicker="The lands of the Bible" title="From Rome to Persia, Eden to Patmos">Select a red pin to read questions about that place. Zoom in and smaller towns appear. Switch between the modern and illustrated maps, or follow a journey through the lands of Scripture.<//>
       <div className="wrap">
-        <div className="sec-head"><h2><span className="kicker">The lands of the Bible</span>From Rome to Persia, Eden to Patmos</h2>
-          <${ScrollReveal} text="Select a red pin to read questions about that place. Zoom in and smaller towns appear. Switch between the modern and illustrated maps, or follow a journey through the lands of Scripture."/></div>
         <div className="mapbar">
           <div className="seg" role="group" aria-label="Map style">
             <button aria-pressed=${!illus} onClick=${() => setStyle('accurate')}>Accurate</button>
@@ -451,13 +444,13 @@
               return html`<button key=${id} className="chip" style=${{'--c':r.c}} aria-pressed=${routes.includes(id)} onClick=${()=>toggleRoute(id)}><i></i>${r.n}</button>`;
             })}</div>
             <small>Approximate routes connect selected stops. Separate lines show distinct legs. Joseph’s destination represents Egypt’s delta. Philip met the traveler somewhere on the Gaza road.</small>
-            ${routes.length>0&&html`<div className="route-key">${routes.map(id=>M.routes.find(r=>r.id===id)).filter(Boolean).map(r=>html`<button key=${r.id} onClick=${()=>toggleRoute(r.id)} style=${{color:r.c}}>${r.n} · ${r.ref} ×</button>`)}<button onClick=${()=>{setRoutes([]);reset()}}>Clear all</button></div>`}
+            ${routes.length>0&&html`<div className="route-key">${routes.map(id=>M.routes.find(r=>r.id===id)).filter(Boolean).map(r=>html`<button key=${r.id} onClick=${()=>toggleRoute(r.id)} style=${{'--c':r.c}}>${r.n} · ${r.ref} ×</button>`)}<button onClick=${()=>{setRoutes([]);reset()}}>Clear all</button></div>`}
           </div>
         </div>
         <div className=${'mapframe' + (illus ? ' illus' : '')} ref=${frame}>
           <svg ref=${svg} viewBox=${`0 0 ${M.w} ${M.h}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label=${illus ? 'Illustrated antique map of the Bible lands' : 'Map of the Bible lands with modern borders'} data-z="1">
             <defs>
-              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="5" height="5" fill="#2a241a"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5e4d32" strokeWidth="1.4"/></pattern>
+              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="5" height="5" fill="#e6d3b1"/><line x1="0" y1="0" x2="0" y2="5" stroke="#a8906c" strokeWidth="1.4"/></pattern>
               <pattern id="paper" width="256" height="256" patternUnits="userSpaceOnUse"><image href=${paper.land} width="256" height="256"/></pattern>
               <pattern id="paperSea" width="256" height="256" patternUnits="userSpaceOnUse"><image href=${paper.sea} width="256" height="256"/></pattern>
               <clipPath id="lvclip"><rect x=${lv.x} y=${lv.y} width=${lv.w} height=${lv.h}/></clipPath>
@@ -477,7 +470,7 @@
             <g clipPath="url(#lvclip)"><path className="m-lake" d=${M.lakesHi}/></g>
             <path className="m-river" d=${M.rivers}/>
             ${!illus && html`<path className="m-border" d=${M.borders}/>`}
-            ${M.routes.filter(r => routes.includes(r.id)).map(r => html`<path key=${r.id} data-route=${r.id} className="m-route" d=${r.d} stroke=${r.c}/>`)}
+            ${M.routes.filter(r => routes.includes(r.id)).map(r => html`<path key=${r.id} data-route=${r.id} className="m-route" d=${r.d} style=${{ '--c': r.c }}/>`)}
             ${M.seas.map((s, i) => html`<text key=${i} data-lab=${`20|0|${s.l[0]}|${s.l[1]}`} className="lbl-sea" x=${s.l[0]} y=${s.l[1]} textAnchor="middle">${s.n}</text>`)}
             ${M.lakeLabels.filter((l, i, a) => a.findIndex(b => b.n === l.n) === i && !M.places.some(p => p.n.startsWith(l.n))).map((l, i) => html`<text key=${i} data-lab=${`35|2.2|${l.x}|${l.y}`} className="lbl-river" x=${l.x} y=${l.y} textAnchor="middle">${l.n}</text>`)}
             ${M.riverLabels.map((r, i) => html`<text key=${i} data-lab=${`70|0.8|${r.x}|${r.y - 4}`} className="lbl-river" x=${r.x} y=${r.y} transform=${`rotate(${r.a} ${r.x} ${r.y})`} textAnchor="middle" dy="-4">${r.n}</text>`)}
@@ -507,7 +500,7 @@
 
   /* ================= Timeline ================= */
   const eras = window.ERAS;
-  const categories = { ...window.CATS, books: ['Bible books', '#a4c9a0'] };
+  const categories = { ...window.CATS, books: ['Bible books', '#5f6f45'] };
   const passage = ref => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=ESV';
   const entries = [
     ...window.EV.map(([year,rank,cat,title,note,ref,gospel]) => ({year,rank,cat,title,note,ref,gospel})),
@@ -533,9 +526,9 @@
     const select=(t,i=0)=>{setTab(t);setIndex(i)};
     const links=refs=>refs.map(ref=>html`<a className="go" key=${ref} href=${passage(ref)} target="_blank" rel="noopener">${ref} ↗</a>`);
     useEffect(()=>on('gospel',i=>{select(0,i);scrollToEl(document.getElementById('gospels'),-5,.5)}),[]);
-    return html`<section className="band" id="gospels"><div className="wrap">
-      <div className="sec-head"><h2><span className="kicker">Gospel study</span>The life of Jesus</h2>
-      <p>Compare the four witnesses to Jesus’ life, death and resurrection. This harmony offers one approximate reading order. The writers sometimes group events by theme.</p></div>
+    return html`<section className="band" id="gospels">
+      <${Opener} art="tomb" kicker="Gospel study" title="The life of Jesus">Compare the four witnesses to Jesus’ life, death and resurrection. This harmony offers one approximate reading order. The writers sometimes group events by theme.<//>
+      <div className="wrap">
       <div className="tabs">${groups.map((g,t)=>html`<button key=${g} aria-pressed=${tab===t} onClick=${()=>select(t)}>${g}</button>`)}</div>
       <div className="g-study"><div className="g-index">
         <label className="kicker" htmlFor="g-choice">${groups[tab]} · ${index+1} of ${rows.length}</label>
@@ -637,7 +630,7 @@
     const root = useRef(), list = useRef(), stage = useRef(), layer = useRef(), pan = useRef(), span = useRef(), canvas = useRef(null), eraWas = useRef(-1);
     eraWas.current = era;
     const shown = useMemo(() => new Set(Object.keys(categories).filter(c => !off.includes(c))), [off]);
-    const [start, end, name, color] = isWhole(era) ? [window.TL_START, window.TL_END, 'The whole story', '#3b2f4a'] : eras[era];
+    const [start, end, name] = isWhole(era) ? [window.TL_START, window.TL_END, 'The whole story'] : eras[era];
     const period = isWhole(era) ? entries : entries.filter(item => eraOf(item) === era);
     const rows = period.filter(item => shown.has(item.cat));
     const item = view === 'timeline' ? chosen : rows.includes(chosen) ? chosen : rows[0];
@@ -676,9 +669,9 @@
       : html`<p>Nothing to show here. Turn a category back on.</p>`}</article>`;
 
     return html`<section id="timeline" className="band">
-      <div className="wrap"><div className="sec-head"><h2><span className="kicker">Biblical timeline</span>From creation to today</h2>
-      <p>Drag sideways to travel, zoom in for more, or jump straight to an era. Select anything to read about it. Dates are approximate.</p></div>
-      <div className="chronicle" ref=${root} style=${{ '--era': color }}>
+      <${Opener} art="gate" kicker="Biblical timeline" title="From creation to today">Drag sideways to travel, zoom in for more, or jump straight to an era. Select anything to read about it. Dates are approximate.<//>
+      <div className="wrap">
+      <div className="chronicle" ref=${root}>
         <div className="era-nav">
           <button aria-label="Previous era" disabled=${era <= 0} onClick=${() => jump(era - 1)}>←</button>
           <div><small>${isWhole(era) ? eras.length + ' ERAS' : 'ERA ' + (era + 1) + ' / ' + eras.length} · ${yr(start)} – ${yr(end)}</small>
@@ -803,9 +796,9 @@
     const [by,setBy]=useState('topic'), [topic,setTopic]=useState(withTalks[0]?.id), [speaker,setSpeaker]=useState(speakers[0]), [more,setMore]=useState(false);
     const list=by==='topic'?withTalks.find(tp=>tp.id===topic)?.talks||[]:sermons.filter(s=>s.preacher===speaker);
     const shown=more?list:list.slice(0,6);
-    return html`<section id="sermons" className="band"><div className="wrap">
-      <div className="sec-head"><h2><span className="kicker">Listen and study</span>Sermons</h2>
-      <p>Explore ${sermons.length} messages from ${speakers.length} teachers. Test what you hear against Scripture (Acts 17:11). A study passage is a suggested reading for the topic.</p></div>
+    return html`<section id="sermons" className="band">
+      <${Opener} art="cross" kicker="Listen and study" title="Sermons">Explore ${sermons.length} messages from ${speakers.length} teachers. Test what you hear against Scripture (Acts 17:11). A study passage is a suggested reading for the topic.<//>
+      <div className="wrap">
       <div className="tabs">${[['topic','By topic'],['teacher','By teacher']].map(([k,l])=>html`<button key=${k} aria-pressed=${by===k} onClick=${()=>{setBy(k);setMore(false)}}>${l}</button>`)}</div>
       ${by==='topic'
         ? html`<div className="chips sermon-topics">${withTalks.map(tp=>html`<button key=${tp.id} className="chip" aria-pressed=${tp.id===topic} onClick=${()=>{setTopic(tp.id);setMore(false)}}>${tp.name} · ${tp.talks.length}</button>`)}</div>`
@@ -925,13 +918,12 @@
       onState({topic,book,search:text,open:stack,mode});
     },[topic,book,text,mode,saved,recent,stack]);
     return html`<section className="band" id="questions">
+      <${Opener} art="eden" kicker="Study library" title="Explore by topic">Every answer starts with Scripture as the inspired, inerrant Word of God. Where believers differ, explore the views side by side and what unites us in Christ.<//>
       <div className="wrap">
-        <div className="sec-head"><h2><span className="kicker">Study library</span>Explore by topic</h2>
-        <p>Every answer starts with Scripture as the inspired, inerrant Word of God. Where believers differ, explore the views side by side and what unites us in Christ.</p></div>
         ${recent.length>0 && !current && html`<div className="resume-row"><span className="kicker">Pick up where you left off</span>
           <div>${recent.slice(0,3).map(id=>byId.get(id)).map(x=>html`<button key=${x.id} className="qlink" onClick=${()=>emit('openCard',x.id)}><small>${TNAME[x.topic]}</small>${x.q}</button>`)}</div></div>`}
         <span className="kicker">Study paths</span><div className="paths swipe">${PATHS.map(x=>html`<button key=${x.id} onClick=${()=>{setPath(x.id);emit('openCard',x.ids[0])}}>
-          <b>${x.name}</b><span>${x.blurb}</span><small>${x.ids.length} questions · Start →</small></button>`)}</div>
+          <i><img src=${asset('assets/ink/path-' + x.id + '.webp')} width="600" height="400" loading="lazy" decoding="async" alt=""/></i><b>${x.name}</b><span>${x.blurb}</span><small>${x.ids.length} questions · Start →</small></button>`)}</div>
         <div className="topics">${TOPICS.map(tp=>html`<button key=${tp.id} aria-pressed=${topic===tp.id} onClick=${()=>browse('all',tp.id)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" strokeLinecap="round"><path d=${symbols[tp.id]}/></svg>
           <span>${tp.name}</span><small>${Q.filter(q=>q.topic===tp.id).length} questions →</small></button>`)}</div>
@@ -972,8 +964,8 @@
       <p>In the Bible reader, each chapter carries its own copyright notice. NKJV, NLT and NIV text is served through API.Bible, which counts chapter views without names or email addresses.</p>
       <p>Timeline dates are approximate. Creation (4004 BC) and the Flood (2348 BC) follow Archbishop Ussher; from Abraham on, dates follow the early-date chronology (Exodus c. 1446 BC, from 1 Kings 6:1). Books' writing dates and authors are the traditional ones.</p>
       <p>Map data: Natural Earth (public domain); biblical place coordinates from OpenBible.info's Bible Geocoding Data (CC BY 4.0). Motion components adapted from React Bits (reactbits.dev). Built with React, GSAP, Lenis and three.js.</p>
-      <p style=${{ fontFamily: 'var(--serif)', fontSize: '19px', color: '#d8ccb4' }}>“Eager to maintain the unity of the Spirit in the bond of peace.” <span style=${{ fontFamily: 'var(--sans)', fontSize: '13px', color: 'var(--gold)' }}>Ephesians 4:3</span></p>
-    </div></footer>`;
+      <p className="unity-line">“Eager to maintain the unity of the Spirit in the bond of peace.” <span>Ephesians 4:3</span></p>
+    </div><img src=${asset('assets/ink/city.webp')} width="1500" height="844" loading="lazy" decoding="async" alt=""/></footer>`;
   }
 
   /* ================= Bible reader =================
@@ -1204,9 +1196,9 @@
     const [last, setLast] = useState(() => bibleStore.get()); useEffect(() => on('readAt', () => setLast(bibleStore.get())), []);
     const has = Number.isInteger(last.b) && BIBLE_BOOKS[last.b];
     const starts = [['Genesis 1', 'In the beginning'], ['Psalm 23', 'The LORD is my shepherd'], ['Isaiah 53', 'The suffering Servant'], ['Matthew 5', 'The Sermon on the Mount'], ['John 1', 'The Word became flesh'], ['Romans 8', 'Life in the Spirit']];
-    return html`<section id="bible" className="band"><div className="wrap">
-      <div className="sec-head"><h2><span className="kicker">Read the Word</span>Open the Bible</h2>
-        <p>Read any chapter, with the questions, places, events and sermons that go with it alongside.</p></div>
+    return html`<section id="bible" className="band">
+      <${Opener} art="light" kicker="Read the Word" title="Open the Bible">Read any chapter, with the questions, places, events and sermons that go with it alongside.<//>
+      <div className="wrap">
       <div className="biblestart">
         <form className="ask" onSubmit=${e => { e.preventDefault(); const i = e.currentTarget.elements.ref, p = fromRef(i.value); if (p) { i.setCustomValidity(''); emit('read', p); } else { i.setCustomValidity('Enter a book and chapter, such as John 3.'); i.reportValidity(); } }}>
           <input name="ref" aria-label="Book and chapter" placeholder="Try John 3:16 or Psalm 23" onInput=${e => e.currentTarget.setCustomValidity('')}/><button className="btn gold">Read</button></form>
@@ -1221,6 +1213,7 @@
     const state = useRef({ ...init });
     const [active, setActive] = useState('top');
     const onState = p => { Object.assign(state.current, p); };
+    useEffect(() => { const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = active === 'top' ? '#000000' : '#fbf0de'; }, [active]);
     useEffect(() => {
       if (motion && window.Lenis) {
         try { const l = new Lenis({ lerp: 0.16 }); window.lenisI = l; l.on('scroll', () => ST && ST.update()); G.ticker.add(t => l.raf(t * 1000)); G.ticker.lagSmoothing(0); } catch (e) {}

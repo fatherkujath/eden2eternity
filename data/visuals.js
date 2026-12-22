@@ -63,8 +63,8 @@ window.STUDY_ART = (() => {
 
   // Original study diagrams. Coordinates share a 600 × 360 drawing surface.
   function diagram(id,alt,caption,drawing,credit='Study diagram · From Eden to Eternity') {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="1200" height="720" fill="#f6e6c5" font-family="Georgia,serif" font-size="23">
-      <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#302b37"/><stop offset="1" stop-color="#12141d"/></linearGradient>
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="1200" height="720" fill="#2a211a" font-family="Georgia,serif" font-size="23">
+      <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#fff8ea"/><stop offset="1" stop-color="#f3e4ca"/></linearGradient>
       <linearGradient id="stone"><stop stop-color="#796656"/><stop offset=".35" stop-color="#e4d4b2"/><stop offset=".65" stop-color="#b3a589"/><stop offset="1" stop-color="#594c46"/></linearGradient>
       <linearGradient id="metal"><stop stop-color="#92602d"/><stop offset=".4" stop-color="#fee29b"/><stop offset="1" stop-color="#ad7838"/></linearGradient></defs>
       <rect width="600" height="360" fill="url(#bg)"/>${drawing}</svg>`;
@@ -74,23 +74,23 @@ window.STUDY_ART = (() => {
   diagram('passover-night','Red marks on the two upright doorposts and the horizontal lintel above the door.',
     'Exodus 12:7, 22 names three surfaces for the blood of the lamb. The doorway is schematic. Scripture does not specify its construction.',`
     <g fill="#ad9171" opacity=".23">${repeat(8,j=>repeat(9,i=>`<rect x="${i*86-60+(j%2)*43}" y="${j*46}" width="83" height="43" rx="5"/>`))}</g>
-    <path fill="#100e12" d="M145 91H340V330H145z"/>
+    <path fill="#3a3028" d="M145 91H340V330H145z"/>
     <path stroke="#866242" stroke-width="26" fill="none" d="M135 331V80H352V331M103 79H384"/>
-    <path stroke="#de5541" stroke-width="14" stroke-linecap="round" fill="none" d="M160 78L322 81M133 125L137 233M350 125L353 239"/>
-    <path stroke="#f5d799" stroke-width="2" fill="none" d="M270 80L396 47H558M351 176L400 149H558M135 220L182 278H413"/>
-    <g font-weight="bold"><text x="422" y="38">Lintel</text><text x="410" y="140">Doorpost</text><text x="195" y="268">Doorpost</text></g>
+    <path stroke="#c0402f" stroke-width="14" stroke-linecap="round" fill="none" d="M160 78L322 81M133 125L137 233M350 125L353 239"/>
+    <path stroke="#b07a22" stroke-width="2" fill="none" d="M270 80L396 47H558M351 176L400 149H558M135 220L182 278H413"/>
+    <g font-weight="bold"><text x="422" y="38">Lintel</text><text x="410" y="140">Doorpost</text><text x="195" y="268" fill="#fdf4e5">Doorpost</text></g>
     <path stroke="#aa906c" stroke-width="6" d="M0 333H600"/> `);
   diagram('cana-sign','Six stone water jars, each holding two or three measures.',
     'John 2:6 describes six stone jars for purification, each holding roughly 20–30 gallons. Together that is about 120–180 gallons. The jar shapes are illustrative.',`
     <text x="300" y="55" text-anchor="middle">Six jars for purification</text>
     ${repeat(6,i=>`<g transform="translate(${64+i*94},110)">
-      <ellipse cy="136" rx="43" ry="8" fill="#090911"/>
+      <ellipse cy="136" rx="43" ry="8" fill="#5b4c3c" opacity=".35"/>
       <path fill="url(#stone)" d="M-25 0V17Q-46 25 -41 66L-30 126Q-29 140 0 140T30 126L41 66Q46 25 25 17V0Z"/>
       <path fill="none" stroke="#756854" stroke-width="3" d="M-40 49Q0 64 40 49M-39 56Q0 71 39 56M-26 16Q0 23 26 16"/>
       <ellipse rx="27" ry="8" fill="#494239" stroke="#e8d6b4" stroke-width="5"/>
       <text text-anchor="middle" y="177">${i+1}</text></g>`)}
-    <path stroke="#d6ad5e" d="M32 295V306H568V295" fill="none"/>
-    <text text-anchor="middle" x="300" y="339" fill="#f3d892">About 120–180 gallons in all</text>`);
+    <path stroke="#7d5310" d="M32 295V306H568V295" fill="none"/>
+    <text text-anchor="middle" x="300" y="339" fill="#7d5310">About 120–180 gallons in all</text>`);
   diagram('uzzah-ark','Two long poles run through gold rings on either side of the ark.',
     'The poles stayed in the rings so the bearers could lift the ark without touching it (Exodus 25:12–15, Numbers 4:5–15). This cutaway omits the coverings and cherubim to show the carrying hardware.',`
     <path d="M30 112L518 112" stroke="#bc8848" stroke-width="13"/>
@@ -100,63 +100,63 @@ window.STUDY_ART = (() => {
     <path fill="none" stroke="#8c5a29" stroke-width="5" d="M151 142H370V244H151Z"/>
     <path stroke="#dba958" stroke-width="14" d="M80 197H568"/>
     ${[160,361].map(x=>`<ellipse cx="${x}" cy="197" rx="9" ry="19" fill="none" stroke="#644226" stroke-width="9"/><ellipse cx="${x}" cy="197" rx="9" ry="19" fill="none" stroke="#ffdf91" stroke-width="5"/>`).join('')}
-    <g fill="none" stroke="#f3d892" stroke-width="2"><path d="M160 222L100 290H34M505 214V286H563M83 101V55H210"/></g>
+    <g fill="none" stroke="#7d5310" stroke-width="2"><path d="M160 222L100 290H34M505 214V286H563M83 101V55H210"/></g>
     <text x="38" y="320">Gold ring</text><text x="410" y="316">Near pole</text><text x="86" y="44">Far pole</text>`);
   diagram('long-lifespans','A bar chart comparing the recorded ages of Adam, Methuselah, Noah, Shem, Abraham, Jacob and Moses.',
     'Selected lifespans in years, drawn to the same scale (Genesis 5, 9:29, 11:10–11, 25:7, 47:28, Deuteronomy 34:7).',
-    [['Adam',930],['Methuselah',969],['Noah',950],['Shem',600],['Abraham',175],['Jacob',147],['Moses',120]].map(([name,n],i)=>`<g transform="translate(0,${45+i*45})"><text x="25">${name}</text><rect x="163" y="-16" width="${n*.35}" height="16" rx="3" fill="${i<3?'#deb461':'#87b5b5'}"/><text x="${175+n*.35}">${n}</text></g>`).join(''));
+    [['Adam',930],['Methuselah',969],['Noah',950],['Shem',600],['Abraham',175],['Jacob',147],['Moses',120]].map(([name,n],i)=>`<g transform="translate(0,${45+i*45})"><text x="25">${name}</text><rect x="163" y="-16" width="${n*.35}" height="16" rx="3" fill="${i<3?'#c08a2c':'#7a6a58'}"/><text x="${175+n*.35}">${n}</text></g>`).join(''));
   diagram('canon','A library of 39 Old Testament books and 27 New Testament books grouped by genre.',
     'The 66 books of the Protestant Bible, arranged by common English Bible groupings. Each spine stands for one book. The counts show how the two Testaments are organized.',`
     ${[['Old Testament · 39',[5,12,5,5,12],'Law · History · Poetry · Major and Minor Prophets'],['New Testament · 27',[4,1,21,1],'Gospels · Acts · Letters · Revelation']].map(([title,groups,labels],j)=>{
       let x=32;
-      return `<g transform="translate(0,${j*175})"><text x="32" y="37">${title}</text>${groups.map((n,k)=>repeat(n,()=>{x+=13;return `<g transform="translate(${x},0)"><rect x="-11" y="56" width="11" height="69" rx="2" fill="${['#caa35e','#80aaad','#bc8890','#9e9dc9','#a6b77c'][k]}"/><path stroke="#292331" d="M-10 65H-1M-10 117H-1"/></g>`})).join('')}<path stroke="#f4d295" d="M30 127H570"/><text x="32" y="153" font-size="21">${labels}</text></g>`;
+      return `<g transform="translate(0,${j*175})"><text x="32" y="37">${title}</text>${groups.map((n,k)=>repeat(n,()=>{x+=13;return `<g transform="translate(${x},0)"><rect x="-11" y="56" width="11" height="69" rx="2" fill="${['#c08a2c','#54707a','#a34a3c','#6a5a7a','#6f7d4c'][k]}"/><path stroke="#fbf0de" d="M-10 65H-1M-10 117H-1"/></g>`})).join('')}<path stroke="#7d5310" d="M30 127H570"/><text x="32" y="153" font-size="21">${labels}</text></g>`;
     }).join('')}`);
   diagram('two-creation-accounts','The six days of creation with day six linked to the close-up account in Genesis 2.',
     'Genesis 1:26–31 places the creation of mankind on day six. Genesis 2:7–25 describes the man, the garden and the woman in more detail.',`
     <text x="300" y="53" text-anchor="middle">Genesis 1 · The six days</text>
-    ${repeat(6,i=>`<rect x="${34+i*90}" y="83" width="78" height="72" rx="8" fill="${i===5?'#e2ba70':'#45414d'}"/><text x="${73+i*90}" text-anchor="middle" y="130" font-size="32" fill="${i===5?'#28222a':'#efe6d2'}">${i+1}</text>`)}
-    <path fill="#d6ad5e30" d="M484 155H562V215H38Z"/><rect x="38" y="215" width="524" height="105" rx="8" fill="#d6ad5e17" stroke="#d6ad5e"/>
-    <text text-anchor="middle" x="300" y="256" fill="#f3d892">Genesis 2 · A closer look</text><text x="300" text-anchor="middle" y="291">The man, the garden and the woman</text>`);
+    ${repeat(6,i=>`<rect x="${34+i*90}" y="83" width="78" height="72" rx="8" fill="${i===5?'#e2ba70':'#4a4038'}"/><text x="${73+i*90}" text-anchor="middle" y="130" font-size="32" fill="${i===5?'#28222a':'#efe6d2'}">${i+1}</text>`)}
+    <path fill="#c08a2c30" d="M484 155H562V215H38Z"/><rect x="38" y="215" width="524" height="105" rx="8" fill="#c08a2c17" stroke="#a8741d"/>
+    <text text-anchor="middle" x="300" y="256" fill="#7d5310">Genesis 2 · A closer look</text><text x="300" text-anchor="middle" y="291">The man, the garden and the woman</text>`);
 
   diagram('trinity','The Father, Son and Holy Spirit are distinct persons. Each is God. There is one God.',
     'Read toward the center for what the three persons share. Read around the outside for how they are distinct. This traditional teaching diagram summarizes Matthew 28:19 and Deuteronomy 6:4.',`
-    <path d="M300 43L110 306H490Z" fill="none" stroke="#88a7bb" stroke-width="3"/>
-    <path d="M300 43V189L110 306M300 189L490 306" fill="none" stroke="#d6ad5e" stroke-width="3"/>
-    <g text-anchor="middle" stroke="#22212b" stroke-width="10" paint-order="stroke">
+    <path d="M300 43L110 306H490Z" fill="none" stroke="#54707a" stroke-width="3"/>
+    <path d="M300 43V189L110 306M300 189L490 306" fill="none" stroke="#a8741d" stroke-width="3"/>
+    <g text-anchor="middle" stroke="#f9eed9" stroke-width="10" paint-order="stroke">
       <text x="300" y="120">is</text><text x="210" y="251">is</text><text x="390" y="251">is</text>
       <text transform="translate(202 179) rotate(-54)">is not</text><text transform="translate(398 179) rotate(54)">is not</text><text x="300" y="312">is not</text>
     </g>
-    <g fill="#21212d" stroke="#88a7bb" stroke-width="2"><ellipse cx="300" cy="43" rx="86" ry="32"/><ellipse cx="110" cy="306" rx="80" ry="32"/><ellipse cx="490" cy="306" rx="105" ry="32"/></g>
+    <g fill="#fffaf0" stroke="#54707a" stroke-width="2"><ellipse cx="300" cy="43" rx="86" ry="32"/><ellipse cx="110" cy="306" rx="80" ry="32"/><ellipse cx="490" cy="306" rx="105" ry="32"/></g>
     <circle cx="300" cy="189" r="46" fill="#e5bf79"/>
     <g text-anchor="middle" font-size="26"><text x="300" y="52">Father</text><text x="110" y="315">Son</text><text x="490" y="315">Holy Spirit</text><text x="300" y="198" fill="#211c26">God</text></g>`);
 
   diagram('animal-sacrifices','Plan of the tabernacle court with the gate at the east, followed by the altar, basin and tent.',
     'The bronze altar stood in the courtyard, outside the tent. The basin stood between altar and tent (Exodus 27:1–19, 40:29–33). This schematic shows their order, with the eastern entrance on the right.',`
     <text x="300" y="42" text-anchor="middle">The tabernacle courtyard</text>
-    <path fill="#554338" stroke="#e7cd9a" stroke-width="4" d="M540 149V66H60V306H540V223"/>
-    ${repeat(2,j=>repeat(21,i=>`<circle r="3.5" cx="${60+24*i}" cy="${66+240*j}" fill="#ffdf96"/>`))}
-    <path fill="#aa8960" stroke="#ffe2a1" stroke-width="3" d="M110 160H254V212H110Z"/>
-    <path stroke="#f3e5b8" d="M158 160V212"/>
+    <path fill="#ead8b6" stroke="#7d5310" stroke-width="4" d="M540 149V66H60V306H540V223"/>
+    ${repeat(2,j=>repeat(21,i=>`<circle r="3.5" cx="${60+24*i}" cy="${66+240*j}" fill="#7d5310"/>`))}
+    <path fill="#cdb07c" stroke="#5a4127" stroke-width="3" d="M110 160H254V212H110Z"/>
+    <path stroke="#5a4127" d="M158 160V212"/>
     <circle cx="320" cy="186" r="16" fill="#73a6bc" stroke="#c77d49" stroke-width="5"/>
     <rect x="392" y="164" width="44" height="44" fill="#774932" stroke="#d9925b" stroke-width="6"/>
-    <path stroke="#f4d99e" stroke-width="2" d="M185 159V130M320 205V244M414 160V130M582 186H480M494 174L480 186L494 198" fill="none"/>
+    <path stroke="#5a4127" stroke-width="2" d="M185 159V130M320 205V244M414 160V130M582 186H480M494 174L480 186L494 198" fill="none"/>
     <g text-anchor="middle"><text x="185" y="119">Tent</text><text x="320" y="270">Basin</text><text x="414" y="119">Altar</text><text x="514" y="338">East gate</text></g>`);
   diagram('intercession','A veil divided the Holy Place from the Most Holy Place, which housed the ark.',
     'The earthly high priest entered the inner room annually with blood. Hebrews contrasts that ministry with Christ’s entrance into heaven itself on our behalf (Hebrews 9:1–12, 24–26). Simplified plan of the tabernacle.',`
-    <path fill="#665136" d="M40 88H210V270H40Z"/>
-    <path stroke="#d6ad5e" stroke-width="4" fill="none" d="M555 148V88H40V270H555V210"/>
-    <path stroke="#be91ce" stroke-width="9" stroke-dasharray="9 3" d="M210 88V270"/>
+    <path fill="#e6d2ae" d="M40 88H210V270H40Z"/>
+    <path stroke="#7d5310" stroke-width="4" fill="none" d="M555 148V88H40V270H555V210"/>
+    <path stroke="#7a5590" stroke-width="9" stroke-dasharray="9 3" d="M210 88V270"/>
     <rect x="92" y="156" width="66" height="46" rx="3" fill="url(#metal)"/>
-    <path fill="none" stroke="#f8d791" stroke-width="4" d="M74 163H176M74 196H176"/>
+    <path fill="none" stroke="#7d5310" stroke-width="4" d="M74 163H176M74 196H176"/>
     <g text-anchor="middle"><text x="125" y="129">Ark</text><text x="125" y="231">Most Holy</text><text x="125" y="257">Place</text>
     <text x="210" y="58">Veil</text><text x="371" y="188">Holy Place</text><text x="510" y="312">Entrance</text></g>
-    <path stroke="#f8d791" stroke-width="2" d="M210 65V85M580 179H499M514 168L499 179L514 190" fill="none"/>`);
+    <path stroke="#7d5310" stroke-width="2" d="M210 65V85M580 179H499M514 168L499 179L514 190" fill="none"/>`);
   diagram('rapture-timing','Three rows place the gathering of believers before, midway through or at the end of the tribulation.',
     'The gold markers compare three readings of when believers are gathered to Christ (1 Thessalonians 4:16–17). The distinct pre-wrath view places the gathering before divine wrath without fixing it at the midpoint. All look to Christ’s return.',`
     <text x="388" y="45" text-anchor="middle">Tribulation</text>
     <rect x="240" y="67" width="294" height="244" rx="9" fill="#739bad" opacity=".22"/>
-    <path stroke="#98bbcb" stroke-dasharray="5 6" d="M240 67V311M387 67V311M534 67V311"/>
-    ${['Pre-tribulation','Mid-tribulation','Post-tribulation'].map((title,i)=>`<g transform="translate(0,${110+80*i})"><text x="20" y="7">${title}</text><path d="M205 0H575" stroke="#a99f8c" stroke-width="2"/><path transform="translate(${[222,387,534][i]},0)" d="M0 -13L13 0L0 13L-13 0Z" fill="#efc476"/></g>`).join('')}`);
+    <path stroke="#54707a" stroke-dasharray="5 6" d="M240 67V311M387 67V311M534 67V311"/>
+    ${['Pre-tribulation','Mid-tribulation','Post-tribulation'].map((title,i)=>`<g transform="translate(0,${110+80*i})"><text x="20" y="7">${title}</text><path d="M205 0H575" stroke="#7a6a58" stroke-width="2"/><path transform="translate(${[222,387,534][i]},0)" d="M0 -13L13 0L0 13L-13 0Z" fill="#c08a2c"/></g>`).join('')}`);
 
   // Reuse the atlas projection and point data. The maps show locations only.
   const m=window.MAPDATA;
@@ -167,15 +167,15 @@ window.STUDY_ART = (() => {
       const p=m.places.find(p=>p.id===key.replace('!',''));
       const x=(p.x-left)*k,y=(p.y-top)*k;
       const reverse=key.startsWith('!');
-      return `<circle cx="${x}" cy="${y}" r="7" fill="#f1be62" stroke="#2b2024" stroke-width="3"/>
-      <text x="${x+(reverse?-14:14)}" y="${y+7}" text-anchor="${reverse?'end':'start'}" stroke="#181a20" stroke-width="5" paint-order="stroke" fill="#fff2cf">${p.n.split(' (')[0]}</text>`;
+      return `<circle cx="${x}" cy="${y}" r="7" fill="#a83226" stroke="#fffaf0" stroke-width="3"/>
+      <text x="${x+(reverse?-14:14)}" y="${y+7}" text-anchor="${reverse?'end':'start'}" stroke="#fbf0de" stroke-width="5" paint-order="stroke" fill="#241d18">${p.n.split(' (')[0]}</text>`;
     });
     diagram(id,'Location map of '+locations.replaceAll('!','').replaceAll('-',' ').split(' ').join(', '),caption,`
-      <rect width="600" height="360" fill="#1b3749"/>
+      <rect width="600" height="360" fill="#cdd0c4"/>
       <g transform="scale(${k}) translate(${-left} ${-top})">
-      <path fill="#51483b" d="${m.land}" stroke="#c1a36d" stroke-width="${1/k}"/>
-      <path fill="#1b3749" d="${m.lakes}"/><path fill="none" stroke="#719ab0" stroke-width="${1.4/k}" d="${m.rivers}"/></g>
-      <path fill="#d6ad5e" d="M562 43L570 13L578 43L570 37Z"/><text x="570" y="65" text-anchor="middle" font-size="18">N</text>
+      <path fill="#f8ebd3" d="${m.land}" stroke="#4a3d31" stroke-width="${1/k}"/>
+      <path fill="#cdd0c4" d="${m.lakes}"/><path fill="none" stroke="#6d838a" stroke-width="${1.4/k}" d="${m.rivers}"/></g>
+      <path fill="#4a3d31" d="M562 43L570 13L578 43L570 37Z"/><text x="570" y="65" text-anchor="middle" font-size="18">N</text>
       ${labels.join('')}`,'Location map · Natural Earth and OpenBible.info (CC BY)');
   }
   locator('divided-kingdom',1170,622,210,'dan !shechem bethel !jerusalem','Jeroboam’s two sanctuaries stood far apart. Dan lay in the north, while Bethel was close to Jerusalem (1 Kings 12:26–30).');

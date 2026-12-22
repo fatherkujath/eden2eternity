@@ -1,13 +1,13 @@
 /* Timeline data: eras, events [year, rank 1-3, category, title, note, reference], books [name, OT/NT, covers from, covers to, written, author]. */
 /* ===== Timeline data (add events here) ===== */
 window.TL_START=-4004;window.TL_END=2026;
-window.CATS={bible:["Bible events","#d6ad5e"],emp:["Empires & rulers","#7aa2f7"],church:["Church history","#c49bf2"],trans:["Translations","#6fd3c4"],arch:["Archaeology","#f0a35e"],q:["Study questions","#c9483e"]};
+window.CATS={bible:["Bible events","#b07a22"],emp:["Empires & rulers","#4a6a8c"],church:["Church history","#7a5a86"],trans:["Translations","#3f7a70"],arch:["Archaeology","#a3582a"],q:["Study questions","#b0362b"]};
 window.ERAS=[
- [-4004,-2348,"Creation to the Flood","#3b2f4a"],[-2348,-2091,"After the Flood","#2f3a52"],[-2091,-1876,"Patriarchs","#4a3a28"],
- [-1876,-1446,"Israel in Egypt","#4b2d2d"],[-1446,-1406,"Wilderness","#4a4128"],[-1406,-1050,"Conquest & Judges","#3a4a2c"],
- [-1050,-931,"United Kingdom","#2c3f5a"],[-931,-586,"Divided Kingdom","#4a2c3e"],[-586,-538,"Exile","#3a2c4a"],
- [-538,-430,"Return","#2c4a46"],[-430,-5,"Between the Testaments","#33363f"],[-5,30,"Life of Christ","#5a2c33"],
- [30,100,"Apostolic church","#4a3a28"],[100,476,"Early church","#2c3f5a"],[476,1517,"Middle Ages","#3a2c4a"],[1517,2026,"Reformation to today","#2c4a46"]
+ [-4004,-2348,"Creation to the Flood","#2b2520"],[-2348,-2091,"After the Flood","#4a4037"],[-2091,-1876,"Patriarchs","#6b5d4e"],
+ [-1876,-1446,"Israel in Egypt","#2b2520"],[-1446,-1406,"Wilderness","#4a4037"],[-1406,-1050,"Conquest & Judges","#6b5d4e"],
+ [-1050,-931,"United Kingdom","#2b2520"],[-931,-586,"Divided Kingdom","#4a4037"],[-586,-538,"Exile","#6b5d4e"],
+ [-538,-430,"Return","#2b2520"],[-430,-5,"Between the Testaments","#4a4037"],[-5,30,"Life of Christ","#a8741d"],
+ [30,100,"Apostolic church","#2b2520"],[100,476,"Early church","#4a4037"],[476,1517,"Middle Ages","#6b5d4e"],[1517,2026,"Reformation to today","#2b2520"]
 ];
 /* [year, rank 1-3, category, title, note, reference] */
 window.EV=[
