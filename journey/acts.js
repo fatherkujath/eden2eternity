@@ -1,11 +1,11 @@
-/* From Eden to Eternity: the six scenes after Eden, for world.js.
+/* From Eden to Eternity: the seven scenes after Eden, for world.js.
    Each scene is one painting cut into layers (journey/ink/<scene>) that stand at their real distances. At z = 0 the
    camera sees the painting as it was made. Inside a scene, u runs from 0 to 1; between scenes the picture is covered
    (ink, cloud, darkness, light) so that only one scene is drawn at a time. Only the Flood melts into the Exodus: it is the same sea.
    To change a scene: edit its function below. To add one: write a function, add it to ACTS, then add its words in app.js. */
 import { Scene, Vector3, Mesh, BufferGeometry, BufferAttribute, PlaneGeometry } from '../vendor/three.min.js';
 
-const LENS = [.36, .52, .27, .27, .27, .27]; // how much of the journey each scene takes. app.js has the same list
+const LENS = [.36, .52, .27, .34, .27, .27, .27]; // how much of the journey each scene takes. app.js has the same list
 const PW = 1672, PH = 941, F = 1009, HX = 836, EYE = 5;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -16,6 +16,7 @@ const BOX = { // where each layer sits in its painting: left, top, right, bottom
   flood: { dove: [343, 375, 431, 469], ark: [817, 535, 1207, 625], bow: [74, 35, 1607, 551], wave5: [0, 837, 1672, 941], wave4: [0, 761, 1672, 941], wave3: [0, 673, 1672, 941], wave2: [0, 661, 1672, 941], wave1: [0, 622, 1672, 855], wave0: [0, 595, 1672, 779] },
   exodus: { wave5: [0, 789, 1672, 893], wave4: [0, 713, 1672, 893], wave3: [0, 625, 1672, 893], wave2: [0, 613, 1672, 893], wave1: [0, 574, 1672, 807], wave0: [0, 547, 1672, 731], bush: [0, 310, 657, 941], people: [360, 553, 1112, 818], rocks: [1313, 685, 1672, 868], pillar: [954, 0, 1338, 567], wallL: [0, 0, 1012, 686], wallR: [1150, 20, 1672, 717] },
   temple: { ark: [623, 664, 1048, 829], cherubL: [135, 165, 671, 808], cherubR: [992, 165, 1537, 808], wallL: [0, 0, 257, 820], wallR: [1416, 0, 1672, 820], glory: [0, 0, 1672, 806] },
+  bethlehem: { nearL: [0, 735, 667, 941], nearR: [1108, 649, 1672, 941], flock: [74, 581, 451, 815], tree: [0, 511, 182, 749], slope: [0, 725, 1153, 941], cave: [608, 524, 1430, 759], camels: [1521, 475, 1623, 522], lowR: [1228, 595, 1551, 727], bushR: [1448, 574, 1649, 695], lowL: [411, 589, 773, 725], townR: [1128, 501, 1524, 616], townL: [289, 513, 916, 615], ridge: [1317, 488, 1672, 590], hillR: [1072, 388, 1672, 567], hillL: [0, 453, 1143, 580], hillM: [870, 403, 1297, 531], star: [979, 69, 1049, 154] },
   cross: { nearL: [0, 709, 806, 941], nearR: [1083, 757, 1672, 941], hill: [376, 406, 1336, 901], midL: [0, 652, 345, 760], midR: [1209, 632, 1672, 755], farL: [0, 561, 536, 700], farR: [1163, 529, 1672, 697], dimL: [240, 524, 625, 667], skyL: [0, 0, 958, 684], skyR: [861, 0, 1672, 684] },
   tomb: { nearL: [0, 682, 743, 941], nearR: [1116, 615, 1672, 941], olive: [798, 0, 1672, 351], stone: [1303, 371, 1627, 761], inside: [1031, 359, 1430, 750], rock: [554, 144, 1672, 766], women: [307, 580, 374, 630], tree1: [0, 388, 331, 680], tree2: [658, 414, 928, 549], tree3: [422, 508, 667, 619], hill2: [245, 403, 675, 535], hill1: [0, 286, 456, 471] },
   city: { nearL: [0, 569, 533, 937], nearR: [1125, 589, 1672, 939], people: [530, 572, 1070, 650], treeL: [0, 312, 586, 656], treeR: [1081, 311, 1663, 655], bankL: [155, 592, 765, 768], bankR: [973, 597, 1599, 744], gateL: [443, 267, 766, 615], gateR: [908, 267, 1230, 615], tierL: [16, 142, 612, 426], tierR: [1061, 141, 1615, 426], highL: [321, 22, 769, 308], highR: [904, 18, 1352, 309] }
@@ -69,7 +70,7 @@ export function createActs(kit) {
     act.mist = (D, x, h, i, k = .7) => put(act.scene, new Mesh(new PlaneGeometry(1, 1), mat(`uniform vec4 uM;varying vec2 v;varying float vW;void main(){v=uv;vec4 m=viewMatrix*vec4(position.x*uM.x*5.+uM.y,uM.z*.5+position.y*uM.z*2.,-uM.x,1.);vW=-m.z;gl_Position=projectionMatrix*m;}`,
       `uniform vec4 uM;uniform vec3 uTone;uniform float uMist;varying vec2 v;varying float vW;void main(){float f=fbm3(vec2(v.x*11.+uTime*.014*(1.+uM.w*.4)+uM.w*3.,v.y*2.6+uM.w));float a=smoothstep(.3,.78,f)*smoothstep(0.,.3,v.y)*smoothstep(1.,.45,v.y)*smoothstep(0.,.1,v.x)*smoothstep(1.,.9,v.x)*smoothstep(.15,.5,vW/uM.x);gl_FragColor=vec4(mix(PAPER,vec3(1.,.97,.92),.4)*uTone,a*uMist*${k.toFixed(2)});}`, { uM: { value: { x: D, y: x, z: h, w: i, isVector4: true } }, ...act.u })), -D + 1);
     /* something laid over the whole scene: rays of light, rain */
-    act.veil = (fs, u = {}, order = 0) => put(act.scene, new Mesh(new PlaneGeometry(2, 2), mat(`varying vec2 vP;void main(){vP=position.xy;gl_Position=vec4(position.xy,0.,1.);}`, `uniform vec3 uX,uY,uZ,uTone,uSun;uniform float uLit,uStorm;varying vec2 vP;void main(){vec3 d=normalize(uZ+uX*vP.x+uY*vP.y);vec2 a=d.xy/-d.z;${fs}}`, { ...A, ...act.u, ...u })), order);
+    act.veil = (fs, u = {}, order = 0, def = '') => put(act.scene, new Mesh(new PlaneGeometry(2, 2), mat(`varying vec2 vP;void main(){vP=position.xy;gl_Position=vec4(position.xy,0.,1.);}`, `uniform vec3 uX,uY,uZ,uTone,uSun;uniform float uLit,uStorm;varying vec2 vP;${def}void main(){vec3 d=normalize(uZ+uX*vP.x+uY*vP.y);vec2 a=d.xy/-d.z;${fs}}`, { ...A, ...act.u, ...u })), order);
     act.rays = (x, y, D, colour, size, n = 7, u = {}, k = .5, glow = .55) => act.veil(`vec3 o=uSun-uCam;vec2 r=a-o.xy/-o.z;float l=length(r),g=atan(r.x,-r.y);float s=smoothstep(.38,.85,vn(vec2(g*${n.toFixed(1)},uTime*.05))*.65+vn(vec2(g*${(n * 2.7).toFixed(1)}+4.,-uTime*.08))*.35);
       gl_FragColor=vec4(${colour},uLit*(s*${k.toFixed(2)}*smoothstep(.02,.2,l)+${glow.toFixed(2)}*exp(-l*l*${(9 / size).toFixed(2)}))*exp(-l*${(2.1 / size).toFixed(2)}));`, { uSun: v3(...act.at(x, y, D)), ...u }, 2);
     return act;
@@ -169,6 +170,43 @@ export function createActs(kit) {
     });
   }
 
+  /* Night over Bethlehem. First only the star; its light comes down to the manger, and from there it reaches the shepherds, the town and the hills. */
+  function bethlehem() {
+    const f = stage('bethlehem', 575), a = f.at, uStar = num(), uFall = num(), uGlory = num(), uCome = num(), uFrom = v3(...a(1014, 108, 1500)), uTo = v3(...a(1016, 700, 29.4)); Object.assign(f.u, { uStar, uFall, uGlory, uCome });
+    const DARK = 'vec3(.30,.295,.31)', night = `float gd=goldOf(c.rgb);c.rgb=mix(c.rgb*(c.rgb*.55+.45)*${DARK},c.rgb,uLit);`;
+    const soft = `${night}a*=smoothstep(0.,.16,v.x)*smoothstep(1.,.84,v.x)*smoothstep(0.,.3,v.y);`;
+    f.back({ sky: 'sky', ground: 'ground', rows: [560, 560], join: [-24, 4], drift: 34, def: 'uniform float uStar,uGlory;float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
+      above: `float day=max(uLit,.75*exp(-length((q-vec2(1014.,120.))*vec2(.8,1.))*.0042)*uStar);c=mix(c*(c*.5+.5)*${DARK},c,day);
+        {float dk=smoothstep(.42,.16,c.g)*smoothstep(470.,320.,q.y),rise=smoothstep(0.,.35,uGlory*1.35-length((q-vec2(560.,250.))*vec2(1.,1.5))*.0011);if(dk>.01)for(int n=0;n<2;n++){float z=n==0?52.:27.;vec2 g=(q+float(n)*vec2(311.,97.))/z+vec2(0.,hs(vec2(floor(q.x/z),float(n)))),i=floor(g),o=g-i-.5;float r=hs(i),k=hs(i+7.),l=length(o-(vec2(hs(i+3.),hs(i+5.))-.5)*.86)*z,tw=.6+.4*sin(uTime*(.6+k*1.6)+r*40.);
+          float few=step(.80,r)*(1.-float(n)),host=step(n==0?.25:.62,r)*smoothstep(k*.5,k*.5+.5,rise),R=(n==0?1.5:1.)+k*k*1.7;c+=(vec3(.95,.92,.86)*few*.55+vec3(1.,.80,.42)*host*(.3+.7*k*k))*tw*(smoothstep(R,R*.2,l)+host*k*k*k*.35*exp(-l*l*.03)*smoothstep(.5,.25,max(abs(o.x),abs(o.y))))*dk;}} // a few stars, and then the whole host of them`,
+      floor: `float pool=exp(-dot((p.xz-vec2(5.3,-28.))*vec2(.055,.075),(p.xz-vec2(5.3,-28.))*vec2(.055,.075))),gd=smoothstep(.12,.30,g.r-g.b);g=mix(g,vec3(.84,.765,.70)*(1.-.12*brush(p.xz*vec2(.22,.5),.5)*smoothstep(-70.,-25.,p.z)),1.-smoothstep(.02,.10,abs(g.r-.84)+abs(g.g-.768)+abs(g.b-.706)));g*=mix(vec3(.94,.935,.93)-.24*smoothstep(.35,.8,vn(p.xz*vec2(.045,.11)+vec2(uTime*.01,0.)))*smoothstep(-105.,-45.,p.z),vec3(1.),max(gd,smoothstep(-60.,-420.,p.z)));vec3 dim=g*(g*.55+.45)*${DARK};dim=mix(dim,vec3(.17,.16,.155),gd*.9);
+        g=mix(dim,g,uLit);g+=vec3(1.,.72,.32)*pool*uLit*.16;g+=vec3(1.,.8,.4)*gd*(pow(vn(vec2(p.x*3.,p.z*5.)+vec2(uTime*.4,-uTime*.5)),3.)*.9)*uLit;` });
+    f.layer('hillM', { D: 1500, order: -1400, fs: night }); f.layer('hillR', { D: 1100, order: -1100, ext: [0, 1000], cols: 2, fs: night }); f.layer('hillL', { D: 1000, order: -1000, ext: [1000, 0], cols: 2, fs: night });
+    f.layer('ridge', { D: 420, order: -420, ext: [0, 900], cols: 2, fs: `${night}a*=smoothstep(0.,.3,v.x);` }); f.layer('camels', { D: 418, order: -418, cols: 24, vs: `p.x-=uCome*16.-4.;p.y-=(uCome*16.-4.)*.17-abs(sin(uTime*1.5+floor(uv.x*6.)*1.7))*.12;`, def: 'uniform float uCome;', fs: night });
+    const town = `float w=smoothstep(.16,.30,c.r-c.b)*smoothstep(.55,.72,c.r);${night}c.rgb+=vec3(1.,.72,.30)*w*(.25+.75*max(uLit,.6))*(.85+.15*sin(uTime*1.7+px.x*.7));`; // lamps in the windows
+    f.layer('townL', { D: 172, order: -173, fs: town }); f.layer('townR', { D: 172, order: -172, fs: town }); f.layer('lowL', { D: 74, order: -74, fs: soft }); f.layer('bushR', { D: 96, order: -96, fs: soft }); f.layer('lowR', { D: 62, order: -62, fs: soft });
+    f.layer('cave', { D: 29.7, order: -29.7, fs: `float gd=goldOf(c.rgb),l=length((px-vec2(1016.,705.))*vec2(1.,1.15));vec3 off=vec3(dot(c.rgb,vec3(.333)))*vec3(1.04,.98,.93);c.rgb=mix(mix(c.rgb,off*vec3(.26,.20,.15),gd),c.rgb,uLit);c.rgb*=mix(mix(vec3(.40,.31,.22),vec3(1.),smoothstep(70.,110.,l)),vec3(1.),uLit);float near=max(uLit*uLit,smoothstep(330.,40.,l-uLit*420.)*uLit);c.rgb=mix(c.rgb*(c.rgb*.55+.45)*${DARK},c.rgb,near);
+      c.rgb+=vec3(1.,.76,.34)*(exp(-l*.020)*.55*(.92+.08*sin(uTime*1.3))+gd*spark(v,.8)*.7)*uLit;` });
+    f.layer('tree', { D: 13.7, order: -19, cols: 12, rows: 4, ext: [180, 0], near: 1, vs: `p.x+=sin(uTime*.7+p.x)*.04*uv.y;`, fs: night });
+    f.layer('slope', { D: 13.4, order: -17, ext: [700, 0], cols: 30, rows: 5, down: .8, near: 1, gone: .2, vs: `p.x+=sin(uTime*.9+p.x)*.03*smoothstep(.6,1.,uv.y);`, fs: night });
+    f.layer('flock', { D: 13.5, order: -16, near: 1, cols: 60, rows: 6, def: 'uniform float uCome,uGlory;', vs: `float g=(1.-uCome)*-1.7;p.x+=g;p.y-=g*.16;p.y+=abs(sin(uTime*2.+floor(uv.x*7.)*1.9))*.022*smoothstep(0.,.05,1.-uCome);`,
+      fs: `${night}float e=smoothstep(.02,.25,a)*smoothstep(1.,.55,a);c.rgb+=vec3(1.,.74,.36)*(.10+.5*e)*uGlory*smoothstep(.1,.9,v.x*.7+v.y*.4);` });
+    f.layer('nearL', { D: 9.6, order: -9.6, ext: [500, 0], cols: 30, rows: 4, down: .5, near: 1, gone: .22, vs: `p.x+=sin(uTime*.9+p.x)*.03*max(uv.y-.4,0.);`, fs: night }); f.layer('nearR', { D: 9.4, order: -9.4, ext: [0, 640], cols: 30, rows: 4, down: .5, near: 1, gone: .22, vs: `p.x+=sin(uTime*.9+p.x)*.04*max(uv.y-.4,0.);`, fs: night });
+    f.layer('star', { D: 1500, order: -1390, def: 'uniform float uStar;', fs: `vec2 h=(v-vec2(.5,.545))*vec2(1.,1.2);c.rgb*=1.1+.12*sin(uTime*1.9);a*=uStar;tone=vec3(1.);` });
+    f.veil(`vec3 A=uFrom-uCam,B=uTo-uCam;vec2 s=A.xy/-A.z,e=B.xy/-B.z,d2=e-s;float L=length(d2);vec2 n=d2/L,r=a-s;float y=dot(r,n)/L,x=abs(r.x*n.y-r.y*n.x),end=uFall*1.02;float body=smoothstep(0.,.012,y)*smoothstep(end,end-.03,y)*step(.001,uFall);
+      float grain=.72+.5*vn(vec2(x*2200.,y*230.-uTime*.8));float g=exp(-x*x*520000.)*grain+exp(-x*x*9000.)*.16;float tip=exp(-dot(a-mix(s,e,min(end,1.)),a-mix(s,e,min(end,1.)))*2600.)*smoothstep(1.02,.9,uFall)*step(.001,uFall);
+      float h=length(r),w=atan(r.y,r.x),halo=(exp(-h*13.)*.42+exp(-h*46.)*.5+smoothstep(.2,.95,vn(vec2(w*4.,uTime*.12)))*exp(-h*9.)*.16)*uStar;vec2 m=a-e;float crib=exp(-dot(m*vec2(1.,1.25),m*vec2(1.,1.25))*90.)*uLit*.34;
+      gl_FragColor=vec4(vec3(1.,.83,.50),clamp(body*g*.95+tip*.9+halo+crib,0.,1.));`, { uFrom, uTo }, 2, 'uniform vec3 uFrom,uTo;uniform float uStar,uFall;'); // the star's light, coming down
+    return Object.assign(f, {
+      cover: [0, 3], sway: [.28, .2], paper: () => false, focus: [.5, .55], opensAt: a(1014, 108, 1500),
+      path: [[0, -.8, 6.4, 6, 5.6], [.2, -.6, 6, 4.4, 3.4], [.44, -.2, 5.3, 1.2, .4], [.6, 0, 5, 0, 0], [.76, .5, 4.8, -2.4, -.2], [1, 3.06, 3.6, -17, -1.9]], tallSide: [[0, .18], [.42, .18], [.5, -.5], [.58, -.5], [.68, .18], [1, .18]],
+      move(u) {
+        uStar.value = smooth(.02, .16, u); uFall.value = smooth(.16, .34, u); const lit = smooth(.32, .5, u); f.u.uLit.value = lit; uGlory.value = smooth(.40, .6, u); uCome.value = clamp((u - .1) / .5);
+      },
+      places: { star: { at: a(1014, 108, 1500), from: .16, to: .78 }, manger: { at: a(1016, 690, 29.4), from: .42, to: .9 }, town: { at: a(800, 552, 172), from: .46, to: .8, tall: { at: a(1210, 548, 172) } }, shepherds: { at: a(360, 672, 13.5), from: .46, to: .74 }, caravan: { at: a(1518, 470, 418), from: .44, to: .74 } }
+    });
+  }
+
   function cross() {
     const f = stage('cross', 700), a = f.at, uOpen = num(); Object.assign(f.u, { uOpen });
     f.back({ rows: [0, 0], join: [-30, 60], def: 'uniform float uOpen;', above: `float n=fbm3(q*.004);c=mix(vec3(1.,.945,.83),vec3(1.,.975,.90),smoothstep(700.,100.,q.y+n*120.));c=mix(c*vec3(.30,.27,.25),c,uOpen);tone=vec3(1.);`, floor: `g=vec3(.99,.925,.815)*(1.-.10*brush(vec2(p.x*.06,p.z*.16),.5));g=mix(g*vec3(.30,.27,.25),g,uOpen);` });
@@ -232,7 +270,7 @@ export function createActs(kit) {
   }
 
   /* ---------- putting them in order ---------- */
-  const ACTS = [flood, exodus, temple, cross, tomb, city].map((make, i) => ({ make, s0: 1 + LENS.slice(0, i).reduce((a, b) => a + b, 0), len: LENS[i], act: null, state: 0 })), END = 1 + LENS.reduce((a, b) => a + b, 0);
+  const ACTS = [flood, exodus, temple, bethlehem, cross, tomb, city].map((make, i) => ({ make, s0: 1 + LENS.slice(0, i).reduce((a, b) => a + b, 0), len: LENS[i], act: null, state: 0 })), END = 1 + LENS.reduce((a, b) => a + b, 0);
   const which = s => { let i = ACTS.length - 1; while (i && s < ACTS[i].s0 - 1e-6) i--; return i; };
   function call(i) { // bring a scene in, once
     const x = ACTS[i]; if (!x || x.state) return x && x.done; x.state = 1; x.act = x.make(); return x.done = Promise.all(x.act.waits).then(() => kit.warm(x.act)).then(() => { x.state = 2; }).catch(e => { kit.fail(e); throw e; });

@@ -104,17 +104,18 @@
 
   /* ================= The journey =================
      A scroll-driven walk through one 3D world (journey/world.js). Each glowing place opens a question.
-     Creation and Eden are in world.js, the six scenes after them in journey/acts.js. Each scene's verse, places, "more" questions and sermons (YouTube ids from data/sermons.js) are here.
+     Creation and Eden are in world.js, the seven scenes after them in journey/acts.js. Each scene's verse, places, "more" questions and sermons (YouTube ids from data/sermons.js) are here.
+     `thread` is the promise where the prophecy section opens from that scene, and when its button shows.
      Times run from 0 to END. later(i, u) is the moment u (0 to 1) inside the i-th scene after Eden. */
-  const LENS = [.36, .52, .27, .27, .27, .27]; // how long each of those scenes is; journey/acts.js has the same list
-  const later = (i, u) => 1 + LENS.slice(0, i).reduce((a, b) => a + b, 0) + u * (LENS[i] || 0), END = later(6, 0);
-  const sceneTime = s => { let i = 5; while (i && s < later(i, 0)) i--; return s < 1 ? -1 : i + (s - later(i, 0)) / LENS[i]; }; // 1.5 is halfway through the second one
+  const LENS = [.36, .52, .27, .34, .27, .27, .27]; // how long each of those scenes is; journey/acts.js has the same list
+  const later = (i, u) => 1 + LENS.slice(0, i).reduce((a, b) => a + b, 0) + u * (LENS[i] || 0), END = later(7, 0);
+  const sceneTime = s => { let i = 6; while (i && s < later(i, 0)) i--; return s < 1 ? -1 : i + (s - later(i, 0)) / LENS[i]; }; // 1.5 is halfway through the second one
   const SCENES = [
     { id: 'creation', name: 'Creation', at: .06, from: 0, to: .475, verse: ['And God said, “Let there be light,” and there was light.', 'Genesis 1:3', .03, .2],
       places: { light: ['The first light', 'trinity'], waters: ['The face of the waters', 'spirit-ot'], stars: ['The stars', 'science-bible'], moon: ['The moon', 'two-creation-accounts'], peak: ['The first mountains', 'firstborn-creation'], shore: ['The quiet shore', 'sabbath'] },
       more: ['who-is-holy-spirit'],
       sermons: ['orpI0WQ4epM', 'dhJSjAaCxI8', 'JT_Q_rat4lE', 'RKrWhBc6YxE'] },
-    { id: 'eden', name: 'Eden', at: .505, from: .475, to: 1, verse: ['And the LORD God planted a garden in Eden, in the east, and there he put the man whom he had formed.', 'Genesis 2:8', .468, .545],
+    { id: 'eden', name: 'Eden', at: .505, from: .475, to: 1, verse: ['And the LORD God planted a garden in Eden, in the east, and there he put the man whom he had formed.', 'Genesis 2:8', .468, .545], thread: ['gen-3-15', .88, .985],
       places: { river: ['The river', 'eden-geography'], lamb: ['The lamb', 'animal-sacrifices'], serpent: ['The serpent', 'who-is-satan'], couple: ['The man and the woman', 'image-god'], tree: ['The tree of life', 'long-lifespans'], exile: ['East of Eden', 'cains-wife'] },
       more: ['why-jesus-died', 'new-creation'],
       sermons: ['NNlPBqeyXDI', 'hq5s-ZFeGDg'] },
@@ -130,15 +131,19 @@
       places: { covenant: ['The ark of the covenant', 'uzzah-ark'], mercy: ['The mercy seat', 'day-atonement'], glory: ['The cloud of glory', 'solomon-prayer'], palms: ['The holy place', 'tabernacle'], stones: ['The great stones', 'temple-stones'], wings: ['The cherubim', 'intercession'] },
       more: ['david-covenant', 'boy-temple'],
       sermons: ['Ajvn8XlgTpM', 'MqeploHEWh4'] },
-    { id: 'cross', name: 'The Cross', at: later(3, .62), to: later(4, 0), verse: ['“Behold, the Lamb of God, who takes away the sin of the world!”', 'John 1:29', later(3, .14), later(3, .4)],
+    { id: 'bethlehem', name: 'Bethlehem', at: later(3, .6), to: later(4, 0), verse: ['“For unto you is born this day in the city of David a Savior, who is Christ the Lord.”', 'Luke 2:11', later(3, .45), later(3, .68)], thread: ['mic-5-2', later(3, .69), later(3, .88)],
+      places: { star: ['The star', 'prophecy-fulfilled'], manger: ['The manger', 'incarnation'], town: ['The city of David', 'bethlehem-birth'], shepherds: ['The shepherds', 'lord-shepherd'], caravan: ['The travelers from the east', 'magi'] },
+      more: ['simeon', 'genealogy-women'],
+      sermons: ['-MsiHLhJDGQ', 'qR9dAuAsA9Q', 'vzW7uEoH6EU'] },
+    { id: 'cross', name: 'The Cross', at: later(4, .62), to: later(5, 0), verse: ['“Behold, the Lamb of God, who takes away the sin of the world!”', 'John 1:29', later(4, .14), later(4, .4)],
       places: { cross: ['The cross', 'why-jesus-died'], torn: ['The torn sky', 'only-way'], flowers: ['The red flowers', 'john-lamb'], hill: ['The hill', 'forgiveness'], rocks: ['The split rocks', 'justification'] },
       more: ['saved-before-jesus', 'lords-supper'],
       sermons: ['TD-6wHnGZdo', 'xd-IRUkf0no', 'RDuZ6H3FYts', 'XajXpH908Yg', 'SL8mJQ39zjw', 'B6HGjKSt5PM'] },
-    { id: 'tomb', name: 'The Empty Tomb', at: later(4, .6), to: later(5, 0), verse: ['He is not here, for he has risen, as he said. Come, see the place where he lay.', 'Matthew 28:6', later(4, .63), later(4, .82)],
+    { id: 'tomb', name: 'The Empty Tomb', at: later(5, .6), to: later(6, 0), verse: ['He is not here, for he has risen, as he said. Come, see the place where he lay.', 'Matthew 28:6', later(5, .63), later(5, .82)],
       places: { stone: ['The stone rolled away', 'jesus-history'], linens: ['The folded linen', 'resurrection-body'], women: ['The women at dawn', 'resurrection-evidence'], road: ['The road', 'emmaus-road'], garden: ['The garden', 'believer-death'] },
       more: ['thomas'],
       sermons: ['rN4ejWNciWo', 'p-4Ials6gKA', '3clg7nsp7Os'] },
-    { id: 'city', name: 'The New Jerusalem', at: later(5, .52), to: END + 1, verse: ['And the city has no need of sun or moon to shine on it, for the glory of God gives it light, and its lamp is the Lamb.', 'Revelation 21:23', later(5, .62), later(5, .87)],
+    { id: 'city', name: 'The New Jerusalem', at: later(6, .52), to: END + 1, verse: ['And the city has no need of sun or moon to shine on it, for the glory of God gives it light, and its lamp is the Lamb.', 'Revelation 21:23', later(6, .62), later(6, .87)], thread: ['rev-22', later(6, .3), later(6, .6)],
       places: { tree: ['The tree of life', 'new-creation'], fruit: ['The fruit in its season', 'millennium'], light: ['The light of the city', 'second-coming'], gates: ['The open gates', 'final-judgment'], walls: ['The city', 'reading-revelation'], people: ['The people walking in', 'waiting-well'] },
       more: ['day-hour', 'rapture', 'hell'],
       sermons: ['ra1jWSWzQPc', 'f7witCMZ-O0'] }
@@ -146,6 +151,7 @@
   const deepPlaces = new Set(['creation', 'eden']); // later scenes name their places scene-place, as acts.js does
   const PLACE = Object.assign({}, ...SCENES.map(x => Object.fromEntries(Object.entries(x.places).map(([k, [name, q]]) => [deepPlaces.has(x.id) ? k : x.id + '-' + k, { name, q, scene: x }]))));
   const SceneVerse = ({ v, name }) => html`<span className="kicker">${name}</span><p dangerouslySetInnerHTML=${{ __html: v[0] }}></p><cite>${v[1]} · ESV</cite>`;
+  const ThreadDoor = ({ x }) => window.PROPHECY && x.thread ? html`<button className="j-thread" data-from=${x.thread[1]} data-to=${x.thread[2]} onClick=${() => emit('prophecy', x.thread[0])}><i></i>Follow the thread of prophecy</button>` : null;
   /* The still version: pictures taken from the same world. [picture, scene, places as [id, x%, y%] for wide and tall screens] */
   const STILLS = [
     ['light', 'creation', [['light', 49.6, 49.7], ['waters', 67.7, 68.7]], [['light', 48.9, 49.7], ['waters', 57.9, 61.6]]],
@@ -158,6 +164,7 @@
     ['flood', 'flood', [['flood-bow', 50.3, 9.1], ['flood-ark', 58.9, 60.1], ['flood-dove', 23.1, 42], ['flood-calm', 68, 87]], [['flood-bow', 56, 25.5]]],
     ['exodus', 'exodus', [['exodus-bush', 11.9, 59.8], ['exodus-people', 32.8, 74.1], ['exodus-pillar', 65.8, 26.6], ['exodus-wall', 30.6, 34.8], ['exodus-dry', 64.7, 77.1], ['exodus-stones', 96.1, 78.7]], [['exodus-bush', 20.6, 66], ['exodus-people', 80.8, 77.9], ['exodus-wall', 73.6, 45.2]]],
     ['temple', 'temple', [['temple-glory', 50, 21.5], ['temple-mercy', 50, 69.5], ['temple-covenant', 50, 80.6], ['temple-wings', 20, 35.3], ['temple-palms', 4.4, 35.3], ['temple-stones', 83.4, 80.1]], [['temple-mercy', 50, 75.1], ['temple-covenant', 50, 87.7]]],
+    ['bethlehem', 'bethlehem', [['bethlehem-star', 60.6, 11.5], ['bethlehem-manger', 60.8, 73.3], ['bethlehem-town', 47.8, 58.7], ['bethlehem-shepherds', 21.5, 71.3], ['bethlehem-caravan', 90.8, 49.9]], [['bethlehem-star', 49.8, 25.4], ['bethlehem-manger', 50, 77.4], ['bethlehem-town', 85, 64.7]]],
     ['cross', 'cross', [['cross-cross', 48.9, 49.3], ['cross-torn', 58.9, 15.1], ['cross-hill', 57.7, 78.6], ['cross-flowers', 14.1, 80.5], ['cross-rocks', 96.4, 86.7]], [['cross-cross', 45.9, 55.6], ['cross-torn', 76.8, 29.5], ['cross-hill', 78.5, 86.1]]],
     ['tomb', 'tomb', [['tomb-linens', 68.1, 68.9], ['tomb-stone', 87.2, 59.3], ['tomb-women', 20.5, 63.6], ['tomb-road', 32.4, 78.7], ['tomb-garden', 59.7, 15.6]], [['tomb-linens', 39.9, 59.8], ['tomb-stone', 84.8, 51.8], ['tomb-garden', 15, 15.1]]],
     ['city', 'city', [['city-tree', 18.4, 45], ['city-fruit', 82.3, 47.1], ['city-light', 50, 26.7], ['city-gates', 58.9, 50.1], ['city-walls', 66.9, 25.7], ['city-people', 42.8, 62.8]], [['city-fruit', 75.8, 55], ['city-walls', 27, 37.2]]]
@@ -208,7 +215,7 @@
         <div className="still-text">
           ${first && html`<div className="verse on"><${SceneVerse} v=${sc.verse} name=${sc.name}/></div>`}
           <div className="still-qs">${(deepPlaces.has(sid) ? [...new Set([...wide, ...tall].map(d => d[0]))] : Object.keys(sc.places).map(k => sid + '-' + k)).map(id => html`<button key=${id} onClick=${() => show({ place: id })}>${byId.get(PLACE[id].q).q}</button>`)}
-          ${STILLS.map(x => x[1]).lastIndexOf(sid) === i && html`<button onClick=${() => show({ scene: sc })}>more</button>`}</div>
+          ${STILLS.map(x => x[1]).lastIndexOf(sid) === i && html`<${ThreadDoor} x=${sc}/><button onClick=${() => show({ scene: sc })}>more</button>`}</div>
         </div></section>`; })}
       <div className="j-tools"><button onClick=${skip}>Skip to the study</button>${play && html`<button onClick=${play}>Play the journey</button>`}</div>
     </div>`;
@@ -274,6 +281,7 @@
       <div className="j-over">
         <div className="opening"><h1>In the beginning</h1><div className="scrollhint" aria-hidden="true"><i></i>Scroll</div></div>
         ${SCENES.map(x => html`<div className=${'verse v-' + x.id} key=${x.id} data-from=${x.verse[2]} data-to=${x.verse[3]}><${SceneVerse} v=${x.verse} name=${x.name}/></div>`)}
+        ${SCENES.map(x => html`<${ThreadDoor} key=${x.id} x=${x}/>`)}
         <div className="spots">${Object.entries(PLACE).map(([id, p]) => html`<button key=${id} className=${'spot ' + id} tabIndex="-1" ref=${el => { spots.current[id] = el; }} aria-label=${p.name + ': ' + byId.get(p.q).q}
           onClick=${() => show({ place: id })}><i></i><span><small>${p.name}</small>${byId.get(p.q).q}</span></button>`)}</div>
         <p className="j-brand">From Eden to Eternity</p>
