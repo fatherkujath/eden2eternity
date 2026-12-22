@@ -30,15 +30,9 @@ window.STUDY_ART = (() => {
   dore('elisha-bears','041','Elisha watches Elijah ascend in a whirlwind.','Immediately before the encounter near Bethel, Elisha took up Elijah’s mantle and crossed the Jordan (2 Kings 2:11–15).');
   dore('inspired-inerrant','046','Baruch sits with a scroll and writing tools.','Jeremiah dictated the words the Lord had given him, and Baruch wrote them on a scroll (Jeremiah 36:1–4).');
   dore('seventy-weeks','049','Daniel sits in prayer beneath a shaft of light.','The prophecy comes during Daniel’s prayer for Jerusalem after reading Jeremiah’s words about the exile (Daniel 9:1–23).');
-  dore('boy-temple','061','The young Jesus sits among teachers in the temple.','Luke describes a conversation. Jesus listened, asked questions and astonished His hearers with His answers (Luke 2:46–47).');
-  dore('healing-today','062','Jesus reaches toward a sick man among a crowd of people seeking help.','The crowds brought their sick to Jesus from across the region (Matthew 4:23–25). This scene illustrates His earthly ministry.');
   dore('grace-works','073','A traveler tends to a wounded man beside the road.','The Samaritan’s mercy took time, oil, wine and money. His actions give us a picture of love for a neighbor (Luke 10:33–37).');
   dore('repentance','075','A father embraces his returning son.','The younger son had rehearsed a confession on his way home. His father ran to meet him while he was still far off (Luke 15:17–24).');
-  dore('justification','077','Two men pray at different distances in the temple.','Jesus says the tax collector who pleaded for mercy went home justified (Luke 18:9–14).');
-  dore('sychar-well','078','Jesus speaks with a Samaritan woman beside a stone well.','The woman noticed that Jesus lacked a vessel for drawing from the deep well. Her observation leads into His promise of living water (John 4:9–15).');
-  dore('faith-mountains','083','Jesus prays among trees in Gethsemane.','In Gethsemane, Jesus combined bold confidence in His Father’s power with submission to His will (Mark 14:32–36).');
   dore('gospels-differ','091','Women approach an angel at the open tomb.','Compare Matthew 28:1–8 with Luke 24:1–10. Doré chooses one moment to illustrate the announcement that Jesus had risen.');
-  dore('emmaus-road','092','Three travelers walk toward the evening light.','Before the two disciples recognized their companion, He opened the Scriptures to them on the road (Luke 24:25–32).');
   dore('prophecy-today','097','Books burn before a crowd in Ephesus.','An example of rejecting deceptive spiritual practices. At Ephesus, people who had practiced magic publicly destroyed their books (Acts 19:18–20).');
 
   commons('storm','boat','Exposed wooden ribs and planks of a fishing boat recovered from the Sea of Galilee.','This first-century fishing boat shows the open hull of a craft from the disciples’ world. Its owners are unknown (Mark 4:35–41).','Warfieldian','Ancient_Boat_of_Sea_of_Galilee','CC BY-SA 4.0');
@@ -49,14 +43,12 @@ window.STUDY_ART = (() => {
   commons('simeon','temple','A model of the Jerusalem temple with its gates and courtyards.','The Israel Museum model reconstructs the Second Temple complex later in the first century. Luke places Simeon’s meeting with Jesus in the temple without naming a particular court (Luke 2:27).','Ariely','Second_Temple','CC BY 3.0');
   commons('david-capital','city','A scale model showing the ridge south of the temple platform.','Follow the narrow ridge toward the foreground to locate the City of David. The buildings in this Jerusalem model represent the much later Second Temple period (2 Samuel 5:6–9).','Ariely','City_of_David','CC BY 3.0');
   commons('jordan-stones','river','Aerial view of the Jordan winding across its floodplain.','A 1938 aerial photograph shows the river’s winding channel. Joshua describes a crossing at flood stage without identifying the precise point on this photograph (Joshua 3:15–17).','W. Robert Moore','The_Jordan_River_loops,_aerial_view_1938');
-  commons('roof-healing','roof','A man on a stretcher is lowered through an opening above a crowd.','Rode’s engraving draws the eye upward to the opening the four friends made when the crowd blocked the door (Mark 2:1–4).','Bernhard Rode, 1780','Christus_heilet_einen_Gichtbrüchigen');
+  ink('roof','Four men lower a friend on a mat through a hole in a roof as light pours in.',{
+    'roof-healing':'When the crowd blocked the door, four friends opened the roof and let the man down on his mat. Jesus saw their faith (Mark 2:3–5).'});
   commons('roof-healing','capernaum','Dark stone foundations of closely spaced buildings at Capernaum.','The ruins give a sense of the close quarters in Capernaum. Mark does not identify a surviving building as the house in this account.','David Shankbone','Capernaum_ruins_by_David_Shankbone','CC BY-SA 3.0');
 
   commons('job-suffering','job','Job sits on the ground as his companions gather around him.','Job’s friends sat with him for seven days in silence before they began arguing over the cause of his suffering (Job 2:11–13).','Ilya Repin','Job_and_his_friends');
-  commons('wilderness-test','desert','Jesus sits alone amid stones under a pale sky.','The bare ground brings the first temptation into focus. After forty days of fasting, Jesus was challenged to make bread from stones (Matthew 4:1–4).','Ivan Kramskoi','Christ_in_the_Wilderness_-_Ivan_Kramskoy_-_Google_Cultural_Institute');
-  commons('rich-ruler','rich','Jesus gestures toward people in need as the young man looks down.','Hofmann places the poor within sight of the young man. The command to sell his possessions included giving to people like these (Mark 10:21–22).','Heinrich Hofmann','Hoffman-ChristAndTheRichYoungRuler');
   commons('samuel-call','samuel','Hannah presents her young son Samuel to Eli.','Before Samuel heard the Lord call him, Hannah brought him to Shiloh to fulfill her vow (1 Samuel 1:24–28).','Gerbrand van den Eeckhout','Gerbrand_van_den_Eeckhout_-_Anna_toont_haar_zoon_Samuël_aan_de_priester_Eli');
-  commons('footwashing','washing','Jesus kneels beside Peter on the right as the other disciples prepare for washing.','Look to the far right of Tintoretto’s painting. The One the disciples call Lord has left the table and taken a servant’s place (John 13:3–15). The architecture reflects the painter’s own world.','Tintoretto','El_Lavatorio_(Tintoretto)');
 
   // Original study diagrams. Coordinates share a 600 × 360 drawing surface.
   function diagram(id,alt,caption,drawing,credit='Study diagram · From Eden to Eternity') {
@@ -412,5 +404,23 @@ window.STUDY_ART = (() => {
   ink('city','A golden city with open gates shines behind a river lined with fruit trees.',{
     'new-creation':'John saw the holy city, with the river of the water of life and the tree of life on each side of it (Revelation 21:2, 22:1–2).',
     'reading-revelation':'Revelation is full of symbols, and it ends with a clear hope: God lives with His people, and there is no more death (Revelation 21:3–4).'});
+  ink('teachers','Seven old teachers sit in a half circle and lean toward a pool of light on the floor.',{
+    'boy-temple':'The teachers of Israel lean in to listen. Everyone who heard the boy Jesus was astonished at His understanding (Luke 2:46–47).'});
+  ink('oil-prayer','Three elders kneel and pray around a sick person on a mat, with a small flask of oil in front.',{
+    'healing-today':'James tells the sick to call for the elders, who pray over them and anoint them with oil in the name of the Lord (James 5:14–15).'});
+  ink('well','Light rises from an old stone well, with a clay water jar left standing beside it.',{
+    'sychar-well':'The woman left her water jar at the well and went to tell the town about Jesus (John 4:28–30).'});
+  ink('mountain-prayer','A woman kneels with open hands before a huge mountain edged with light.',{
+    'faith-mountains':'Jesus told His disciples to have faith in God, even with a mountain in front of them (Mark 11:22–24). In Gethsemane He prayed for His Father’s will to be done (Mark 14:36).'});
+  ink('emmaus','Two travelers walk on either side of a road, looking toward the light that fills the space between them.',{
+    'emmaus-road':'Jesus joined the two travelers on the road, and they didn’t know who He was. Later they said that their hearts had burned as He opened the Scriptures to them (Luke 24:15–16, 32).'});
+  ink('stones','Three round stones, shaped a little like loaves, lie on cracked desert ground.',{
+    'wilderness-test':'After forty days without food, Jesus was told to turn stones into bread. He answered with a verse about living by God’s word (Matthew 4:2–4).'});
+  ink('rich-man','A young man with a money bag in his arms walks away from the light with his head bowed.',{
+    'rich-ruler':'The man went away sorrowful, because he had great possessions (Mark 10:22).'});
+  ink('basin','A clay basin of water stands on a stone floor with a jug, a linen towel and four pairs of dusty sandals.',{
+    'footwashing':'Jesus tied a towel around His waist, poured water into a basin and washed His disciples’ feet (John 13:4–5).'});
+  ink('two-prayers','A man bows low in a beam of light far across a courtyard, while another stands tall beside the temple steps.',{
+    'justification':'The tax collector stood far off and asked God for mercy. Jesus said that he went home justified, and the proud man did not (Luke 18:10–14).'});
   return art;
 })();
