@@ -101,11 +101,13 @@ export function createWorld(cv, opts = {}) {
   const put = (scene, m, order) => { m.frustumCulled = false; m.renderOrder = order; scene.add(m); return m; };
 
   /* the painted layers */
-  const waiting = [], pictures = {};
-  const load = (n, waits) => {
+  const pictures = {}, breath = () => new Promise(ok => setTimeout(ok));
+  const load = (n, waits, later) => {
     const img = new Image(), t = new CanvasTexture(img); t.minFilter = LinearMipmapLinearFilter; t.magFilter = LinearFilter; t.anisotropy = 8; t.needsUpdate = false; t.version = 0;
-    waits.push(new Promise((ok, no) => { img.onload = () => { t.needsUpdate = true; ok(); }; img.onerror = () => no(new Error('journey/ink/' + n)); })); img.src = new URL('./ink/' + n + '.webp', import.meta.url).href; return t;
-  }, picture = n => pictures[n] || (pictures[n] = load(n, waiting));
+    waits.push(new Promise((ok, no) => { img.onload = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => { t.needsUpdate = true; ok(); }); img.onerror = () => no(new Error('journey/ink/' + n)); })); t.fetch = () => { img.src = new URL('./ink/' + n + '.webp', import.meta.url).href; }; later || t.fetch(); return t;
+  }, picture = n => { if (!pictures[n]) { const w = []; pictures[n] = load(n, w, true); pictures[n].here = w[0]; } return pictures[n]; };
+  /* Hand pictures to the graphics card one at a time, and prepare its programs in the background, so the page never freezes. */
+  const upload = async list => { for (const t of list) { renderer.initTexture(t); await breath(); } }, prepare = (scene, camera) => renderer.compileAsync(scene, camera).catch(() => {});
   const card = (scene, n, points, o) => { // points: rows of [bottom xyz, top xyz, u]
     const g = new BufferGeometry(), p = [], uv = [], I = [];
     points.forEach(([a, b, u], i) => { p.push(...a, ...b); uv.push(u, 0, u, 1); if (i) { const k = i * 2; I.push(k - 2, k, k - 1, k - 1, k, k + 1); } });
@@ -248,12 +250,12 @@ export function createWorld(cv, opts = {}) {
   const screen = new Mesh(new PlaneGeometry(2, 2), film); screen.frustumCulled = false; post.add(screen);
 
   /* ---------- the scenes after Eden ---------- */
-  const acts = createActs({ mat, put, A, load, fail: e => setTimeout(() => opts.onFail && opts.onFail(e)), tall: () => tall, warm: act => { Object.values(act.pics).forEach(p => renderer.initTexture(p)); return renderer.compileAsync ? renderer.compileAsync(act.scene, cam).catch(() => {}) : null; } }), END = acts.END;
+  const acts = createActs({ mat, put, A, load, fail: e => setTimeout(() => opts.onFail && opts.onFail(e)), tall: () => tall, warm: act => Promise.all([upload(Object.values(act.pics)), prepare(act.scene, cam)]) }), END = acts.END;
 
   /* ---------- running it ---------- */
-  let W = 0, H = 0, dpr = 1, scale = 1, tall = false, ready = false, half = 0;
+  let W = 0, H = 0, dpr = 1, scale = 1, tall = false, ready = false, whole = false, half = 0;
   function resize() {
-    W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; dpr = Math.min(devicePixelRatio || 1, opts.maxRatio || (low ? 1.5 : 1.75)) * scale; tall = W < H;
+    W = cv.clientWidth || innerWidth; H = cv.clientHeight || innerHeight; dpr = Math.min(devicePixelRatio || 1, opts.maxRatio || (low ? 1.5 : 1.75), opts.maxRatio || Math.sqrt((low ? 1.2e6 : 2.3e6) / (W * H))) * scale; /* the paintings hold no more detail than this */ tall = W < H;
     renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); const w = Math.max(2, W * dpr | 0), h = Math.max(2, H * dpr | 0); day.setSize(w, h); dark.setSize(w, h); U.uRes.value.set(w, h);
     cam.aspect = W / H; cam.fov = tall ? 58 : W / H < 1.5 ? 54 : Math.min(50, 2 * Math.atan(.829 * H / W) * 180 / Math.PI); /* never wider than the paintings */ cam.updateProjectionMatrix(); half = Math.tan(cam.fov * Math.PI / 360);
     PLACES.stars.dir = tall ? TALL_PLEIADES : PLEIADES; PLACES.moon.dir = tall ? TALL_MOON : MOON; sky.uSeven.value.set(...PLACES.stars.dir).normalize(); sky.uMoon.value.set(...PLACES.moon.dir).normalize();
@@ -315,24 +317,28 @@ export function createWorld(cv, opts = {}) {
   let id = 0, last = 0, going = false, slow = 0, count = 0;
   let before = 0, limit = 24;
   function pace() { // keep it smooth on slower machines: draw fewer dots, but only where that helps
-    if (before && slow > before * .93) { scale /= .84; limit = slow * 1.3; before = 0; } // no faster: the browser itself is holding the pace (battery saving, a 30 Hz screen), so stay sharp
-    else if (slow > limit && scale > .5) { before = slow; scale *= .84; }
+    if (before && slow > before * .93) { scale /= .7; limit = slow * 1.3; before = 0; } // half the dots and no faster: the browser itself is holding the pace (battery saving, a 30 Hz screen), so stay sharp
+    else if (slow > limit && scale > .5) { before = slow; scale *= .7; }
     else { before = 0; return; }
     count = slow = 0; resize();
   }
   function tick(now) {
     if (!going) return; id = requestAnimationFrame(tick); const ms = now - last; last = now; if (opts.paused && opts.paused()) return; const dt = Math.min(.05, ms / 1000); S.t += dt;
-    S.s += ((ready ? S.goal : 0) - S.s) * (1 - Math.exp(-dt * 5)); S.gen += clamp((ready ? S.genGoal : 0) - S.gen, -dt * .8, dt * (S.s > .12 ? 1 : .23)); S.mx += (S.tx - S.mx) * (1 - Math.exp(-dt * 5)); S.my += (S.ty - S.my) * (1 - Math.exp(-dt * 5)); S.curNow += (S.cur - S.curNow) * (1 - Math.exp(-dt * 4));
-    const marks = pose(); opts.onFrame && opts.onFrame(marks, S.s, S.gen, onPaper()); draw();
+    S.s += ((ready ? whole || S.s > .28 ? S.goal : Math.min(S.goal, .27) : 0) - S.s) * (1 - Math.exp(-dt * 9)); S.gen += clamp((ready ? S.genGoal : 0) - S.gen, -dt * .8, dt * (S.s > .12 ? 1.2 : .4)); S.mx += (S.tx - S.mx) * (1 - Math.exp(-dt * 5)); S.my += (S.ty - S.my) * (1 - Math.exp(-dt * 5)); S.curNow += (S.cur - S.curNow) * (1 - Math.exp(-dt * 4));
+    const marks = pose(); opts.onFrame && opts.onFrame(marks, S.s, S.gen, onPaper()); if (!ready || !whole && S.s > .28 && S.s < 1) return; draw();
     if (ms < 200) { slow = mix(slow || ms, ms, .04); if (++count > 70) pace(); }
   }
   resize();
-  const loaded = Promise.all(waiting).then(() => { Object.values(pictures).forEach(t => renderer.initTexture && renderer.initTexture(t)); ready = true; });
+  /* first the dark waters, so that the journey can begin; then the garden and the way out of it */
+  const first = [...new Set(deep.children.map(m => m.material.uniforms.t && m.material.uniforms.t.value).filter(Boolean))], rest = Object.values(pictures).filter(t => !first.includes(t));
+  const bring = list => { list.forEach(t => t.fetch()); return Promise.all(list.map(t => t.here)).then(() => upload(list)); };
+  const loaded = Promise.all([bring(first), prepare(deep, cam), prepare(post, flat), prepare(gold, cam)]).then(() => { ready = true; });
+  const all = loaded.then(() => Promise.all([bring(rest), prepare(paper, cam), prepare(gate, cam)])).then(() => { whole = true; });
   return {
-    PLACES, loaded,
+    PLACES, loaded, all,
     start() { if (going) return; going = true; last = performance.now(); id = requestAnimationFrame(tick); },
     stop() { going = false; cancelAnimationFrame(id); },
-    resize, END, ready: s => s < 1 ? loaded : loaded.then(() => acts.call(Math.min(5, Math.max(0, Math.floor((s - 1) / acts.LEN + 1e-6))))), scroll(s, now) { S.goal = clamp(s, 0, END); if (now) S.s = S.goal; },
+    resize, END, ready: s => s < .27 ? loaded : s < 1 ? all : loaded.then(() => acts.call(Math.min(5, Math.max(0, Math.floor((s - 1) / acts.LEN + 1e-6))))), scroll(s, now) { S.goal = clamp(s, 0, END); if (now) S.s = S.goal; },
     light(on, now) { S.genGoal = on ? 1 : 0; if (now) S.gen = S.genGoal; },
     pointer(x, y, on = 1) { S.tx = x; S.ty = y; S.cur = on; },
     frame(s, gen, t, mx = 0, my = 0, cur = 0) { S.cur = S.curNow = cur; S.s = S.goal = s; S.gen = S.genGoal = gen; S.t = t; S.mx = S.tx = mx; S.my = S.ty = my; const m = pose(); draw(); return m; }, // one still picture

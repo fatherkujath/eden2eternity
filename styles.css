@@ -184,7 +184,7 @@ blockquote cite{display:block;font:600 12.5px var(--sans);color:var(--gold);marg
 .reveal-w{display:inline-block}
 
 /* ---------- dock (adapted from React Bits) ---------- */
-.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:flex-end;gap:8px;padding:8px 10px;border-radius:22px;background:rgba(24,21,30,.72);border:1px solid rgba(255,240,210,.1);box-shadow:0 22px 44px -20px rgba(0,0,0,.85);backdrop-filter:blur(16px);height:64px}
+.dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;display:flex;align-items:flex-end;gap:8px;padding:8px 10px;border-radius:22px;background:rgba(24,21,30,.9);border:1px solid rgba(255,240,210,.1);box-shadow:0 22px 44px -20px rgba(0,0,0,.85);height:64px}
 
 footer{padding:60px 0 120px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer p{max-width:80ch}
@@ -511,18 +511,18 @@ section.band{padding:72px 0}
 /* ---------- the journey ---------- */
 .hero.static{background:#000}
 .hero.static .hero-in{animation:late 1s 1.4s both}@keyframes late{from{opacity:0}}
-.journey{height:3275vh;background:#000}
+.journey{height:1700vh;background:#000}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#000}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}
 .stage[data-ready] canvas{opacity:1}
 .j-over{position:absolute;inset:0 0 auto;height:100vh;height:100svh}
-@supports(height:1lvh){.journey{height:3275lvh}}
+@supports(height:1lvh){.journey{height:1700lvh}}
 .j-dark{position:absolute;inset:0;background:#0b0908;opacity:0;pointer-events:none;transition:opacity .5s}.jump .j-dark{opacity:1}.jump .j-over>:is(.verse,.spots,.opening){opacity:0;pointer-events:none}.jump .spot{pointer-events:none}
 .j-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0005,transparent 16%,transparent 58%,#0009);transition:opacity .8s}
 .opening{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.opening h1,.still.dark h1{font-size:clamp(34px,6vw,84px);font-weight:500;color:#e9dcc0;letter-spacing:.04em;text-align:center;padding:0 20px;animation:dawn 3s .3s both}
+.opening h1,.still.dark h1{font-size:clamp(34px,6vw,84px);font-weight:500;color:#e9dcc0;letter-spacing:.04em;text-align:center;padding:0 20px;animation:dawn 1.6s .1s both}
 @keyframes dawn{from{opacity:0;filter:blur(12px)}}
-.opening .scrollhint{bottom:104px;color:#c9bda6;animation:dawn 2s 2.4s both}
+.opening .scrollhint{bottom:104px;color:#c9bda6;animation:dawn 1.2s 1.2s both}
 .verse{position:absolute;left:0;right:0;bottom:120px;margin:auto;max-width:860px;padding:0 24px;text-align:center;pointer-events:none;opacity:0;transform:translateY(16px);filter:blur(8px);transition:opacity 1.3s,transform 1.3s,filter 1.3s;text-shadow:0 1px 3px #000b,0 0 34px #000c}
 .verse.on{opacity:1;transform:none;filter:none}
 .verse p{margin:0;font:500 clamp(25px,3.3vw,44px)/1.22 var(--serif);color:#fffaf0;text-wrap:balance}
@@ -530,7 +530,7 @@ section.band{padding:72px 0}
 .verse cite{display:block;margin-top:12px;font:500 14px var(--sans);color:#f1e4c8}
 .j-brand{position:absolute;left:26px;top:22px;margin:0;color:#fff3d6;text-shadow:0 1px 10px #000a;font:600 17px var(--display);pointer-events:none}
 .j-tools{position:absolute;right:22px;top:16px;display:flex;gap:8px;z-index:4}
-.j-tools button,.j-more,.still-qs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #fff3;background:#0b0a0f8c;color:#f6ecd8;font:500 14px var(--sans);cursor:pointer;backdrop-filter:blur(10px)}
+.j-tools button,.j-more,.still-qs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #fff3;background:#0b0a0fb8;color:#f6ecd8;font:500 14px var(--sans);cursor:pointer}
 .j-tools button:hover,.j-more:hover,.still-qs button:hover,.j-tools [aria-pressed=true]{border-color:var(--gold2);color:#fff}
 .j-more{position:absolute;left:22px;bottom:24px;z-index:3}.j-more small{font:600 14px var(--display);color:var(--gold2);margin-right:10px}
 .scenes{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:3}
@@ -609,7 +609,7 @@ section.band{padding:72px 0}
 .tale .still-text{position:relative;bottom:auto;padding:0 20px 110px;margin-top:-12px}.tale .verse,.tale .verse *{text-shadow:none}.tale .still-qs{max-width:1000px}.tale .spot{z-index:2}
 @media(max-aspect-ratio:4/5){.still .frame.w{display:none}.still .frame.t{display:block}}
 @media(max-width:760px){
-.journey{height:2750vh}
+.journey{height:1500vh}
 .j-brand{display:none}.j-tools{right:10px;top:12px;gap:6px}.j-tools button{padding:0 11px;font-size:13px}
 .verse{bottom:150px;padding:0 44px 0 20px}.verse:is(.v-eden,.v-flood,.v-city){bottom:150px}.verse.v-exodus{left:0;right:0;max-width:none;bottom:150px}.verse.v-temple,.verse.v-tomb{top:84px;bottom:auto;left:0;right:0;max-width:none;text-align:center;padding:0 24px}.j-more{left:12px;bottom:88px}.opening .scrollhint{bottom:112px}
 .scenes{right:2px;top:46%}.scenes b{display:none}.scenes button{padding:0 10px;min-width:44px;min-height:40px;justify-content:flex-end}
