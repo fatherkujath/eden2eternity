@@ -120,46 +120,46 @@
   const later = (i, u) => 1 + LENS.slice(0, i).reduce((a, b) => a + b, 0) + u * (LENS[i] || 0), END = later(7, 0);
   const sceneTime = s => { let i = 6; while (i && s < later(i, 0)) i--; return s < 1 ? -1 : i + (s - later(i, 0)) / LENS[i]; }; // 1.5 is halfway through the second one
   const SCENES = [
-    { id: 'creation', name: 'Creation', at: .06, from: 0, to: .475, verse: ['And God said, “Let there be light,” and there was light.', 'Genesis 1:3', .03, .2],
+    { id: 'creation', name: 'Creation', at: .06, from: 0, to: .475, verse: ['Then God said, “Let there be light”; and there was light.', 'Genesis 1:3', .03, .2],
       places: { light: ['The first light', 'trinity'], waters: ['The face of the waters', 'spirit-ot'], stars: ['The stars', 'science-bible'], moon: ['The moon', 'two-creation-accounts'], peak: ['The first mountains', 'firstborn-creation'], shore: ['The quiet shore', 'sabbath'] },
       more: ['who-is-holy-spirit'],
       sermons: ['orpI0WQ4epM', 'dhJSjAaCxI8', 'JT_Q_rat4lE', 'RKrWhBc6YxE'] },
-    { id: 'eden', name: 'Eden', at: .505, from: .475, to: 1, verse: ['And the LORD God planted a garden in Eden, in the east, and there he put the man whom he had formed.', 'Genesis 2:8', .468, .545], thread: ['gen-3-15', .88, .985],
+    { id: 'eden', name: 'Eden', at: .505, from: .475, to: 1, verse: ['The LORD God planted a garden eastward in Eden, and there He put the man whom He had formed.', 'Genesis 2:8', .468, .545], thread: ['gen-3-15', .88, .985],
       places: { river: ['The river', 'eden-geography'], lamb: ['The lamb', 'animal-sacrifices'], serpent: ['The serpent', 'who-is-satan'], couple: ['The man and the woman', 'image-god'], tree: ['The tree of life', 'long-lifespans'], exile: ['East of Eden', 'cains-wife'] },
       more: ['why-jesus-died', 'new-creation'],
       sermons: ['NNlPBqeyXDI', 'hq5s-ZFeGDg'] },
-    { id: 'flood', name: 'The Flood', at: later(0, .7), to: later(1, 0), verse: ['“I have set my bow in the cloud, and it shall be a sign of the covenant between me and the earth.”', 'Genesis 9:13', later(0, .6), later(0, .8)],
+    { id: 'flood', name: 'The Flood', at: later(0, .7), to: later(1, 0), verse: ['“I set My rainbow in the cloud, and it shall be for the sign of the covenant between Me and the earth.”', 'Genesis 9:13', later(0, .6), later(0, .8)],
       places: { water: ['The rising waters', 'nephilim'], ark: ['The ark', 'global-flood'], bow: ['The bow in the cloud', 'saved-before-jesus'], dove: ['The dove', 'jesus-baptism'], calm: ['The calm waters', 'baptism-saved'] },
       more: ['final-judgment'],
       sermons: ['ACfP5nOH9uo', 'NNlPBqeyXDI', '5W86BtGKrQ8'] },
-    { id: 'exodus', name: 'The Exodus', at: later(1, .7), to: later(2, 0), verse: ['God said to Moses, “I <span class="sc">am who</span> I <span class="sc">am</span>.”', 'Exodus 3:14', later(1, .16), later(1, .35)],
+    { id: 'exodus', name: 'The Exodus', at: later(1, .7), to: later(2, 0), verse: ['And God said to Moses, “I <span class="sc">am who</span> I <span class="sc">am</span>.”', 'Exodus 3:14', later(1, .16), later(1, .35)],
       places: { bush: ['The burning bush', 'burning-bush'], wall: ['The wall of water', 'pharaohs-heart'], dry: ['The dry ground', 'jordan-stones'], people: ['The people', 'forty-years'], pillar: ['The pillar of fire', 'passover-night'], stones: ['The wilderness', 'manna'] },
       more: ['bronze-serpent', 'law-today'],
       sermons: ['Ajvn8XlgTpM', 'yaSkuMU6vT4', 'j70YCsQUOus'] },
-    { id: 'temple', name: 'The Temple', at: later(2, .55), to: later(3, 0), verse: ['“Holy, holy, holy is the <span class="sc">Lord</span> of hosts; the whole earth is full of his glory!”', 'Isaiah 6:3', later(2, .15), later(2, .43)],
+    { id: 'temple', name: 'The Temple', at: later(2, .55), to: later(3, 0), verse: ['“Holy, holy, holy is the <span class="sc">Lord</span> of hosts; the whole earth is full of His glory!”', 'Isaiah 6:3', later(2, .15), later(2, .43)],
       places: { covenant: ['The ark of the covenant', 'uzzah-ark'], mercy: ['The mercy seat', 'day-atonement'], glory: ['The cloud of glory', 'solomon-prayer'], palms: ['The holy place', 'tabernacle'], stones: ['The great stones', 'temple-stones'], wings: ['The cherubim', 'intercession'] },
       more: ['david-covenant', 'boy-temple'],
       sermons: ['Ajvn8XlgTpM', 'MqeploHEWh4'] },
-    { id: 'bethlehem', name: 'Bethlehem', at: later(3, .6), to: later(4, 0), verse: ['“For unto you is born this day in the city of David a Savior, who is Christ the Lord.”', 'Luke 2:11', later(3, .45), later(3, .68)], thread: ['mic-5-2', later(3, .69), later(3, .88)],
+    { id: 'bethlehem', name: 'Bethlehem', at: later(3, .6), to: later(4, 0), verse: ['“For there is born to you this day in the city of David a Savior, who is Christ the Lord.”', 'Luke 2:11', later(3, .45), later(3, .68)], thread: ['mic-5-2', later(3, .69), later(3, .88)],
       places: { star: ['The star', 'prophecy-fulfilled'], manger: ['The manger', 'incarnation'], town: ['The city of David', 'bethlehem-birth'], shepherds: ['The shepherds', 'lord-shepherd'], caravan: ['The travelers from the east', 'magi'] },
       more: ['simeon', 'genealogy-women'],
       sermons: ['-MsiHLhJDGQ', 'qR9dAuAsA9Q', 'vzW7uEoH6EU'] },
-    { id: 'cross', name: 'The Cross', at: later(4, .62), to: later(5, 0), verse: ['“Behold, the Lamb of God, who takes away the sin of the world!”', 'John 1:29', later(4, .14), later(4, .4)],
+    { id: 'cross', name: 'The Cross', at: later(4, .62), to: later(5, 0), verse: ['“Behold! The Lamb of God who takes away the sin of the world!”', 'John 1:29', later(4, .14), later(4, .4)],
       places: { cross: ['The cross', 'why-jesus-died'], torn: ['The torn sky', 'only-way'], flowers: ['The red flowers', 'john-lamb'], hill: ['The hill', 'forgiveness'], rocks: ['The split rocks', 'justification'] },
       more: ['saved-before-jesus', 'lords-supper'],
       sermons: ['TD-6wHnGZdo', 'xd-IRUkf0no', 'RDuZ6H3FYts', 'XajXpH908Yg', 'SL8mJQ39zjw', 'B6HGjKSt5PM'] },
-    { id: 'tomb', name: 'The Empty Tomb', at: later(5, .6), to: later(6, 0), verse: ['He is not here, for he has risen, as he said. Come, see the place where he lay.', 'Matthew 28:6', later(5, .63), later(5, .82)],
+    { id: 'tomb', name: 'The Empty Tomb', at: later(5, .6), to: later(6, 0), verse: ['He is not here; for He is risen, as He said. Come, see the place where the Lord lay.', 'Matthew 28:6', later(5, .63), later(5, .82)],
       places: { stone: ['The stone rolled away', 'jesus-history'], linens: ['The folded linen', 'resurrection-body'], women: ['The women at dawn', 'resurrection-evidence'], road: ['The road', 'emmaus-road'], garden: ['The garden', 'believer-death'] },
       more: ['thomas'],
       sermons: ['rN4ejWNciWo', 'p-4Ials6gKA', '3clg7nsp7Os'] },
-    { id: 'city', name: 'The New Jerusalem', at: later(6, .52), to: END + 1, verse: ['And the city has no need of sun or moon to shine on it, for the glory of God gives it light, and its lamp is the Lamb.', 'Revelation 21:23', later(6, .62), later(6, .87)], thread: ['rev-22', later(6, .3), later(6, .6)],
+    { id: 'city', name: 'The New Jerusalem', at: later(6, .52), to: END + 1, verse: ['The city had no need of the sun or of the moon to shine in it, for the glory of God illuminated it. The Lamb is its light.', 'Revelation 21:23', later(6, .62), later(6, .87)], thread: ['rev-22', later(6, .3), later(6, .6)],
       places: { tree: ['The tree of life', 'new-creation'], fruit: ['The fruit in its season', 'millennium'], light: ['The light of the city', 'second-coming'], gates: ['The open gates', 'final-judgment'], walls: ['The city', 'reading-revelation'], people: ['The people walking in', 'waiting-well'] },
       more: ['day-hour', 'rapture', 'hell'],
       sermons: ['ra1jWSWzQPc', 'f7witCMZ-O0'] }
   ];
   const deepPlaces = new Set(['creation', 'eden']); // later scenes name their places scene-place, as acts.js does
   const PLACE = Object.assign({}, ...SCENES.map(x => Object.fromEntries(Object.entries(x.places).map(([k, [name, q]]) => [deepPlaces.has(x.id) ? k : x.id + '-' + k, { name, q, scene: x }]))));
-  const SceneVerse = ({ v, name }) => html`<span className="kicker">${name}</span><p dangerouslySetInnerHTML=${{ __html: v[0] }}></p><cite>${v[1]} · ESV</cite>`;
+  const SceneVerse = ({ v, name }) => html`<span className="kicker">${name}</span><p dangerouslySetInnerHTML=${{ __html: v[0] }}></p><cite>${v[1]} · NKJV</cite>`;
   const ThreadDoor = ({ x }) => window.PROPHECY && x.thread ? html`<button className="j-thread" data-from=${x.thread[1]} data-to=${x.thread[2]} onClick=${() => emit('prophecy', x.thread[0])}><i></i>Follow the thread of prophecy</button>` : null;
   /* The still version: pictures taken from the same world. [picture, scene, places as [id, x%, y%] for wide and tall screens] */
   const STILLS = [
@@ -523,7 +523,7 @@
             <span className="kicker" style=${{ marginBottom: '0' }}>${sp.t[0].toUpperCase() + sp.t.slice(1)}</span><h3>${sp.n}</h3>
             <p>${Math.abs(sp.lat).toFixed(2)}° ${sp.lat >= 0 ? 'N' : 'S'}, ${sp.lon.toFixed(2)}° E</p>
             ${(qByPlace[sp.id] || []).length ? html`<p>Questions tied to this place:</p>${qByPlace[sp.id].map(q => html`<button key=${q.id} className="qlink" onClick=${() => emit('openCard', q.id)}>${q.q}</button>`)}` : html`<p>No study question is tied to this place yet.</p>`}
-            <a className="go" target="_blank" rel="noopener" href=${'https://www.biblegateway.com/quicksearch/?quicksearch=' + encodeURIComponent(sp.n.split(' (')[0]) + '&version=ESV'}>Find "${sp.n.split(' (')[0]}" in the ESV ↗</a></aside>`}
+            <a className="go" target="_blank" rel="noopener" href=${'https://www.biblegateway.com/quicksearch/?quicksearch=' + encodeURIComponent(sp.n.split(' (')[0]) + '&version=NKJV'}>Find "${sp.n.split(' (')[0]}" in the NKJV ↗</a></aside>`}
           <div className="maphint">Drag to move · pinch, Ctrl + scroll or + / − to zoom</div>
         </div>
         <p className="mapcredit">Coastlines, rivers, lakes and borders: Natural Earth (public domain). Biblical place locations: OpenBible.info Bible Geocoding Data (CC BY). Routes, tribal territories and highlands are drawn approximately.</p>
@@ -534,7 +534,7 @@
   /* ================= Timeline ================= */
   const eras = window.ERAS;
   const categories = { ...window.CATS, books: ['Bible books', '#5f6f45'] };
-  const passage = ref => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=ESV';
+  const passage = ref => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=NKJV';
   const entries = [
     ...window.EV.map(([year,rank,cat,title,note,ref,gospel]) => ({year,rank,cat,title,note,ref,gospel})),
     ...Q.map(q => ({year:q.year, cat:'q', title:q.q, note:plain(q.short), q})),
@@ -888,7 +888,7 @@
           <div className="why"><h5>Why it matters</h5><p>${q.why}</p></div>
         </div>
         <div>
-          <h5>Scripture (ESV)</h5>${q.verses.map((v, i) => html`<${Verse} key=${i} v=${v}/>`)}
+          <h5>Scripture (NKJV)</h5>${q.verses.map((v, i) => html`<${Verse} key=${i} v=${v}/>`)}
           <h5>Timeline</h5><ol className="tl">${q.timeline.map((t, i) => html`<li key=${i}><time>${t[0]}</time><span>${t[1]}</span></li>`)}</ol>
           <h5>Sources</h5><ul className="src">${q.sources.map((s, i) => html`<li key=${i}><a href=${s[2]} target="_blank" rel="noopener">${s[0]}<small>${s[1]}</small></a></li>`)}</ul>
         </div>
@@ -996,12 +996,12 @@
   function Footer() {
     return html`<footer><div className="wrap">
       <h3>About this study</h3>
-      <p>Unless otherwise noted, Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
-      <p>Quotations marked NKJV are from the New King James Version®, © 1982 by Thomas Nelson. Used by permission. All rights reserved. Passages under “Read in context” are from the King James Version (public domain).</p>
+      <p>Unless otherwise noted, Scripture is taken from the New King James Version®. Copyright © 1982 by Thomas Nelson. Used by permission. All rights reserved.</p>
+      <p>Passages under “Read in context” are from the King James Version (public domain).</p>
       <p>In the Bible reader, each chapter carries its own copyright notice. NKJV, NLT and NIV text is served through API.Bible, which counts chapter views without names or email addresses.</p>
       <p>Timeline dates are approximate. Creation (4004 BC) and the Flood (2348 BC) follow Archbishop Ussher; from Abraham on, dates follow the early-date chronology (Exodus c. 1446 BC, from 1 Kings 6:1). Books' writing dates and authors are the traditional ones.</p>
       <p>Map data: Natural Earth (public domain); biblical place coordinates from OpenBible.info's Bible Geocoding Data (CC BY 4.0). Motion components adapted from React Bits (reactbits.dev). Built with React, GSAP, Lenis and three.js.</p>
-      <p className="unity-line">“Eager to maintain the unity of the Spirit in the bond of peace.” <span>Ephesians 4:3</span></p>
+      <p className="unity-line">“Endeavoring to keep the unity of the Spirit in the bond of peace.” <span>Ephesians 4:3</span></p>
     </div><img src=${asset('assets/ink/city.webp')} width="1500" height="844" loading="lazy" decoding="async" alt=""/></footer>`;
   }
 

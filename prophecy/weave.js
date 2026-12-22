@@ -267,7 +267,7 @@ export function createWeave(ctx) {
         <div className="w-books" aria-hidden="true">${names.map(([n, b]) => html`<span key=${n} style=${{ left: (3 + (b === 65 ? 1 : map.start[b]) * 94) + '%' }}>${n}</span>`)}</div></div>
       <div className="wrap" style=${{ paddingTop: 0 }}><div className="w-told" aria-live="polite">${p ? html`<div><b>${p.name}</b><span>${p.from[0]} → ${p.to ? p.to[0] : p.past ? 'kept in history' : 'read in different ways'} · ${p.gap}</span></div><button className="btn" onClick=${() => open(p.id)}>Read both</button>` : html`<span>Touch any arc to see the promise it carries.</span>`}</div>
       <details><summary>All ${W.items.length} threads, in Bible order</summary><div className="w-all">${[...map.arcs].sort((a, b) => a.a - b.a).map(({ p }) => html`<button key=${p.id} className=${'k-' + p.s} onClick=${() => { setPick(p.id); open(p.id); }}><i></i>${p.name}<small>${p.from[0]}</small></button>`)}</div></details>
-      <p className="w-note">Scripture quotations are from the ESV® Bible, © 2001 by Crossway. The full notice is under “About this study.” Dates and gaps are approximate.</p></div></section>`;
+      <p className="w-note">Scripture is taken from the New King James Version®, © 1982 by Thomas Nelson. The full notice is under “About this study.” Dates and gaps are approximate.</p></div></section>`;
   }
 
   function Hero({ open }) { // the first view of the whole Bible: every arc can be chosen
