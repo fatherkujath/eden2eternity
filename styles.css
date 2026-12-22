@@ -99,7 +99,7 @@ svg text{font-family:var(--sans);paint-order:stroke;stroke-linejoin:round}
 .pin.sel .dot{fill:#fff;stroke:var(--crimson);stroke-width:3}
 .pk{fill:#c8b088}
 /* level of detail */
-svg[data-z="1"] .z2,svg[data-z="1"] .z3,svg[data-z="2"] .z3,svg[data-z="1"] .z4,svg[data-z="2"] .z4,svg[data-z="3"] .z4{display:none}
+[data-off],[data-nolab] text{display:none}
 /* illustrated style */
 .illus .m-sea{fill:url(#paperSea)}
 .illus .m-land{fill:url(#paper);stroke:#3d2a17;stroke-width:1.4}
@@ -461,3 +461,5 @@ section.band{padding:72px 0}
 .biblepage aside .qlink{text-decoration:none}.biblepage aside .qlink small{display:block;color:var(--gold);font-size:12px;margin-bottom:2px}
 @media(max-width:1000px){.starts{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.starts{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1001px){.paths{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:740px){.paths.swipe{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(74vw,270px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity}.paths.swipe>*{width:auto;min-width:0;scroll-snap-align:start}}

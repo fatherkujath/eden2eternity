@@ -188,6 +188,12 @@
   }
   const P = (lon, lat) => [(lon - M.bbox[0]) * M.k * M.cx, (M.bbox[3] - lat) * M.k];
 
+  /* How prominent each place is. 1 shows on the whole map; 4 waits until you are close in. */
+  const TIER1 = new Set('jerusalem rome babylon nineveh ephesus corinth athens antioch damascus memphis ur mount-sinai'.split(' '));
+  const TIER2 = new Set('bethlehem nazareth capernaum jericho hebron samaria tyre sidon caesarea haran susa thessalonica philippi patmos tarsus alexandria ararat rameses sea-of-galilee dead-sea cyprus crete malta thebes'.split(' '));
+  const tierOf = p => TIER1.has(p.id) ? 1 : TIER2.has(p.id) ? 2 : p.r === 3 || p.id === 'golgotha' || p.id === 'gethsemane' ? 4 : 3;
+  const TIER = { 1: { size: 17, dot: 5.6, min: 0 }, 2: { size: 14.5, dot: 4.6, min: 0.8 }, 3: { size: 13, dot: 3.9, min: 2.4 }, 4: { size: 11.5, dot: 3.2, min: 6 } };
+
   function MapSection({ init, onState }) {
     const [style, setStyle] = useState(init.mapStyle || 'accurate');
     const [group,setGroup]=useState('Jesus');
@@ -197,10 +203,39 @@
     const paper = useMemo(() => ({ land: paperURL(236, 222, 186, 26), sea: paperURL(196, 196, 170, 18) }), []);
     useEffect(() => { onState({ mapStyle: style, routes }); }, [style, routes]);
 
+    /* Labels are placed by importance: a name that would overlap a bigger one waits for more zoom. */
+    const labels = useRef([]), laidOut = useRef(0), keep = useRef(new Set());
+    const measure = () => {
+      const s = svg.current; if (!s) return;
+      const was = laidOut.current; s.querySelectorAll('[data-lab]').forEach(e => { e.removeAttribute('data-off'); e.removeAttribute('data-nolab'); });
+      const sc = Math.min(s.clientWidth / vb.current.w, s.clientHeight / vb.current.h) || 1;
+      labels.current = [...s.querySelectorAll('[data-lab]')].map(el => {
+        const [rank, min, x, y] = el.dataset.lab.split('|').map(Number), text = el.matches('text') ? el : el.querySelector('text'), pin = el.classList.contains('pin');
+        const b = text.getBBox(), f = el.matches('text') ? sc : 1; // free text is drawn in map units, pins in pixels
+        const w = b.width * f, h = b.height * f, a = Math.abs((el.getAttribute('transform') || '').match(/rotate\((-?[\d.]+)/)?.[1] || 0) * Math.PI / 180;
+        return { el, pin, id: el.dataset.id, rank, min, x, y, w: w * Math.cos(a) + h * Math.sin(a), h: h * Math.cos(a) + w * Math.sin(a), left: pin || el.dataset.start ? 7 : null };
+      }).sort((a, b) => a.rank - b.rank);
+      laidOut.current = 0; layout(was || sc);
+    };
+    const layout = sc => {
+      if (!sc || Math.abs(sc / laidOut.current - 1) < 0.02) return; laidOut.current = sc;
+      const placed = [], put = (el, k, on) => on ? el.setAttribute(k, '') : el.removeAttribute(k);
+      const forced = l => l.pin && keep.current.has(l.id);
+      for (const l of [...labels.current.filter(forced), ...labels.current.filter(l => !forced(l))]) {
+        if (sc < l.min && !forced(l)) { put(l.el, 'data-off', true); continue; }
+        const X = l.x * sc, Y = l.y * sc - (l.left == null ? l.h * 0.3 : 0), x0 = l.left != null ? X + l.left : X - l.w / 2, box = [x0 - 2, Y - l.h / 2 - 1, x0 + l.w + 4, Y + l.h / 2 + 1];
+        const dot = l.pin && [X - 5, Y - 5, X + 5, Y + 5], hits = q => placed.some(b => q[0] < b[2] && q[2] > b[0] && q[1] < b[3] && q[3] > b[1]);
+        const blocked = hits(box);
+        if (!l.pin) { put(l.el, 'data-off', blocked); if (!blocked) placed.push(box); continue; }
+        const covered = blocked && hits(dot) && !forced(l);
+        put(l.el, 'data-off', covered); put(l.el, 'data-nolab', blocked);
+        if (!covered) placed.push(dot); if (!blocked) placed.push(box);
+      }
+    };
     const apply = () => {
       const v = vb.current, s = svg.current; if (!s) return;
       s.setAttribute('viewBox', `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`);
-      const k = M.w / v.w; s.style.setProperty('--k', Math.min(s.clientWidth/v.w,s.clientHeight/v.h).toFixed(4));
+      const k = M.w / v.w; const sc = Math.min(s.clientWidth/v.w,s.clientHeight/v.h); s.style.setProperty('--k', sc.toFixed(4)); layout(sc);
       const z = k < 2.2 ? '1' : k < 4.5 ? '2' : k < 9 ? '3' : '4'; if (s.getAttribute('data-z') !== z) s.setAttribute('data-z', z);
     };
     const clamp = () => { const v = vb.current; v.w = Math.min(M.w, Math.max(M.w / 1300, v.w)); v.h = v.w * M.h / M.w; v.x = Math.min(M.w - v.w * 0.7, Math.max(-v.w * 0.3, v.x)); v.y = Math.min(M.h - v.h * 0.7, Math.max(-v.h * 0.3, v.y)); };
@@ -238,13 +273,16 @@
       const off = on('mapFocus', ids => {
         const ps = ids.map(i => PL[i]).filter(Boolean); if (!ps.length) return;
         scrollToEl(document.getElementById('map'), -10, 1.2);
-        setSel(ps[0].id);
+        keep.current = new Set(ids); setSel(ps[0].id); laidOut.current = 0;
         const xs = ps.map(p => p.x), ys = ps.map(p => p.y);
         setTimeout(() => flyTo(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)), 700);
       });
       const observer=new ResizeObserver(apply); observer.observe(el);
       return () => { observer.disconnect(); off(); el.removeEventListener('pointerdown', down); el.removeEventListener('pointermove', move); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); el.removeEventListener('click', click, true); el.removeEventListener('wheel', wheel); el.removeEventListener('dblclick', dbl); };
     }, []);
+
+    useEffect(() => { measure(); let live = true; document.fonts && document.fonts.ready.then(() => live && measure()); return () => { live = false; }; }, [style]);
+    useEffect(() => { if (sel) { if (!keep.current.has(sel)) keep.current = new Set([sel]); } else keep.current = new Set(); const sc = laidOut.current; laidOut.current = 0; layout(sc); }, [sel]);
 
     // draw newly enabled routes
     const prevRoutes = useRef(routes);
@@ -272,7 +310,7 @@
     return html`<section className="band" id="map" aria-label="Map of the Bible lands">
       <div className="wrap">
         <div className="sec-head"><h2><span className="kicker">The lands of the Bible</span>From Rome to Persia, Eden to Patmos</h2>
-          <${ScrollReveal} text="Select a red pin to read questions about that place. Switch between the modern and illustrated maps, or follow a journey through the lands of Scripture."/></div>
+          <${ScrollReveal} text="Select a red pin to read questions about that place. Zoom in and smaller towns appear. Switch between the modern and illustrated maps, or follow a journey through the lands of Scripture."/></div>
         <div className="mapbar">
           <div className="seg" role="group" aria-label="Map style">
             <button aria-pressed=${!illus} onClick=${() => setStyle('accurate')}>Accurate</button>
@@ -312,19 +350,19 @@
             <path className="m-river" d=${M.rivers}/>
             ${!illus && html`<path className="m-border" d=${M.borders}/>`}
             ${M.routes.filter(r => routes.includes(r.id)).map(r => html`<path key=${r.id} data-route=${r.id} className="m-route" d=${r.d} stroke=${r.c}/>`)}
-            ${M.seas.map((s, i) => html`<text key=${i} className="lbl-sea" x=${s.l[0]} y=${s.l[1]} textAnchor="middle">${s.n}</text>`)}
-            ${M.lakeLabels.filter((l, i, a) => a.findIndex(b => b.n === l.n) === i).map((l, i) => html`<text key=${i} className="lbl-river z2" x=${l.x} y=${l.y} textAnchor="middle">${l.n}</text>`)}
-            ${M.riverLabels.map((r, i) => html`<text key=${i} className="lbl-river" x=${r.x} y=${r.y} transform=${`rotate(${r.a} ${r.x} ${r.y})`} textAnchor="middle" dy="-4">${r.n}</text>`)}
-            ${M.regions.filter(r => r.e === 'a').map((r, i) => html`<text key=${'a' + i} className="lbl-reg" x=${r.x} y=${r.y} textAnchor="middle">${r.n.toUpperCase()}</text>`)}
-            ${!illus && M.regions.filter(r => r.e === 'm').map((r, i) => html`<text key=${'m' + i} className="lbl-mod z2" x=${r.x} y=${r.y + 14} textAnchor="middle">${r.n}</text>`)}
-            ${!illus && M.ranges.filter(r => r.l).map((r, i) => html`<text key=${'r' + i} className="lbl-range z2" x=${r.l[0]} y=${r.l[1]} textAnchor="middle">${r.n}</text>`)}
-            ${M.hills.map((r, i) => html`<text key=${'hl' + i} className="lbl-range z3" x=${r.l[0]} y=${r.l[1]} textAnchor="middle">${r.n}</text>`)}
-            ${illus && M.tribes.map((t, i) => html`<text key=${'t' + i} className="lbl-tribe z2" x=${t.l[0]} y=${t.l[1]} textAnchor="middle">${t.n.toUpperCase()}</text>`)}
-            ${!illus && M.peaks.map((p, i) => html`<g key=${'p' + i} className="z3" transform=${`translate(${p.x} ${p.y})`}><g style=${{ transform: 'scale(calc(1 / var(--k,1)))' }}><path className="pk" d="M-5 4L0 -5L5 4Z"/><text className="lbl" x="7" y="3" style=${{ fontSize: '10px', strokeWidth: '3px' }}>${p.n} · ${p.e.toLocaleString()} m</text></g></g>`)}
+            ${M.seas.map((s, i) => html`<text key=${i} data-lab=${`20|0|${s.l[0]}|${s.l[1]}`} className="lbl-sea" x=${s.l[0]} y=${s.l[1]} textAnchor="middle">${s.n}</text>`)}
+            ${M.lakeLabels.filter((l, i, a) => a.findIndex(b => b.n === l.n) === i && !M.places.some(p => p.n.startsWith(l.n))).map((l, i) => html`<text key=${i} data-lab=${`35|2.2|${l.x}|${l.y}`} className="lbl-river" x=${l.x} y=${l.y} textAnchor="middle">${l.n}</text>`)}
+            ${M.riverLabels.map((r, i) => html`<text key=${i} data-lab=${`70|0.8|${r.x}|${r.y - 4}`} className="lbl-river" x=${r.x} y=${r.y} transform=${`rotate(${r.a} ${r.x} ${r.y})`} textAnchor="middle" dy="-4">${r.n}</text>`)}
+            ${M.regions.filter(r => r.e === 'a').map((r, i) => html`<text key=${'a' + i} data-lab=${`40|0|${r.x}|${r.y}`} className="lbl-reg" x=${r.x} y=${r.y} textAnchor="middle">${r.n.toUpperCase()}</text>`)}
+            ${!illus && M.regions.filter(r => r.e === 'm').map((r, i) => html`<text key=${'m' + i} data-lab=${`80|1.2|${r.x}|${r.y + 14}`} className="lbl-mod" x=${r.x} y=${r.y + 14} textAnchor="middle">${r.n}</text>`)}
+            ${!illus && M.ranges.filter(r => r.l).map((r, i) => html`<text key=${'r' + i} data-lab=${`75|1.2|${r.l[0]}|${r.l[1]}`} className="lbl-range" x=${r.l[0]} y=${r.l[1]} textAnchor="middle">${r.n}</text>`)}
+            ${M.hills.map((r, i) => html`<text key=${'hl' + i} data-lab=${`76|2.6|${r.l[0]}|${r.l[1]}`} className="lbl-range" x=${r.l[0]} y=${r.l[1]} textAnchor="middle">${r.n}</text>`)}
+            ${illus && M.tribes.map((t, i) => html`<text key=${'t' + i} data-lab=${`38|1.6|${t.l[0]}|${t.l[1]}`} className="lbl-tribe" x=${t.l[0]} y=${t.l[1]} textAnchor="middle">${t.n.toUpperCase()}</text>`)}
+            ${!illus && M.peaks.map((p, i) => html`<g key=${'p' + i} data-start="1" data-lab=${`85|2.6|${p.x}|${p.y}`} transform=${`translate(${p.x} ${p.y})`}><g style=${{ transform: 'scale(calc(1 / var(--k,1)))' }}><path className="pk" d="M-5 4L0 -5L5 4Z"/><text className="lbl" x="7" y="3" style=${{ fontSize: '10px', strokeWidth: '3px' }}>${p.n} · ${p.e.toLocaleString()} m</text></g></g>`)}
             ${illus && html`<g transform=${`translate(${rose[0]} ${rose[1]})`} opacity=".85"><g fill="none" stroke="#3d2a17" strokeWidth="1.2"><circle r="46"/><circle r="40" strokeDasharray="2 3"/></g><path d="M0 -62L7 -7L0 0L-7 -7Z" fill="#7a2f1d"/><path d="M0 62L7 7L0 0L-7 7Z" fill="#3d2a17"/><path d="M62 0L7 7L0 0L7 -7Z" fill="#3d2a17"/><path d="M-62 0L-7 7L0 0L-7 -7Z" fill="#3d2a17"/><path d="M30 -30L4 -4L0 0L-4 4L-30 30L4 4Z" fill="#a08356" opacity=".8"/><path d="M-30 -30L-4 4L0 0L4 -4L30 30L-4 -4Z" fill="#a08356" opacity=".8"/><text y="-70" textAnchor="middle" style=${{ font: '700 16px Cinzel,serif', fill: '#3d2a17' }}>N</text></g>
               <g transform=${`translate(${cart[0]} ${cart[1]})`}><path d="M0 0 h300 q14 0 14 14 v74 q0 14 -14 14 h-300 q-14 0 -14 -14 v-74 q0 -14 14 -14z" fill="#efe2c0" stroke="#3d2a17" strokeWidth="1.6"/><path d="M6 8 h288 v86 h-288z" fill="none" stroke="#7a2f1d" strokeWidth=".8"/><text x="150" y="40" textAnchor="middle" style=${{ font: '700 22px Cinzel,serif', fill: '#3d2a17' }}>TERRA SANCTA</text><text x="150" y="64" textAnchor="middle" style=${{ font: 'italic 600 15px Cormorant Garamond,serif', fill: '#5a3d1d' }}>The Lands of the Bible</text><text x="150" y="84" textAnchor="middle" style=${{ font: 'italic 500 12px Cormorant Garamond,serif', fill: '#7a2f1d' }}>with the twelve tribes and the journeys of the faithful</text></g>`}
-            <g>${M.places.map(p => { const hq = !!qByPlace[p.id]; return html`<g key=${p.id} className=${'pin' + (hq ? ' hasq' : '') + (sel === p.id ? ' sel' : '') + (['golgotha','gethsemane'].includes(p.id) ? ' z4' : p.r === 1 || hq ? '' : p.r === 3 ? ' z4' : ' z2')} transform=${`translate(${p.x} ${p.y})`} tabIndex="0" role="button" aria-label=${p.n} onClick=${() => setSel(p.id)} onKeyDown=${e => e.key === 'Enter' && setSel(p.id)}>
-              <g style=${{ transform: 'scale(calc(1 / var(--k,1)))' }}>${hq && html`<circle className="halo" r="6"/>`}<circle className="dot" r=${p.r === 1 || hq ? 4.6 : 3.4}/><text className=${'lbl' + (p.r === 1 ? ' r1' : '')} x="7" y="4" style=${{ fontSize: p.r === 1 || hq ? '13.5px' : '12px', strokeWidth: '3px', fontWeight: p.r === 1 || hq ? 600 : 500 }}>${p.n}</text></g></g>`; })}</g>
+            <g>${[...M.places].sort((a, b) => tierOf(b) - tierOf(a)).map(p => { const hq = !!qByPlace[p.id], n = tierOf(p), T = TIER[n]; return html`<g key=${p.id} data-id=${p.id} data-lab=${`${[0, 10, 30, 50, 60][n] + (hq ? 0 : 5) - Math.min(4, (qByPlace[p.id] || []).length / 3)}|${T.min}|${p.x}|${p.y}`} className=${'pin t' + n + (hq ? ' hasq' : '') + (sel === p.id ? ' sel' : '')} transform=${`translate(${p.x} ${p.y})`} tabIndex="0" role="button" aria-label=${p.n} onClick=${() => setSel(p.id)} onKeyDown=${e => e.key === 'Enter' && setSel(p.id)}>
+              <g style=${{ transform: 'scale(calc(1 / var(--k,1)))' }}>${hq && html`<circle className="halo" r=${T.dot + 1.6}/>`}<circle className="dot" r=${T.dot}/><text className=${'lbl' + (n <= 2 ? ' r1' : '')} x="8" y=${T.size / 3} style=${{ fontSize: T.size + 'px', strokeWidth: '3.4px', fontWeight: n === 1 ? 700 : n === 2 ? 600 : 500 }}>${p.n}</text></g></g>`; })}</g>
           </svg>
           <div className="zoom"><button aria-label="Zoom in" onClick=${() => zoomCenter(1.6)}>+</button><button aria-label="Zoom out" onClick=${() => zoomCenter(1 / 1.6)}>−</button><button aria-label="Show the whole map" onClick=${reset} style=${{ fontSize: '14px' }}>⤢</button></div>
           ${sp && html`<aside className="place-panel" data-lenis-prevent="true" aria-live="polite"><button className="x" aria-label="Close" onClick=${() => setSel(null)}>×</button>
@@ -446,7 +484,10 @@
     { id:'jesus', name:'Who is Jesus?', blurb:'God and man, the Lamb of God, the bread of life, the risen Lord who prays for us now.', ids:['incarnation','john-lamb','cana-sign','bread-life','petermessiah','why-jesus-died','thomas','intercession'] },
     { id:'start', name:'New to following Jesus', blurb:'What it means to be born again, forgiven, adopted and made holy.', ids:['only-way','new-birth','repentance','justification','adoption','sanctification','grace-works'] },
     { id:'trust', name:'Can I trust the Bible?', blurb:'Inspiration, manuscripts, the canon and what the ground has turned up.', ids:['inspired-inerrant','manuscripts','canon','archaeology','gospels-differ','apocrypha'] },
-    { id:'hard', name:'Reading hard verses well', blurb:'Popular verses read in context, and difficult ones read with care.', ids:['judge-not','jeremiah-plans','philippians-strength','faith-mountains','abraham-isaac','psalm-babylon'] }
+    { id:'hard', name:'Reading hard verses well', blurb:'Popular verses read in context, and difficult ones read with care.', ids:['judge-not','jeremiah-plans','philippians-strength','faith-mountains','abraham-isaac','psalm-babylon'] },
+    { id:'dark', name:'When life hurts', blurb:'Honest grief, hard questions and the Shepherd who stays with us in the valley.', ids:['lament','job-suffering','habakkuk-evil','fiery-trial','lazarus-tears','lord-shepherd'] },
+    { id:'shadows', name:'Jesus in the Old Testament', blurb:'The lamb, the tent, the serpent and the King, all pointing to Him.', ids:['abraham-isaac','passover-night','tabernacle','day-atonement','bronze-serpent','zechariah-king'] },
+    { id:'church', name:'One in Christ', blurb:'Questions where believers differ, and what holds us together.', ids:['baptism-saved','sabbath','tongues-today','election','lose-salvation','church-body'] }
   ];
   const featured = ['two-creation-accounts','why-jesus-died','job-suffering','jordan-stones','new-birth','inspired-inerrant'];
   const byId = new Map(Q.map(q=>[q.id,q]));

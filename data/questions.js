@@ -3824,4 +3824,1519 @@ window.QA3=[
 ];
 /* QA3 END */
 
-window.QUESTIONS=[...window.QA1,...window.QA2,...window.QA3];
+/* QA4 START */
+window.QA4=[
+{
+ "id": "shema",
+ "topic": "doctrine",
+ "book": "Deuteronomy",
+ "year": -1406,
+ "q": "What is the Shema, and why did Jesus call it the greatest commandment?",
+ "short": "The Shema is Israel’s confession in Deuteronomy 6: <mark>the LORD alone is God, and His people are to love Him with all they are</mark>. Jesus put it first because every other command grows out of it.",
+ "tags": [
+  "love",
+  "commandments",
+  "Moses",
+  "worship"
+ ],
+ "places": [
+  "mount-nebo",
+  "jerusalem"
+ ],
+ "body": "<p>“Shema” is the Hebrew word for “hear,” the first word of Deuteronomy 6:4. Moses spoke it to Israel on the plains of Moab, just before they entered the land. In a world of many gods, it declared that the LORD is one and that He deserves undivided love.</p><p>Parents were to teach these words at home, on the road, at bedtime and in the morning (Deuteronomy 6:6–9). Faith was meant to fill ordinary life.</p><p>When a scribe asked which commandment mattered most, Jesus quoted the Shema and joined it to Leviticus 19:18, love for your neighbor (Mark 12:28–31). He was showing what the whole law was always about.</p>",
+ "verses": [
+  {
+   "t": "Hear, O Israel: The LORD our God, the LORD is one.",
+   "r": "Deuteronomy 6:4"
+  },
+  {
+   "t": "You shall love the LORD your God with all your heart and with all your soul and with all your might.",
+   "r": "Deuteronomy 6:5"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 1406 BC",
+   "Moses teaches the Shema on the plains of Moab"
+  ],
+  [
+   "c. AD 30",
+   "Jesus names it the first commandment (Mark 12:29–30)"
+  ]
+ ],
+ "why": "We can keep busy with good things and still love God halfheartedly. The Shema asks for the heart first, and the Spirit pours that love into us (Romans 5:5).",
+ "sources": [
+  [
+   "Deuteronomy 6:4-9 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Deuteronomy%206%3A4-9&version=ESV"
+  ],
+  [
+   "Mark 12:28-34 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Mark%2012%3A28-34&version=ESV"
+  ],
+  [
+   "Deuteronomy 6 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/deuteronomy-6/"
+  ]
+ ]
+},
+{
+ "id": "lord-shepherd",
+ "topic": "first",
+ "book": "Psalms",
+ "year": -1000,
+ "q": "What does it mean that the LORD is my shepherd?",
+ "short": "David, who had kept sheep himself, says <mark>God personally leads, feeds, protects and stays with His people</mark>, even in the darkest valley. Jesus takes the title for Himself: He is the good shepherd.",
+ "tags": [
+  "David",
+  "comfort",
+  "shepherd",
+  "psalms"
+ ],
+ "places": [
+  "bethlehem"
+ ],
+ "body": "<p>Sheep need a shepherd for everything: food, water, direction and safety. David knew that from the fields around Bethlehem, where he fought off a lion and a bear to save his flock (1 Samuel 17:34–35). In Psalm 23 he puts himself in the place of the sheep.</p><p>Notice how the psalm changes in verse 4. In the green pastures David speaks about God: “he leads me.” In the valley he speaks to God: “you are with me.” Trouble draws him closer.</p><p>Jesus said the good shepherd lays down His life for the sheep (John 10:11). The rod and staff that comfort us belong to the One who died and rose to bring us home.</p>",
+ "verses": [
+  {
+   "t": "The LORD is my shepherd; I shall not want.",
+   "r": "Psalm 23:1"
+  },
+  {
+   "t": "I am the good shepherd. The good shepherd lays down his life for the sheep.",
+   "r": "John 10:11"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 1025 BC",
+   "David keeps his father’s sheep near Bethlehem"
+  ],
+  [
+   "c. AD 29",
+   "Jesus calls Himself the good shepherd (John 10)"
+  ]
+ ],
+ "why": "The psalm doesn’t promise a life without valleys. It promises that you won’t walk through one alone.",
+ "sources": [
+  [
+   "Psalm 23 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Psalm%2023&version=ESV"
+  ],
+  [
+   "John 10:1-18 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%2010%3A1-18&version=ESV"
+  ],
+  [
+   "Psalm 23 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/psalm-23/"
+  ]
+ ]
+},
+{
+ "id": "ecclesiastes-vanity",
+ "topic": "hard",
+ "book": "Ecclesiastes",
+ "year": -935,
+ "q": "Does Ecclesiastes really say that everything is meaningless?",
+ "short": "It says that <mark>life “under the sun,” lived as if this world were all there is, can’t satisfy</mark>. The book ends by pointing past that emptiness to God.",
+ "tags": [
+  "Solomon",
+  "meaning",
+  "wisdom",
+  "work"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>The Preacher tests wisdom, pleasure, building projects, wealth and work, and finds that none of them lasts (Ecclesiastes 1–2). The Hebrew word often translated “vanity” is <i>hevel</i>, which means breath or vapor. Life is brief and hard to hold on to.</p><p>The key phrase is “under the sun.” It describes life seen only from ground level. Yet the Preacher also calls food, work and marriage gifts from God’s hand, to be enjoyed with thanks (Ecclesiastes 2:24–25; 9:9).</p><p>His conclusion is to fear God and keep His commandments, because God will bring every deed into judgment (Ecclesiastes 12:13–14). If God will weigh it all, then it all matters.</p>",
+ "verses": [
+  {
+   "t": "Vanity of vanities! All is vanity.",
+   "r": "Ecclesiastes 1:2"
+  },
+  {
+   "t": "Fear God and keep his commandments, for this is the whole duty of man.",
+   "r": "Ecclesiastes 12:13"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 935 BC",
+   "The traditional date, late in Solomon’s life"
+  ],
+  [
+   "c. AD 55",
+   "Paul writes that in the Lord our labor is not in vain (1 Corinthians 15:58)"
+  ]
+ ],
+ "why": "Ecclesiastes is honest about how empty success can feel. It clears away the things that can’t hold our weight so we’ll lean on the One who can.",
+ "sources": [
+  [
+   "Ecclesiastes 1:1-11 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Ecclesiastes%201%3A1-11&version=ESV"
+  ],
+  [
+   "Ecclesiastes 12:9-14 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Ecclesiastes%2012%3A9-14&version=ESV"
+  ],
+  [
+   "Ecclesiastes 12 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/ecclesiastes-12/"
+  ]
+ ]
+},
+{
+ "id": "song-of-songs",
+ "topic": "hard",
+ "book": "Song of Songs",
+ "year": -960,
+ "q": "Why is a love poem like the Song of Solomon in the Bible?",
+ "short": "Because <mark>God designed married love and calls it good</mark>. Many believers also see in it a picture of Christ’s love for His church.",
+ "tags": [
+  "marriage",
+  "love",
+  "Solomon",
+  "poetry"
+ ],
+ "places": [
+  "jerusalem",
+  "en-gedi"
+ ],
+ "body": "<p>The Song is a set of poems between a bride and her groom. They delight in each other openly and without shame, as the first husband and wife did in the garden (Genesis 2:23–25). Scripture isn’t embarrassed by the love God made for marriage.</p><p>It also teaches patience. Three times the bride warns her friends not to awaken love before its time (Song of Solomon 2:7; 3:5; 8:4).</p>",
+ "differ": {
+  "views": [
+   [
+    "A celebration of married love",
+    "Many read it plainly as wisdom poetry that honors desire, faithfulness and tenderness between husband and wife."
+   ],
+   [
+    "A picture of God and His people",
+    "Many through church history have read it chiefly as the love between Christ and His church, since Scripture uses marriage as that picture (Ephesians 5:31–32)."
+   ]
+  ],
+  "unity": "Both readings honor marriage as God’s gift and Christ as the faithful Bridegroom. We can learn from each other here, “eager to maintain the unity of the Spirit in the bond of peace” (Ephesians 4:3)."
+ },
+ "verses": [
+  {
+   "t": "Many waters cannot quench love, neither can floods drown it.",
+   "r": "Song of Solomon 8:7"
+  },
+  {
+   "t": "This mystery is profound, and I am saying that it refers to Christ and the church.",
+   "r": "Ephesians 5:32"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 960 BC",
+   "The traditional date, in the reign of Solomon"
+  ],
+  [
+   "c. AD 61",
+   "Paul connects marriage with Christ and the church (Ephesians 5)"
+  ]
+ ],
+ "why": "The world tends to cheapen love or to be ashamed of it. This book does neither, and it points to a love stronger than death.",
+ "sources": [
+  [
+   "Song of Solomon 8:6-7 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Song%20of%20Solomon%208%3A6-7&version=ESV"
+  ],
+  [
+   "Ephesians 5:25-33 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Ephesians%205%3A25-33&version=ESV"
+  ],
+  [
+   "Song of Solomon 8 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/song-of-solomon-8/"
+  ]
+ ]
+},
+{
+ "id": "lament",
+ "topic": "first",
+ "book": "Lamentations",
+ "year": -586,
+ "q": "Is it wrong to be sad or upset with God?",
+ "short": "No. The Bible has a whole book of grief, and many psalms cry out in pain. <mark>Lament brings honest sorrow to God</mark> and learns to hope in His mercy there.",
+ "tags": [
+  "grief",
+  "prayer",
+  "Jeremiah",
+  "exile"
+ ],
+ "places": [
+  "jerusalem",
+  "babylon"
+ ],
+ "body": "<p>Lamentations was written after Babylon burned Jerusalem and its temple in 586 BC. Tradition names Jeremiah as the author. Its five poems describe hunger, loss and shame without softening any of it.</p><p>At the center, in chapter 3, the writer remembers God’s character. Nothing around him has changed, but he says that God’s mercies are new every morning.</p><p>Jesus lamented too. He wept at Lazarus’ tomb (John 11:35) and prayed the words of Psalm 22 from the cross (Matthew 27:46). Bringing God your grief is an act of trust, because you are still turning to Him.</p>",
+ "verses": [
+  {
+   "t": "The steadfast love of the LORD never ceases; his mercies never come to an end.",
+   "r": "Lamentations 3:22"
+  },
+  {
+   "t": "The LORD is near to the brokenhearted and saves the crushed in spirit.",
+   "r": "Psalm 34:18"
+  }
+ ],
+ "timeline": [
+  [
+   "586 BC",
+   "Babylon destroys Jerusalem and the temple"
+  ],
+  [
+   "Soon after",
+   "Lamentations mourns the city’s fall"
+  ],
+  [
+   "c. AD 30",
+   "Jesus weeps over Jerusalem (Luke 19:41)"
+  ]
+ ],
+ "why": "You don’t have to clean up your feelings before you pray. God already knows them, and He is near.",
+ "sources": [
+  [
+   "Lamentations 3:19-33 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Lamentations%203%3A19-33&version=ESV"
+  ],
+  [
+   "Psalm 13 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Psalm%2013&version=ESV"
+  ],
+  [
+   "Lamentations 3 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/lamentations-3/"
+  ]
+ ]
+},
+{
+ "id": "dry-bones",
+ "topic": "end",
+ "book": "Ezekiel",
+ "year": -585,
+ "q": "What does Ezekiel’s valley of dry bones mean?",
+ "short": "God showed Ezekiel that <mark>He would raise His hopeless, scattered people to life again</mark> by His Spirit and bring them home.",
+ "tags": [
+  "Israel",
+  "Spirit",
+  "restoration",
+  "exile"
+ ],
+ "places": [
+  "babylon",
+  "jerusalem"
+ ],
+ "body": "<p>Ezekiel was an exile in Babylon. After Jerusalem fell, the people said their bones were dried up and their hope was lost (Ezekiel 37:11). God answered with a vision: a valley full of bones that came together, were covered with flesh, and then breathed.</p><p>God explains it Himself. The bones are the whole house of Israel, and He would open their graves, bring them back to their land and put His Spirit within them (Ezekiel 37:11–14).</p><p>The Hebrew word <i>ruach</i> can mean breath, wind or spirit, and Ezekiel uses it in all three ways. Only God’s breath makes the dead live.</p>",
+ "differ": {
+  "views": [
+   [
+    "A promise still unfolding for Israel",
+    "Many see the return from Babylon as a beginning, and expect a national restoration and turning to the Messiah still to come (Romans 11:25–27). Many also see the modern state of Israel as part of this."
+   ],
+   [
+    "Fulfilled in Christ and His people",
+    "Others see it fulfilled in the return from exile and then in the new life that Jesus gives to Jew and Gentile together by the Spirit."
+   ]
+  ],
+  "unity": "All agree that God keeps His word and that only His Spirit gives life to the dead. “Eager to maintain the unity of the Spirit in the bond of peace” (Ephesians 4:3), we can wait together for all He has promised."
+ },
+ "verses": [
+  {
+   "t": "Behold, I will cause breath to enter you, and you shall live.",
+   "r": "Ezekiel 37:5"
+  },
+  {
+   "t": "And I will put my Spirit within you, and you shall live",
+   "r": "Ezekiel 37:14"
+  }
+ ],
+ "timeline": [
+  [
+   "597 BC",
+   "Ezekiel is taken to Babylon"
+  ],
+  [
+   "c. 585 BC",
+   "The vision of the dry bones"
+  ],
+  [
+   "538 BC",
+   "Cyrus lets the exiles go home"
+  ]
+ ],
+ "why": "No person or situation is too far gone for the God who raises the dead.",
+ "sources": [
+  [
+   "Ezekiel 37:1-14 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Ezekiel%2037%3A1-14&version=ESV"
+  ],
+  [
+   "Romans 11:25-29 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Romans%2011%3A25-29&version=ESV"
+  ],
+  [
+   "Ezekiel 37 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/ezekiel-37/"
+  ]
+ ]
+},
+{
+ "id": "hosea-gomer",
+ "topic": "hard",
+ "book": "Hosea",
+ "year": -750,
+ "q": "Why did God tell Hosea to marry an unfaithful wife?",
+ "short": "Hosea’s marriage was a living picture of God and Israel. <mark>Israel had been unfaithful, yet God went after her</mark> and paid to bring her home.",
+ "tags": [
+  "Hosea",
+  "faithfulness",
+  "idolatry",
+  "love"
+ ],
+ "places": [
+  "samaria"
+ ],
+ "body": "<p>Hosea preached to the northern kingdom in its last decades before Assyria. The nation looked prosperous, but it had given itself to Baal. God told Hosea to marry Gomer, whose unfaithfulness would show Israel what its idolatry felt like to God (Hosea 1:2).</p><p>Gomer left. Then God told Hosea to love her again, and he bought her back for silver and barley (Hosea 3:1–3).</p><p>Believers have differed on whether Gomer was already unfaithful when they married or became so later. Either way the message is the same: judgment was coming, and God’s love would not let go.</p>",
+ "verses": [
+  {
+   "t": "even as the LORD loves the children of Israel, though they turn to other gods",
+   "r": "Hosea 3:1"
+  },
+  {
+   "t": "And I will betroth you to me forever.",
+   "r": "Hosea 2:19"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 750 BC",
+   "Hosea begins to prophesy in the northern kingdom"
+  ],
+  [
+   "722 BC",
+   "Samaria falls to Assyria"
+  ],
+  [
+   "c. AD 57",
+   "Paul applies Hosea’s words to God’s mercy (Romans 9:25–26)"
+  ]
+ ],
+ "why": "Sin is more than breaking rules. It breaks faith with Someone who loves us. And He paid a far higher price than silver to bring us back (1 Peter 1:18–19).",
+ "sources": [
+  [
+   "Hosea 1-3 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Hosea%201-3&version=ESV"
+  ],
+  [
+   "Romans 9:22-26 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Romans%209%3A22-26&version=ESV"
+  ],
+  [
+   "Hosea 3 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/hosea-3/"
+  ]
+ ]
+},
+{
+ "id": "micah-requires",
+ "topic": "doctrine",
+ "book": "Micah",
+ "year": -730,
+ "q": "What does the LORD require of us?",
+ "short": "Micah answers in one line: <mark>do justice, love kindness and walk humbly with your God</mark>. God wants a changed life, not religious show.",
+ "tags": [
+  "justice",
+  "mercy",
+  "humility",
+  "prophets"
+ ],
+ "places": [
+  "jerusalem",
+  "samaria"
+ ],
+ "body": "<p>In Micah’s day, people brought offerings while the powerful seized fields and cheated the poor (Micah 2:1–2). In chapter 6 the worshiper asks what would please God: thousands of rams? Rivers of oil? Even a firstborn child?</p><p>Micah’s reply names three things. Justice is treating people rightly. Kindness translates <i>hesed</i>, the loyal love God shows His people. Walking humbly means living close to God, on His terms.</p><p>Micah 6:8 describes the life God’s people are called to. It isn’t a way to earn forgiveness, and the same book ends by praising a God who pardons iniquity (Micah 7:18).</p>",
+ "verses": [
+  {
+   "t": "He has told you, O man, what is good; and what does the LORD require of you but to do justice, and to love kindness, and to walk humbly with your God?",
+   "r": "Micah 6:8"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 730 BC",
+   "Micah preaches in the days of Jotham, Ahaz and Hezekiah"
+  ],
+  [
+   "722 BC",
+   "Samaria falls, as Micah warned (Micah 1:6)"
+  ],
+  [
+   "c. AD 30",
+   "Jesus names justice, mercy and faithfulness as weightier matters (Matthew 23:23)"
+  ]
+ ],
+ "why": "It’s easy to measure faith by what we do at church. Micah also asks how we treat people the rest of the week.",
+ "sources": [
+  [
+   "Micah 6:6-8 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Micah%206%3A6-8&version=ESV"
+  ],
+  [
+   "Matthew 23:23 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Matthew%2023%3A23&version=ESV"
+  ],
+  [
+   "Micah 6 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/micah-6/"
+  ]
+ ]
+},
+{
+ "id": "habakkuk-evil",
+ "topic": "first",
+ "book": "Habakkuk",
+ "year": -607,
+ "q": "Why does God seem silent while evil wins?",
+ "short": "Habakkuk asked exactly that. God’s answer was that <mark>He was already at work, justice would come at its appointed time, and the righteous live by faith</mark> until then.",
+ "tags": [
+  "evil",
+  "faith",
+  "suffering",
+  "Babylon"
+ ],
+ "places": [
+  "jerusalem",
+  "babylon"
+ ],
+ "body": "<p>Habakkuk saw violence and injustice in Judah and asked God, “how long?” (Habakkuk 1:2). God said He was raising up Babylon to judge Judah. That troubled the prophet even more. How could God use a nation that was worse?</p><p>God told him to write the vision down and wait. Babylon’s pride would be judged too, and the earth would one day be filled with the knowledge of His glory (Habakkuk 2:14).</p><p>By the end, nothing on the ground had changed, but Habakkuk had. He decided to rejoice in the LORD even if the fig tree didn’t blossom and the stalls were empty (Habakkuk 3:17–18).</p>",
+ "verses": [
+  {
+   "t": "but the righteous shall live by his faith.",
+   "r": "Habakkuk 2:4"
+  },
+  {
+   "t": "yet I will rejoice in the LORD; I will take joy in the God of my salvation.",
+   "r": "Habakkuk 3:18"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 607 BC",
+   "Habakkuk questions God"
+  ],
+  [
+   "586 BC",
+   "Babylon destroys Jerusalem"
+  ],
+  [
+   "539 BC",
+   "Babylon itself falls"
+  ],
+  [
+   "c. AD 57",
+   "Paul quotes Habakkuk 2:4 at the start of Romans"
+  ]
+ ],
+ "why": "God can take our hard questions. He may not explain His timing, but the cross shows that He can bring the greatest good out of the greatest evil.",
+ "sources": [
+  [
+   "Habakkuk 1:1-2:4 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Habakkuk%201%3A1-2%3A4&version=ESV"
+  ],
+  [
+   "Habakkuk 3:17-19 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Habakkuk%203%3A17-19&version=ESV"
+  ],
+  [
+   "Habakkuk 2 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/habakkuk-2/"
+  ]
+ ]
+},
+{
+ "id": "zechariah-king",
+ "topic": "reliable",
+ "book": "Zechariah",
+ "year": -518,
+ "q": "How does Zechariah point to Jesus?",
+ "short": "About five centuries before Christ, Zechariah spoke of <mark>a humble king on a donkey, thirty pieces of silver, a pierced one mourned by his people, and a struck shepherd</mark>. The Gospels connect each of these to Jesus.",
+ "tags": [
+  "prophecy",
+  "Messiah",
+  "Palm Sunday",
+  "fulfillment"
+ ],
+ "places": [
+  "jerusalem",
+  "mount-of-olives"
+ ],
+ "body": "<p>Zechariah encouraged the exiles who had come home to rebuild the temple. The later chapters of his book look further ahead.</p><div class=\"views\"><div class=\"view\"><b>The humble king</b><span>Zechariah 9:9 is fulfilled when Jesus rides into Jerusalem (Matthew 21:4–5).</span></div><div class=\"view\"><b>Thirty pieces of silver</b><span>Zechariah 11:12–13 stands behind Judas’ price and the potter’s field (Matthew 26:15; 27:3–10).</span></div><div class=\"view\"><b>The pierced one</b><span>John quotes Zechariah 12:10 at the cross (John 19:37).</span></div><div class=\"view\"><b>The struck shepherd</b><span>Jesus quotes Zechariah 13:7 on the night He is arrested (Matthew 26:31).</span></div></div>",
+ "verses": [
+  {
+   "t": "Behold, your king is coming to you; righteous and having salvation is he, humble and mounted on a donkey",
+   "r": "Zechariah 9:9"
+  },
+  {
+   "t": "They will look on him whom they have pierced.",
+   "r": "John 19:37"
+  }
+ ],
+ "timeline": [
+  [
+   "520–518 BC",
+   "Zechariah prophesies as the temple is rebuilt"
+  ],
+  [
+   "516 BC",
+   "The second temple is finished"
+  ],
+  [
+   "c. AD 30",
+   "Jesus enters Jerusalem on a donkey and is crucified that week"
+  ]
+ ],
+ "why": "The events of that week were not an accident. God had told His people long before what their King would be like and what He would suffer.",
+ "sources": [
+  [
+   "Zechariah 9:9-10 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Zechariah%209%3A9-10&version=ESV"
+  ],
+  [
+   "John 19:31-37 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%2019%3A31-37&version=ESV"
+  ],
+  [
+   "Zechariah 9 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/zechariah-9/"
+  ]
+ ]
+},
+{
+ "id": "who-is-satan",
+ "topic": "doctrine",
+ "book": "Job",
+ "year": -2000,
+ "q": "Who is Satan, and how powerful is he?",
+ "short": "Satan is <mark>a real, created spirit who opposes God, accuses believers and deceives the world</mark>. He is not God’s equal: he can act only within limits God sets, and Jesus has defeated him.",
+ "tags": [
+  "Satan",
+  "spiritual warfare",
+  "evil",
+  "angels"
+ ],
+ "places": [],
+ "body": "<p>“Satan” means adversary or accuser. In Job he has to come before God and can’t touch Job without permission (Job 1:6–12). Jesus calls him a murderer and the father of lies (John 8:44), and Revelation identifies him as the ancient serpent (Revelation 12:9).</p><p>Scripture tells us little about his origin. It does say that all things were created through Christ, including unseen powers (Colossians 1:16), and that some angels sinned (2 Peter 2:4).</p><p>At the cross Jesus disarmed the rulers and authorities (Colossians 2:15). Satan’s final end is certain (Revelation 20:10).</p>",
+ "differ": {
+  "views": [
+   [
+    "Isaiah 14 and Ezekiel 28 describe his fall",
+    "Many see Satan’s pride and fall behind these words to the kings of Babylon and Tyre."
+   ],
+   [
+    "Those chapters are about human kings",
+    "Others think the prophets were speaking only of proud rulers, and learn about Satan from other passages."
+   ]
+  ],
+  "unity": "Everyone here agrees that Satan is real, that he is a creature, and that Christ has won. Our enemy would love to divide us, so let’s stand together, “eager to maintain the unity of the Spirit in the bond of peace” (Ephesians 4:3)."
+ },
+ "verses": [
+  {
+   "t": "he who is in you is greater than he who is in the world.",
+   "r": "1 John 4:4"
+  },
+  {
+   "t": "Submit yourselves therefore to God. Resist the devil, and he will flee from you.",
+   "r": "James 4:7"
+  }
+ ],
+ "timeline": [
+  [
+   "Genesis 3",
+   "The serpent deceives Eve, and God promises his defeat"
+  ],
+  [
+   "c. AD 27",
+   "Satan tempts Jesus in the wilderness"
+  ],
+  [
+   "c. AD 30",
+   "The cross disarms the powers of evil"
+  ]
+ ],
+ "why": "We shouldn’t ignore Satan or be obsessed with him. In Christ we can resist him without fear.",
+ "sources": [
+  [
+   "Job 1:6-12 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Job%201%3A6-12&version=ESV"
+  ],
+  [
+   "Ephesians 6:10-18 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Ephesians%206%3A10-18&version=ESV"
+  ],
+  [
+   "Job 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/job-1/"
+  ]
+ ]
+},
+{
+ "id": "tabernacle",
+ "topic": "history",
+ "book": "Exodus",
+ "year": -1445,
+ "q": "What was the tabernacle for?",
+ "short": "It was the tent where <mark>God chose to live among His people</mark> in the wilderness. Its layout taught that sinners need a sacrifice to come near a holy God.",
+ "tags": [
+  "tabernacle",
+  "worship",
+  "priests",
+  "Moses"
+ ],
+ "places": [
+  "mount-sinai",
+  "shiloh"
+ ],
+ "body": "<p>God gave Moses the pattern on Mount Sinai (Exodus 25:8–9). It could be packed up and carried, so God’s dwelling traveled with Israel.</p><div class=\"views\"><div class=\"view\"><b>The courtyard</b><span>The bronze altar for sacrifice and the basin for washing.</span></div><div class=\"view\"><b>The Holy Place</b><span>The lampstand, the table of bread and the altar of incense. Priests served here every day.</span></div><div class=\"view\"><b>The Most Holy Place</b><span>The ark of the covenant. Only the high priest entered, once a year.</span></div></div><p>John says that the Word became flesh and “dwelt among us” (John 1:14). His word for “dwelt” is related to the word for tent. In Jesus, God came to live with us in person.</p>",
+ "verses": [
+  {
+   "t": "And let them make me a sanctuary, that I may dwell in their midst.",
+   "r": "Exodus 25:8"
+  },
+  {
+   "t": "And the Word became flesh and dwelt among us",
+   "r": "John 1:14"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 1445 BC",
+   "The tabernacle is set up at Sinai (Exodus 40:17)"
+  ],
+  [
+   "After the conquest",
+   "It stands at Shiloh (Joshua 18:1)"
+  ],
+  [
+   "c. 966 BC",
+   "Solomon begins the temple in Jerusalem"
+  ]
+ ],
+ "why": "From Eden to the new creation, God’s purpose is to be with His people (Revelation 21:3). The tabernacle was one step on that road.",
+ "sources": [
+  [
+   "Exodus 25:1-9 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Exodus%2025%3A1-9&version=ESV"
+  ],
+  [
+   "Hebrews 9:1-14 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Hebrews%209%3A1-14&version=ESV"
+  ],
+  [
+   "Exodus 25 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/exodus-25/"
+  ]
+ ]
+},
+{
+ "id": "day-atonement",
+ "topic": "history",
+ "book": "Leviticus",
+ "year": -1444,
+ "q": "What happened on the Day of Atonement?",
+ "short": "Once a year the high priest entered the Most Holy Place with blood for the nation’s sins, and a second goat carried those sins away. <mark>Hebrews says Jesus did once for all what that day could only picture.</mark>",
+ "tags": [
+  "atonement",
+  "Yom Kippur",
+  "sacrifice",
+  "high priest"
+ ],
+ "places": [
+  "mount-sinai",
+  "jerusalem"
+ ],
+ "body": "<p>Leviticus 16 describes the day, still known as Yom Kippur. The high priest washed, put on plain linen, and first offered a bull for his own sins.</p><p>Then he took two goats. One was sacrificed, and its blood was sprinkled at the mercy seat. He laid his hands on the other, confessed Israel’s sins over it and sent it into the wilderness (Leviticus 16:21–22). Together they showed sin paid for and sin removed.</p><p>The day had to be repeated every year. Jesus, our sinless high priest, entered heaven itself with His own blood (Hebrews 9:11–12, 24–26).</p>",
+ "verses": [
+  {
+   "t": "For on this day shall atonement be made for you to cleanse you.",
+   "r": "Leviticus 16:30"
+  },
+  {
+   "t": "he entered once for all into the holy places, not by means of the blood of goats and calves but by means of his own blood",
+   "r": "Hebrews 9:12"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 1444 BC",
+   "God gives Israel the Day of Atonement"
+  ],
+  [
+   "c. AD 30",
+   "The temple curtain tears when Jesus dies (Matthew 27:51)"
+  ],
+  [
+   "AD 70",
+   "The temple is destroyed"
+  ]
+ ],
+ "why": "If you are in Christ, your sins are paid for and carried away. You can come to God today, not once a year.",
+ "sources": [
+  [
+   "Leviticus 16 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Leviticus%2016&version=ESV"
+  ],
+  [
+   "Hebrews 9:11-28 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Hebrews%209%3A11-28&version=ESV"
+  ],
+  [
+   "Leviticus 16 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/leviticus-16/"
+  ]
+ ]
+},
+{
+ "id": "sabbath",
+ "topic": "hard",
+ "book": "Exodus",
+ "year": -1445,
+ "q": "Do Christians have to keep the Sabbath?",
+ "short": "The Sabbath was a sign of God’s covenant with Israel, and it points to <mark>the rest we have in Jesus</mark>. Christians agree on worship and rest, but differ on how the command applies now.",
+ "tags": [
+  "Sabbath",
+  "rest",
+  "law",
+  "worship"
+ ],
+ "places": [
+  "mount-sinai"
+ ],
+ "body": "<p>God rested on the seventh day of creation (Genesis 2:2–3) and gave Israel the Sabbath in the Ten Commandments (Exodus 20:8–11). He called it a sign between Himself and Israel (Exodus 31:16–17).</p><p>Jesus said that the Sabbath was made for people, and that He is Lord of it (Mark 2:27–28). After He rose on the first day of the week, believers began gathering on that day (Acts 20:7; 1 Corinthians 16:2).</p><p>Paul told the Colossians not to let anyone judge them over a Sabbath, because such things are a shadow and the substance belongs to Christ (Colossians 2:16–17).</p>",
+ "differ": {
+  "views": [
+   [
+    "Fulfilled in Christ",
+    "Many hold that no particular day is required under the new covenant, though regular rest and gathered worship are wise and good."
+   ],
+   [
+    "Sunday as the Christian Sabbath",
+    "Others believe the pattern of one day in seven still stands, and now falls on the Lord’s Day."
+   ],
+   [
+    "The seventh day",
+    "Some believers keep Saturday, as Israel did."
+   ]
+  ],
+  "unity": "Paul wrote about this very thing: “Each one should be fully convinced in his own mind” (Romans 14:5). Whichever day we honor, we honor the same Lord, and we shouldn’t judge one another over it."
+ },
+ "verses": [
+  {
+   "t": "The Sabbath was made for man, not man for the Sabbath.",
+   "r": "Mark 2:27"
+  },
+  {
+   "t": "So then, there remains a Sabbath rest for the people of God",
+   "r": "Hebrews 4:9"
+  }
+ ],
+ "timeline": [
+  [
+   "Creation",
+   "God rests on the seventh day"
+  ],
+  [
+   "c. 1445 BC",
+   "The Sabbath command is given at Sinai"
+  ],
+  [
+   "c. AD 57",
+   "Believers in Troas gather on the first day of the week (Acts 20:7)"
+  ]
+ ],
+ "why": "Rest is an act of trust. When we stop, we remember that God holds the world together and that Jesus has finished the work of saving us.",
+ "sources": [
+  [
+   "Exodus 20:8-11 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Exodus%2020%3A8-11&version=ESV"
+  ],
+  [
+   "Romans 14:1-12 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Romans%2014%3A1-12&version=ESV"
+  ],
+  [
+   "Colossians 2 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/colossians-2/"
+  ]
+ ]
+},
+{
+ "id": "firstborn-creation",
+ "topic": "hard",
+ "book": "Colossians",
+ "year": 61,
+ "q": "Does “firstborn of all creation” mean that Jesus was created?",
+ "short": "No. Here <mark>“firstborn” is a title of rank</mark>. The next verse says that all things were created by Him, so He can’t be one of them.",
+ "tags": [
+  "Jesus",
+  "deity of Christ",
+  "Trinity",
+  "creation"
+ ],
+ "places": [
+  "colossae",
+  "rome"
+ ],
+ "body": "<p>In the Bible, the firstborn son held first place and received the inheritance. The word came to mean the one with the highest rank. God says of David, the youngest of his brothers, “I will make him the firstborn, the highest of the kings of the earth” (Psalm 89:27).</p><p>Paul explains his own meaning in the next two verses. All things were created by Christ, through Him and for Him, and He is before all things (Colossians 1:16–17). In the following chapter he writes that the whole fullness of deity dwells in Him bodily (Colossians 2:9).</p><p>John says the same: without Him nothing was made that was made (John 1:3).</p>",
+ "verses": [
+  {
+   "t": "all things were created through him and for him.",
+   "r": "Colossians 1:16"
+  },
+  {
+   "t": "For in him the whole fullness of deity dwells bodily",
+   "r": "Colossians 2:9"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 61",
+   "Paul writes Colossians from prison"
+  ],
+  [
+   "AD 325",
+   "The Council of Nicaea affirms that the Son is “begotten, not made”"
+  ]
+ ],
+ "why": "If Jesus were a creature, He couldn’t save us or receive our worship. Because He is God the Son, we can trust Him with everything.",
+ "sources": [
+  [
+   "Colossians 1:15-20 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Colossians%201%3A15-20&version=ESV"
+  ],
+  [
+   "John 1:1-3 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%201%3A1-3&version=ESV"
+  ],
+  [
+   "Colossians 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/colossians-1/"
+  ]
+ ]
+},
+{
+ "id": "philemon-slavery",
+ "topic": "hard",
+ "book": "Philemon",
+ "year": 61,
+ "q": "Does the Bible approve of slavery?",
+ "short": "The Bible regulates slavery in the ancient world without calling it good. It <mark>condemns kidnapping people to sell them</mark> and teaches that every person bears God’s image and that masters and slaves are brothers in Christ.",
+ "tags": [
+  "slavery",
+  "Onesimus",
+  "freedom",
+  "image of God"
+ ],
+ "places": [
+  "colossae",
+  "rome"
+ ],
+ "body": "<p>Slavery was everywhere in the ancient world. People entered it through debt, war or birth. It was often cruel, and we shouldn’t soften that.</p><p>Israel’s law set limits that stood out in its day. Kidnapping and selling a person was a capital crime (Exodus 21:16), Hebrew servants were to go free in the seventh year (Exodus 21:2), and a runaway was not to be handed back (Deuteronomy 23:15–16). Other laws still trouble readers, and it’s right to study them honestly.</p><p>In the New Testament, Paul lists enslavers among the lawless (1 Timothy 1:10) and tells slaves to take their freedom if they can (1 Corinthians 7:21). He sends Onesimus home to Philemon “no longer as a bondservant” but as a beloved brother (Philemon 16).</p><p>Some people later misused Scripture to defend slavery. Many Christians, reading the same Bible, worked to end it.</p>",
+ "verses": [
+  {
+   "t": "no longer as a bondservant but more than a bondservant, as a beloved brother",
+   "r": "Philemon 1:16"
+  },
+  {
+   "t": "there is neither slave nor free, there is no male and female, for you are all one in Christ Jesus.",
+   "r": "Galatians 3:28"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 1446 BC",
+   "God frees Israel from slavery in Egypt"
+  ],
+  [
+   "c. AD 61",
+   "Paul writes to Philemon about Onesimus"
+  ],
+  [
+   "1807",
+   "Britain ends its slave trade after a long campaign led in part by William Wilberforce"
+  ]
+ ],
+ "why": "The God of the Bible introduces Himself as the One who brought His people out of the house of slavery (Exodus 20:2). The gospel gives us no room to treat anyone as less than His image.",
+ "sources": [
+  [
+   "Philemon (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Philemon&version=ESV"
+  ],
+  [
+   "Exodus 21:16 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Exodus%2021%3A16&version=ESV"
+  ],
+  [
+   "Philemon 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/philemon-1/"
+  ]
+ ]
+},
+{
+ "id": "fiery-trial",
+ "topic": "first",
+ "book": "1 Peter",
+ "year": 64,
+ "q": "If God loves me, why am I suffering?",
+ "short": "Peter told hurting believers <mark>not to be surprised by trials</mark>. Suffering isn’t proof that God has left. He uses it, He limits it, and He will Himself restore His people.",
+ "tags": [
+  "suffering",
+  "trials",
+  "hope",
+  "Peter"
+ ],
+ "places": [
+  "rome"
+ ],
+ "body": "<p>Peter wrote to scattered Christians who were being slandered for their faith. He doesn’t explain every trial, but he gives them solid ground to stand on.</p><p>Trials can prove faith genuine, as fire does gold (1 Peter 1:6–7). Jesus suffered first, so we follow in His steps (1 Peter 2:21). And we can throw every worry on God because He cares for us (1 Peter 5:7).</p><p>Be careful about guessing why someone else is suffering. Job’s friends got that wrong, and Jesus corrected the idea that a man’s blindness must have come from someone’s sin (John 9:1–3).</p>",
+ "verses": [
+  {
+   "t": "Beloved, do not be surprised at the fiery trial when it comes upon you to test you",
+   "r": "1 Peter 4:12"
+  },
+  {
+   "t": "casting all your anxieties on him, because he cares for you.",
+   "r": "1 Peter 5:7"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 30",
+   "Jesus suffers and rises"
+  ],
+  [
+   "c. AD 64",
+   "Peter writes to suffering believers; Nero persecutes Christians in Rome"
+  ]
+ ],
+ "why": "If you’re hurting, you haven’t been forgotten. The One who cares for you bears scars of His own. Let others in your church help you carry this too (Galatians 6:2).",
+ "sources": [
+  [
+   "1 Peter 4:12-19 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=1%20Peter%204%3A12-19&version=ESV"
+  ],
+  [
+   "1 Peter 5:6-11 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=1%20Peter%205%3A6-11&version=ESV"
+  ],
+  [
+   "1 Peter 4 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/1-peter-4/"
+  ]
+ ]
+},
+{
+ "id": "assurance",
+ "topic": "doctrine",
+ "book": "1 John",
+ "year": 90,
+ "q": "How can I know that I’m saved?",
+ "short": "John wrote so that believers <mark>may know that they have eternal life</mark>. Assurance rests on Christ and God’s promise, and it grows as we see His life at work in us.",
+ "tags": [
+  "assurance",
+  "salvation",
+  "faith",
+  "eternal life"
+ ],
+ "places": [
+  "ephesus"
+ ],
+ "body": "<p>John gives several signs to look for. Do you believe that Jesus is the Christ, the Son of God (1 John 5:1, 5)? Do you confess your sins rather than deny them (1 John 1:8–9)? Are you learning to obey Him and to love His people (1 John 2:3; 3:14)?</p><p>These are signs of life, not a scorecard. John also says that when our heart condemns us, God is greater than our heart (1 John 3:20). The Spirit Himself bears witness that we are God’s children (Romans 8:16).</p><p>If you’re unsure, look to Jesus rather than to your feelings. He promised never to cast out anyone who comes to Him (John 6:37).</p>",
+ "verses": [
+  {
+   "t": "I write these things to you who believe in the name of the Son of God, that you may know that you have eternal life.",
+   "r": "1 John 5:13"
+  },
+  {
+   "t": "If we confess our sins, he is faithful and just to forgive us our sins",
+   "r": "1 John 1:9"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 90",
+   "John writes to churches around Ephesus, by tradition"
+  ]
+ ],
+ "why": "God doesn’t want His children to live in dread. Assurance frees us to serve Him from love.",
+ "sources": [
+  [
+   "1 John 5:1-13 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=1%20John%205%3A1-13&version=ESV"
+  ],
+  [
+   "Romans 8:14-17 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Romans%208%3A14-17&version=ESV"
+  ],
+  [
+   "1 John 5 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/1-john-5/"
+  ]
+ ]
+},
+{
+ "id": "lose-salvation",
+ "topic": "hard",
+ "book": "Hebrews",
+ "year": 66,
+ "q": "Can a believer lose their salvation?",
+ "short": "Jesus promises that <mark>no one can snatch His sheep from His hand</mark>, and Hebrews warns us not to fall away. Faithful Christians fit those passages together in different ways.",
+ "tags": [
+  "salvation",
+  "perseverance",
+  "apostasy",
+  "security"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>Scripture speaks in two voices here, and we need both. It gives strong promises: Jesus’ sheep will never perish (John 10:28–29), nothing can separate us from God’s love (Romans 8:38–39), and He will finish what He began (Philippians 1:6).</p><p>It also gives serious warnings. Hebrews 6:4–6 describes people who tasted the heavenly gift and then fell away, and Jesus tells His disciples to abide in Him (John 15:4–6).</p>",
+ "differ": {
+  "views": [
+   [
+    "True believers are kept to the end",
+    "God preserves all whom He saves. Those who finally turn away show that they never truly belonged to Him (1 John 2:19), and the warnings are one way He keeps His people."
+   ],
+   [
+    "A believer can turn away",
+    "God is faithful and no outside power can take us from Him, but a person can abandon faith in Christ, so the warnings mean just what they say."
+   ]
+  ],
+  "unity": "Both views say that we’re saved by grace through faith, that genuine faith continues, and that no one should presume on grace or despair of it. So let’s “stir up one another to love and good works” (Hebrews 10:24), as people Jesus prayed would be one (John 17:21)."
+ },
+ "verses": [
+  {
+   "t": "I give them eternal life, and they will never perish, and no one will snatch them out of my hand.",
+   "r": "John 10:28"
+  },
+  {
+   "t": "For we have come to share in Christ, if indeed we hold our original confidence firm to the end.",
+   "r": "Hebrews 3:14"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 29",
+   "Jesus promises to keep His sheep (John 10)"
+  ],
+  [
+   "c. AD 66",
+   "Hebrews warns weary believers not to turn back"
+  ]
+ ],
+ "why": "If you’re worried that you’ve gone too far, that concern is a good reason to come to Jesus now. He receives all who come.",
+ "sources": [
+  [
+   "Hebrews 6:4-12 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Hebrews%206%3A4-12&version=ESV"
+  ],
+  [
+   "John 10:27-30 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=John%2010%3A27-30&version=ESV"
+  ],
+  [
+   "Hebrews 6 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/hebrews-6/"
+  ]
+ ]
+},
+{
+ "id": "jude-enoch",
+ "topic": "reliable",
+ "book": "Jude",
+ "year": 67,
+ "q": "Why does Jude quote the book of Enoch? Should it be in the Bible?",
+ "short": "Jude uses <mark>a true statement his readers knew</mark>, and that doesn’t make the whole book Scripture. Paul quoted pagan poets in the same way.",
+ "tags": [
+  "Enoch",
+  "canon",
+  "Jude",
+  "apocrypha"
+ ],
+ "places": [
+  "jerusalem"
+ ],
+ "body": "<p>Jude 14–15 gives a prophecy of Enoch that closely matches a line in 1 Enoch, a Jewish work written long after Enoch lived. Copies of parts of it were found among the Dead Sea Scrolls.</p><p>Quoting a book isn’t the same as calling it Scripture. Paul quotes Greek poets in Athens (Acts 17:28) and a Cretan writer in Titus 1:12. By the Spirit, Jude affirms that this statement is true: the Lord is coming to judge.</p><p>1 Enoch wasn’t part of the Hebrew Scriptures, and almost all churches have not received it as Scripture. The Ethiopian Orthodox Church is the best-known exception.</p>",
+ "verses": [
+  {
+   "t": "Behold, the Lord comes with ten thousands of his holy ones",
+   "r": "Jude 1:14"
+  },
+  {
+   "t": "contend for the faith that was once for all delivered to the saints.",
+   "r": "Jude 1:3"
+  }
+ ],
+ "timeline": [
+  [
+   "Before the Flood",
+   "Enoch walks with God (Genesis 5:24)"
+  ],
+  [
+   "c. 300–100 BC",
+   "Most of 1 Enoch is written"
+  ],
+  [
+   "c. AD 67",
+   "Jude writes his letter"
+  ]
+ ],
+ "why": "You may see claims online that Enoch was “removed from the Bible.” It was never in the Hebrew Scriptures. You can read it as ancient history while standing on God’s Word.",
+ "sources": [
+  [
+   "Jude (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Jude&version=ESV"
+  ],
+  [
+   "Acts 17:22-31 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Acts%2017%3A22-31&version=ESV"
+  ],
+  [
+   "Jude 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/jude-1/"
+  ]
+ ]
+},
+{
+ "id": "baptism-saved",
+ "topic": "doctrine",
+ "book": "Acts",
+ "year": 30.2,
+ "q": "Do I have to be baptized to be saved?",
+ "short": "We’re saved by grace through faith in Christ. <mark>Baptism is how Jesus commands believers to show it</mark>, and the New Testament expects every believer to be baptized.",
+ "tags": [
+  "baptism",
+  "salvation",
+  "obedience",
+  "faith"
+ ],
+ "places": [
+  "jerusalem",
+  "jordan-river"
+ ],
+ "body": "<p>The thief on the cross was promised paradise without being baptized (Luke 23:42–43), and Cornelius received the Spirit before he was baptized (Acts 10:44–48). Paul says that we’re saved by grace through faith, not by works (Ephesians 2:8–9).</p><p>Still, the New Testament hardly imagines an unbaptized Christian. Jesus commanded it (Matthew 28:19), and at Pentecost about three thousand were baptized that day (Acts 2:41). It pictures our being buried and raised with Christ (Romans 6:3–4).</p>",
+ "differ": {
+  "views": [
+   [
+    "An outward sign of an inward faith",
+    "Many teach that baptism publicly declares a salvation already received by faith, and so baptize those who profess faith."
+   ],
+   [
+    "A means God uses",
+    "Others, pointing to Acts 2:38 and 1 Peter 3:21, believe that God gives grace through baptism itself. Many of these churches also baptize infants."
+   ]
+  ],
+  "unity": "All of us baptize because Jesus said to, and all of us trust Him, not the water by itself. Paul says there is “one Lord, one faith, one baptism” in the same passage where he pleads for unity (Ephesians 4:3–5)."
+ },
+ "verses": [
+  {
+   "t": "Repent and be baptized every one of you in the name of Jesus Christ for the forgiveness of your sins",
+   "r": "Acts 2:38"
+  },
+  {
+   "t": "For by grace you have been saved through faith.",
+   "r": "Ephesians 2:8"
+  }
+ ],
+ "timeline": [
+  [
+   "c. AD 27",
+   "Jesus is baptized in the Jordan"
+  ],
+  [
+   "c. AD 30",
+   "About three thousand are baptized at Pentecost"
+  ]
+ ],
+ "why": "If you trust Jesus and haven’t been baptized, talk with your pastor. It’s a joyful step of obedience.",
+ "sources": [
+  [
+   "Acts 2:37-41 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Acts%202%3A37-41&version=ESV"
+  ],
+  [
+   "Romans 6:1-4 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Romans%206%3A1-4&version=ESV"
+  ],
+  [
+   "Acts 2 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/acts-2/"
+  ]
+ ]
+},
+{
+ "id": "image-god",
+ "topic": "doctrine",
+ "book": "Genesis",
+ "year": -4004,
+ "q": "What does it mean to be made in the image of God?",
+ "short": "God made <mark>every man and woman to reflect Him and represent Him on earth</mark>. That gives every human life a worth that no one can take away.",
+ "tags": [
+  "creation",
+  "human worth",
+  "Adam and Eve",
+  "life"
+ ],
+ "places": [],
+ "body": "<p>Genesis says this of people and of no other creature (Genesis 1:26–27). Kings in the ancient world set up images of themselves to show who ruled a place. God put living images in His world, and gave them the work of caring for it.</p><p>Christians have described the image as our ability to reason, love, choose and know God, as our calling to rule under Him, and as our relationships. These fit together.</p><p>Sin damaged the image but didn’t erase it. After the fall it’s still the reason murder is wrong (Genesis 9:6) and cursing people is wrong (James 3:9). Jesus is the perfect image of God (Colossians 1:15), and God is making His people like Him (Romans 8:29).</p>",
+ "verses": [
+  {
+   "t": "So God created man in his own image, in the image of God he created him; male and female he created them.",
+   "r": "Genesis 1:27"
+  },
+  {
+   "t": "I praise you, for I am fearfully and wonderfully made.",
+   "r": "Psalm 139:14"
+  }
+ ],
+ "timeline": [
+  [
+   "Creation",
+   "God makes man and woman in His image"
+  ],
+  [
+   "After the Flood",
+   "God protects human life because of His image (Genesis 9:6)"
+  ],
+  [
+   "In Christ",
+   "The image is being renewed (Colossians 3:10)"
+  ]
+ ],
+ "why": "Your worth doesn’t rise or fall with your success, health, age or usefulness. The same is true of the person who is hardest for you to love.",
+ "sources": [
+  [
+   "Genesis 1:26-28 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Genesis%201%3A26-28&version=ESV"
+  ],
+  [
+   "Colossians 3:9-11 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Colossians%203%3A9-11&version=ESV"
+  ],
+  [
+   "Genesis 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/genesis-1/"
+  ]
+ ]
+},
+{
+ "id": "forty-years",
+ "topic": "history",
+ "book": "Numbers",
+ "year": -1444.5,
+ "q": "Why did Israel wander in the wilderness for forty years?",
+ "short": "At the edge of the promised land, Israel <mark>believed the fearful report of ten spies instead of God’s promise</mark>. That generation died in the wilderness, and their children went in.",
+ "tags": [
+  "Joshua",
+  "Caleb",
+  "unbelief",
+  "spies"
+ ],
+ "places": [
+  "kadesh-barnea",
+  "mount-sinai",
+  "hebron"
+ ],
+ "body": "<p>It was only an eleven-day journey from Horeb to Kadesh-barnea (Deuteronomy 1:2). From there Moses sent twelve men to scout Canaan for forty days. They came back with a cluster of grapes so large that two men carried it on a pole.</p><p>Ten of them said the people there were too strong. Joshua and Caleb said that the LORD was with them. The people wept, and talked of choosing a leader to take them back to Egypt (Numbers 14:4).</p><p>God forgave them when Moses prayed, but there were consequences: one year for each day of scouting (Numbers 14:34). Even so, He fed them for forty years, and their clothing did not wear out (Deuteronomy 8:4).</p>",
+ "verses": [
+  {
+   "t": "Only do not rebel against the LORD. And do not fear the people of the land",
+   "r": "Numbers 14:9"
+  },
+  {
+   "t": "So we see that they were unable to enter because of unbelief.",
+   "r": "Hebrews 3:19"
+  }
+ ],
+ "timeline": [
+  [
+   "c. 1446 BC",
+   "Israel leaves Egypt"
+  ],
+  [
+   "c. 1445 BC",
+   "The spies return to Kadesh-barnea"
+  ],
+  [
+   "c. 1406 BC",
+   "Joshua leads the next generation across the Jordan"
+  ]
+ ],
+ "why": "Hebrews uses this story to ask us a question: will we trust what God has said when the obstacles look bigger than the promise?",
+ "sources": [
+  [
+   "Numbers 13-14 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Numbers%2013-14&version=ESV"
+  ],
+  [
+   "Hebrews 3:7-19 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Hebrews%203%3A7-19&version=ESV"
+  ],
+  [
+   "Numbers 14 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/numbers-14/"
+  ]
+ ]
+},
+{
+ "id": "election",
+ "topic": "hard",
+ "book": "Ephesians",
+ "year": 61,
+ "q": "Did God choose me, or did I choose Him?",
+ "short": "Scripture says both that <mark>God chose His people before the foundation of the world</mark> and that whoever believes in Jesus will be saved. Christians differ on how the two fit together.",
+ "tags": [
+  "election",
+  "predestination",
+  "free will",
+  "grace"
+ ],
+ "places": [
+  "ephesus",
+  "rome"
+ ],
+ "body": "<p>Paul praises God for choosing us in Christ before the world was made (Ephesians 1:4–5). Jesus said that no one can come to Him unless the Father draws him (John 6:44).</p><p>The same Bible calls everyone to respond. God so loved the world that whoever believes will not perish (John 3:16), and He desires all people to be saved (1 Timothy 2:4).</p><p>When Paul finishes his long discussion of God’s choice in Romans 9–11, he worships. God’s judgments are unsearchable (Romans 11:33).</p>",
+ "differ": {
+  "views": [
+   [
+    "God’s choice comes first",
+    "God chose certain people out of pure grace and gives them faith. We believe because He chose us."
+   ],
+   [
+    "God’s choice takes in our response",
+    "God chose to save all who are in Christ, and by grace makes it possible for people to respond freely. Many say that He chose according to what He knew beforehand (1 Peter 1:1–2)."
+   ],
+   [
+    "Both are true, and we hold them together",
+    "Many are content to teach both as Scripture does, and leave the mystery with God."
+   ]
+  ],
+  "unity": "All agree that God moved first, that salvation is by grace, and that everyone who calls on the Lord will be saved (Romans 10:13). None of us can boast. So let’s hold our view with humility, “eager to maintain the unity of the Spirit in the bond of peace” (Ephesians 4:3)."
+ },
+ "verses": [
+  {
+   "t": "even as he chose us in him before the foundation of the world, that we should be holy and blameless before him.",
+   "r": "Ephesians 1:4"
+  },
+  {
+   "t": "All that the Father gives me will come to me, and whoever comes to me I will never cast out.",
+   "r": "John 6:37"
+  }
+ ],
+ "timeline": [
+  [
+   "Before creation",
+   "God’s plan in Christ (Ephesians 1:4)"
+  ],
+  [
+   "c. AD 57",
+   "Paul writes Romans 9–11"
+  ],
+  [
+   "c. AD 61",
+   "Paul writes Ephesians"
+  ]
+ ],
+ "why": "This truth was given to comfort believers and lead us to praise. If you want Jesus, come. He won’t turn you away.",
+ "sources": [
+  [
+   "Ephesians 1:3-14 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Ephesians%201%3A3-14&version=ESV"
+  ],
+  [
+   "Romans 9-11 (ESV)",
+   "Bible Gateway",
+   "https://www.biblegateway.com/passage/?search=Romans%209-11&version=ESV"
+  ],
+  [
+   "Ephesians 1 commentary",
+   "David Guzik, Enduring Word",
+   "https://enduringword.com/bible-commentary/ephesians-1/"
+  ]
+ ]
+}
+];
+/* QA4 END */
+
+window.QUESTIONS=[...window.QA1,...window.QA2,...window.QA3,...window.QA4];
