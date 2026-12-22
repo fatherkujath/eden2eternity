@@ -377,15 +377,15 @@
     </section>`;
   }
 
-  /* The era navigator is ordinal. Entries within each era are chronological. */
+  /* ================= Timeline ================= */
   const eras = window.ERAS;
   const categories = { ...window.CATS, books: ['Bible books', '#a4c9a0'] };
   const passage = ref => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=ESV';
   const entries = [
-    ...window.EV.map(([year,,cat,title,note,ref,gospel]) => ({year,cat,title,note,ref,gospel})),
+    ...window.EV.map(([year,rank,cat,title,note,ref,gospel]) => ({year,rank,cat,title,note,ref,gospel})),
     ...Q.map(q => ({year:q.year, cat:'q', title:q.q, note:plain(q.short), q})),
-    ...window.BK.map(([title,,start,end,year,author]) => ({
-      year, cat:'books', title, ref:title+' 1', book:title,
+    ...window.BK.map(([title,part,start,end,year,author]) => ({
+      covers:[start,end], nt:part==='NT', year, cat:'books', title, ref:title+' 1', book:title,
       note:'Written '+yr(year)+'. Covers '+yr(start)+(end-start>=1?' – '+yr(end):'')+'. Traditional author: '+author+'.'
     }))
   ].sort((a,b) => Math.round(a.year)-Math.round(b.year));
@@ -423,57 +423,153 @@
     </div></section>`;
   }
 
+  const isWhole = i => i < 0;
+  /* Drawing engine for the zoomable timeline. It never touches page scrolling: drag, swipe sideways,
+     use the buttons, or hold Ctrl/⌘ and scroll to zoom. Up-and-down scrolling always moves the page. */
+  function timelineCanvas(stage, layer, pan, span, hooks) {
+    const START = window.TL_START, END = window.TL_END, MAX = 160;
+    let W = stage.clientWidth || 1000, H = stage.clientHeight || 520, e = 0, center = START, raf = 0, tween = null, on = null, sel = null, lastEra = null, live = true;
+    const least = () => W / ((END - START) * 1.035), xOf = y => W / 2 + (y - center) * e, half = () => W / 2 / e;
+    const bounds = () => { if (e <= least() * 1.02) return [(START + END) / 2, (START + END) / 2]; const h = half(), pad = 40 / e, lo = START + h - pad, hi = END - h + pad; return lo < hi ? [lo, hi] : [(START + END) / 2, (START + END) / 2]; };
+    const ask = () => { if (!raf && live) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+    const place = (c, scale) => { e = Math.min(MAX, Math.max(least(), scale ?? e)); const [lo, hi] = bounds(); center = Math.min(hi, Math.max(lo, c)); ask(); };
+    const zoomAt = (f, ax = W / 2) => { tween && tween.kill(); const y = center + (ax - W / 2) / e, n = Math.min(MAX, Math.max(least(), e * f)); place(y - (ax - W / 2) / n, n); };
+    const fly = (c, scale = e) => {
+      tween && tween.kill(); scale = Math.min(MAX, Math.max(least(), scale));
+      if (!motion) return place(c, scale);
+      const s = { t: 0 }, c0 = center, l0 = Math.log(e), l1 = Math.log(scale), k = e / scale;
+      tween = G.to(s, { t: 1, duration: 1.1, ease: 'power3.inOut', onUpdate: () => { const now = Math.exp(l0 + (l1 - l0) * s.t), u = Math.abs(k - 1) < 0.01 ? s.t : (1 - Math.pow(k, s.t)) / (1 - k); place(c0 + (c - c0) * u, now); } });
+    };
+    const showEra = i => { if (isWhole(i)) return fly((START + END) / 2, least()); const [a, b] = eras[i]; fly((a + b) / 2, W * 0.86 / (b - a)); };
+    const showItem = (item, near) => { const x = xOf(item.year), i = eraOf(item), [a, b] = eras[i], want = Math.max(e, near ? W * 0.86 / (b - a) : 0); if (near || x < 40 || x > W - 200) fly(item.year + (W > 700 ? 0 : 90 / want), want); };
+    const esc = s => plain(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    const cx = document.createElement('canvas').getContext('2d'), widths = new Map();
+    const wide = (s, f) => { const k = f + s; if (!widths.has(k)) { cx.font = f; widths.set(k, cx.measureText(s).width); } return widths.get(k); };
+    function rowsOf(items, max) { const rows = [], fit = [], rest = []; for (const it of items) { let r = 0; for (; r < max; r++) { const row = rows[r] || (rows[r] = []); if (!row.some(([p, q]) => it.a < q + 8 && it.b > p - 8)) { row.push([it.a, it.b]); break; } } if (r < max) { it.row = r; fit.push(it); } else rest.push(it); } return [fit, rest]; }
+    function draw() {
+      if (!e) return; const held = layer.contains(document.activeElement) && document.activeElement.dataset.k; let h = '';
+      eras.forEach(([a, b, n, c], i) => { const l = Math.max(xOf(a), 0), r = Math.min(xOf(b), W); if (r <= 0 || l >= W) return; h += `<button class="tl-era" data-era="${i}" tabindex="-1" title="${n}" style="left:${l}px;width:${r - l}px;background:${c}">${r - l > wide(n, '600 13px Inter') + 14 ? n : ''}</button>`; });
+      const step = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find(s => s * e >= 88) || 1000;
+      for (let y = Math.ceil((center - half()) / step) * step; y <= center + half(); y += step) if (y >= START && y <= END) h += `<div class="tl-tick" style="left:${xOf(y)}px"><b>${y < 0 ? -y + ' BC' : y === 0 ? 'BC | AD' : 'AD ' + y}</b></div>`;
+      const books = on.has('books'), top = 62, bookH = books ? Math.min(H * 0.4, 218) : 0, evH = H - top - bookH - (books ? 34 : 8), ROW = 34;
+      const need = [0, 0, 0.28, 0.5], seen = o => o.b > 0 && o.a < W;
+      const items = entries.map((v, k) => ({ v, k })).filter(({ v }) => v.cat !== 'books' && on.has(v.cat) && (v === sel || e >= (v.q ? 0.5 : need[v.rank || 2])))
+        .map(o => { const x = xOf(o.v.year), w = Math.min(250, wide(plain(o.v.title), '600 14px Inter') + 36); const flip = xOf(END) <= W + 1 && x - 9 + w > W; return { ...o, x, flip, a: flip ? x + 9 - w : x - 9, b: flip ? x + 9 : x - 9 + w, w }; }).filter(seen)
+        .sort((p, q) => (q.v === sel) - (p.v === sel) || (p.v.q ? 4 : p.v.rank || 2) - (q.v.q ? 4 : q.v.rank || 2) || p.x - q.x);
+      const all = Math.max(1, Math.floor(evH / ROW)); let [fit, rest] = rowsOf(items, all); if (rest.length && all > 2) [fit, rest] = rowsOf(items, all - 1);
+      let ev = '';
+      for (const o of fit) { const t = 4 + o.row * ROW; ev += `<i class="tl-stem" style="--c:${categories[o.v.cat][1]};left:${o.x}px;height:${t + 32}px"></i>`; }
+      for (const o of fit) ev += `<button class="tl-ev r${o.v.q ? 3 : o.v.rank || 2}${o.v === sel ? ' on' : ''}${o.flip ? ' flip' : ''}" data-k="${o.k}" style="--c:${categories[o.v.cat][1]};left:${o.a}px;top:${4 + o.row * ROW}px;width:${Math.ceil(o.w)}px" title="${esc(yr(o.v.year) + ': ' + o.v.title)}"><i></i><span>${plain(o.v.title)}</span></button>`;
+      const piles = []; for (const o of rest.sort((p, q) => p.x - q.x)) { const x = Math.min(W - 60, Math.max(50, o.x)), last = piles.at(-1); if (last && x - last.x0 < 110) { last.n++; last.to = o.v.year; } else piles.push({ x0: x, n: 1, from: o.v.year, to: o.v.year }); }
+      for (const p of piles) ev += `<button class="tl-more" data-year="${(p.from + p.to) / 2}" data-from="${p.from}" data-same="${(p.to - p.from) * MAX < 120 ? 1 : ''}" style="left:${p.x0}px;top:${4 + (all - 1) * ROW}px" aria-label="${p.n} more here">+${p.n}</button>`;
+      h += `<div class="tl-lane" style="top:${top}px;height:${evH}px">${ev}</div>`;
+      if (books) {
+        const bk = entries.map((v, k) => ({ v, k })).filter(o => o.v.cat === 'books').map(o => { const l = xOf(o.v.covers[0]), r = Math.max(xOf(o.v.covers[1]), l + 7), w = xOf(o.v.year), nw = wide(o.v.title, '500 13px Inter'), inside = Math.min(r, W) - Math.max(l, 0) > nw + 16 && !(w > Math.max(l, 0) && w < Math.max(l, 0) + nw + 18); const end = Math.max(r, w + 7);
+          return { ...o, l, r, w, inside, end, a: Math.min(l, w - 7), b: inside ? end : end + nw + 8 }; }).filter(seen).sort((p, q) => (q.v === sel) - (p.v === sel) || (q.r - q.l) - (p.r - p.l));
+        const [ok, left] = rowsOf(bk, Math.max(1, Math.floor(bookH / 24)));
+        let b = `<h5>Books of the Bible <small>bar: history covered · diamond: written${left.length ? ' · zoom in for ' + left.length + ' more' : ''}</small></h5>`;
+        for (const o of ok) { const x = o.a, dash = o.w > o.r ? [o.r, o.w] : o.w < o.l ? [o.w, o.l] : null;
+          b += `<button class="tl-bk${o.v.nt ? ' nt' : ''}${o.v === sel ? ' on' : ''}" data-k="${o.k}" style="left:${x}px;top:${o.row * 24}px;width:${o.b - x}px" aria-label="${o.v.title}"><i class="bar" style="left:${o.l - x}px;width:${o.r - o.l}px"></i>${dash ? `<i class="dash" style="left:${dash[0] - x}px;width:${dash[1] - dash[0]}px"></i>` : ''}<i class="dia" style="left:${o.w - x - 4.5}px"></i><span style="left:${(o.inside ? Math.max(o.l, 0) + 8 : o.end + 6) - x}px">${o.v.title}</span></button>`; }
+        h += `<div class="tl-lane" style="top:${top + evH + 30}px;height:${bookH}px">${b}</div>`;
+      }
+      layer.innerHTML = h;
+      if (held) { const f = layer.querySelector(`[data-k="${held}"]`); f && f.focus({ preventScroll: true }); }
+      const say = y => { y = Math.round(Math.max(START, Math.min(END, y))); return y < 0 ? -y + ' BC' : 'AD ' + Math.max(1, y); };
+      span.textContent = say(center - half()) + ' – ' + say(center + half());
+      const [lo, hi] = bounds(); pan.value = hi > lo ? Math.round((center - lo) / (hi - lo) * 1000) : 500; pan.disabled = hi <= lo;
+      const now = 2 * half() > (END - START) * 0.45 ? -1 : Math.max(0, eras.findLastIndex(([s]) => center >= s)); if (now !== lastEra) { lastEra = now; hooks.era(now); }
+    }
+    const pts = new Map(); let moved = 0, gap = 0, e0 = 0, vel = 0, tick = 0;
+    const down = ev => { if (ev.button) return; tween && tween.kill(); pts.set(ev.pointerId, [ev.clientX, ev.clientY]); if (pts.size === 1) moved = 0; vel = 0; if (pts.size === 2) { const [a, b] = [...pts.values()]; gap = Math.hypot(a[0] - b[0], a[1] - b[1]); e0 = e; } };
+    const move = ev => {
+      const p = pts.get(ev.pointerId); if (!p) return; const dx = ev.clientX - p[0]; pts.set(ev.pointerId, [ev.clientX, ev.clientY]);
+      if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); moved = 99; zoomAt(e0 * d / gap / e, (a[0] + b[0]) / 2 - stage.getBoundingClientRect().left); return; }
+      moved += Math.abs(dx); const t = performance.now(); vel = 0.7 * vel + 0.3 * dx / Math.max(8, t - tick); tick = t;
+      if (moved > 5) { stage.classList.add('drag'); if (!stage.hasPointerCapture(ev.pointerId)) try { stage.setPointerCapture(ev.pointerId); } catch {} place(center - dx / e); }
+    };
+    const up = ev => { if (!pts.delete(ev.pointerId)) return; stage.classList.remove('drag'); if (!pts.size && moved > 5 && moved < 90000 && motion && Math.abs(vel) > 0.25 && performance.now() - tick < 80) { const s = { c: center }; tween = G.to(s, { c: center - vel * 260 / e, duration: 0.8, ease: 'power2.out', onUpdate: () => place(s.c) }); } };
+    const click = ev => {
+      if (moved > 5 && ev.detail) { ev.preventDefault(); ev.stopPropagation(); moved = 0; return; }
+      const k = ev.target.closest('[data-k]'), m = ev.target.closest('[data-year]'), a = ev.target.closest('[data-era]');
+      if (k) hooks.pick(entries[+k.dataset.k]); else if (m) { const y = +m.dataset.year; if (m.dataset.same || e > MAX * 0.7) hooks.list(+m.dataset.from); else fly(y, e * 3); } else if (a) showEra(+a.dataset.era);
+    };
+    const wheel = ev => { if (ev.ctrlKey || ev.metaKey) { ev.preventDefault(); zoomAt(Math.exp(-ev.deltaY * 0.005), ev.clientX - stage.getBoundingClientRect().left); } else { const d = ev.shiftKey && !ev.deltaX ? ev.deltaY : ev.deltaX; if (Math.abs(d) > Math.abs(ev.shiftKey ? 0 : ev.deltaY)) { ev.preventDefault(); ev.stopPropagation(); tween && tween.kill(); place(center + d / e); } } };
+    const key = ev => { if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { ev.preventDefault(); fly(center + (ev.key === 'ArrowLeft' ? -1 : 1) * half() * 0.6); } else if (ev.key === '+' || ev.key === '=') zoomAt(1.5); else if (ev.key === '-') zoomAt(1 / 1.5); };
+    const slide = () => { tween && tween.kill(); const [lo, hi] = bounds(); place(lo + pan.value / 1000 * (hi - lo)); };
+    stage.addEventListener('pointerdown', down); stage.addEventListener('pointermove', move); stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    stage.addEventListener('click', click, true); stage.addEventListener('wheel', wheel, { passive: false }); stage.addEventListener('keydown', key); pan.addEventListener('input', slide);
+    const ro = new ResizeObserver(() => { const w = stage.clientWidth, was = W; if (!w) return; W = w; H = stage.clientHeight; if (e) place(center, e <= was / ((END - START) * 1.035) * 1.02 ? least() : e); }); ro.observe(stage);
+    document.fonts && document.fonts.ready.then(() => { widths.clear(); ask(); });
+    return { set(cats, item) { on = cats; sel = item; if (!e) W < 700 ? place(START, 0.2) : place(0, least()); ask(); }, showEra, showItem, zoom: f => { const s = Math.min(MAX, Math.max(least(), e * f)); fly(center, s); },
+      stop() { live = false; cancelAnimationFrame(raf); tween && tween.kill(); ro.disconnect(); stage.removeEventListener('wheel', wheel); pan.removeEventListener('input', slide); } };
+  }
+
   function TimelineSection() {
-    const [era,setEra] = useState(0), [cat,setCat] = useState('all'), [chosen,choose] = useState(null);
-    const root = useRef(), list = useRef(), reveal = useRef(false);
-    const [start,end,name,color] = eras[era];
-    const period = entries.filter(item => eraOf(item) === era);
-    const rows = period.filter(item => cat === 'all' || cat === item.cat);
-    const item = rows.includes(chosen) ? chosen : rows[0];
-    function jump(i, target=null) { setEra(i); setCat('all'); choose(target); }
-    useEffect(() => on('tlFocus', id => {
-      const target = entries.find(e => e.q?.id === id);
-      if (target) { reveal.current=true; jump(eraOf(target),target); scrollToEl(root.current,-16,.65); }
-    }),[]);
+    const [view, setView] = useState('timeline'), [era, setEra] = useState(-1), [off, setOff] = useState([]), [chosen, choose] = useState(entries[0]);
+    const root = useRef(), list = useRef(), stage = useRef(), layer = useRef(), pan = useRef(), span = useRef(), canvas = useRef(null), eraWas = useRef(-1);
+    eraWas.current = era;
+    const shown = useMemo(() => new Set(Object.keys(categories).filter(c => !off.includes(c))), [off]);
+    const [start, end, name, color] = isWhole(era) ? [window.TL_START, window.TL_END, 'The whole story', '#3b2f4a'] : eras[era];
+    const period = isWhole(era) ? entries : entries.filter(item => eraOf(item) === era);
+    const rows = period.filter(item => shown.has(item.cat));
+    const item = view === 'timeline' ? chosen : rows.includes(chosen) ? chosen : rows[0];
+    const pick = (target, near) => { choose(target); canvas.current && canvas.current.showItem(target, near); if (!canvas.current) setEra(eraOf(target)); };
+    const jump = i => { setEra(i); const first = i >= 0 && entries.find(x => eraOf(x) === i && shown.has(x.cat)); if (first) choose(first); if (canvas.current) canvas.current.showEra(i); };
+    const toggle = c => setOff(o => o.includes(c) ? o.filter(x => x !== c) : [...o, c]);
+
     useEffect(() => {
-      const el = list.current, row = el.querySelector('[aria-pressed=true]');
-      if (row && reveal.current) el.scrollTop = row.offsetTop - (el.clientHeight-row.offsetHeight)/2;
-      else if (!chosen) el.scrollTop=0;
-      reveal.current=false;
-      root.current.querySelector('.event-detail').scrollTop=0;
-    },[item,cat,era]);
-    const related = item ? Q.filter(q => item.book ? q.book === item.book : !item.q && q.year === item.year).slice(0,item.book?85:3) : [];
+      if (view !== 'timeline') return;
+      const c = canvas.current = timelineCanvas(stage.current, layer.current, pan.current, span.current, {
+        era: setEra, pick: v => { choose(v); c.showItem(v); },
+        list: y => { choose(entries.find(x => x.year >= y - 0.001) || entries[0]); setEra(Math.max(0, eras.findLastIndex(([s]) => y >= s))); setView('list'); } });
+      c.set(shown, chosen); if (eraWas.current >= 0) c.showEra(eraWas.current);
+      return () => { c.stop(); canvas.current = null; };
+    }, [view]);
+    useEffect(() => { canvas.current && canvas.current.set(shown, chosen); if (view === 'timeline') { const d = root.current.querySelector('.event-detail'); if (d) d.scrollTop = 0; } }, [shown, chosen]);
+    useEffect(() => on('tlFocus', id => {
+      const target = entries.find(x => x.q?.id === id); if (!target) return;
+      setOff(o => o.filter(c => c !== 'q')); pick(target, true); scrollToEl(root.current, -16, .65);
+    }), []);
+    useEffect(() => {
+      const el = list.current, row = el && el.querySelector('[aria-pressed=true]');
+      if (row) el.scrollTop = row.offsetTop - (el.clientHeight - row.offsetHeight) / 2;
+    }, [view, era, off]);
+
+    const order = entries.filter(x => shown.has(x.cat)), at = order.indexOf(item);
+    const related = item ? Q.filter(q => item.book ? q.book === item.book : !item.q && q.year === item.year).slice(0, item.book ? 85 : 4) : [];
+    const detail = html`<article className="event-detail" aria-live="polite">
+      ${item ? html`<div className="about"><div className="kicker">${categories[item.cat][0]}${item.q ? ' · ' + item.q.book : ''}</div>
+        <time>${yr(item.year)}</time><h3>${item.title}</h3><p>${item.note}</p>
+        ${item.ref && html`<a className="go" href=${passage(item.ref)} target="_blank" rel="noopener">Read ${item.ref}</a>`}
+        ${item.gospel != null && html`<button className="go" onClick=${() => emit('gospel', item.gospel)}>Compare Gospel accounts →</button>`}
+        ${item.q && html`<button className="go" onClick=${() => emit('openCard', item.q.id)}>Read the answer →</button>`}</div>
+        ${related.length > 0 && html`<div className="alongside"><h4>Study questions</h4>${related.map(q => html`<button className="qlink" key=${q.id} onClick=${() => emit('openCard', q.id)}>${q.q}</button>`)}</div>`}
+        ${view === 'timeline' && html`<nav className="tl-step" aria-label="Step through the timeline"><button disabled=${at <= 0} onClick=${() => pick(order[at - 1], era >= 0)}>← Previous</button><button disabled=${at < 0 || at >= order.length - 1} onClick=${() => pick(order[at + 1], era >= 0)}>Next →</button></nav>`}`
+      : html`<p>Nothing to show here. Turn a category back on.</p>`}</article>`;
+
     return html`<section id="timeline" className="band">
       <div className="wrap"><div className="sec-head"><h2><span className="kicker">Biblical timeline</span>From creation to today</h2>
-      <p>Choose an era to explore its events and questions. Books appear by their traditional writing dates. Dates are approximate.</p></div>
-      <div className="chronicle" ref=${root} style=${{'--era':color}}>
+      <p>Drag sideways to travel, zoom in for more, or jump straight to an era. Select anything to read about it. Dates are approximate.</p></div>
+      <div className="chronicle" ref=${root} style=${{ '--era': color }}>
         <div className="era-nav">
-          <button aria-label="Previous era" disabled=${!era} onClick=${()=>jump(era-1)}>←</button>
-          <div><small>ERA ${era+1} / ${eras.length} · ${yr(start)} – ${yr(end)}</small>
-          <select aria-label="Choose era" value=${era} onChange=${e=>jump(+e.target.value)}>${eras.map((v,i)=>html`<option key=${i} value=${i}>${v[2]}</option>`)}</select></div>
-          <button aria-label="Next era" disabled=${era===eras.length-1} onClick=${()=>jump(era+1)}>→</button>
+          <button aria-label="Previous era" disabled=${era <= 0} onClick=${() => jump(era - 1)}>←</button>
+          <div><small>${isWhole(era) ? eras.length + ' ERAS' : 'ERA ' + (era + 1) + ' / ' + eras.length} · ${yr(start)} – ${yr(end)}</small>
+          <select aria-label="Choose era" value=${era} onChange=${e => jump(+e.target.value)}><option value="-1">The whole story</option>${eras.map((v, i) => html`<option key=${i} value=${i}>${v[2]}</option>`)}</select></div>
+          <button aria-label="Next era" disabled=${era === eras.length - 1} onClick=${() => jump(era + 1)}>→</button>
         </div>
-        <div className="era-track">${eras.map((v,i)=>html`<button key=${i} title=${v[2]} aria-label=${v[2]} aria-pressed=${i===era} onClick=${()=>jump(i)}></button>`)}</div>
-        <div className="chron-grid">
-          <div className="ledger"><select className="book" aria-label="Timeline category" value=${cat} onChange=${e=>{setCat(e.target.value);choose(null)}}>
-            <option value="all">All entries (${period.length})</option>${Object.entries(categories).map(([id,[label]])=>{
-              const count=period.filter(e=>e.cat===id).length;
-              return html`<option key=${id} value=${id} disabled=${!count}>${label} (${count})</option>`;
-            })}</select>
-            <div className="events" role="group" ref=${list} data-lenis-prevent="true" aria-label=${name}>
-              ${rows.map((row,i)=>html`<button key=${i} aria-pressed=${row===item} style=${{'--dot':categories[row.cat][1]}} onClick=${()=>choose(row)}>
-                <time>${yr(row.year).replace('c. ','')}</time><span>${row.title}</span></button>`)}
-            </div>
-          </div>
-          <article className="event-detail" aria-live="polite" data-lenis-prevent="true">
-          ${item && html`<div className="kicker">${categories[item.cat][0]}${item.q?' · '+item.q.book:''}</div>
-          <time>${yr(item.year)}</time><h3>${item.title}</h3><p>${item.note}</p>
-          ${item.ref && html`<a className="go" href=${passage(item.ref)} target="_blank" rel="noopener">Read ${item.ref} ↗</a>`}
-          ${item.gospel!=null && html`<button className="go" onClick=${()=>emit('gospel',item.gospel)}>Compare Gospel accounts →</button>`}
-          ${item.q && html`<button className="go" onClick=${()=>emit('openCard',item.q.id)}>Read the answer →</button>`}
-          ${related.length>0 && html`<h4>Study questions</h4>${related.map(q=>html`<button className="qlink" key=${q.id} onClick=${()=>emit('openCard',q.id)}>${q.q}</button>`)}`}`}
-          </article>
+        <div className="era-track">${eras.map((v, i) => html`<button key=${i} title=${v[2]} aria-label=${v[2]} aria-pressed=${i === era} onClick=${() => jump(i)}></button>`)}</div>
+        <div className="tl-tools">
+          <div className="chips" role="group" aria-label="Show or hide">${Object.entries(categories).map(([id, [label, c]]) => html`<button key=${id} className="chip" style=${{ '--c': c }} aria-pressed=${shown.has(id)} onClick=${() => toggle(id)}><i></i>${label}</button>`)}</div>
+          <div className="seg" role="group" aria-label="Timeline view"><button aria-pressed=${view === 'timeline'} onClick=${() => setView('timeline')}>Timeline</button><button aria-pressed=${view === 'list'} onClick=${() => setView('list')}>List</button></div>
         </div>
+        ${view === 'timeline' ? html`<div className="tl-view" key="canvas">
+          <div className="tl-stage" ref=${stage} tabIndex="0" role="group" aria-label="Timeline. Left and right arrows move, plus and minus zoom."><div ref=${layer}></div></div>
+          <div className="tl-foot"><span ref=${span}></span><input ref=${pan} type="range" min="0" max="1000" defaultValue="0" aria-label="Move through time"/>
+            <button aria-label="Zoom out" onClick=${() => canvas.current.zoom(1 / 2)}>−</button><button aria-label="Zoom in" onClick=${() => canvas.current.zoom(2)}>+</button></div>
+          ${detail}</div>`
+        : html`<div className="chron-grid" key="list"><div className="ledger"><div className="events" role="group" ref=${list} data-lenis-prevent="true" aria-label=${name}>
+            ${rows.map((row, i) => html`<button key=${i} aria-pressed=${row === item} style=${{ '--dot': categories[row.cat][1] }} onClick=${() => choose(row)}>
+              <time>${yr(row.year).replace('c. ', '')}</time><span>${row.title}</span></button>`)}</div></div>${detail}</div>`}
       </div></div>
     </section>`;
   }
