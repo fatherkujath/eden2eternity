@@ -122,13 +122,14 @@
     map: 'M9 3L3 5.5v15L9 18l6 2.5 6-2.5v-15L15 5.5zM9 3v15M15 5.5v15',
     time: 'M6 2h12M6 22h12M7 2c0 6 10 6 10 10S7 16 7 22M17 2c0 6-10 6-10 10s10 4 10 10',
     book: 'M4 4.5A2.5 2.5 0 016.5 2H20v17H6.5A2.5 2.5 0 004 21.5zM4 21.5A2.5 2.5 0 016.5 19H20v3H6.5',
+    ask: 'M4 4h16v12H10l-5 4v-4H4zM9.6 8.4a2.4 2.4 0 114 1.8c-.9.7-1.6 1-1.6 1.9M12 14v.1',
     search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',
     play: 'M12 2a10 10 0 100 20 10 10 0 000-20zM10 8l6 4-6 4z'
   };
   function Dock({ active }) {
     const [resume,setResume]=useState(null);
     useEffect(()=>on('resume',setResume),[]);
-    const items = [['top','home','Home'],['questions','book','Questions'],['gospels','gospel','Gospels'],['map','map','Map'],['timeline','time','Timeline'],['sermons','play','Sermons']];
+    const items = [['top','home','Home'],['questions','ask','Questions'],['bible','book','Bible'],['gospels','gospel','Gospels'],['map','map','Map'],['timeline','time','Timeline'],['sermons','play','Sermons']];
     const go = (e, id) => {
       e.preventDefault();
       if (id === 'search') { const input=document.getElementById('q-search'); input.focus({preventScroll:true}); scrollToEl(input,-180,.5); return; }
@@ -164,7 +165,7 @@
           <input type="search" name="term" id="q-search" aria-label="Search all questions" placeholder="What would you like to study?"/>
           <button className="btn gold">Search</button>
         </form>
-        <div className="shortcuts fadein">${[['questions',Q.length+' questions'],['gospels','Gospels'],['map','Bible map'],['timeline','Timeline'],['sermons','Sermons']].map(([id,label])=>html`<button key=${id} onClick=${()=>scrollToEl(document.getElementById(id),-10)}>${label} ↗</button>`)}</div>
+        <div className="shortcuts fadein">${[['questions',Q.length+' questions'],['bible','Read the Bible'],['gospels','Gospels'],['map','Bible map'],['timeline','Timeline'],['sermons','Sermons']].map(([id,label])=>html`<button key=${id} onClick=${()=>scrollToEl(document.getElementById(id),-10)}>${label} ↗</button>`)}</div>
       </div>
       <div className="scrollhint" aria-hidden="true"><i></i>Scroll</div>
     </header>`;
@@ -479,7 +480,7 @@
       <details onToggle=${want}><summary>${v.r} · Read in context</summary>
       ${context && html`<small>King James Version (KJV)</small>
         ${context.map(([n,s])=>html`<p key=${n} className=${n>=start&&n<=end?'quoted':''}><sup>${n}</sup> ${s}</p>`)}`}
-      <a target="_blank" rel="noopener" href=${passage(v.r.split(':')[0])}>Full chapter in ESV ↗</a></details>
+      <a target="_blank" rel="noopener" href=${passage(v.r.split(':')[0])}>Read the full chapter</a></details>
     </blockquote>`;
   }
   const illustrations=window.STUDY_ART || {};
@@ -634,7 +635,8 @@
       };
       addEventListener('popstate',pop);
       const off=on('openCard',open), search=on('search',term=>browse('all','all',term));
-      return ()=>{off();search();removeEventListener('popstate',pop)};
+      const offClose=on('closeCard',()=>close());
+      return ()=>{off();search();offClose();removeEventListener('popstate',pop)};
     },[]);
     useEffect(()=>{document.title=current?current.q+' · From Eden to Eternity':BASE_TITLE;},[current]);
     useEffect(()=>{if(current)setRecent(s=>[current.id,...s.filter(id=>id!==current.id)].slice(0,30));},[current]);
@@ -702,10 +704,251 @@
       <h3>About this study</h3>
       <p>Unless otherwise noted, Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
       <p>Quotations marked NKJV are from the New King James Version®, © 1982 by Thomas Nelson. Used by permission. All rights reserved. Passages under “Read in context” are from the King James Version (public domain).</p>
+      <p>In the Bible reader, each chapter carries its own copyright notice. NKJV, NLT and NIV text is served through API.Bible, which counts chapter views without names or email addresses.</p>
       <p>Timeline dates are approximate. Creation (4004 BC) and the Flood (2348 BC) follow Archbishop Ussher; from Abraham on, dates follow the early-date chronology (Exodus c. 1446 BC, from 1 Kings 6:1). Books' writing dates and authors are the traditional ones.</p>
       <p>Map data: Natural Earth (public domain); biblical place coordinates from OpenBible.info's Bible Geocoding Data (CC BY 4.0). Motion components adapted from React Bits (reactbits.dev). Built with React, GSAP and Lenis.</p>
       <p style=${{ fontFamily: 'var(--serif)', fontSize: '19px', color: '#d8ccb4' }}>“Eager to maintain the unity of the Spirit in the bond of peace.” <span style=${{ fontFamily: 'var(--sans)', fontSize: '13px', color: 'var(--gold)' }}>Ephesians 4:3</span></p>
     </div></footer>`;
+  }
+
+  /* ================= Bible reader =================
+     Text comes from eden2eternity-api (a Cloudflare Worker that holds the API keys).
+     Chapter markup is rebuilt as plain React elements, never inserted as HTML. */
+  const BIBLE_API = 'https://eden2eternity-api.zkujath.workers.dev';
+  const CODES = 'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
+  const CHAPTERS = [50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+  const BIBLE_BOOKS = 'Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation'.split('|');
+  const bookName = b => b === 18 ? 'Psalm' : BIBLE_BOOKS[b];
+  const refName = (b, c, v, v2) => bookName(b) + ' ' + c + (v ? ':' + v + (v2 && v2 !== v ? '–' + v2 : '') : '');
+  const BOOK_AT = Object.fromEntries([...BIBLE_BOOKS.map((n, i) => [n.toLowerCase(), i]), ['psalm', 18], ['song of songs', 21]]);
+  const REF_RE = new RegExp('(?<![\\w])(' + Object.keys(BOOK_AT).sort((a, b) => b.length - a.length).join('|') + ')\\.?\\s+(\\d+(?:[:\\d]|\\s?[–-]\\s?(?=\\d)|,\\s?(?=\\d+(?![\\w\\s]*[A-Z])))*)', 'gi');
+  /* "Luke 7:1–17, 8:3" → [{b,c,v,c2,v2}, …] */
+  function parseRefs(text) {
+    const out = [];
+    for (const m of String(text || '').matchAll(REF_RE)) {
+      const b = BOOK_AT[m[1].toLowerCase()], single = CHAPTERS[b] === 1; let chap = single ? 1 : 0, verses = single;
+      for (const part of m[2].split(',')) {
+        const [from, to] = part.trim().split(/\s?[–-]\s?/); if (!from) continue;
+        const read = s => { if (s.includes(':')) { const [c, v] = s.split(':'); verses = true; chap = +c; return [+c, +v]; } return verses ? [chap, +s] : [+s, 0]; };
+        const [c, v] = read(from), [c2, v2] = to ? read(to) : [c, v];
+        if (c >= 1 && c <= CHAPTERS[b]) out.push({ b, c, v, c2: Math.max(c, Math.min(c2, CHAPTERS[b])), v2 });
+      }
+    }
+    return out;
+  }
+  const inChapter = (refs, b, c) => refs.some(r => r.b === b && c >= r.c && c <= r.c2);
+
+  let studyIndex = null;
+  function studyFor(b, c) {
+    studyIndex = studyIndex || {
+      cards: Q.map(q => ({ q, key: q.verses.flatMap(v => parseRefs(v.r)), all: parseRefs([q.q, q.short, q.body, q.why].map(plain).join(' ')) })),
+      events: window.EV.map(e => ({ e, refs: parseRefs(e[5]) })),
+      places: ((window.GOSPELS || {}).places || []).map(p => ({ id: p[0], refs: parseRefs(p.slice(2).join('; ')) })),
+      sermons: sermons.map(s => ({ s, refs: parseRefs(s.passage) }))
+    };
+    const x = studyIndex, key = x.cards.filter(k => inChapter(k.key, b, c)), rest = x.cards.filter(k => !key.includes(k) && inChapter(k.all, b, c));
+    const cards = [...key, ...rest].map(k => k.q);
+    const places = [...new Set([...key.flatMap(k => k.q.places), ...x.places.filter(p => inChapter(p.refs, b, c)).map(p => p.id)])].filter(id => PL[id]);
+    return { cards, places, events: x.events.filter(k => inChapter(k.refs, b, c)).map(k => k.e), sermons: x.sermons.filter(k => inChapter(k.refs, b, c)).map(k => k.s) };
+  }
+
+  /* API.Bible and ESV chapter markup → [{kind, parts:[{n}|{t,c,v}|{br}]}] */
+  function chapterBlocks(source) {
+    const body = new DOMParser().parseFromString(source, 'text/html').body, blocks = []; let verse = 0;
+    const BLOCK = 'p,h1,h2,h3,h4,h5,li,tr,blockquote,div,section,table,tbody,ul,ol';
+    const kindOf = el => {
+      const c = el.classList;
+      if (/^H\d$/.test(el.tagName) || [...c].some(k => /^(s\d?|ms\d?|qa|sp|cl)$/.test(k))) return 'head';
+      if (c.contains('d') || c.contains('psalm-title')) return 'title';
+      if ([...c].some(k => /^(r|mr|sr)$/.test(k))) return 'cross';
+      if (c.contains('b')) return 'gap';
+      const q = [...c].find(k => /^(q|li|pi|qm)\d?$/.test(k));
+      return q ? (/[23]$/.test(q) ? 'line in' : 'line') : c.contains('block-indent') ? 'line' : /^(m|nb|pmo)$/.test(el.className) ? 'flush' : 'para';
+    };
+    function inline(node, cls, parts) {
+      for (const n of node.childNodes) {
+        if (n.nodeType === 3) { const t = n.textContent.replace(/\s+/g, ' '); if (t) parts.push({ t, c: cls, v: verse }); continue; }
+        if (n.nodeType !== 1 || /^(SCRIPT|STYLE|IFRAME|OBJECT|AUDIO)$/.test(n.tagName)) continue;
+        const c = n.classList;
+        if (n.tagName === 'BR') { parts.push({ br: true }); continue; }
+        if (c.contains('v') || c.contains('verse-num') || c.contains('chapter-num')) {
+          const num = parseInt(n.dataset.number || n.textContent.split(':').pop(), 10);
+          if (num) { verse = num; parts.push({ n: num, label: (n.dataset.number || String(num)) }); } continue;
+        }
+        if (c.contains('footnote') || c.contains('f') || c.contains('x')) continue;
+        const add = c.contains('wj') || c.contains('woc') ? 'wj' : c.contains('nd') || c.contains('sc') || c.contains('small-caps') ? 'nd' : c.contains('it') || c.contains('tl') || c.contains('add') || n.tagName === 'I' || n.tagName === 'EM' ? 'it' : '';
+        inline(n, (cls + ' ' + add).trim(), parts);
+        if (n.tagName === 'TD' || n.tagName === 'TH') parts.push({ t: ' ', c: '', v: verse });
+      }
+    }
+    (function walk(el) {
+      for (const n of el.children) {
+        if (n.querySelector(BLOCK)) { walk(n); continue; }
+        if (!n.matches(BLOCK) || /^(mt\d?|ie)$/.test(n.className)) continue; // the page already shows the book title
+        const kind = kindOf(n), parts = [];
+        if (kind !== 'gap') inline(n, '', parts);
+        if (kind === 'gap' || parts.some(p => p.n || (p.t && p.t.trim()))) blocks.push({ kind, parts });
+      }
+    })(body);
+    return blocks;
+  }
+
+  const bibleStore = {
+    get() { try { return JSON.parse(localStorage.getItem('los.read')) || {}; } catch { return {}; } },
+    set(d) { try { localStorage.setItem('los.read', JSON.stringify({ ...this.get(), ...d })); } catch {} }
+  };
+  const getJSON = async path => {
+    const r = await fetch(BIBLE_API + path); const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'The Bible text could not load.'); return d;
+  };
+  let translationsLoad = null;
+  const loadTranslations = () => translationsLoad || (translationsLoad = getJSON('/translations').catch(e => { translationsLoad = null; throw e; }));
+  const chapterMemory = new Map(); // this visit only; ESV text is never kept
+  async function loadChapter(t, at) {
+    const key = t + at; if (chapterMemory.has(key)) return chapterMemory.get(key);
+    const d = await getJSON('/chapter/' + t + '/' + at); if (t !== 'ESV') chapterMemory.set(key, d); return d;
+  }
+  /* FUMS: the usage tracker API.Bible's license requires wherever its text is shown. */
+  function trackView(token) {
+    if (!token) return;
+    if (!window.fums) {
+      window.fumsData = window.fumsData || []; window.fums = function () { window.fumsData.push(arguments); };
+      const s = document.createElement('script'); s.src = 'https://pkg.api.bible/fumsV3.min.js'; s.async = true; document.body.append(s);
+    }
+    window.fums('trackView', token);
+  }
+  /* Addresses look like #read/NKJV/JHN.3.16 or #read/JHN.3.16-18 */
+  function readFromUrl() {
+    const m = location.hash.match(/^#read\/(?:([A-Z]{3,4})\/)?([1-3]?[A-Z]{2,3})\.(\d+)(?:\.(\d+)(?:-(\d+))?)?$/); if (!m) return null;
+    const b = CODES.indexOf(m[2]); if (b < 0 || +m[3] < 1 || +m[3] > CHAPTERS[b]) return null;
+    return { t: m[1], b, c: +m[3], v: +m[4] || 0, v2: +m[5] || +m[4] || 0 };
+  }
+  const readUrl = p => homeUrl() + '#read/' + (p.t ? p.t + '/' : '') + CODES[p.b] + '.' + p.c + (p.v ? '.' + p.v + (p.v2 > p.v ? '-' + p.v2 : '') : '');
+  const fromRef = text => { const r = parseRefs(text)[0]; return r && { b: r.b, c: r.c, v: r.v, v2: r.c2 === r.c ? r.v2 : 0 }; };
+
+  function ChapterText({ blocks, at, pick }) {
+    const lit = v => at.v && v >= at.v && v <= Math.max(at.v, at.v2 || 0);
+    return html`<div className="scripture">${blocks.map((bl, i) => {
+      if (bl.kind === 'gap') return html`<div key=${i} className="gap"></div>`;
+      const Tag = bl.kind === 'head' ? 'h4' : 'p';
+      return html`<${Tag} key=${i} className=${bl.kind}>${bl.parts.map((p, j) => p.br ? html`<br key=${j}/>`
+        : p.n ? html`<button key=${j} className="vn" data-vn=${p.n} aria-label=${'Verse ' + p.label} aria-pressed=${!!lit(p.n)} onClick=${() => pick(p.n)}>${p.label}</button>`
+        : html`<span key=${j} className=${(p.c + (bl.kind !== 'head' && lit(p.v) ? ' lit' : '')).trim()}>${p.t}</span>`)}<//>`;
+    })}</div>`;
+  }
+
+  function BibleReader() {
+    const box = useRef(), pushed = useRef(false), seq = useRef(0), body = useRef();
+    const [at, setAt] = useState(null), [list, setList] = useState([]), [data, setData] = useState(null), [error, setError] = useState('');
+    const [size, setSize] = useState(() => Math.min(28, Math.max(16, bibleStore.get().size || 20)));
+    const [term, setTerm] = useState(''), [found, setFound] = useState(null), [copied, setCopied] = useState('');
+    const t = at && ((list.find(x => x.id === at.t) || list.find(x => x.id === bibleStore.get().t) || list[0] || {}).id);
+
+    const go = next => { setFound(null); setCopied(''); setAt(prev => { const p = { ...prev, v: 0, v2: 0, ...next }; history.replaceState(history.state, '', readUrl(p)); return p; }); };
+    useEffect(() => {
+      const show = p => { if (!p) return; const n = { v: 0, v2: 0, t: bibleStore.get().t, ...p };
+        if (!readFromUrl()) { history.pushState({ read: 1 }, '', readUrl(n)); pushed.current = true; } else history.replaceState(history.state, '', readUrl(n));
+        setFound(null); setCopied(''); setAt(n); };
+      const first = readFromUrl(); if (first) setAt(first);
+      const sync = () => { const p = readFromUrl(); if (!p) pushed.current = false; setAt(p); };
+      // Links to a passage open here. With a modifier key they still go to Bible Gateway.
+      const click = e => {
+        const a = e.target.closest && e.target.closest('a[href^="https://www.biblegateway.com/passage/"]');
+        if (!a || a.dataset.external || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        const p = fromRef(new URL(a.href).searchParams.get('search')); if (p) { e.preventDefault(); show(p); }
+      };
+      addEventListener('popstate', sync); document.addEventListener('click', click); const off = on('read', show);
+      return () => { removeEventListener('popstate', sync); document.removeEventListener('click', click); off(); };
+    }, []);
+    const isOpen = !!at;
+    useEffect(() => { if (!isOpen) return; const el = box.current; el.showModal(); return () => el.close(); }, [isOpen]);
+    const loadList = () => { setError(''); loadTranslations().then(setList).catch(() => setError('The Bible text could not load. Check your connection and try again.')); };
+    useEffect(() => { if (isOpen && !list.length) loadList(); }, [isOpen]);
+    const key = at && t ? t + '/' + CODES[at.b] + '.' + at.c : '';
+    const load = () => {
+      if (!key) return; const id = ++seq.current; setError(''); setData(null);
+      loadChapter(t, CODES[at.b] + '.' + at.c).then(d => { if (id !== seq.current) return;
+        setData({ ...d, key, blocks: chapterBlocks(d.html) }); trackView(d.fums); bibleStore.set({ t, b: at.b, c: at.c }); emit('readAt'); })
+        .catch(e => { if (id === seq.current) setError(e.message); });
+    };
+    useEffect(load, [key]);
+    useEffect(() => { if (at) document.title = refName(at.b, at.c) + ' · From Eden to Eternity'; }, [at && at.b, at && at.c]);
+    useEffect(() => {
+      if (!data || !box.current) return;
+      const mark = at && at.v && box.current.querySelector(`[data-vn="${at.v}"]`);
+      if (mark) mark.scrollIntoView({ block: 'center' }); else box.current.scrollTop = 0;
+    }, [data]);
+    useEffect(() => bibleStore.set({ size }), [size]);
+    const study = useMemo(() => at ? studyFor(at.b, at.c) : null, [at && at.b, at && at.c]);
+    if (!at) return null;
+
+    const close = () => { const q = byId.get(idFromUrl()); document.title = q ? q.q : BASE_TITLE; if (pushed.current) { pushed.current = false; history.back(); } else { history.replaceState(null, '', homeUrl()); setAt(null); } };
+    const leave = then => { pushed.current = false; history.replaceState(null, '', homeUrl()); setAt(null); requestAnimationFrame(then); };
+    const step = d => { let { b, c } = at; c += d; if (c < 1) { b -= 1; c = CHAPTERS[b]; } else if (c > CHAPTERS[b]) { b += 1; c = 1; } return b < 0 || b > 65 ? null : { b, c }; };
+    const prev = step(-1), next = step(1);
+    const pick = v => { setCopied(''); setAt(p => { const n = { ...p, v: p.v === v && !(p.v2 > v) ? 0 : v, v2: v }; if (!n.v) n.v2 = 0; history.replaceState(history.state, '', readUrl({ ...n, t })); return n; }); };
+    const copy = async () => { const url = location.origin + readUrl({ ...at, t }); try { await navigator.clipboard.writeText(url); setCopied('Link copied'); } catch { window.prompt('Copy this link', url); } };
+    const submit = e => {
+      e.preventDefault(); const q = term.trim(); if (!q) return; const p = fromRef(q);
+      if (p) { go(p); setTerm(''); return; }
+      const st = t && t !== 'ESV' ? t : (list.find(x => x.id !== 'ESV') || {}).id; if (!st) { setFound({ q, note: 'Word search needs the NKJV, NLT or NIV.' }); return; }
+      setFound({ q, loading: true }); box.current.scrollTop = 0;
+      getJSON('/search/' + st + '?q=' + encodeURIComponent(q)).then(d => { trackView(d.fums); setFound({ q, t: st, ...d }); }).catch(x => setFound({ q, note: x.message }));
+    };
+    const ready = data && data.key === key;
+    return html`<dialog className="bible" ref=${box} data-lenis-prevent="true" aria-label="Bible reader" onCancel=${e => { if (e.target === box.current) { e.preventDefault(); close(); } }} onClick=${e => { if (e.target === box.current) close(); }}>
+      <div className="biblebar">
+        <select aria-label="Book" value=${at.b} onChange=${e => go({ b: +e.target.value, c: 1 })}>
+          <optgroup label="Old Testament">${BIBLE_BOOKS.slice(0, 39).map((n, i) => html`<option key=${i} value=${i}>${n}</option>`)}</optgroup>
+          <optgroup label="New Testament">${BIBLE_BOOKS.slice(39).map((n, i) => html`<option key=${i + 39} value=${i + 39}>${n}</option>`)}</optgroup></select>
+        <select aria-label="Chapter" value=${at.c} onChange=${e => go({ c: +e.target.value })}>${Array.from({ length: CHAPTERS[at.b] }, (_, i) => html`<option key=${i} value=${i + 1}>${i + 1}</option>`)}</select>
+        <select aria-label="Translation" value=${t || ''} disabled=${!list.length} onChange=${e => { bibleStore.set({ t: e.target.value }); go({ t: e.target.value, v: at.v, v2: at.v2 }); }}>${list.length ? list.map(x => html`<option key=${x.id} value=${x.id}>${x.id}</option>`) : html`<option value="">…</option>`}</select>
+        <span className="sizes"><button aria-label="Smaller text" disabled=${size <= 16} onClick=${() => setSize(size - 2)}>A−</button><button aria-label="Larger text" disabled=${size >= 28} onClick=${() => setSize(size + 2)}>A+</button></span>
+        <form onSubmit=${submit}><input type="search" aria-label="Go to a passage or search for words" placeholder="John 3:16, or a word" value=${term} onChange=${e => setTerm(e.target.value)}/></form>
+        <button className="dismiss" onClick=${close}>Close ×</button>
+      </div>
+      <div className="biblepage">
+        <main ref=${body} style=${{ '--read': size + 'px' }}>
+          ${found ? html`<div className="found" aria-live="polite"><button className="qlink" onClick=${() => setFound(null)}>← Back to ${refName(at.b, at.c)}</button>
+              <h2>“${found.q}”</h2>${found.loading ? html`<p>Searching…</p>` : found.note ? html`<p>${found.note}</p>` : html`<p>${found.total ? found.total + ' verses in the ' + found.t + (found.total > found.verses.length ? '. Showing the ' + found.verses.length + ' closest.' : '.') : 'No verses matched. Try fewer words, or a passage such as John 3:16.'}</p>
+              ${found.verses.map(v => { const [bk, c, n] = v.id.split('.'); return html`<button key=${v.id} className="hit" onClick=${() => go({ t: found.t, b: CODES.indexOf(bk), c: +c, v: +n, v2: +n })}><b>${v.reference}</b><span>${plain(v.text)}</span></button>`; })}`}</div>`
+          : html`<header><h2>${refName(at.b, at.c)}</h2><p>${(list.find(x => x.id === t) || {}).name || ''}</p></header>
+            ${error ? html`<div className="problem" role="alert"><p>${error}</p><button className="btn gold" onClick=${() => list.length ? load() : loadList()}>Try again</button>
+              <a className="go" data-external="1" target="_blank" rel="noopener" href=${passage(refName(at.b, at.c))}>Read on Bible Gateway ↗</a></div>`
+            : ready ? html`<${React.Fragment}>
+              <${ChapterText} blocks=${data.blocks} at=${at} pick=${pick}/>
+              ${data.partial && html`<p className="note">Crossway limits how much of a short book can appear on one page. <a href=${data.link} target="_blank" rel="noopener">Read all of ${bookName(at.b)} at ESV.org ↗</a></p>`}
+              <p className="rights">${data.copyright} ${t === 'ESV' ? html`<a href="https://www.esv.org" target="_blank" rel="noopener">www.esv.org</a>` : ''}</p><//>`
+            : html`<p className="wait" aria-live="polite">Opening ${refName(at.b, at.c)}…</p>`}`}
+          <nav className="turn" aria-label="Chapters">${prev ? html`<button onClick=${() => go(prev)}>← ${refName(prev.b, prev.c)}</button>` : html`<span></span>`}${next ? html`<button onClick=${() => go(next)}>${refName(next.b, next.c)} →</button>` : html`<span></span>`}</nav>
+        </main>
+        <aside aria-label=${'Study ' + refName(at.b, at.c)}>
+          <h3>Study this chapter</h3>
+          ${!study.cards.length && !study.places.length && !study.events.length && !study.sermons.length && html`<p>No study notes for this chapter yet.</p>`}
+          ${study.cards.length > 0 && html`<h5>Questions</h5>${study.cards.slice(0, 7).map(q => html`<button key=${q.id} className="qlink" onClick=${() => leave(() => emit('openCard', q.id))}>${q.q}</button>`)}`}
+          ${study.places.length > 0 && html`<h5>Places</h5><div className="chips">${study.places.slice(0, 10).map(id => html`<button key=${id} className="chip" onClick=${() => leave(() => { emit('closeCard'); requestAnimationFrame(() => emit('mapFocus', [id])); })}>${PL[id].n}</button>`)}</div>`}
+          ${study.events.length > 0 && html`<h5>Timeline</h5><ol className="tl">${study.events.slice(0, 6).map((e, i) => html`<li key=${i}><time>${yr(e[0])}</time><span><b>${e[3]}.</b> ${e[4]}</span></li>`)}</ol>`}
+          ${study.sermons.length > 0 && html`<h5>Sermons</h5>${study.sermons.slice(0, 4).map(s => html`<a key=${s.videoId} className="qlink" target="_blank" rel="noopener" href=${'https://www.youtube.com/watch?v=' + s.videoId}><small>${s.preacher}</small>${s.title} ↗</a>`)}`}
+        </aside>
+      </div>
+      ${at.v > 0 && !found && html`<div className="picked" role="status"><b>${refName(at.b, at.c, at.v, at.v2)}</b><button onClick=${copy}>${copied || 'Copy link'}</button><button aria-label="Clear the selected verse" onClick=${() => go({ v: 0 })}>Clear</button></div>`}
+    </dialog>`;
+  }
+
+  function BibleSection() {
+    const [last, setLast] = useState(() => bibleStore.get()); useEffect(() => on('readAt', () => setLast(bibleStore.get())), []);
+    const has = Number.isInteger(last.b) && BIBLE_BOOKS[last.b];
+    const starts = [['Genesis 1', 'In the beginning'], ['Psalm 23', 'The LORD is my shepherd'], ['Isaiah 53', 'The suffering Servant'], ['Matthew 5', 'The Sermon on the Mount'], ['John 1', 'The Word became flesh'], ['Romans 8', 'Life in the Spirit']];
+    return html`<section id="bible" className="band"><div className="wrap">
+      <div className="sec-head"><h2><span className="kicker">Read the Word</span>Open the Bible</h2>
+        <p>Read any chapter, with the questions, places, events and sermons that go with it alongside.</p></div>
+      <div className="biblestart">
+        <form className="ask" onSubmit=${e => { e.preventDefault(); const i = e.currentTarget.elements.ref, p = fromRef(i.value); if (p) { i.setCustomValidity(''); emit('read', p); } else { i.setCustomValidity('Enter a book and chapter, such as John 3.'); i.reportValidity(); } }}>
+          <input name="ref" aria-label="Book and chapter" placeholder="Try John 3:16 or Psalm 23" onInput=${e => e.currentTarget.setCustomValidity('')}/><button className="btn gold">Read</button></form>
+        ${has && html`<button className="btn" onClick=${() => emit('read', { b: last.b, c: last.c })}>Continue in ${refName(last.b, last.c)} →</button>`}
+      </div>
+      <div className="starts">${starts.map(([r, s]) => html`<button key=${r} onClick=${() => emit('read', fromRef(r))}><b>${r}</b><span>${s}</span></button>`)}</div>
+    </div></section>`;
   }
 
   /* ================= App ================= */
@@ -717,7 +960,7 @@
       if (motion && window.Lenis) {
         try { const l = new Lenis({ lerp: 0.1 }); window.lenisI = l; l.on('scroll', () => ST && ST.update()); G.ticker.add(t => l.raf(t * 1000)); G.ticker.lagSmoothing(0); } catch (e) {}
       }
-      const ids = ['top','questions','gospels','map','timeline','sermons'];
+      const ids = ['top','questions','bible','gospels','map','timeline','sermons'];
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
       ids.forEach(i => { const el = document.getElementById(i); el && io.observe(el); });
       if (ST) { setTimeout(() => ST.refresh(), 300); document.fonts && document.fonts.ready.then(() => ST.refresh()); }
@@ -726,12 +969,14 @@
     return html`<${React.Fragment}>
       <${Hero}/>
       <${Questions} init=${init} onState=${onState}/>
+      <${BibleSection}/>
       <${GospelStudy}/>
       ${M ? html`<${MapSection} init=${init} onState=${onState}/>` : null}
       <${TimelineSection}/>
       <${SermonLibrary}/>
       <${Footer}/>
       <${Dock} active=${active}/>
+      <${BibleReader}/>
     <//>`;
   }
 
