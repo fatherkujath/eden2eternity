@@ -1,5 +1,5 @@
 /* From Eden to Eternity: the 3D world behind the homepage journey, in ink and gold.
-   Creation, Eden and the way out of Eden are here; the six scenes after them are in acts.js. They are three paintings, each cut into layers (journey/ink) that stand at
+   Creation, Eden and the way out of Eden are here; the seven scenes after them are in acts.js. They are three paintings, each cut into layers (journey/ink) that stand at
    different depths, so the camera can travel into them. The waves, mist, stars, light and moving ink are added in code.
    Gold is kept for God's light and the tree of life. God is never drawn as a figure. People are small, faceless silhouettes.
    app.js owns the page around it (verses, buttons, panels) and talks to this file through createWorld(). */
@@ -277,7 +277,7 @@ export function createWorld(cv, opts = {}) {
     U.uCam.value.copy(cam.position); A.uX.value.set(half * cam.aspect, 0, 0); A.uY.value.set(0, half, 0); A.uZ.value.set(e.side, e.up, -1);
   }
   const ACT_PLACES = {}; // questions in the later scenes, once each scene has been brought in
-  function later() { // the six scenes after Eden
+  function later() { // the seven scenes after Eden
     const m = acts.at(S.s, S.t, half), out = {}; act = m.ready ? m : null; U.uTime.value = S.t; U.uHand.value.set((S.mx * .5 + .5) * U.uRes.value.x, (.5 - S.my * .5) * U.uRes.value.y); U.uCur.value = S.curNow; U.uGen.value = 1; U.uStars.value = 0; U.uGold.value = 1;
     f.uDry.value = 1; f.uDusk.value = f.uVeil.value = 0; burst.visible = rising.visible = false; now = [m.ready && 'act'];
     for (const id in PLACES) out[id] = { x: 0, y: 0, on: 0 }; for (const id in ACT_PLACES) out[id] = { x: 0, y: 0, on: 0 };
@@ -285,7 +285,7 @@ export function createWorld(cv, opts = {}) {
     const a = m.act, see = (e, m) => { const [x, y, z] = m.eye; e.x = x + S.mx * m.act.sway[0]; e.y = y + Math.sin(S.t * .5) * .03 - S.my * m.act.sway[1]; e.z = z; e.up = m.up; e.side = m.side; };
     see(eyes.act, m); if (m.next) see(eyes.next, m.next); f.uMelt.value = m.next ? m.next.amount : 0; if (m.next) f.uFocus.value.set(...a.focus);
     f.uCover.value.set(m.cover.amount, m.cover.kind, m.cover.opening); motes.material.uniforms.uAmt.value = .5 * (1 - m.cover.amount) * a.u.uLit.value * (a.id === 'flood' ? 1 - a.rock : 1);
-    let p = a.focus; if (m.cover.kind === 5 && !m.cover.opening) { const l = look('act', a.id === 'tomb' ? a.at(1210, 600, 17) : a.at(836, 480, 600)); p = [l.x / W, 1 - l.y / H]; } else if (m.cover.kind === 4 && m.cover.opening) p = [.5, 1 - look('act', [0, EYE, -9000]).y / H]; f.uPoint.value.set(...p);
+    let p = a.focus; if (m.cover.kind === 5 && !m.cover.opening) { const l = look('act', a.id === 'tomb' ? a.at(1210, 600, 17) : a.at(836, 480, 600)); p = [l.x / W, 1 - l.y / H]; } else if (m.cover.kind === 4 && m.cover.opening) p = [.5, 1 - look('act', [0, EYE, -9000]).y / H]; if (a.opensAt && m.cover.opening) { const l = look('act', a.opensAt); p = [l.x / W, 1 - l.y / H]; } f.uPoint.value.set(...p);
     for (const id in a.places) { const q = tall && a.places[id].tall ? { ...a.places[id], ...a.places[id].tall } : a.places[id], key = a.id + '-' + id, on = smooth(q.from, q.from + .05, m.u) * (1 - smooth(q.to - .05, q.to, m.u)); ACT_PLACES[key] = 1; const l = on > 0 ? look('act', q.at) : { x: 0, y: 0 }; out[key] = { x: l.x, y: l.y, on: l.ahead ? on : 0 }; }
     return out;
   }
