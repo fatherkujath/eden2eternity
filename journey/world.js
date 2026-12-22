@@ -224,15 +224,12 @@ export function createWorld(cv, opts = {}) {
 
   /* ---------- the ink: it draws back from the deep to bare paper, and floods in again when Eden is lost ---------- */
   const flat = new OrthographicCamera(-1, 1, 1, -1, 0, 1), post = new Scene(), sheet = () => new WebGLRenderTarget(4, 4, { minFilter: LinearFilter, magFilter: LinearFilter, depthBuffer: false, generateMipmaps: false }), day = sheet(), dark = sheet();
-  const film = new ShaderMaterial({ defines, depthTest: false, depthWrite: false, blending: NoBlending, uniforms: { ...U, t: { value: day.texture }, n: { value: dark.texture }, uDry: num(), uDusk: num(), uVeil: num(), uFocus: v2(), uCover: v3(), uPoint: v2(), uSea: { value: null } },
+  const film = new ShaderMaterial({ defines, depthTest: false, depthWrite: false, blending: NoBlending, uniforms: { ...U, t: { value: day.texture }, n: { value: dark.texture }, uDry: num(), uDusk: num(), uVeil: num(), uFocus: v2(), uCover: v3(), uPoint: v2(), uMelt: num() },
     vertexShader: `varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,
-    fragmentShader: COMMON + `varying vec2 v;uniform sampler2D t,n;uniform vec2 uFocus;uniform float uDry,uDusk,uVeil;uniform vec3 uCover;uniform vec2 uPoint;uniform sampler2D uSea;
+    fragmentShader: COMMON + `varying vec2 v;uniform sampler2D t,n;uniform vec2 uFocus;uniform float uDry,uDusk,uVeil;uniform vec3 uCover;uniform vec2 uPoint;uniform float uMelt;
     /* What covers the picture between scenes. uCover: how much, which kind, and whether it is opening. b > 0 is covered. */
     vec3 cover(vec3 c,vec2 q,vec2 as,float ns,float fine){float a=uCover.x,k=uCover.y,b,m;bool open=uCover.z>.5;if(a<=0.)return c;vec2 fo=(v-uPoint)*as;vec3 ink=INK*(.34+.5*smoothstep(.4,.75,ns))*.4,o=ink;
       if(k<.5||(k>3.5&&k<4.5&&!open)){b=length(fo*vec2(.75,1.))*.8+ns*.5-((1.-a)*1.8-.25);m=smoothstep(-.012,.07,b);c*=1.-.45*smoothstep(-.4,0.,b);} // ink, from the edges in
-      else if(k<1.5){float r=(ns-.5)*.12,s=open?v.y*1.1+step(0.,fo.x)*.37:q.x*.62+.3;b=open?abs(fo.x+r)-(pow(1.-a,1.6)*1.5-.13)+.02*sin(v.y*13.+uTime):a*1.5-.24+.055*sin(q.x*4.5+uTime*.8)+.03*sin(q.x*11.-uTime)+r-v.y; // the sea climbs over everything, and then it parts
-        float d=b*1.3+.12;d=d>.92?.62+abs(mod(d-.92,.6)-.3):d;vec2 fl=(vec2(vn(vec2(s*22.,d*9.-uTime*.8)),vn(vec2(s*30.+5.,d*7.-uTime)))-.5)*vec2(.006,.02);vec4 w=texture2D(uSea,vec2(s*1.4,1.-clamp(d,.005,.99))+fl);
-        m=b<-.098?0.:w.a;o=mix(w.rgb*w.rgb*.9+.01,w.rgb,exp(-max(b,0.)*6.));o=mix(o,vec3(.075,.068,.062)*(.6+.9*ns),smoothstep(.25,1.15,b)*.8);c*=1.-.4*smoothstep(-.3,0.,b);}
       else if(k<2.5){b=a*1.75-.12-ns*.75-length(q)*.28-fine*.05;m=smoothstep(0.,.45,b);o=mix(vec3(1.,.972,.91),vec3(.93,.875,.80),ns*.6);} // the cloud fills the house
       else if(k<3.5){if(!open){b=a*1.45-.1+ns*.3-.18-(1.-v.y);m=smoothstep(0.,.22,b);c=mix(c,vec3(dot(c,vec3(.333)))*vec3(1.05,.98,.88),smoothstep(-.5,-.05,b)*.85);c*=1.-.5*smoothstep(-.4,0.,b);} // darkness over the land
         else{float jag=(vn(vec2(v.y*9.,3.))-.5)*.16+(vn(vec2(v.y*34.,8.))-.5)*.05+(vn(vec2(v.y*110.,2.))-.5)*.014,w=pow(clamp((1.-a)*2.-(1.-v.y)*.85,0.,1.2),2.2)*1.35;b=abs(q.x+jag*(1.+w))-w;m=w<=0.?1.:smoothstep(-.002,.002,b);
@@ -245,7 +242,8 @@ export function createWorld(cv, opts = {}) {
       float edge=ns*.62*smoothstep(-.05,.5,length(fo))+.12+length(fo*vec2(.62,1.15))*.62+fine*.03;float in1=uDry>=1.?0.:uDry<=0.?1.:1.-smoothstep(edge-.07,edge+.012,uDry*1.75-.28); // the ink draws back from the horizon
       float ed2=1.32-length(fo*vec2(.72,1.))*.95-ns*.55+fine*.03;float in2=uDusk<=0.?0.:smoothstep(ed2-.012,ed2+.07,uDusk*1.75-.15); // and closes in again from the edges
       float fib=vn(vec2(q.x*70.+vn(q*22.)*5.,q.y*210.))-.5+(vn(q*320.)-.5)*.7;vec3 c=vec3(0.);
-      if(in1<.999&&in2<.999){c=texture2D(t,v).rgb;float wet=0.;if(uDry>0.&&uDry<1.){float b=uDry*1.75-.28-edge;wet=smoothstep(.34,0.,b)*step(-.02,b)*.3;}if(uDusk>0.){float b=ed2-(uDusk*1.75-.15);wet+=smoothstep(.36,0.,b)*.5;}else wet*=smoothstep(.08,.5,uDry);c*=mix(vec3(1.),vec3(.45,.42,.41),clamp(wet,0.,1.)*(.55+.45*ns*1.5));
+      if(in1<.999&&in2<.999){c=texture2D(t,v).rgb;if(uMelt>0.)c=mix(c,texture2D(n,v).rgb,smoothstep(0.,.5,uMelt*1.75-length(fo)*.45-ns*.75));float wet=0.; // one scene melts into the next, from the light outward
+        if(uDry>0.&&uDry<1.){float b=uDry*1.75-.28-edge;wet=smoothstep(.34,0.,b)*step(-.02,b)*.3;}if(uDusk>0.){float b=ed2-(uDusk*1.75-.15);wet+=smoothstep(.36,0.,b)*.5;}else wet*=smoothstep(.08,.5,uDry);c*=mix(vec3(1.),vec3(.45,.42,.41),clamp(wet,0.,1.)*(.55+.45*ns*1.5));
         c=mix(c,vec3(1.,.955,.83),.85*smoothstep(.75,.2,uDry)*(1.-uDusk));
         float ve=smoothstep(ns*.55+fine*.05,ns*.55+.42,uVeil*1.5-.1);c=mix(c,mix(PAPER,vec3(.93,.862,.775),ns*.55),ve);
         c+=vec3(.05,.022,-.05)*hand*(.5+fine);c*=1.+fib*.042;c*=1.-.15*smoothstep(.45,1.05,length(q*vec2(.8,1.)));}
@@ -269,7 +267,7 @@ export function createWorld(cv, opts = {}) {
     PLACES.waters.at = tall ? at(880, 600, 47, DEEP_HY) : at(1130, 646, 26, DEEP_HY); PLACES.shore.at = tall ? at(985, 640, 120) : at(1200, 640, 120);
   }
   const S = { goal: 0, s: 0, gen: 0, genGoal: 0, mx: 0, my: 0, tx: 0, ty: 0, cur: 0, curNow: 0, t: 0 }, f = film.uniforms;
-  const eyes = { deep: {}, paper: {}, gate: {}, act: {} }; let now = [], act = null;
+  const eyes = { deep: {}, paper: {}, gate: {}, act: {}, next: {} }; let now = [], act = null;
   function eye(name, x, y, z, up, side) { // the lens slides instead of tilting, so the paintings keep their shape
     const e = eyes[name]; e.x = x + S.mx * (name === 'deep' ? .55 : name === 'gate' ? 2.2 : 1.5); e.y = y + Math.sin(S.t * .5) * .08 - S.my * (name === 'deep' ? .25 : .5); e.z = z; e.up = Math.tan(up); e.side = Math.tan(side);
   }
@@ -278,21 +276,21 @@ export function createWorld(cv, opts = {}) {
     const e = eyes[name], m = cam.projectionMatrix.elements; cam.position.set(e.x, e.y, e.z); cam.updateMatrixWorld(); m[8] = e.side / (half * cam.aspect); m[9] = e.up / half;
     U.uCam.value.copy(cam.position); A.uX.value.set(half * cam.aspect, 0, 0); A.uY.value.set(0, half, 0); A.uZ.value.set(e.side, e.up, -1);
   }
-  const sea = () => { if (!f.uSea.value) { f.uSea.value = load('flood/surge', []); f.uSea.value.wrapS = 1000; } /* it repeats */ };
   const ACT_PLACES = {}; // questions in the later scenes, once each scene has been brought in
   function later() { // the six scenes after Eden
-    sea(); const m = acts.at(S.s, S.t, half), out = {}; act = m.ready ? m : null; U.uTime.value = S.t; U.uHand.value.set((S.mx * .5 + .5) * U.uRes.value.x, (.5 - S.my * .5) * U.uRes.value.y); U.uCur.value = S.curNow; U.uGen.value = 1; U.uStars.value = 0; U.uGold.value = 1;
+    const m = acts.at(S.s, S.t, half), out = {}; act = m.ready ? m : null; U.uTime.value = S.t; U.uHand.value.set((S.mx * .5 + .5) * U.uRes.value.x, (.5 - S.my * .5) * U.uRes.value.y); U.uCur.value = S.curNow; U.uGen.value = 1; U.uStars.value = 0; U.uGold.value = 1;
     f.uDry.value = 1; f.uDusk.value = f.uVeil.value = 0; burst.visible = rising.visible = false; now = [m.ready && 'act'];
     for (const id in PLACES) out[id] = { x: 0, y: 0, on: 0 }; for (const id in ACT_PLACES) out[id] = { x: 0, y: 0, on: 0 };
     if (!m.ready) { f.uCover.value.x = 1; motes.material.uniforms.uAmt.value = 0; return out; } // still on its way: stay covered
-    const a = m.act, [x, y, z] = m.eye, e = eyes.act; e.x = x + S.mx * a.sway[0]; e.y = y + Math.sin(S.t * .5) * .03 - S.my * a.sway[1]; e.z = z; e.up = m.up; e.side = m.side;
+    const a = m.act, see = (e, m) => { const [x, y, z] = m.eye; e.x = x + S.mx * m.act.sway[0]; e.y = y + Math.sin(S.t * .5) * .03 - S.my * m.act.sway[1]; e.z = z; e.up = m.up; e.side = m.side; };
+    see(eyes.act, m); if (m.next) see(eyes.next, m.next); f.uMelt.value = m.next ? m.next.amount : 0; if (m.next) f.uFocus.value.set(...a.focus);
     f.uCover.value.set(m.cover.amount, m.cover.kind, m.cover.opening); motes.material.uniforms.uAmt.value = .5 * (1 - m.cover.amount) * a.u.uLit.value * (a.id === 'flood' ? 1 - a.rock : 1);
     let p = a.focus; if (m.cover.kind === 5 && !m.cover.opening) { const l = look('act', a.id === 'tomb' ? a.at(1210, 600, 17) : a.at(836, 480, 600)); p = [l.x / W, 1 - l.y / H]; } else if (m.cover.kind === 4 && m.cover.opening) p = [.5, 1 - look('act', [0, EYE, -9000]).y / H]; f.uPoint.value.set(...p);
     for (const id in a.places) { const q = tall && a.places[id].tall ? { ...a.places[id], ...a.places[id].tall } : a.places[id], key = a.id + '-' + id, on = smooth(q.from, q.from + .05, m.u) * (1 - smooth(q.to - .05, q.to, m.u)); ACT_PLACES[key] = 1; const l = on > 0 ? look('act', q.at) : { x: 0, y: 0 }; out[key] = { x: l.x, y: l.y, on: l.ahead ? on : 0 }; }
     return out;
   }
   function pose() {
-    if (S.s >= 1) return later(); if (S.s > .72) sea(), acts.call(0); f.uCover.value.x = 0; act = null;
+    if (S.s >= 1) return later(); if (S.s > .72) acts.call(0); f.uCover.value.x = f.uMelt.value = 0; act = null;
     const s = S.s, g = S.gen, part = s < .857 ? 2 : 3, D = Math.PI / 180, up = along(s, 4, s < .37 ? 1 : part) * D; let side = along(s, 5, s < .37 ? 1 : part) * D;
     if (tall) side += (-.36 * smooth(.6, .635, s) * (1 - smooth(.645, .675, s)) + .56 * smooth(.645, .68, s) * (1 - smooth(.695, .73, s))) * .92 + (part > 2 ? .125 : 0); // a phone sees less at once, so it looks left and then right
     if (s < .41) eye('deep', along(s, 1, 1), along(s, 2, 1), along(s, 3, 1), up, side);
@@ -315,8 +313,8 @@ export function createWorld(cv, opts = {}) {
   }
   const worlds = { deep: [deep, dark], paper: [paper, day], gate: [gate, day] };
   function draw() {
-    if (act) worlds.act = [act.act.scene, day];
-    now.forEach(n => { if (n && ready) { stand(n); renderer.setRenderTarget(worlds[n][1]); renderer.render(worlds[n][0], cam); } });
+    if (act) worlds.act = [act.act.scene, day]; if (act && act.next) worlds.next = [act.next.act.scene, dark];
+    (act && act.next ? ['next', ...now] : now).forEach(n => { if (n && ready) { stand(n); renderer.setRenderTarget(worlds[n][1]); renderer.render(worlds[n][0], cam); } });
     renderer.setRenderTarget(null); renderer.render(post, flat); if (S.s < .34) stand('deep'); renderer.render(gold, cam);
   }
   const onPaper = () => S.s < 1 ? S.s > .355 && S.s < .965 : !!act && act.act.paper(act.u);
@@ -344,7 +342,7 @@ export function createWorld(cv, opts = {}) {
     PLACES, loaded, all,
     start() { if (going) return; going = true; last = performance.now(); id = requestAnimationFrame(tick); },
     stop() { going = false; cancelAnimationFrame(id); },
-    resize, END, ready: s => s < .27 ? loaded : s < 1 ? all : loaded.then(() => acts.call(Math.min(5, Math.max(0, Math.floor((s - 1) / acts.LEN + 1e-6))))), scroll(s, now) { S.goal = clamp(s, 0, END); if (now) S.s = S.goal; },
+    resize, END, ready: s => s < .27 ? loaded : s < 1 ? all : loaded.then(() => acts.call(acts.which(s))), scroll(s, now) { S.goal = clamp(s, 0, END); if (now) S.s = S.goal; },
     light(on, now) { S.genGoal = on ? 1 : 0; if (now) S.gen = S.genGoal; },
     pointer(x, y, on = 1) { S.tx = x; S.ty = y; S.cur = on; },
     frame(s, gen, t, mx = 0, my = 0, cur = 0) { S.cur = S.curNow = cur; S.s = S.goal = s; S.gen = S.genGoal = gen; S.t = t; S.mx = S.tx = mx; S.my = S.ty = my; const m = pose(); draw(); return m; }, // one still picture

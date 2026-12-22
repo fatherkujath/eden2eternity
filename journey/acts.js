@@ -1,11 +1,11 @@
 /* From Eden to Eternity: the six scenes after Eden, for world.js.
    Each scene is one painting cut into layers (journey/ink/<scene>) that stand at their real distances. At z = 0 the
    camera sees the painting as it was made. Inside a scene, u runs from 0 to 1; between scenes the picture is covered
-   (ink, the sea, cloud, darkness, light) so that only one scene is drawn at a time.
+   (ink, cloud, darkness, light) so that only one scene is drawn at a time. Only the Flood melts into the Exodus: it is the same sea.
    To change a scene: edit its function below. To add one: write a function, add it to ACTS, then add its words in app.js. */
 import { Scene, Vector3, Mesh, BufferGeometry, BufferAttribute, PlaneGeometry } from '../vendor/three.min.js';
 
-export const LEN = .27; // how much of the journey each scene takes
+const LENS = [.36, .52, .27, .27, .27, .27]; // how much of the journey each scene takes. app.js has the same list
 const PW = 1672, PH = 941, F = 1009, HX = 836, EYE = 5;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t;
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -14,7 +14,7 @@ const at = (x, y, D, hy) => [(x - HX) / F * D, EYE + (hy - y) / F * D, -D];
 
 const BOX = { // where each layer sits in its painting: left, top, right, bottom
   flood: { dove: [343, 375, 431, 469], ark: [817, 535, 1207, 625], bow: [74, 35, 1607, 551], wave5: [0, 837, 1672, 941], wave4: [0, 761, 1672, 941], wave3: [0, 673, 1672, 941], wave2: [0, 661, 1672, 941], wave1: [0, 622, 1672, 855], wave0: [0, 595, 1672, 779] },
-  exodus: { bush: [0, 310, 657, 941], people: [360, 553, 1112, 818], rocks: [1313, 685, 1672, 868], pillar: [954, 0, 1338, 567], wallL: [0, 0, 1012, 686], wallR: [1150, 20, 1672, 717] },
+  exodus: { wave5: [0, 789, 1672, 893], wave4: [0, 713, 1672, 893], wave3: [0, 625, 1672, 893], wave2: [0, 613, 1672, 893], wave1: [0, 574, 1672, 807], wave0: [0, 547, 1672, 731], bush: [0, 310, 657, 941], people: [360, 553, 1112, 818], rocks: [1313, 685, 1672, 868], pillar: [954, 0, 1338, 567], wallL: [0, 0, 1012, 686], wallR: [1150, 20, 1672, 717] },
   temple: { ark: [623, 664, 1048, 829], cherubL: [135, 165, 671, 808], cherubR: [992, 165, 1537, 808], wallL: [0, 0, 257, 820], wallR: [1416, 0, 1672, 820], glory: [0, 0, 1672, 806] },
   cross: { nearL: [0, 709, 806, 941], nearR: [1083, 757, 1672, 941], hill: [376, 406, 1336, 901], midL: [0, 652, 345, 760], midR: [1209, 632, 1672, 755], farL: [0, 561, 536, 700], farR: [1163, 529, 1672, 697], dimL: [240, 524, 625, 667], skyL: [0, 0, 958, 684], skyR: [861, 0, 1672, 684] },
   tomb: { nearL: [0, 682, 743, 941], nearR: [1116, 615, 1672, 941], olive: [798, 0, 1672, 351], stone: [1303, 371, 1627, 761], inside: [1031, 359, 1430, 750], rock: [554, 144, 1672, 766], women: [307, 580, 374, 630], tree1: [0, 388, 331, 680], tree2: [658, 414, 928, 549], tree3: [422, 508, 667, 619], hill2: [245, 403, 675, 535], hill1: [0, 286, 456, 471] },
@@ -34,9 +34,10 @@ export function createActs(kit) {
   function stage(id, hy) {
     const act = { id, hy, scene: new Scene(), u: { uTone: v3(1, 1, 1), uLit: num(1) }, pics: {}, waits: [], near: [], hero: (hy - PH / 2) / F };
     act.at = (x, y, D) => at(x, y, D, hy); act.base = y => EYE * F / (y - hy); // the distance at which the ground meets row y
-    const pic = n => act.pics[n] || (act.pics[n] = load(id + '/' + n, act.waits));
+    const pic = n => act.pics[n] || (act.pics[n] = load(n.includes('/') ? n : id + '/' + n, act.waits));
+    act.picture = pic;
     /* One painted layer. D: its distance, or foot: [[x, y]…] where it meets the ground, or deep: [[x, D]…].
-       ext: how far it goes on, mirrored, past its left and right edges; up and down: the same above and below; with reach, the part above that height is drawn out upward instead. vs moves points; warp bends the picture; fs changes colour. */
+       ext: how far it goes on, mirrored, past its left and right edges; up and down: the same above and below; with reach, the part above that height is drawn out upward instead; shift continues it past an edge with another part of the picture, so that no line is mirrored. vs moves points; warp bends the picture; fs changes colour. */
     act.layer = (n, o) => {
       const [x0, y0, x1, y1] = BOX[id][n], w = x1 - x0, h = y1 - y0, [l, r] = o.ext || [0, 0], down = o.down || 0, up = 1 + (o.up || 0), C = o.cols || (o.foot || o.deep ? 56 : 1), R = o.rows || (down || o.up ? 4 : 1), p = [], uv = [], d = [], I = [];
       for (let j = 0; j <= R; j++) for (let i = 0; i <= C; i++) {
@@ -48,16 +49,16 @@ export function createActs(kit) {
         `uniform sampler2D t;uniform vec3 uTone;uniform vec4 uBox;uniform float uLit,uDay;varying vec2 v;varying float vW,vD;varying vec3 vP;${SPARK}${FIRE}${o.def || ''}
         void main(){vec2 q=v,px=vec2(mix(uBox.x,uBox.z,v.x),mix(uBox.w,uBox.y,v.y));float a=1.;${o.warp || ''}
           ${o.ext ? o.stretch ? 'q.x=q.x>1.?1.-.3*(1.-exp(-(q.x-1.)*2.)):q.x<0.?.3*(1.-exp(q.x*2.)):q.x;' : 'q.x=1.-abs(1.-mod(q.x,2.));' : 'a*=step(0.,q.x)*step(q.x,1.);'}${down ? 'q.y=abs(q.y);' : 'a*=step(0.,q.y);'}${o.reach ? `q.y=q.y>${o.reach.toFixed(2)}?1.-${(1 - o.reach).toFixed(2)}*exp((${o.reach.toFixed(2)}-q.y)*${(1 / (1 - o.reach)).toFixed(2)}):q.y;` : o.up ? 'q.y=1.-abs(1.-q.y);' : 'a*=step(q.y,1.);'}
-          vec4 c=texture2D(t,q);a*=c.a*smoothstep(${(o.gone || .1).toFixed(3)},${((o.gone || .1) * 2.6).toFixed(3)},vW/vD);if(a<.003)discard;vec3 tone=uTone;${o.fs || ''}gl_FragColor=vec4(c.rgb*tone,a);}`,
-        { t: { value: pic(n) }, uBox: { value: { x: x0, y: y0, z: x1, w: y1, isVector4: true } }, ...act.u, ...o.u }));
+          vec4 c=texture2D(t,q);${o.shift ? `{float w=${o.shift > 0 ? 'smoothstep(.06,0.,v.x)' : 'smoothstep(.94,1.,v.x)'};c=mix(c,texture2D(t,vec2(1.-abs(1.-mod(v.x+${o.shift.toFixed(2)},2.)),q.y)),w);}` : ''}a*=c.a*smoothstep(${(o.gone || .1).toFixed(3)},${((o.gone || .1) * 2.6).toFixed(3)},vW/vD);if(a<.003)discard;vec3 tone=uTone;${o.fs || ''}gl_FragColor=vec4(c.rgb*tone,a);}`,
+        { t: { value: pic(o.pic || n) }, uBox: { value: { x: x0, y: y0, z: x1, w: y1, isVector4: true } }, ...act.u, ...o.u }));
       put(act.scene, m, o.order != null ? o.order : -(o.D || act.base(y1 > hy ? y1 : hy + 10))); if (o.near) act.near.push(m); return m;
     };
     /* Everything behind the layers: the sky as painted, and the ground laid flat. rows: which rows of the painting the two pictures hold */
     act.back = o => put(act.scene, new Mesh(new PlaneGeometry(2, 2), mat(`varying vec2 vP;void main(){vP=position.xy;gl_Position=vec4(position.xy,0.,1.);}`,
       `uniform sampler2D tS,tG;uniform vec3 uX,uY,uZ,uTone;uniform float uLit;varying vec2 vP;${SPARK}${o.def || ''}const float HY=${hy.toFixed(1)};
       float brush(vec2 p,float lo){float a=vn(p)*.62+vn(p*vec2(2.3,2.7)+7.)*.38;return smoothstep(lo,lo+.2,a)*(.55+.45*vn(p*vec2(9.,14.)));}
-      void main(){vec3 d=normalize(uZ+uX*vP.x+uY*vP.y);vec2 a=d.xy/-d.z,q=vec2(836.+a.x*1009.,HY-a.y*1009.);vec3 c=PAPER,tone=uTone;
-        ${o.sky ? `{vec2 w=q;${o.drift ? `w+=(vec2(fbm3(q*.0042+vec2(uTime*.02,0.)),fbm3(q*.0042+vec2(7.,uTime*.017)))-.45)*vec2(${o.drift.toFixed(1)},${(o.drift * .5).toFixed(1)})*smoothstep(HY,HY-260.,q.y);` : ''}
+      void main(){vec3 d=normalize(uZ+uX*vP.x+uY*vP.y);vec2 a=d.xy/-d.z,q=vec2(836.+a.x*1009.,HY-a.y*1009.);vec3 c=PAPER,tone=uTone;vec2 dr=vec2(0.);
+        ${o.sky ? `{vec2 w=q;${o.drift ? `if(d.y>-.002)dr=vec2(fbm3(q*.0042+vec2(uTime*.02,0.)),fbm3(q*.0042+vec2(7.,uTime*.017)))-.45;w+=dr*vec2(${o.drift.toFixed(1)},${(o.drift * .5).toFixed(1)})*smoothstep(HY,HY-260.,q.y);` : ''}
           w.y=w.y<0.?-w.y*.6:w.y;vec2 uv=vec2(1.-abs(1.-mod(w.x/1672.,2.)),1.-min(w.y,${(o.rows[0] - 1).toFixed(1)})/${o.rows[0].toFixed(1)});c=texture2D(tS,uv).rgb;}` : ''}
         ${o.above || ''}
         if(d.y<-.0008){vec3 p=uCam+d*(uCam.y/-d.y);float D=-p.z,y=HY+${(EYE * F).toFixed(1)}/max(D,.001);vec3 g=PAPER;
@@ -75,52 +76,79 @@ export function createActs(kit) {
   }
 
   /* ---------- the scenes ---------- */
+  /* A row of the painted sea, at distance D. extra: what else happens to it, in the two shaders */
+  const wave = (f, n, D, heave, order, o = {}) => f.layer(n, { pic: 'flood/' + n, D, order, ext: [1000, 1000], cols: 90, rows: 6, down: n === 'wave0' ? 0 : 1.6, def: 'uniform float uStorm;' + (o.def || ''),
+    vs: `float k=D/1009.*${heave.toFixed(1)}*(1.+uStorm*1.1);p.y+=(sin(uTime*(.5+uStorm*.35)+D*1.7+p.x/D*2.6)+.5*sin(uTime*(.83+uStorm*.5)+D+p.x/D*5.))*k;p.x+=sin(uTime*.31+D*2.)*k*2.;${o.vs || ''}`,
+    fs: `${n === 'wave0' ? 'c.rgb=mix(c.rgb,texture2D(t,vec2(v.x-.31,v.y)).rgb,smoothstep(.45,.50,v.x)*smoothstep(.77,.72,v.x)*smoothstep(.76,.84,v.y));' : ''}c.rgb=mix(c.rgb,vec3(.12,.112,.105)*(.7+.5*vn(v*vec2(46.,9.))),smoothstep(.05,-.5,v.y));float gd=goldOf(c.rgb);vec3 gr=vec3(dot(c.rgb,vec3(.33)))*vec3(1.05,.98,.9);c.rgb=mix(c.rgb,gr,gd*uStorm);c.rgb+=vec3(1.,.8,.4)*gd*(1.-uStorm)*spark(v,1.)*.8;c.rgb=mix(c.rgb,gr*gr*1.1+gr*.12,uStorm*.75);${o.fs || ''}` });
+  const SEA = [['wave0', 900, 1.1], ['wave1', 84, 3], ['wave2', 47, 5], ['wave3', 26, 7], ['wave4', 16.5, 8], ['wave5', 12.5, 8]]; // [picture, distance, how far it heaves]
+  const NIGHT = [.58, .54, .53]; // how dark the evening is in which the Flood's sea becomes the Red Sea
+
   function flood() {
-    const f = stage('flood', 598), a = f.at, uStorm = num(1), uBow = num(), uMove = v3(), uSeen = num();
-    Object.assign(f.u, { uStorm });
+    const f = stage('flood', 598), a = f.at, uStorm = num(1), uBow = num(), uMove = v3(), uSeen = num(), uSail = num(), uAway = num(), uEve = num();
+    Object.assign(f.u, { uStorm, uSail, uAway, uEve });
     f.back({ sky: 'sky', rows: [600, 0], drift: 70, def: 'uniform float uStorm;', above: `c=mix(c,vec3(.36,.33,.30)+(c-.5)*.3,smoothstep(70.,0.,q.y)*.85);float dk=uStorm*(.62+.38*smoothstep(HY,120.,q.y));c=mix(c,vec3(dot(c,vec3(.33)))*vec3(1.,.97,.94),uStorm*.7);c=mix(c,c*c*.62,dk);c*=1.+(1.-uStorm)*.05;
+      float far=pow(.5+.5*sin(uTime*.63),14.)*smoothstep(.45,.8,fbm3(q*.0035+floor(uTime*.1)));c+=vec3(.30,.27,.22)*far*uStorm; // slow light inside the storm, never a flash
       c=mix(c,vec3(.13,.12,.11),smoothstep(HY-1.,HY+30.,q.y));` });
-    f.layer('bow', { D: 1400, order: -1500, u: { uBow }, def: 'uniform float uBow;', fs: `float e=uBow*1.25-.1-v.x+(vn(v*vec2(30.,60.))-.5)*.05;a*=smoothstep(0.,.05,e);c.rgb=mix(c.rgb,vec3(1.,.93,.70),exp(-abs(e-.02)*34.)*step(uBow,.99)*.8);c.rgb+=leaf(.95)*spark(v,1.6)*.4*goldOf(c.rgb);tone=vec3(1.);` });
-    const wave = (n, D, heave, order) => f.layer(n, { D, order, ext: [1000, 1000], cols: 90, rows: 6, down: n === 'wave0' ? 0 : 1.6, def: 'uniform float uStorm;',
-      vs: `float k=D/1009.*${heave.toFixed(1)}*(1.+uStorm*1.1);p.y+=(sin(uTime*(.5+uStorm*.35)+D*1.7+p.x/D*2.6)+.5*sin(uTime*(.83+uStorm*.5)+D+p.x/D*5.))*k;p.x+=sin(uTime*.31+D*2.)*k*2.;`,
-      fs: `c.rgb=mix(c.rgb,vec3(.12,.112,.105)*(.7+.5*vn(v*vec2(46.,9.))),smoothstep(.05,-.5,v.y));float gd=goldOf(c.rgb);vec3 gr=vec3(dot(c.rgb,vec3(.33)))*vec3(1.05,.98,.9);c.rgb=mix(c.rgb,gr,gd*uStorm);c.rgb+=vec3(1.,.8,.4)*gd*(1.-uStorm)*spark(v,1.)*.8;c.rgb=mix(c.rgb,gr*gr*1.1+gr*.12,uStorm*.75);` });
-    wave('wave0', 900, 1.1, -900); wave('wave1', 84, 3, -84); wave('wave2', 47, 5, -47); wave('wave3', 26, 7, -26); wave('wave4', 16.5, 8, -16.5); wave('wave5', 12.5, 8, -12.5);
-    f.layer('ark', { D: 252, order: -252, def: 'uniform float uStorm;', vs: `float s=uTime*(.42+uStorm*.2),r=sin(s)*(.012+uStorm*.045);vec2 o=p.xy-vec2(44.,-1.);p.xy=vec2(44.,-1.)+mat2(cos(r),sin(r),-sin(r),cos(r))*o+vec2(0.,sin(s*1.3+1.)*(.35+uStorm*1.1));`,
-      fs: `float gd=goldOf(c.rgb);vec3 gr=vec3(dot(c.rgb,vec3(.33)))*vec3(1.04,.98,.92);c.rgb=mix(c.rgb,gr*.62,uStorm*.85);c.rgb+=vec3(1.,.8,.4)*gd*(1.-uStorm)*spark(v,.5)*.5;` });
+    f.rays(980, 210, 1390, 'vec3(1.,.93,.78)', 1.5, 5, {}, .30, .22).renderOrder = -1550;
+    f.layer('bow', { D: 1400, order: -1500, u: { uBow }, def: 'uniform float uBow,uEve;', fs: `float e=uBow*1.25-.1-v.x+(vn(v*vec2(30.,60.))-.5)*.05;a*=smoothstep(0.,.05,e)*(1.-uEve);c.rgb=mix(c.rgb,vec3(1.,.93,.70),exp(-abs(e-.02)*34.)*step(uBow,.99)*.8);c.rgb+=leaf(.95)*spark(v,1.6)*.4*goldOf(c.rgb);tone=vec3(1.);` });
+    SEA.forEach(([n, D, heave]) => wave(f, n, D, heave, -D));
+    f.layer('ark', { D: 252, order: -252, def: 'uniform float uStorm,uSail,uAway;', vs: `float s=uTime*(.42+uStorm*.2),r=sin(s)*(.012+uStorm*.05)+cos(s*.6)*uStorm*.02;vec2 o=p.xy-vec2(44.,-1.);p.xy=vec2(44.,-1.)+mat2(cos(r),sin(r),-sin(r),cos(r))*o+vec2(0.,sin(s*1.3+1.)*(.35+uStorm*1.7));p.x+=uSail*96.;p.z-=uSail*230.+uAway*900.;`, // it comes out of the storm toward us
+      fs: `float gd=goldOf(c.rgb);vec3 gr=vec3(dot(c.rgb,vec3(.33)))*vec3(1.04,.98,.92);c.rgb=mix(c.rgb,gr*.62,uStorm*.85);c.rgb+=vec3(1.,.8,.4)*gd*(1.-uStorm)*spark(v,.5)*.5;a*=1.-smoothstep(.5,.9,uAway);` });
     f.layer('dove', { D: 60, order: -30, rows: 8, u: { uMove, uSeen }, def: 'uniform vec3 uMove;uniform float uSeen;', vs: `float up=max(v.y-.38,0.)/.62,dn=max(.3-v.y,0.)/.3,b=sin(uTime*7.);p.y-=up*up*(.5-.5*b)*1.9;p.y+=dn*b*.15;p+=uMove;p.y+=-b*.10+sin(uTime*.7)*.2;`, fs: 'a*=uSeen;tone=vec3(1.05);' });
     f.veil(`float s=0.;for(int i=0;i<3;i++){float k=float(i);vec2 q=a*(5.+k*4.);q.x+=q.y*.26;q.y=q.y*.16+uTime*(1.7-k*.2);q.x*=9.;vec2 id=floor(vec2(q.x,q.y+h21(vec2(floor(q.x),k))*7.));vec2 fr=fract(vec2(q.x,q.y+h21(vec2(floor(q.x),k))*7.));float h=h21(id+k*31.);s+=step(.62,h)*smoothstep(.16,.0,abs(fr.x-.5))*smoothstep(0.,.3,fr.y)*smoothstep(1.,.55,fr.y)*(.5-k*.1);}
       float sheet=fbm3(vec2(a.x*3.+a.y*.8,a.y*.5)+vec2(uTime*.1,uTime*.5));gl_FragColor=vec4(mix(vec3(.80,.76,.71),vec3(.25,.23,.22),sheet*.7),(s*.34+smoothstep(.45,.9,sheet)*.2)*uStorm);`, {}, 1);
     return Object.assign(f, {
-      cover: [0, 1], sway: [.5, .22], paper: () => false, focus: [.5, .42],
-      path: [[0, 0, 5.5, .8, 1.5], [.3, 0, 5.2, .2, .4], [.55, 0, 5.2, 0, 0], [1, 0, 5.6, -2.6, -.3]], tallSide: [[0, .13], [.35, .17], [.55, .0], [.66, -.3], [.79, -.36], [.88, .06], [1, .1]],
+      cover: [0, 0], blend: .87, sway: [.5, .22], paper: () => false, focus: [.62, .40],
+      path: [[0, -2.4, 6.4, 15, 2.2], [.24, -1.2, 4.6, 9, 1.2], [.42, 0, 5.6, 4, .3], [.6, 0, 5.2, 0, 0], [.84, 0, 5.4, -1.4, -.2], [1, 0, 5.4, -2, -.4]], tallSide: [[0, .13], [.35, .17], [.55, .0], [.66, -.3], [.79, -.36], [.88, .02], [1, .25]],
       move(u, t) {
-        uStorm.value = 1 - smooth(.3, .5, u); uBow.value = smooth(.47, .66, u); const d = 1 - smooth(.5, .74, u); uMove.value.set(d * 34, -d * 6 + Math.sin(d * 5) * 2.4, -d * 150); uSeen.value = smooth(.49, .54, u); f.rock = uStorm.value;
+        const eve = smooth(.8, .97, u), away = Math.pow(smooth(.8, .99, u), 1.6); uEve.value = eve; f.u.uTone.value.set(...NIGHT.map(v => mix(1, v, eve)));
+        uStorm.value = 1 - smooth(.28, .5, u); uSail.value = 1 - 1.28 * smooth(-.05, .6, u); uAway.value = away; f.u.uLit.value = smooth(.38, .56, u) * (1 - eve); uBow.value = smooth(.46, .64, u);
+        const d = 1 - smooth(.5, .7, u); uMove.value.set(d * 34 + away * 254, -d * 6 + Math.sin(d * 5) * 2.4 - away * 12 + Math.sin(away * 3) * 5, -d * 150 - away * 840); uSeen.value = smooth(.49, .54, u) * (1 - smooth(.95, .99, u)); f.rock = uStorm.value; // the dove goes ahead, to where the fire will be
       },
-      places: { water: { at: a(560, 712, 26), from: .16, to: .42, tall: { at: a(960, 735, 26) } }, ark: { at: a(1010, 560, 252), from: .24, to: .87 }, bow: { at: a(841, 88, 1400), from: .64, to: .87, tall: { at: a(590, 108, 1400), from: .58 } }, dove: { at: a(392, 395, 60), from: .7, to: .87 }, calm: { at: a(1120, 790, 16.5), from: .54, to: .87, tall: { at: a(840, 770, 16.5), from: .48 } } }
+      places: { water: { at: a(560, 712, 26), from: .16, to: .4, tall: { at: a(960, 735, 26) } }, ark: { at: a(985, 566, 188), from: .44, to: .82 }, bow: { at: a(841, 88, 1400), from: .62, to: .82, tall: { at: a(590, 108, 1400), from: .58 } }, dove: { at: a(392, 395, 60), from: .68, to: .82 }, calm: { at: a(1120, 790, 16.5), from: .54, to: .82, tall: { at: a(840, 770, 16.5), from: .48 } } }
     });
   }
 
+  /* The sea at evening, the same one that carried the ark. Its light becomes the pillar of fire, the water draws back from the shore, and then it is divided. */
   function exodus() {
-    const f = stage('exodus', 550), a = f.at, uOpen = num(), uRise = num(); Object.assign(f.u, { uOpen, uRise });
-    f.back({ sky: 'sky', ground: 'sand', rows: [550, 546], drift: 50, above: `vec2 h=(q-vec2(1092.,500.))*vec2(1.,.62);c+=vec3(1.,.62,.22)*exp(-dot(h,h)*.0000135)*.30*uLit*(.9+.1*sin(uTime*2.3));`,
-      floor: `g=mix(g,vec3(.93,.835,.725)*(1.-.14*brush(vec2(p.x*.5,p.z*1.2),.5)),smoothstep(941.,1050.,y));float gl=exp(-pow(abs(p.x-D*.254)*.05,2.))*smoothstep(20.,400.,D);g+=vec3(.12,.05,-.05)*gl*uLit;` });
-    f.layer('pillar', { D: 1500, order: -1600, up: .7, rows: 4, reach: .4, warp: `vec2 fi=fire(v,1.)*vec2(.045,.04)*smoothstep(.02,.4,v.y);q+=fi;`, fs: `c.rgb+=vec3(1.,.82,.4)*pow(fbm3(v*vec2(14.,30.)+vec2(uTime*.3,-uTime*2.)),2.)*.7*smoothstep(.7,1.,a);a*=smoothstep(0.,.05,v.y)*smoothstep(1.32,.88,v.y)*uLit;tone=vec3(1.03);` });
-    const wall = (n, side, foot, ext) => f.layer(n, { foot, ext, stretch: 1, cols: 90, rows: 14, order: -400 + side, def: 'uniform float uOpen,uRise;',
-      vs: `float up=smoothstep(0.,1.,uRise*1.7-clamp(log(D/30.)*.22,0.,.7));p.x-=${side.toFixed(1)}*(1.-uOpen)*D*.20;p.y=mix(p.y*.5-.4,p.y,up);p.x+=${side.toFixed(1)}*sin(uTime*.7+D*.05+uv.y*3.)*D*.0035*uv.y;p.y+=sin(uTime*.9+D*.11)*D*.003*uv.y;`,
+    const f = stage('exodus', 550), a = f.at, uOpen = num(), uTide = num(), uPillar = num(), uKindle = num(), uSky = num(), uWalk = num(), uDryness = num(), uStorm = num(); Object.assign(f.u, { uOpen, uTide, uPillar, uKindle, uSky, uWalk, uDryness, uStorm });
+    const WAY = `uniform float uOpen,uTide;float mid(float D){return D*.26-10.;}float wide(float D){return 17.+.05*max(D-90.,0.)+.42*max(55.-D,0.);}
+      float part(float D){return smoothstep(0.,1.,uOpen*1.85-clamp(log(max(D,22.)/22.)*.25,0.,.85));}float gap(float D){return smoothstep(0.,.8,part(D))*wide(D);}
+      vec3 sea(float x,float D){if(uTide<=0.)return vec3(1.,0.,0.);if(uOpen>=1.)return vec3(0.,0.,1.);float o=part(D),e0=abs(x-mid(D))-gap(D)*1.04+(1.-smoothstep(0.,.03,o))*9.,s0=D-mix(4.,29.,uTide);if(e0<-1.3||s0<-6.)return vec3(0.,0.,o);if(e0>14.&&s0>20.)return vec3(1.-smoothstep(.92,1.,o),0.,o);float n=vn(vec2(x*.35,-D*.22+uTime*.4)),e=abs(x-mid(D))-gap(D)*1.04+(n-.5)*2.4*min(o*8.,1.)+(1.-smoothstep(0.,.03,o))*9.,s=D-mix(4.,27.+n*4.+sin(x*.2)*1.5,uTide),w=smoothstep(0.,.8,e)*smoothstep(0.,1.2,s)*(1.-smoothstep(.92,1.,o));
+        float f=exp(-min(max(e,0.)*(1.-smoothstep(.75,1.,o)*.5),max(s,0.))*mix(.75,.28,vn(vec2(x*.9,-D*.5+uTime*.7))))*smoothstep(.25,.6,vn(vec2(x*1.3+4.,-D*.8-uTime*.5)))*smoothstep(220.,60.,D);return vec3(w,f*w,o);}`; // the way through: its middle, half its width, and how far it is open. It opens from the shore toward the light. sea: is there water here, and is it foam
+    f.back({ sky: 'sky', ground: 'sand', rows: [550, 546], drift: 50, def: WAY + 'uniform sampler2D tF;uniform float uPillar,uDryness,uSky;', u: { tF: { value: f.picture('flood/sky') } },
+      above: `if(uSky<1.&&d.y>-.01){vec2 w=q+vec2(0.,48.);w+=dr*vec2(70.,35.)*smoothstep(598.,338.,w.y);w.y=abs(w.y);vec3 k=texture2D(tF,vec2(1.-abs(1.-mod(w.x/1672.,2.)),1.-min(w.y,599.)/600.)).rgb;c=mix(k*1.05,c,uSky<=0.?0.:smoothstep(0.,1.,uSky*1.6-fbm3(q*.004)*.6));} // the Flood's sky, until the walls stand
+        vec2 h=(q-vec2(1092.,500.))*vec2(1.,.62);c+=vec3(1.,.62,.22)*exp(-dot(h,h)*mix(.00035,.0000135,uPillar))*mix(.6,.30,uPillar)*uLit*(.9+.1*sin(uTime*2.3));`,
+      floor: `{vec2 z=(vec2(836.+p.x/max(D,.001)*1009.,y)-vec2(560.,775.))/vec2(250.,85.);g=mix(g,texture2D(tG,vec2(clamp((836.+p.x/max(D,.001)*1009.)/1672.,0.,1.),1.-(y-546.)/395.),5.).rgb,smoothstep(1.,.75,length(z)));} // no traces of the people where they are not
+        g=mix(g,vec3(.93,.835,.725)*(1.-.14*brush(vec2(p.x*.5,p.z*1.2),.5)),smoothstep(941.,1050.,y));float gl=exp(-pow(abs(p.x-D*.254)*.05,2.))*smoothstep(20.,400.,D);g*=mix(vec3(.50,.47,.45),vec3(1.),clamp(uDryness*1.6-.6*smoothstep(20.,200.,D),0.,1.));g+=vec3(.12,.05,-.05)*gl*uLit;
+        g*=1.+(.16*brush(vec2(p.x*.22,p.z*.5),.45)-.08)*(1.-uDryness);vec3 w=sea(p.x,D),wt=mix(vec3(.20,.185,.175),vec3(.47,.43,.39),brush(vec2(p.x*.05,p.z*.2+uTime*.12),.42));wt+=vec3(1.,.66,.26)*exp(-pow(abs(p.x-D*.254)*.03,2.))*pow(vn(vec2(p.x*.3,p.z*.9+uTime*1.2)),3.)*uLit*.7;
+        g=mix(g,mix(wt,vec3(.95,.90,.83),w.y),w.x);` });
+    f.layer('pillar', { D: 1500, order: -1600, up: .7, rows: 4, reach: .4, def: 'uniform float uPillar;', warp: `vec2 fi=fire(v,1.)*vec2(.045,.04)*smoothstep(.02,.4,v.y);q+=fi;`, fs: `c.rgb+=vec3(1.,.82,.4)*pow(fbm3(v*vec2(14.,30.)+vec2(uTime*.3,-uTime*2.)),2.)*.7*smoothstep(.7,1.,a);float top=uPillar*1.9,side=(v.x-.42)*2.6,tip=smoothstep(top,top-.3,v.y+side*side*mix(.5,0.,uPillar)+(vn(v*vec2(9.,6.)-vec2(0.,uTime*1.6))-.5)*.22);c.rgb=mix(vec3(1.,.50,.16),c.rgb,tip);a*=smoothstep(0.,.05,v.y)*smoothstep(1.32,.88,v.y)*tip*mix(smoothstep(1.,.45,abs(v.x-.36)/(.07+uPillar*.35)),1.,smoothstep(.35,.7,uPillar));tone=vec3(1.03);` });
+    const waves = SEA.map(([n, D, heave]) => wave(f, n, D, heave, -600 - D * .1, { def: WAY, vs: D < 30 ? `p.y-=uTide*uTide*5.;` : '',
+      fs: `vec3 to=vP-uCam,g=uCam+to*min(6.,uCam.y/max(uCam.y-vP.y,.001));vec3 w=sea(g.x,-g.z);a*=w.x*(1.-smoothstep(.55,.95,w.z))${D < 30 ? '*(1.-smoothstep(.45,1.,uTide))' : ''};c.rgb=mix(c.rgb,vec3(.95,.90,.83),w.y);` }));
+    const walls = [], wall = (n, side, foot, ext) => walls.push(f.layer(n, { foot, ext, stretch: 1, shift: -side * .33, cols: 90, rows: 14, order: -400 + side, def: WAY,
+      vs: `float o=part(D),s=${side.toFixed(1)};float h=clamp((o-mix(.4,.12,smoothstep(32.,60.,D)))/.6,0.,1.);p.y-=(1.-h*(2.-h))*(27.+D*.02);p.x-=s*(wide(D)-gap(D));p.x-=s*sin(3.1416*o)*max(p.y,0.)*.32;p.x+=s*sin(uTime*.7+D*.05+uv.y*3.)*D*.0035*uv.y;p.y+=sin(uTime*.9+D*.11)*D*.003*uv.y;`,
       warp: `vec2 fl=vec2(vn(vec2(v.x*40.,v.y*5.-uTime*.5))-.5,vn(vec2(v.x*30.+4.,v.y*4.-uTime*.6))-.5);q+=fl*vec2(.0045,.016)*smoothstep(0.,.2,v.y);`,
-      fs: `float gd=goldOf(c.rgb);c.rgb+=vec3(1.,.8,.4)*gd*(spark(v,1.)*.9+.12*sin(uTime*1.7+v.x*20.))*uLit;float foam=smoothstep(.72,.9,min(c.r,c.b)+.04);c.rgb+=foam*.06*sin(uTime*2.+v.x*50.);a*=smoothstep(1.,.93,v.y+(vn(v*vec2(60.,24.))-.5)*.05);c.rgb*=mix(.72,1.,uLit);` });
+      fs: `float gd=goldOf(c.rgb);c.rgb+=vec3(1.,.8,.4)*gd*(spark(v,1.)*.9+.12*sin(uTime*1.7+v.x*20.))*uLit;float foam=smoothstep(.72,.9,min(c.r,c.b)+.04);c.rgb+=foam*.06*sin(uTime*2.+v.x*50.);a*=smoothstep(1.,.93,v.y+(vn(v*vec2(60.,24.))-.5)*.05);c.rgb*=mix(.72,1.,uLit);
+        float o=part(vD),n=vn(vec2(vP.x*.6+vD*.3,vP.y*.5-uTime*1.4)),live=1.-smoothstep(.8,1.,o);a*=mix(1.,smoothstep(-.3,.5,vP.y+n-.6)*smoothstep(.13,.22,o),live);c.rgb=mix(c.rgb,vec3(.96,.92,.86),smoothstep(3.2,.2,vP.y+n*2.4-.8)*live*.9);` })); // it rises out of the sea, crest first, foaming at its foot
     wall('wallL', -1, [[-1500, 812], [0, 690], [400, 668], [620, 642], [800, 606], [1000, 562], [1012, 559]], [1500, 0]); wall('wallR', 1, [[1140, 558], [1200, 606], [1300, 650], [1420, 690], [1672, 712], [3200, 812]], [0, 1500]);
-    f.layer('people', { foot: [[360, 795], [600, 806], [760, 765], [860, 715], [960, 662], [1060, 615], [1112, 572]], cols: 70, order: -30, rows: 1,
-      vs: `p.y+=abs(sin(uTime*2.4+floor(uv.x*22.)*1.7))*.035*uv.y;`, fs: `c.rgb*=mix(.7,1.,uLit);` });
-    f.layer('rocks', { foot: [[1313, 806], [1480, 858], [1672, 866], [2300, 890]], ext: [0, 640], order: -17, gone: .16 });
-    f.layer('bush', { D: 13, order: -13, ext: [420, 0], cols: 2, down: .3, near: 1, gone: .2, warp: `float hot=smoothstep(.2,.34,v.y);vec4 c0=texture2D(t,vec2(1.-abs(1.-mod(v.x,2.)),abs(v.y)));float fl=smoothstep(.3,.5,c0.r-c0.b)*step(.32,v.y);q+=fire(v,1.3)*vec2(.05,.045)*fl;`,
-      fs: `if(v.y>.3)c=mix(c,c0,smoothstep(.25,.1,c0.r-c0.b)*c0.a);float gd=goldOf(c.rgb);c.rgb+=vec3(1.,.8,.4)*gd*pow(vn(v*vec2(26.,40.)+vec2(uTime*.4,-uTime*1.8)),3.)*.6;` });
+    const people = f.layer('people', { foot: [[360, 795], [600, 806], [760, 765], [860, 715], [960, 662], [1060, 615], [1112, 572]], cols: 70, order: -30, rows: 1, def: 'uniform float uWalk;',
+      vs: `float g=uWalk*9.-5.4;p.x+=g*.3;p.z-=g;p.y+=abs(sin(uTime*2.4+floor(uv.x*22.)*1.7))*.035*uv.y;`, fs: `c.rgb*=mix(.7,1.,uLit);a*=smoothstep(0.,.10,uWalk*1.9-v.x-.04*vn(v*vec2(40.,3.)));` });
+    const soak = `a*=smoothstep(0.,.22,uKindle*1.5-(max(v.y,0.)*.75+.35*vn(v*vec2(9.,7.))));`; // ink soaking into the paper
+    const rocks = f.layer('rocks', { foot: [[1313, 806], [1480, 858], [1672, 866], [2300, 890]], ext: [0, 640], order: -17, gone: .16, def: 'uniform float uKindle,uOpen;', fs: soak + 'a*=1.-smoothstep(.45,.7,min(c.r,c.b))*(1.-smoothstep(.25,.5,uOpen));' });
+    const bush = f.layer('bush', { D: 13, order: -13, ext: [420, 0], cols: 2, down: .3, near: 1, gone: .2, def: 'uniform float uKindle;', warp: `float hot=smoothstep(.2,.34,v.y);vec4 c0=texture2D(t,vec2(1.-abs(1.-mod(v.x,2.)),abs(v.y)));float fl=smoothstep(.3,.5,c0.r-c0.b)*step(.32,v.y);q+=fire(v,1.3)*vec2(.05,.045)*fl;`,
+      fs: `if(v.y>.3)c=mix(c,c0,smoothstep(.25,.1,c0.r-c0.b)*c0.a);{float k=(1.-a)*smoothstep(1.,.35,length((v-vec2(.32,.47))/vec2(.24,.20)));c.rgb=(c.rgb*a+vec3(1.,.88,.50)*k)/max(a+k,.001);a+=k;k=smoothstep(1.,.45,length((v-vec2(.35,.55))/vec2(.26,.26)))*smoothstep(.62,.82,c.r);c.rgb=mix(c.rgb,vec3(1.,.93,.66),k*smoothstep(.35,.1,c.r-c.b));tone=mix(tone,vec3(1.),k);} // the heart of the fire
+        float gd=goldOf(c.rgb);c.rgb+=vec3(1.,.8,.4)*gd*pow(vn(v*vec2(26.,40.)+vec2(uTime*.4,-uTime*1.8)),3.)*.6;tone=mix(tone,vec3(1.),gd);${soak}` });
     f.mist(500, 60, 60, 1, .5); f.mist(120, 10, 9, 2, .3);
     return Object.assign(f, {
-      cover: [1, 2], sway: [.55, .25], paper: () => false, focus: [.62, .5],
-      path: [[0, .6, 5.5, 2.6, .5], [.34, .3, 5.2, 1.2, .1], [.6, 0, 5, 0, 0], [.86, .6, 5.6, -6, .2], [1, 2.4, 7, -13, 1.6]], tallSide: [[0, .25], [.3, .25], [.42, -.52], [.56, -.52], [.68, -.12], [.8, .2], [1, .25]],
-      move(u) { uOpen.value = smooth(.0, .2, u); uRise.value = smooth(.02, .34, u); f.u.uLit.value = .55 + .45 * smooth(.12, .4, u); },
-      places: { bush: { at: a(245, 560, 13), from: .3, to: .7 }, wall: { at: a(520, 330, 47), from: .4, to: .87 }, dry: { at: a(1080, 720, 29), from: .46, to: .87 }, people: { at: a(565, 690, 20), from: .5, to: .84 }, pillar: { at: a(1100, 250, 1500), from: .34, to: .9 }, stones: { at: a(1580, 730, 17), from: .4, to: .72, tall: { at: a(975, 785, 21), from: .7, to: .86 } } }
+      cover: [-1, 2], sway: [.55, .25], paper: () => false, focus: [.62, .5],
+      path: [[0, 0, 5.4, 2.6, 2.33], [.14, 0, 5.8, 1.6, 1.4], [.34, 0, 6.6, .8, .3], [.64, 0, 5, 0, 0], [.87, 1.2, 5.4, -6, .1], [1, 3, 6.6, -13, 1.2]], tallSide: [[0, .25], [.14, .1], [.2, -.5], [.27, -.5], [.36, .25], [.5, .22], [.6, -.45], [.68, -.45], [.76, .1], [.84, .25], [1, .25]],
+      move(u) {
+        uPillar.value = mix(.10, 1, smooth(-.03, .19, u)); uTide.value = smooth(.03, .17, u); uKindle.value = smooth(.07, .22, u); uOpen.value = clamp((u - .17) / .43); uWalk.value = clamp((u - .47) / .29); uDryness.value = smooth(.24, .56, u); uSky.value = smooth(.28, .5, u);
+        waves.forEach((m, i) => { m.visible = uOpen.value < 1 && (SEA[i][1] > 30 || uTide.value < 1); }); walls.forEach(m => { m.visible = uOpen.value > 0; }); people.visible = uWalk.value > 0; rocks.visible = uKindle.value > 0 && uOpen.value < 1; bush.visible = uKindle.value > 0; // draw only what can be seen
+        const day = smooth(.02, .4, u); f.u.uLit.value = mix(.55, 1, smooth(.0, .3, u)); f.u.uTone.value.set(...NIGHT.map(v => mix(v, 1, day)));
+      },
+      places: { bush: { at: a(245, 560, 13), from: .2, to: .72 }, wall: { at: a(520, 330, 47), from: .55, to: .87 }, dry: { at: a(1080, 720, 29), from: .5, to: .87 }, people: { at: a(565, 690, 20), from: .58, to: .84 }, pillar: { at: a(1100, 250, 1500), from: .24, to: .9 }, stones: { at: a(1580, 730, 17), from: .36, to: .72, tall: { at: a(975, 785, 21), from: .7, to: .86 } } }
     });
   }
 
@@ -204,23 +232,28 @@ export function createActs(kit) {
   }
 
   /* ---------- putting them in order ---------- */
-  const ACTS = [flood, exodus, temple, cross, tomb, city].map((make, i) => ({ make, s0: 1 + i * LEN, act: null, state: 0 })), END = 1 + ACTS.length * LEN;
+  const ACTS = [flood, exodus, temple, cross, tomb, city].map((make, i) => ({ make, s0: 1 + LENS.slice(0, i).reduce((a, b) => a + b, 0), len: LENS[i], act: null, state: 0 })), END = 1 + LENS.reduce((a, b) => a + b, 0);
+  const which = s => { let i = ACTS.length - 1; while (i && s < ACTS[i].s0 - 1e-6) i--; return i; };
   function call(i) { // bring a scene in, once
     const x = ACTS[i]; if (!x || x.state) return x && x.done; x.state = 1; x.act = x.make(); return x.done = Promise.all(x.act.waits).then(() => kit.warm(x.act)).then(() => { x.state = 2; }).catch(e => { kit.fail(e); throw e; });
   }
   const curve = (P, u, k) => { let i = 0; const n = P.length - 1; while (i < n - 1 && u > P[i + 1][0]) i++; const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(n, i + 2)], h = p2[0] - p1[0], t = clamp((u - p1[0]) / h), t2 = t * t, t3 = t2 * t;
     const m = (a, b, c) => { const p = (b[k] - a[k]) / (b[0] - a[0] || 1), q = (c[k] - b[k]) / (c[0] - b[0] || 1); return a === b ? q * h : b === c ? p * h : p * q <= 0 ? 0 : 2 * p * q / (p + q) * h; };
     return (2 * t3 - 3 * t2 + 1) * p1[k] + (t3 - 2 * t2 + t) * m(p0, p1, p2) + (-2 * t3 + 3 * t2) * p2[k] + (t3 - t2) * m(p1, p2, p3); };
+  function stand(f, u, t, half) { // one scene at its own time u, and where the eye is
+    f.move(u, t); const tall = half > .5, side = tall && kit.tall() ? curve(f.tallSide, u, 1) : 0, k = [1, 2, 3, 4].map(n => curve(f.path, u, n)); f.near.forEach(m => { m.position.set(k[2] > 0 ? k[0] * .6 : 0, 0, Math.max(0, k[2])); m.updateMatrixWorld(); });
+    if (f.rock) { k[1] += Math.sin(t * .8) * .35 * f.rock; k[0] += Math.sin(t * .53) * .4 * f.rock; }
+    return { act: f, eye: k, up: f.hero + k[3] * Math.PI / 180 + Math.max(0, half - PH / 2 / F) + (tall ? f.tallUp || 0 : 0), side };
+  }
   return {
-    END, LEN, ACTS, call,
+    END, which, call,
     /* Set the scene for this moment. Returns the scene, its own time, where the eye is, and how far the picture is covered. */
     at(s, t, half) {
-      const i = Math.min(ACTS.length - 1, Math.max(0, Math.floor((s - 1) / LEN + 1e-6))), x = ACTS[i], u = clamp((s - x.s0) / LEN); call(i); if (u > .35) call(i + 1); if (x.state < 2) return { i, u, ready: false };
+      const i = which(s), x = ACTS[i], u = clamp((s - x.s0) / x.len); call(i); if (u > .35) call(i + 1); if (x.state < 2) return { i, u, ready: false };
       ACTS.forEach((y, j) => { if (y.act && Math.abs(j - i) > 1 && y.live) { y.live = 0; Object.values(y.act.pics).forEach(p => p.dispose()); } }); x.live = 1; // give the memory of far scenes back
-      const f = x.act; f.move(u, t); const tall = half > .5, side = tall && kit.tall() ? curve(f.tallSide, u, 1) : 0, k = [1, 2, 3, 4].map(n => curve(f.path, u, n)); f.near.forEach(m => { m.position.set(k[2] > 0 ? k[0] * .6 : 0, 0, Math.max(0, k[2])); m.updateMatrixWorld(); });
-      if (f.rock) { k[1] += Math.sin(t * .8) * .35 * f.rock; k[0] += Math.sin(t * .53) * .4 * f.rock; }
-      const opening = u < .13, cov = opening ? 1 - u / .13 : clamp((u - .885) / .108);
-      return { i, u, ready: true, act: f, eye: k, up: f.hero + k[3] * Math.PI / 180 + Math.max(0, half - PH / 2 / F) + (tall ? f.tallUp || 0 : 0), side, cover: { amount: cov, kind: f.cover[opening ? 0 : 1], opening: opening ? 1 : 0 } };
+      const f = x.act, opening = u < .13, kind = f.cover[opening ? 0 : 1], cov = kind < 0 || !opening && f.blend ? 0 : opening ? 1 - u / .13 : clamp((u - .885) / .108), then = ACTS[i + 1], melt = f.blend && u > f.blend;
+      const next = melt && then.state === 2 ? { ...stand(then.act, 0, t, half), amount: (u - f.blend) / (1 - f.blend) } : null; if (next) then.live = 1;
+      return { i, u, ready: true, ...stand(f, u, t, half), next, cover: melt && !next ? { amount: (u - f.blend) / (1 - f.blend), kind: 0, opening: 0 } : { amount: cov, kind, opening: opening ? 1 : 0 } };
     }
   };
 }
