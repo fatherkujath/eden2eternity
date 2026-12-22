@@ -289,5 +289,128 @@ window.STUDY_ART = (() => {
     'nazareth-rejection':'The people of Nazareth led Jesus to the brow of the hill to throw Him down, but He passed through them and went on His way (Luke 4:29–30).'});
   ink('wolf-lamb','A wolf and a lamb sleep side by side on a grassy hill.',{
     'millennium':'Isaiah pictured the wolf living with the lamb (Isaiah 11:6). Many readers place that peace in the thousand years of Revelation 20, and others in the new creation.'});
+  ink('shepherd-valley','Sheep walk together through a dark valley toward the light, past a shepherd’s staff leaning on a rock.',{
+    'lord-shepherd':'David writes about walking through the valley of the shadow of death without fear, because the LORD is with him (Psalm 23:4).',
+    'believer-death':'The valley opens into light. For a believer, to be away from the body is to be at home with the Lord (2 Corinthians 5:8).',
+    'lose-salvation':'Jesus said His sheep hear His voice and follow Him, and that no one can snatch them out of His hand (John 10:27–28).'});
+  ink('lament','A person sits with bowed head under a dark rain cloud, with a thin line of light at the horizon.',{
+    'lament':'In the middle of Lamentations, with nothing around him changed, the writer remembers that God’s mercies are new every morning (Lamentations 3:22–23).',
+    'habakkuk-evil':'Habakkuk asked God, “how long?” He was told to wait for an answer that would surely come (Habakkuk 1:2, 2:3).',
+    'fiery-trial':'Peter told suffering believers to throw every worry on God, because He cares for them (1 Peter 5:7).'});
+  ink('manger','A stone manger filled with straw and light stands in the mouth of a dark cave.',{
+    'incarnation':'Mary laid her newborn son in a feeding trough (Luke 2:7). John says that the Word, who was God, became flesh (John 1:1, 14).',
+    'genealogy-women':'Tamar, Rahab, Ruth and the wife of Uriah all stand in the family line that leads to Mary and the manger (Matthew 1:3–16).'});
+  ink('lamb-river','A white lamb stands on a riverbank in a beam of golden light, with a red flower at its feet.',{
+    'john-lamb':'John was baptizing at the river when he saw Jesus coming and called Him the Lamb of God (John 1:28–29).',
+    'andrew':'Andrew heard John call Jesus the Lamb of God. He followed Jesus, then went to find his brother Simon (John 1:35–42).'});
+  ink('bread','A basket piled with torn flat bread sits on the grass beside two small fish.',{
+    'bread-life':'The crowd had eaten barley bread and fish the day before. Jesus offered them bread that lasts (John 6:26–35).',
+    'loaves':'Five barley loaves and two small fish fed the crowd, and the leftovers filled twelve baskets (John 6:9–13).',
+    'lords-prayer':'Bread was everyday food. Jesus taught us to ask the Father for enough for today (Matthew 6:11).',
+    'hallucinations':'The risen Jesus asked His disciples for food, and He ate a piece of fish while they watched (Luke 24:41–43).'});
+  ink('open-door','A person stands on a path at night, facing a small house whose open door is full of light.',{
+    'adoption':'God has sent the Spirit of His Son into our hearts, so we come to Him as children and call Him Father (Galatians 4:4–7).',
+    'elder-son':'The older brother stood outside and would not go in. His father came out and pleaded with him (Luke 15:28).',
+    'hosea-gomer':'God told Hosea to love Gomer again, and he paid to bring her home (Hosea 3:1–3).'});
+  ink('vine','An old grapevine carries three full bunches of grapes, with one branch cleanly pruned.',{
+    'fruit-spirit':'Fruit grows from the life of the plant. Paul lists love, joy and peace first among the fruit of the Spirit (Galatians 5:22–23).',
+    'sanctification':'Jesus said that the Father prunes every fruitful branch so that it will bear more fruit (John 15:1–2).'});
+  ink('abram-stars','An old man stands beside his tent and looks up at a sky crowded with golden stars.',{
+    'abram-call':'Abram lived in tents in the land God promised him (Hebrews 11:8–9). God told him to count the stars, because his descendants would be as many (Genesis 15:5).',
+    'faith-works-james':'Under the stars Abram believed God, and it was counted to him as righteousness (Genesis 15:5–6). Paul and James both quote that verse (Romans 4:3, James 2:23).',
+    'science-bible':'David looked at the same night sky and said that the heavens declare the glory of God (Psalm 19:1).',
+    'fine-tuning':'David looked at the moon and stars and wondered that God would care for people (Psalm 8:3–4). Science has shown us how finely balanced that sky is.'});
+  ink('throne','A beam of light falls on an empty stone throne, with a shepherd’s staff leaning against it.',{
+    'david-covenant':'God took David from tending sheep and promised that his throne would last forever (2 Samuel 7:8, 16).'});
+  ink('colt','A young donkey with a cloak on its back stands on a road covered with palm branches and cloaks.',{
+    'zechariah-king':'Zechariah said that Jerusalem’s king would come humbly, riding on a donkey’s colt (Zechariah 9:9). Jesus rode into the city on one (Matthew 21:4–7).',
+    'prophecy-fulfilled':'Five centuries before Palm Sunday, Zechariah wrote of a king coming to Jerusalem on a donkey’s colt (Zechariah 9:9, John 12:14–15).'});
+  ink('table','A low table is set with broken bread, bowls and a lit lamp, with empty cushions all around it.',{
+    'church-body':'Every cushion is different, and there is room for each one. Paul says that no member of the body can tell another, “I have no need of you” (1 Corinthians 12:21).',
+    'matthew-table':'Levi held a great feast in his house, and tax collectors sat at the table with Jesus (Luke 5:29).',
+    'antioch-name':'In Antioch Jews and Gentiles came to share one faith and one table (Acts 11:20–26, Galatians 2:11–12).',
+    'martha-mary':'Martha was busy with much serving while Mary sat and listened to Jesus (Luke 10:39–40).'});
+  ink('olive-graft','A young branch is grafted into an ancient olive tree with light glowing in its roots.',{
+    'election':'Paul pictures God’s people as an olive tree with branches grafted in. The root holds up the branches (Romans 11:17–18).',
+    'israel-prophecy':'Paul compares Gentile believers to wild olive branches grafted into Israel’s tree. He says that God is able to graft the natural branches in again (Romans 11:17–24).'});
+  ink('prison-light','A beam of light from a high window falls on a broken shackle in a stone cell.',{
+    'philippians-strength':'Paul wrote these words as a prisoner (Philippians 1:13). Christ gave him strength to be content in need as well as in plenty (4:11–13).',
+    'thorn-flesh':'Paul’s chains and hardships were real, and so was the grace that met him there. God’s strength is made perfect in weakness (2 Corinthians 12:9–10).',
+    'philemon-slavery':'Paul was in chains himself when he asked Philemon to receive Onesimus as more than a slave, as a beloved brother (Philemon 10–16).'});
+  ink('tabernacle','A long tent stands in a fenced courtyard in the desert, with a glowing cloud rising above it.',{
+    'tabernacle':'When the tent was finished, the cloud covered it and the glory of the LORD filled it (Exodus 40:34).'});
+  ink('bronze-serpent','Two people look up at a bronze serpent on a tall pole, one helping the other.',{
+    'bronze-serpent':'Anyone who had been bitten could look at the bronze serpent and live (Numbers 21:8–9). Jesus said that He would be lifted up in the same way (John 3:14–15).'});
+  ink('river','Rings spread across a calm river at dawn, beside a cloak and sandals left on a rock.',{
+    'baptism-saved':'Baptism pictures being buried with Christ and raised to walk in new life (Romans 6:3–4).',
+    'naaman':'Naaman went down and dipped seven times in the Jordan, and his skin became like a child’s (2 Kings 5:14).',
+    'lydia':'Lydia heard the gospel at a place of prayer by the river outside Philippi. She and her household were baptized (Acts 16:13–15).'});
+  ink('mountain-cloud','Three people kneel and shield their eyes below a mountain covered by a blazing cloud.',{
+    'transfiguration':'A cloud covered the mountain, and Peter, James and John were afraid (Luke 9:34).',
+    'petermessiah':'About a week after Peter argued with Jesus about the cross, a voice from the cloud told him to listen to God’s Son (Matthew 16:22, 17:5).'});
+  ink('locked-door','A man starts back in surprise as light fills a room whose door is barred shut.',{
+    'thomas':'The doors were shut when Jesus came and stood among them. He turned to Thomas and answered his doubts (John 20:26–27).'});
+  ink('lamp-scroll','A blank scroll lies unrolled on a table, lit by a small oil lamp.',{
+    'bereans':'The Bereans searched the Scriptures daily to see whether what Paul said was true (Acts 17:11).',
+    'josiah':'The scroll was found while workers were repairing the temple. When Josiah heard it read, he tore his clothes (2 Kings 22:8–11).',
+    'jesus-scripture':'In Nazareth Jesus stood up and read from the scroll of Isaiah, then said that it was fulfilled that day (Luke 4:16–21).'});
+  ink('writers-table','A reed pen rests on an ink pot beside a stack of blank sheets, with an empty stool behind.',{
+    'who-wrote-hebrews':'The writer’s seat is empty here, because Hebrews never names its author. Its first readers seem to have known who it was (Hebrews 13:18–23).',
+    'gospel-eyewitnesses':'Luke gathered his account from people who were eyewitnesses from the beginning, and wrote it down in order (Luke 1:1–4).',
+    'nt-dates':'Paul was writing letters to churches within about twenty years of the cross, while many eyewitnesses were still alive (1 Corinthians 15:6).',
+    'nicaea-deity':'About AD 61, more than 250 years before Nicaea, Paul wrote that Jesus was in the form of God (Philippians 2:6).'});
+  ink('scroll-jars','Tall clay jars stand in a cave, one of them open and full of rolled scrolls.',{
+    'translations':'Scrolls like these were copied by hand and kept safe. Translators today work from ancient Hebrew, Aramaic and Greek copies.',
+    'other-holy-books':'Jars in caves near the Dead Sea kept copies of the Hebrew Scriptures for about two thousand years.',
+    'contradictions':'The Bible is a library of scrolls by many writers. Reading each one in its own setting clears up many apparent conflicts.',
+    'jude-enoch':'Parts of 1 Enoch were found among the Dead Sea Scrolls. Jewish readers knew the book, as they knew many others that weren’t Scripture.',
+    'lost-gospels':'Old books do turn up. Many of the “lost gospels” were found at Nag Hammadi in Egypt in 1945. Most scholars date Thomas and Judas to the second century.'});
+  ink('dove','A white dove comes down with open wings in front of a golden light.',{
+    'who-is-holy-spirit':'When Jesus was baptized, the Holy Spirit came down on Him in bodily form like a dove (Luke 3:22).',
+    'sealed-spirit':'The Spirit who came down on Jesus like a dove is given to everyone who believes, as God’s own seal (Ephesians 1:13–14).'});
+  ink('pentecost','A group of men and women raise their hands and faces, with a small flame above each head.',{
+    'pentecost':'There was a sound like a mighty rushing wind, and what looked like tongues of fire rested on each of them (Acts 2:2–3).',
+    'spirit-convicts':'After the Spirit came at Pentecost, Peter’s hearers were cut to the heart and asked what they should do (Acts 2:37).'});
+  ink('low-flame','A small oil lamp burns very low on a dark ledge, with smoke drifting from its wick.',{
+    'grieve-quench':'To quench is to put out a fire. Paul tells us not to do that to the Spirit’s work (1 Thessalonians 5:19).',
+    'blasphemy-spirit':'If you’re afraid that your light has gone out, remember that God’s Servant will not put out a smoking wick (Matthew 12:20).',
+    'ananias-sapphira':'Their gift looked bright, but there was a lie behind it. Peter said that they had lied to the Holy Spirit (Acts 5:3–4).',
+    'church-hypocrites':'John says that if we claim to walk with God while we walk in darkness, we lie. God forgives those who bring their sin into the light (1 John 1:6–9).'});
+
+  // Crops of the homepage paintings
+  ink('creation','The first golden light breaks over a dark sea.',{
+    'spirit-ot':'Before there was light, the Spirit of God was hovering over the face of the waters (Genesis 1:2–3).',
+    'firstborn-creation':'All things were created through Christ and for Him, and He is before all things (Colossians 1:16–17).',
+    'who-made-god':'Genesis opens with God already there. He is before everything that has a beginning (Genesis 1:1, Psalm 90:2).',
+    'evolution-creator':'Christians read the days of Genesis in different ways, and all of them confess that God made everything (Genesis 1:1, John 1:3).'});
+  ink('eden','A golden tree stands beside a river in a quiet valley, with two small figures nearby.',{
+    'eden-geography':'A river flowed out of Eden to water the garden, and from there it divided into four (Genesis 2:10–14).',
+    'image-god':'God made the man and the woman in His image and gave them a world to care for (Genesis 1:27–28, 2:15).',
+    'sabbath':'God finished His work and rested on the seventh day, before there was any law about it (Genesis 2:2–3).',
+    'god-exists':'Paul says that God’s power and nature can be seen in the things He has made (Romans 1:20).'});
+  ink('leaving-eden','Two small figures walk away from a narrow pass where a flaming sword stands.',{
+    'cains-wife':'The human family began again outside the garden. Adam and Eve had other sons and daughters besides the ones Genesis names (Genesis 5:4).',
+    'who-is-satan':'The serpent’s lie led to this road out of Eden. God promised that the woman’s offspring would bruise the serpent’s head (Genesis 3:15, 23–24).',
+    'why-evil':'God made the world very good. Death and sorrow came in when people turned from Him (Genesis 1:31, 3:17–24).'});
+  ink('flood','The ark floats on dark water under a golden rainbow, with a white dove in flight.',{
+    'nephilim':'The account of the Nephilim leads straight into the Flood. Noah found grace in the eyes of the LORD (Genesis 6:4–8).'});
+  ink('burning-bush','A desert bush burns with golden fire, and its leaves are not consumed.',{
+    'burning-bush':'The bush burned and was not consumed. From the fire God promised Moses, “I will certainly be with you” (Exodus 3:2, 12).',
+    'jesus-claim-god':'At the bush God gave His name as I AM (Exodus 3:14). Jesus used those words of Himself, and the crowd picked up stones (John 8:58–59).'});
+  ink('temple','Two great winged cherubim stand on either side of the ark of the covenant.',{
+    'day-atonement':'Once a year the high priest came in before the ark and sprinkled blood at the mercy seat (Leviticus 16:14–15).'});
+  ink('bethlehem','A star shines over a small stable outside Bethlehem as shepherds draw near.',{
+    'pagan-myths':'Luke sets the birth of Jesus in a real town, in the days of a named emperor and governor (Luke 2:1–7).'});
+  ink('cross','An empty wooden cross stands on a hill as light splits a dark sky.',{
+    'only-way':'Jesus said that no one comes to the Father except through Him, and at the cross He opened the way (John 14:6, Hebrews 10:19–20).',
+    'forgiveness':'From the cross Jesus prayed for the people who put Him there (Luke 23:34). We forgive because God in Christ forgave us (Ephesians 4:32).',
+    'survived-cross':'The soldiers saw that Jesus was already dead, and one of them pierced His side with a spear (John 19:33–34).'});
+  ink('tomb','A round stone is rolled away from a tomb in a garden, and linen cloths lie inside.',{
+    'resurrection-body':'The tomb was empty because Jesus’ own body was raised. He is the firstfruits of all who will be raised (1 Corinthians 15:20).',
+    'resurrection-evidence':'Women found the stone rolled away on the first day of the week (Luke 24:1–3). Jesus’ followers preached an empty tomb in the city where He was buried.',
+    'stolen-body':'The linen cloths were still there, and the face cloth was folded up by itself (John 20:6–7). Thieves would hardly have stopped to do that.'});
+  ink('city','A golden city with open gates shines behind a river lined with fruit trees.',{
+    'new-creation':'John saw the holy city, with the river of the water of life and the tree of life on each side of it (Revelation 21:2, 22:1–2).',
+    'reading-revelation':'Revelation is full of symbols, and it ends with a clear hope: God lives with His people, and there is no more death (Revelation 21:3–4).'});
   return art;
 })();
