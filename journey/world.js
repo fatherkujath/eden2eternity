@@ -313,11 +313,18 @@ export function createWorld(cv, opts = {}) {
   }
   const onPaper = () => S.s < 1 ? S.s > .355 && S.s < .965 : !!act && act.act.paper(act.u);
   let id = 0, last = 0, going = false, slow = 0, count = 0;
+  let before = 0, limit = 24;
+  function pace() { // keep it smooth on slower machines: draw fewer dots, but only where that helps
+    if (before && slow > before * .93) { scale /= .84; limit = slow * 1.3; before = 0; } // no faster: the browser itself is holding the pace (battery saving, a 30 Hz screen), so stay sharp
+    else if (slow > limit && scale > .5) { before = slow; scale *= .84; }
+    else { before = 0; return; }
+    count = slow = 0; resize();
+  }
   function tick(now) {
     if (!going) return; id = requestAnimationFrame(tick); const ms = now - last; last = now; if (opts.paused && opts.paused()) return; const dt = Math.min(.05, ms / 1000); S.t += dt;
     S.s += ((ready ? S.goal : 0) - S.s) * (1 - Math.exp(-dt * 5)); S.gen += clamp((ready ? S.genGoal : 0) - S.gen, -dt * .8, dt * (S.s > .12 ? 1 : .23)); S.mx += (S.tx - S.mx) * (1 - Math.exp(-dt * 5)); S.my += (S.ty - S.my) * (1 - Math.exp(-dt * 5)); S.curNow += (S.cur - S.curNow) * (1 - Math.exp(-dt * 4));
     const marks = pose(); opts.onFrame && opts.onFrame(marks, S.s, S.gen, onPaper()); draw();
-    if (ms < 200) { slow = mix(slow || ms, ms, .04); if (++count > 70 && slow > 24 && scale > .5) { scale *= .84; count = 0; resize(); } } // keep it smooth on slower machines
+    if (ms < 200) { slow = mix(slow || ms, ms, .04); if (++count > 70) pace(); }
   }
   resize();
   const loaded = Promise.all(waiting).then(() => { Object.values(pictures).forEach(t => renderer.initTexture && renderer.initTexture(t)); ready = true; });
